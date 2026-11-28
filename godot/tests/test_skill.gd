@@ -36,7 +36,7 @@ func test_scelta_secondo_il_dribbling() -> bool:
 
 
 func test_tutti_i_giochetti_con_i_campi_giusti() -> bool:
-	eq(Skill.LISTA.size(), 29, "29 giochetti (16 + i 13 del 2026-11-27)")
+	eq(Skill.LISTA.size(), 28, "28 giochetti (16 + i 13 del 2026-11-27, tolto il ponte)")
 	var visti := {}
 	var prima := -1.0
 	for s: Dictionary in Skill.LISTA:

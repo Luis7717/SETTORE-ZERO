@@ -1122,8 +1122,9 @@ func novita() -> void:
 			s.forma.erase(k)
 		else:
 			s.forma[k] = clampi(s.forma[k], 0, Forma.FORMA_MAX)
-	for k: Variant in s.infortuni.keys():
-		if not ids.has(k) or not JS.is_integer(s.infortuni[k]) or s.infortuni[k] <= 0:
+	var ch: Variant = campione()
+	for k: Variant in s.infortuni.keys(): # il campione non salta partite (Luis 2026-11-28): via dai salvataggi vecchi
+		if not ids.has(k) or not JS.is_integer(s.infortuni[k]) or s.infortuni[k] <= 0 or (ch != null and k == str(ch.id)):
 			s.infortuni.erase(k)
 	for k: Variant in s.progressi.keys():
 		if not ids.has(k) or not s.progressi[k] is Dictionary:
@@ -1303,7 +1304,7 @@ func forma_di(id: Variant) -> int:
 ## giornate di infortunio che restano (0 = sano)
 func infortunio(id: Variant) -> int:
 	var inf: Variant = s.get("infortuni")
-	return int(inf.get(str(id), 0)) if inf is Dictionary else 0
+	return int(inf.get(str(id), 0)) if inf is Dictionary else 0 # il campione non è mai nell'elenco (Forma.giornata)
 
 
 func _ha_infortunati() -> bool:
@@ -1442,27 +1443,135 @@ func setPiazzato(k: String, id: Variant) -> bool:
 
 
 # ---------------------------------------------------------------- istruzioni ai giocatori (Luis 2026-11-28)
-## istruzioni del giocatore id ({chiave: scelta}, solo quelle diverse da "come sempre"; sim/istruzioni.gd)
-func istruzioni(id: Variant) -> Dictionary:
-	var tutte: Variant = s.get("istruzioni") if s is Dictionary else null
-	return Istr.pulisci(tutte.get(str(id)) if tutte is Dictionary else null)
+# Valgono per il posto del modulo, non per il giocatore (Luis: "le istruzioni valgono sul modulo: se sostituisco
+# l'attaccante le istruzioni restano"): s.istrModuli = {modulo: {"<posto 0..10>": {chiave: scelta}}} (campo nuovo).
+# Il vecchio s.istruzioni (per id del giocatore) si porta una volta sui posti dei titolari (_migra_istruzioni).
+
+## istruzioni del posto i (0..10) del modulo (predefinito quello attuale): solo quelle diverse da "come sempre"
+func istruzioniPosto(i: int, modulo: String = "") -> Dictionary:
+	_migra_istruzioni()
+	var mo: Variant = (s.get("istrModuli") as Dictionary).get(modulo if modulo != "" else str(s.formation))
+	return Istr.pulisci(mo.get(str(i)) if mo is Dictionary else null)
 
 
-## dà al giocatore id la scelta per l'istruzione chiave e salva; false se non va
-func setIstruzione(id: Variant, chiave: String, scelta: String) -> bool:
-	if player(id) == null or not Istr.valida(chiave, scelta):
+## dà al posto i del modulo attuale la scelta per l'istruzione chiave e salva; false se non va
+func setIstruzionePosto(i: int, chiave: String, scelta: String) -> bool:
+	if i < 0 or i >= 11 or not Istr.valida(chiave, scelta):
 		return false
-	var tutte: Dictionary = s.get("istruzioni") if s.get("istruzioni") is Dictionary else {}
-	var d := istruzioni(id)
+	_migra_istruzioni()
+	var tutti: Dictionary = s.istrModuli
+	var f := str(s.formation)
+	var mo: Dictionary = tutti.get(f) if tutti.get(f) is Dictionary else {}
+	var d := istruzioniPosto(i)
 	d[chiave] = scelta
 	d = Istr.pulisci(d)
 	if d.is_empty():
-		tutte.erase(str(id))
+		mo.erase(str(i))
 	else:
-		tutte[str(id)] = d
-	s["istruzioni"] = tutte
+		mo[str(i)] = d
+	if mo.is_empty():
+		tutti.erase(f)
+	else:
+		tutti[f] = mo
 	save()
 	return true
+
+
+## istruzioni di chi gioca adesso nel posto del giocatore id ({} se non è titolare)
+func istruzioni(id: Variant) -> Dictionary:
+	var i: int = s.lineup.find(id) if s is Dictionary and s.get("lineup") is Array else -1
+	return istruzioniPosto(i) if i >= 0 else {}
+
+
+## dà al posto del titolare id la scelta per l'istruzione chiave e salva; false se non va o se è in panchina
+func setIstruzione(id: Variant, chiave: String, scelta: String) -> bool:
+	if player(id) == null:
+		return false
+	var i: int = s.lineup.find(id)
+	return setIstruzionePosto(i, chiave, scelta) if i >= 0 else false
+
+
+func _migra_istruzioni() -> void:
+	if s.get("istrModuli") is Dictionary:
+		return
+	var mo := {}
+	var vecchie: Variant = s.get("istruzioni")
+	if vecchie is Dictionary and s.get("lineup") is Array:
+		for i in mini(s.lineup.size(), 11):
+			var d := Istr.pulisci((vecchie as Dictionary).get(str(s.lineup[i])))
+			if not d.is_empty():
+				mo[str(i)] = d
+	s["istrModuli"] = {str(s.formation): mo} if not mo.is_empty() else {}
+
+
+# ---------------------------------------------------------------- formazioni salvate (Luis 2026-11-28)
+# "5 slot di formazioni da salvare con tattiche e istruzioni": s.slotFormazioni = [null | {formation, stileAtt,
+# stileDif, istr: {"<posto>": {...}}, lineup, piazzati}] × SLOT_FORMAZIONI (campo nuovo).
+const SLOT_FORMAZIONI := 5
+
+
+## gli slot (sempre SLOT_FORMAZIONI elementi, null = vuoto)
+func slotFormazioni() -> Array:
+	var v: Variant = s.get("slotFormazioni") if s is Dictionary else null
+	var out: Array = []
+	for i in SLOT_FORMAZIONI:
+		var x: Variant = v[i] if v is Array and i < (v as Array).size() else null
+		out.append(x if x is Dictionary and C.FORMATIONS.has(str(x.get("formation", ""))) else null)
+	return out
+
+
+## salva nello slot k modulo, stili, istruzioni dei posti, titolari e calci piazzati di adesso
+func salvaSlot(k: int) -> bool:
+	if k < 0 or k >= SLOT_FORMAZIONI:
+		return false
+	_migra_istruzioni()
+	var sl := slotFormazioni()
+	var f := str(s.formation)
+	var ist: Variant = (s.istrModuli as Dictionary).get(f)
+	sl[k] = {"formation": f, "stileAtt": stileAtt(), "stileDif": stileDif(),
+		"istr": (ist as Dictionary).duplicate(true) if ist is Dictionary else {},
+		"lineup": (s.lineup as Array).duplicate(), "piazzati": piazzati()}
+	s["slotFormazioni"] = sl
+	save()
+	return true
+
+
+## carica lo slot k: modulo, stili, istruzioni dei posti, titolari (chi non c'è più o è infortunato lo sostituisce
+## il migliore per quel posto) e calci piazzati; false se lo slot è vuoto
+func caricaSlot(k: int) -> bool:
+	var sl := slotFormazioni()
+	if k < 0 or k >= SLOT_FORMAZIONI or sl[k] == null:
+		return false
+	var x: Dictionary = sl[k]
+	_migra_istruzioni()
+	var f := str(x.formation)
+	s.formation = f
+	s["stileAtt"] = Stili.valido_att(x.get("stileAtt"))
+	s["stileDif"] = Stili.valido_dif(x.get("stileDif"))
+	var ist: Variant = x.get("istr")
+	if ist is Dictionary and not (ist as Dictionary).is_empty():
+		s.istrModuli[f] = (ist as Dictionary).duplicate(true)
+	else:
+		(s.istrModuli as Dictionary).erase(f)
+	var lu: Variant = x.get("lineup")
+	if lu is Array and (lu as Array).size() == 11:
+		s.lineup = (lu as Array).duplicate()
+	fixLineup() # chi non è più in rosa (o è infortunato) → il migliore per quel posto; il campione resta titolare
+	var pz: Variant = x.get("piazzati")
+	if pz is Dictionary:
+		s["piazzati"] = (pz as Dictionary).duplicate()
+		s["piazzati"] = piazzati()
+	save()
+	return true
+
+
+## riga breve dello slot: "4-3-3 · Possesso · Pressing" ("" se vuoto)
+func testoSlot(k: int) -> String:
+	var sl := slotFormazioni()
+	if k < 0 or k >= SLOT_FORMAZIONI or sl[k] == null:
+		return ""
+	var x: Dictionary = sl[k]
+	return "%s · %s · %s" % [x.formation, Stili.CORTI[Stili.valido_att(x.get("stileAtt"))], Stili.CORTI[Stili.valido_dif(x.get("stileDif"))]]
 
 
 ## il capitano è sempre il campione (niente scelta)

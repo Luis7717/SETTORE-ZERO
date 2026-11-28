@@ -295,13 +295,20 @@ func carrierAI(p: R.Player) -> void:
 		var base: float = F.atan2_(gy - p.y, (p.x * 0.7 if dg > 30.0 else 0.0) - p.x)
 		if sa.fasce and absf(p.x) > Stili.FASCE_RUN_X and dg > Stili.FASCE_RUN_DG:
 			base = F.atan2_(gy - p.y, C.sign_(p.x) * (HW - 5.0) - p.x) # corsa sulla fascia
+		var igx: float = istrCarryGx(p) # istruzioni (Cerca il fondo / Conduzione interna / Punta la porta)
+		var mirX: float = 0.0 # punto verso cui conviene avanzare (senza istruzioni il centro della porta, come sempre)
+		var dgt: float = dg
+		if not is_nan(igx):
+			base = F.atan2_(gy - p.y, igx - p.x)
+			mirX = igx
+			dgt = C.hyp(p.x - igx, p.y - gy)
 		var bs: float = -1e9
 		var ba: float = base
 		for o: float in RUN_TRY:
 			var a: float = base + o
 			var qx: float = p.x + F.cos_(a) * 5.0
 			var qy: float = p.y + F.sin_(a) * 5.0
-			var s2: float = (dg - C.hyp(qx, qy - gy)) * 1.5 + minf(nearOpp(qx, qy, tm), 4.0) * (2.6 if press < PRESS_NEAR else 1.1) - absf(o) * 0.3
+			var s2: float = (dgt - C.hyp(qx - mirX, qy - gy)) * 1.5 + minf(nearOpp(qx, qy, tm), 4.0) * (2.6 if press < PRESS_NEAR else 1.1) - absf(o) * 0.3
 			if absf(qx) > HW - 2.0 or absf(qy) > HL - 1.5:
 				s2 -= 6.0
 			if s2 > bs:
@@ -358,6 +365,8 @@ func aiRestart() -> void:
 			var ty2: float = dir * (HL - 7.0 - rnd() * 5.0)
 			kick(p, {"type": "loft", "tx": tx2, "ty": ty2})
 			return
+	if (r.type == "gk" or r.type == "goalkick") and istrRinvio(p):
+		return # istruzioni del portiere (Rinvio lungo / Costruzione dal basso)
 	var o: Variant = passOptions(p, r.type == "throw" or r.type == "goalkick")
 	if o != null and o.safe > -0.2:
 		kick(p, {"type": o.type, "tx": o.tx, "ty": o.ty})
@@ -1225,6 +1234,16 @@ func _autoDecide(p: R.Player) -> void:
 ## gancio per le istruzioni (istruzioni_gioco.gd: ala larga o che taglia dentro): verso x della guida automatica
 func istrAutoGx(_p: R.Player, gx: float) -> float:
 	return gx
+
+
+## gancio per le istruzioni (istruzioni_gioco.gd): x verso cui porta palla il portatore della CPU, NAN = come sempre
+func istrCarryGx(_p: R.Player) -> float:
+	return NAN
+
+
+## gancio per le istruzioni (istruzioni_gioco.gd): il portiere batte la rimessa dal fondo a modo suo (true = calciato)
+func istrRinvio(_p: R.Player) -> bool:
+	return false
 
 
 ## ganci per le istruzioni (istruzioni_gioco.gd: Gioca semplice / Porta palla): voglia di passare della CPU e andatura

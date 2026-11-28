@@ -17,22 +17,27 @@ const CAMPIONE := 30   # un campione ogni tanti passi
 
 # chiave → [ruoli, modulo, scelte [sinistra, destra], misura sinistra [nome, verso atteso], misura destra, fase stili]
 const PROVE := {
+	"rinvio": [["P"], "4-3-3", ["lungo", "corto"], ["rinv", 1], ["rinv", -1], "att"],
+	"libero": [["P"], "4-3-3", ["classico", "libero"], ["gkA", -1], ["gkA", 1], "att"],
+	"uscite": [["P"], "4-3-3", ["pali", "esce"], ["gkD", -1], ["gkD", 1], "dif"],
+	"palla_fascia": [["TS", "TD"], "4-3-3", ["fondo", "accentra"], ["dxP", 1], ["dxP", -1], "att"],
 	"spinta": [["TS", "TD"], "4-3-3", ["bloccato", "sovrapposizione"], ["yA", -1], ["yA", 1], "att"],
-	"corsia": [["TS", "TD"], "4-3-3", ["fascia", "accentra"], ["xA", 1], ["xA", -1], "att"],
-	"fascia": [["ES", "ED"], "4-2-3-1", ["linea", "torna"], ["xA", 1], ["yD", -1], "att"],
-	"mediano": [["CDC"], "4-2-3-1", ["abbassa", "accompagna"], ["yA", -1], ["yA", 1], "att"],
 	"marcatura": [["DC"], "4-3-3", ["copre", "stretta"], ["yD", -1], ["nearC", -1], "dif"],
 	"imposta": [["DC"], "4-3-3", ["semplice", "imposta"], ["hold", -1], ["hold", 1], "att"],
+	"salita": [["DC"], "4-3-3", ["linea", "sale"], ["yA", -1], ["yA", 1], "att"],
+	"mediano": [["CDC"], "4-2-3-1", ["abbassa", "accompagna"], ["yA", -1], ["yA", 1], "att"],
+	"con_palla": [["CC"], "4-3-3", ["semplice", "porta"], ["hold", -1], ["hold", 1], "att"],
 	"mezzala": [["CC"], "4-3-3", ["copertura", "box"], ["yA", -1], ["boxA", 1], "att"],
-	"trequarti": [["COC"], "4-2-3-1", ["aiuta", "seconda_punta"], ["yA", -1], ["yA", 1], "att"],
+	"pressing": [["CC"], "4-3-3", ["posizione", "pressa"], ["yD", -1], ["dCar", -1], "dif"],
+	"ampiezza": [["ES", "ED"], "4-2-3-1", ["linea", "dentro"], ["xA", 1], ["xA", -1], "att"],
+	"ripiego": [["ES", "ED"], "4-2-3-1", ["alto", "torna"], ["yD", 1], ["yD", -1], "dif"],
 	"area": [["COC"], "4-2-3-1", ["tra_linee", "inserimento"], ["boxA", -1], ["boxA", 1], "att"],
-	"ala": [["AS", "AD"], "4-3-3", ["larga", "taglia"], ["xA", 1], ["xA", -1], "att"],
+	"ripiego_coc": [["COC"], "4-2-3-1", ["alto", "aiuta"], ["yD", 1], ["yD", -1], "dif"],
+	"palla_ala": [["AS", "AD"], "4-3-3", ["fondo", "rientra"], ["dxP", 1], ["dxP", -1], "att"],
 	"cross": [["AS", "AD"], "4-3-3", ["fuori", "secondo_palo"], ["box2", -1], ["palo2", -1], "att"],
-	"movimento": [["ATT"], "4-3-3", ["falso_nove", "profondita"], ["yA", -1], ["offA", -1], "att"],
-	"riferimento": [["ATT"], "4-3-3", ["boa", "filo"], ["offA", 1], ["offA", -1], "att"],
+	"movimento": [["ATT"], "4-3-3", ["incontro", "profondita"], ["offA", 1], ["offA", -1], "att"],
+	"palla_att": [["ATT"], "4-3-3", ["sponda", "punta"], ["hold", -1], ["hold", 1], "att"],
 	"pressione": [["ATT", "AS", "AD"], "4-3-3", ["resta", "pressa"], ["yD", 1], ["pressD", -1], "dif"],
-	"con_palla": [["CC", "ATT", "AS", "AD"], "4-3-3", ["semplice", "porta"], ["hold", -1], ["hold", 1], "att"],
-	"uscite": [["P"], "4-3-3", ["pali", "esce"], ["gk", -1], ["gk", 1], "dif"],
 }
 
 var _tot_gol := 0.0
@@ -123,6 +128,10 @@ func _partita(k: String, pr: Array, scelta: String, stile: String, tempo: float,
 	var tocchi := 0
 	var aveva: R.Player = null
 	var prima := {}
+	var x_presa := 0.0 # |x| quando uno dei miei ha preso il pallone (dxP: di quanto si allarga portandolo)
+	var rinvio_k: R.Kick = null
+	var rinvio_y0 := 0.0
+	var rinvio_max := 0.0
 	var passi := int(tempo * 2.0 / DT) + 600
 	for i in passi:
 		m.step(DT)
@@ -131,6 +140,26 @@ func _partita(k: String, pr: Array, scelta: String, stile: String, tempo: float,
 		if m.phase == "half":
 			m.startSecondHalf()
 		var own: R.Player = m.ball.owner
+		var kk: R.Kick = m.ball.kick
+		if kk != null and kk != rinvio_k and kk.kicker != null and kk.kicker.pos == "P" and miei.has(kk.kicker) and kk.rs != "":
+			rinvio_k = kk # rimessa del nostro portiere: fin dove arriva il pallone prima che qualcuno lo prenda
+			rinvio_y0 = m.ball.y
+			rinvio_max = 0.0
+		if rinvio_k != null:
+			if own != null or m.phase != "play":
+				acc["rinv"] = float(acc.get("rinv", 0.0)) + rinvio_max
+				n["rinv"] = float(n.get("rinv", 0.0)) + 1.0
+				rinvio_k = null
+			else:
+				rinvio_max = maxf(rinvio_max, m.ball.y - rinvio_y0)
+		if own != aveva:
+			if aveva != null and miei.has(aveva) and aveva.pos != "P":
+				_somma(acc, n, "dxP", absf(aveva.x) - x_presa)
+			if own != null:
+				x_presa = absf(own.x)
+		if own != null and miei.has(own) and own.pos != "P":
+			acc["xP"] = float(acc.get("xP", 0.0)) + absf(own.x)
+			n["xP"] = float(n.get("xP", 0.0)) + 1.0
 		if own != null and miei.has(own):
 			tenuta += DT
 			if own != aveva:
@@ -171,6 +200,11 @@ func _campioni(m: SimMatchScript, miei: Array, acc: Dictionary, n: Dictionary) -
 		var fwd: float = p.y # squadra 0 attacca verso +y
 		if p.pos == "P":
 			_somma(acc, n, "gk", fwd + C.HL)
+			var cg: R.Player = b.owner
+			if noi and (cg == null or cg.team == 0):
+				_somma(acc, n, "gkA", fwd + C.HL)
+			elif not noi:
+				_somma(acc, n, "gkD", fwd + C.HL)
 			continue
 		var in_area: float = 1.0 if absf(p.x) < C.BOX_W / 2.0 and fwd > C.HL - C.BOX_D else 0.0
 		if noi:
@@ -192,5 +226,9 @@ func _campioni(m: SimMatchScript, miei: Array, acc: Dictionary, n: Dictionary) -
 			if best < 16.0 and b.y < 0.0: # c'è un avversario da marcare e il pallone è nella nostra metà
 				_somma(acc, n, "nearC", best)
 			var c: R.Player = b.owner
+			if c != null and c.team == 1:
+				var dc: float = C.hyp(c.x - p.x, c.y - p.y)
+				if dc < 20.0: # portatore loro vicino: quanto gli va addosso
+					_somma(acc, n, "dCar", dc)
 			if c != null and c.team == 1 and b.y > 8.0: # impostano nella loro metà: quanto è vicino all'avversario più vicino
 				_somma(acc, n, "pressD", best)

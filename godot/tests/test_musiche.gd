@@ -27,3 +27,21 @@ func test_mai_lo_stesso_brano_due_volte_di_fila() -> bool:
 	eq(Mu.prossimo(0, 1, 0.5), 0, "con un brano solo si ripete quello")
 	eq(Mu.prossimo(0, 0, 0.5), -1, "nessun brano")
 	return done()
+
+
+func test_mazzo_suona_tutti_prima_di_ripetere() -> bool:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var n := Mu.BRANI.size()
+	var ultimo := 0
+	for giro in 30:
+		var m := Mu.mazzo(n, ultimo, rng.randf)
+		eq(m.size(), n, "un giro ha tutti i brani")
+		var visti := {}
+		for i in m:
+			visti[i] = true
+		eq(visti.size(), n, "ognuno una volta sola")
+		check(m[0] != ultimo, "il giro non riparte col brano appena finito")
+		ultimo = m[n - 1]
+	check(Mu.BRANI[0].ends_with("/music.mp3"), "il primo della lista è quello di sempre (parte all'avvio)")
+	return done()

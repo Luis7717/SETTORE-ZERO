@@ -41,8 +41,21 @@ Tutti da Freesound, **CC0 1.0**, ritagliati per il web (dettagli e tempi in `ass
 | audio/music_pop.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/686610/ | Seth_Makes_Sounds |
 | audio/music_dance.mp3 | https://freesound.org/people/evanjones4/sounds/320089/ | evanjones4 |
 | audio/music_rock.mp3 | https://freesound.org/people/Prime45/sounds/470766/ | Prime45 |
+| audio/music_chiprock.mp3 | https://freesound.org/people/Bertsz/sounds/545455/ | Bertsz |
+| audio/music_8bit.mp3 | https://freesound.org/people/michorvath/sounds/412344/ | michorvath |
+| audio/music_happy.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/722428/ | Seth_Makes_Sounds |
+| audio/music_edm.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/684707/ | Seth_Makes_Sounds |
+| audio/music_electropop.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/686777/ | Seth_Makes_Sounds |
+| audio/music_funk.mp3 | https://freesound.org/people/szegvari/sounds/639262/ | szegvari |
+| audio/music_latin.mp3 | https://freesound.org/people/szegvari/sounds/619557/ | szegvari |
+| audio/music_electro.mp3 | https://freesound.org/people/deleted_user_7306958/sounds/395484/ | mr bleh (utente cancellato) |
+| audio/music_hardrock.mp3 | https://freesound.org/people/shortiefoeva2/sounds/411081/ | shortiefoeva2 |
+| audio/music_orchestral.mp3 | https://freesound.org/people/MusicByMisterbates/sounds/608811/ | MusicByMisterbates |
+| audio/music_epic.mp3 | https://freesound.org/people/edtijo/sounds/218744/ | edtijo |
+| audio/music_groove.mp3 | https://freesound.org/people/NovaTrax/sounds/655472/ | NovaTrax |
+| audio/music_boogie.mp3 | https://freesound.org/people/Prime45/sounds/489851/ | Prime45 |
 
-Le musiche dei menu (dal 2026-11-28 sette, a rotazione: `scripts/menu/musiche.gd`) sono l'anteprima MP3 di qualità
+Le musiche dei menu (dal 2026-11-28 venti, a rotazione: `scripts/menu/musiche.gd`) sono l'anteprima MP3 di qualità
 alta di Freesound (`cdn.freesound.org/previews/..._hq.mp3`), intere e senza ritocchi; licenza CC0 controllata sulla
 pagina di ognuna il 2026-11-28.
 

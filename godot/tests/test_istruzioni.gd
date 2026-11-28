@@ -48,11 +48,14 @@ func _anchor(c: Carriera, i: int, ist: Dictionary, bx: float, by: float, att: in
 
 func test_dati_di_ogni_ruolo() -> bool:
 	for r: String in ["P", "TD", "TS", "DC", "CDC", "CC", "ED", "ES", "COC", "ATT", "AD", "AS"]:
-		check(not Istr.del_ruolo(r).is_empty(), "%s ha almeno un'istruzione" % r)
+		var ks: Array = Istr.del_ruolo(r)
+		eq(ks.size(), 3, "%s: tre istruzioni" % r)
+		eq(ks.map(func(k: String) -> String: return Istr.nome(k)), [Istr.CON_PALLA, Istr.OFFENSIVA, Istr.DIFENSIVA],
+			"%s: con la palla, fase offensiva, fase difensiva" % r)
 		for k: String in Istr.del_ruolo(r):
 			eq(Istr.scelte(k).size(), 3, "%s: tre scelte" % k)
 			check(Istr.nome(k) != "" and Istr.base(k) != "", "%s: nome e scelta di mezzo" % k)
-	eq(Istr.pulisci({"spinta": "equilibrato", "fascia": "linea", "x": "y", "ala": "boh"}), {"fascia": "linea"}, "pulisci tiene solo le scelte vere e diverse da quella di mezzo")
+	eq(Istr.pulisci({"spinta": "equilibrato", "ampiezza": "linea", "x": "y", "ala": "boh"}), {"ampiezza": "linea"}, "pulisci tiene solo le scelte vere e diverse da quella di mezzo")
 	eq(Istr.verso({"spinta": "sovrapposizione"}, "spinta"), 1, "terza scelta = +1")
 	eq(Istr.verso({"spinta": "bloccato"}, "spinta"), -1, "prima scelta = -1")
 	eq(Istr.verso({}, "spinta"), 0, "niente = 0")
@@ -80,7 +83,99 @@ func test_carriera_salva_e_passa_al_motore() -> bool:
 	check(trovato, "giocatore in squadra")
 	check(c2.setIstruzione(id, "spinta", "equilibrato"), "tornato a come sempre")
 	eq(c2.istruzioni(id), {}, "come sempre = niente salvato")
-	check(not (c2.s.istruzioni as Dictionary).has(str(id)), "voce tolta dal salvataggio")
+	check(not (c2.s.istrModuli as Dictionary).has(str(c2.s.formation)), "voce tolta dal salvataggio")
+	_fine()
+	return done()
+
+
+# Luis 2026-11-28: "le istruzioni valgono sul modulo, non sul singolo giocatore": restano al posto quando cambia chi
+# ci gioca, in panchina non si danno, ogni modulo ha le sue
+func test_istruzioni_del_posto_non_del_giocatore() -> bool:
+	var c := _carriera()
+	var tit: Variant = c.s.lineup[9]
+	var panchinaro: Variant = null
+	for p: Dictionary in c.s.squad:
+		if not c.s.lineup.has(p.id):
+			panchinaro = p.id
+			break
+	check(c.setIstruzione(tit, "movimento", "profondita"), "al titolare sì")
+	check(not c.setIstruzione(panchinaro, "movimento", "incontro"), "a chi è in panchina no")
+	eq(c.istruzioni(panchinaro), {}, "in panchina niente istruzioni")
+	c.s.lineup[9] = panchinaro # sostituito: chi entra prende le istruzioni del posto
+	eq(c.istruzioni(panchinaro), {"movimento": "profondita"}, "chi entra nel posto le eredita")
+	eq(c.istruzioni(tit), {}, "chi esce non se le porta dietro")
+	var f0 := str(c.s.formation)
+	c.s.formation = "4-3-3" if f0 != "4-3-3" else "4-4-2"
+	eq(c.istruzioniPosto(9), {}, "un altro modulo ha le sue istruzioni")
+	c.s.formation = f0
+	eq(c.istruzioniPosto(9), {"movimento": "profondita"}, "tornando al modulo di prima ci sono ancora")
+	_fine()
+	return done()
+
+
+func test_salvataggio_vecchio_istruzioni_per_giocatore() -> bool:
+	var c := _carriera()
+	c.s.erase("istrModuli")
+	c.s["istruzioni"] = {str(c.s.lineup[1]): {"spinta": "sovrapposizione"}, "999999": {"spinta": "bloccato"}}
+	eq(c.istruzioniPosto(1), {"spinta": "sovrapposizione"}, "le istruzioni del titolare vanno al suo posto")
+	var tutte := 0
+	for i in 11:
+		tutte += c.istruzioniPosto(i).size()
+	eq(tutte, 1, "chi non è titolare non porta niente")
+	_fine()
+	return done()
+
+
+func test_cinque_formazioni_salvate() -> bool:
+	var c := _carriera()
+	eq(c.slotFormazioni().size(), 5, "cinque posti")
+	check(c.slotFormazioni().all(func(x: Variant) -> bool: return x == null), "all'inizio vuoti")
+	check(not c.caricaSlot(0), "uno slot vuoto non si carica")
+	var f0 := str(c.s.formation)
+	var lu0: Array = c.s.lineup.duplicate()
+	c.setStili("possesso", "pressing")
+	c.setIstruzione(c.s.lineup[9], "movimento", "incontro")
+	check(c.salvaSlot(2), "salvata")
+	check(c.testoSlot(2).begins_with(f0), "riga dello slot col modulo (%s)" % c.testoSlot(2))
+	# cambio tutto
+	c.s.formation = "4-3-3" if f0 != "4-3-3" else "4-4-2"
+	c.autoLineup()
+	c.setStili("lanci", "catenaccio")
+	check(c.caricaSlot(2), "caricata")
+	eq(str(c.s.formation), f0, "modulo di prima")
+	eq([c.stileAtt(), c.stileDif()], ["possesso", "pressing"], "tattiche di prima")
+	eq(c.istruzioniPosto(9), {"movimento": "incontro"}, "istruzioni di prima")
+	eq(c.s.lineup, lu0, "titolari di prima")
+	var c2 := Carriera.new()
+	c2.percorso = SALVA
+	c2.load()
+	eq(c2.testoSlot(2), c.testoSlot(2), "resta nel salvataggio")
+	# un titolare salvato che non c'è più: al suo posto il migliore per quel ruolo
+	c2.s.squad = c2.s.squad.filter(func(p: Dictionary) -> bool: return p.id != lu0[9])
+	check(c2.caricaSlot(2), "caricata senza un giocatore")
+	check(not c2.s.lineup.has(lu0[9]) and not c2.s.lineup.has(null), "il posto vuoto riempito")
+	_fine()
+	return done()
+
+
+func test_campione_non_si_infortuna() -> bool:
+	const Forma := preload("res://scripts/carriera/forma.gd")
+	var c := _carriera()
+	var ch: Dictionary = c.addChampion({"name": "Campione", "ruolo": "ATT", "look": {}, "num": 10})
+	var inf := {}
+	var forma := {}
+	for k in 300: # con un rischio altissimo (forma a zero) gli altri si fanno male, il campione mai
+		for p: Dictionary in c.s.squad:
+			forma[str(p.id)] = 0
+		Forma.giornata(c.s.squad, c.s.lineup.duplicate(), forma, inf, func() -> float: return 0.0)
+	check(not inf.has(str(ch.id)), "il campione non salta partite")
+	check(inf.size() > 0, "gli altri sì")
+	c.s.infortuni[str(ch.id)] = 3 # salvataggio vecchio col campione infortunato
+	c.save()
+	var c2 := Carriera.new()
+	c2.percorso = SALVA
+	c2.load()
+	eq(c2.infortunio(ch.id), 0, "caricato: il campione è sano")
 	_fine()
 	return done()
 
@@ -200,26 +295,114 @@ func test_in_partita_si_vede() -> bool:
 	return done()
 
 
-# idee 6-15 (Luis 2026-11-28): ogni istruzione nuova sposta il giocatore come dice il suo nome
+# istruzioni riordinate per momento (Luis 2026-11-28): ognuna sposta il giocatore come dice il suo nome
 func test_istruzioni_nuove_nel_verso_giusto() -> bool:
 	var c := _carriera()
 	var m0 := _partita(c.squadraPartita(), c.avversarioPartita(c.team(c.s.divs[2][1])))
 	var ts := _posto(m0, "TS")
+	var dc := _posto(m0, "DC")
 	var att := _posto(m0, "ATT")
 	var mid := _posto(m0, "CC")
 	m0.dispose()
-	# terzino che si accentra: in attacco più vicino al centro; sempre in fascia: sulla linea
-	var x0: float = absf(_anchor(c, ts, {}, 0.0, 5.0, 0)[0])
-	check(absf(_anchor(c, ts, {"corsia": "accentra"}, 0.0, 5.0, 0)[0]) < x0 - 5.0, "si accentra: più dentro")
-	check(absf(_anchor(c, ts, {"corsia": "fascia"}, 0.0, 5.0, 0)[0]) > x0, "sempre in fascia: più largo")
-	# box to box: più alto in attacco e più basso in difesa
+	# centrali: difesa alta / resta in linea quando attacchiamo
+	var d0: float = _anchor(c, dc, {}, 0.0, 15.0, 0)[1]
+	check(_anchor(c, dc, {"salita": "sale"}, 0.0, 15.0, 0)[1] > d0 + 3.0, "difesa alta: più su")
+	check(_anchor(c, dc, {"salita": "sale"}, 0.0, 15.0, 0)[1] <= 0.5, "difesa alta: non oltre metà campo")
+	check(_anchor(c, dc, {"salita": "linea"}, 0.0, 15.0, 0)[1] < d0 - 3.0, "resta in linea: più giù")
+	# centrocampista: box to box più alto in attacco; mantiene la posizione più basso in difesa
 	var ma: float = _anchor(c, mid, {}, 0.0, 5.0, 0)[1]
 	var md: float = _anchor(c, mid, {}, 0.0, -10.0, 1)[1]
 	check(_anchor(c, mid, {"mezzala": "box"}, 0.0, 5.0, 0)[1] > ma + 3.0, "box to box: più alto in attacco")
-	check(_anchor(c, mid, {"mezzala": "box"}, 0.0, -10.0, 1)[1] < md - 2.0, "box to box: torna in difesa")
-	# falso nove: più basso in attacco
+	check(_anchor(c, mid, {"pressing": "posizione"}, 0.0, -10.0, 1)[1] < md - 2.0, "mantiene la posizione: più basso in difesa")
+	eq(_anchor(c, mid, {"pressing": "posizione"}, 0.0, 5.0, 0)[1], ma, "la fase difensiva non conta quando attacchiamo")
+	# viene incontro: più basso in attacco
 	var aa: float = _anchor(c, att, {}, 0.0, 5.0, 0)[1]
-	check(_anchor(c, att, {"movimento": "falso_nove"}, 0.0, 5.0, 0)[1] < aa - 5.0, "falso nove: viene incontro")
+	check(_anchor(c, att, {"movimento": "incontro"}, 0.0, 5.0, 0)[1] < aa - 4.0, "viene incontro: più basso")
+	# terzino: copertura della profondità più basso in difesa
+	var t0: float = _anchor(c, ts, {}, 0.0, -10.0, 1)[1]
+	check(_anchor(c, ts, {"marcatura": "copre"}, 0.0, -10.0, 1)[1] < t0 - 3.0, "terzino che copre: più basso")
+	_fine()
+	return done()
+
+
+func test_con_la_palla_dove_va_e_portiere() -> bool:
+	var c := _carriera()
+	var m := _partita(c.squadraPartita(), c.avversarioPartita(c.team(c.s.divs[2][1])))
+	var ts: R.Player = m.team(0)[_posto(m, "TS")]
+	var att: R.Player = m.team(0)[_posto(m, "ATT")]
+	ts.x = ts.bx * 0.6
+	ts.y = 0.0
+	check(is_nan(m.istrCarryGx(ts)), "senza istruzioni la CPU porta palla come sempre")
+	eq(m.istrAutoGx(ts, 3.0), 3.0, "senza istruzioni la guida automatica come sempre")
+	ts.src["istr"] = {"palla_fascia": "fondo"}
+	check(absf(m.istrCarryGx(ts)) > C.HW - 5.0, "cerca il fondo: verso la linea laterale")
+	ts.y = C.HL - 10.0
+	check(is_nan(m.istrCarryGx(ts)), "arrivato in fondo: come sempre (cross)")
+	ts.y = 0.0
+	ts.src["istr"] = {"palla_fascia": "accentra"}
+	check(absf(m.istrCarryGx(ts)) < absf(ts.x) * 0.5, "conduzione interna: verso il centro")
+	att.x = 8.0
+	att.src["istr"] = {"palla_att": "punta"}
+	check(absf(m.istrCarryGx(att)) < 2.0, "punta la porta: verso il centro")
+	check(m.istrAutoSpd(att, 0.6, false) >= 1.0, "punta la porta: di corsa")
+	att.src["istr"] = {"palla_att": "sponda"}
+	check(m.istrAutoSpd(att, 0.85, false) < 0.6, "gioco di sponda: rallenta")
+	m.dispose()
+	_fine()
+	return done()
+
+
+func test_rinvio_del_portiere() -> bool:
+	# rimessa dal fondo della CPU: lungo = alto e lontano, corto = rasoterra a un difensore vicino
+	var c := _carriera()
+	for scelta: String in ["lungo", "corto"]:
+		var m := _partita(c.squadraPartita(), c.avversarioPartita(c.team(c.s.divs[2][1])))
+		var g: R.Player = m.gk(0)
+		check(not m.istrRinvio(g), "senza istruzioni: come sempre")
+		g.src["istr"] = {"rinvio": scelta}
+		m.setRestart("gk", 0, 0.0, -C.HL + 5.0, g)
+		var y0: float = g.y
+		var tipo := ""
+		var d := 0.0
+		for i in 900: # la CPU batte da sola (aiRestart → istrRinvio), poi fin dove arriva il pallone prima che qualcuno lo prenda
+			m.step(DT)
+			if tipo == "":
+				if m.phase == "play" and m.ball.kick != null and m.ball.kick.kicker == g:
+					tipo = m.ball.kick.type
+				continue
+			if m.ball.owner != null:
+				break
+			d = maxf(d, m.ball.y - y0)
+		note("%s: %s, pallone fino a %.1f m dal portiere" % [scelta, tipo, d])
+		eq(tipo, "loft" if scelta == "lungo" else "ground", "%s: alto se lungo, rasoterra se corto" % scelta)
+		if scelta == "lungo":
+			check(d > 35.0, "rinvio lungo: lontano")
+		else:
+			check(d < 35.0, "costruzione dal basso: corto")
+		m.dispose()
+	_fine()
+	return done()
+
+
+func test_portiere_libero_quando_attacchiamo() -> bool:
+	var c := _carriera()
+	var y := {}
+	for scelta: String in ["classico", "", "libero"]:
+		var m := _partita(c.squadraPartita(), c.avversarioPartita(c.team(c.s.divs[2][1])))
+		var g: R.Player = m.gk(0)
+		if scelta != "":
+			g.src["istr"] = {"libero": scelta}
+		var somma := 0.0
+		var n := 0
+		for i in 10800:
+			m.step(DT)
+			if i % 30 == 0 and m.att == 0 and m.phase == "play" and m.ball.y > 0.0:
+				somma += g.y + C.HL
+				n += 1
+		y[scelta] = somma / maxi(n, 1)
+		m.dispose()
+	note("portiere col pallone nostro nella metà avversaria, metri dalla porta: classico %.1f, equilibrato %.1f, libero %.1f" % [y["classico"], y[""], y["libero"]])
+	check(y["classico"] < y[""] and y["libero"] > y[""] + 4.0, "classico più vicino alla porta, libero fuori area")
 	_fine()
 	return done()
 

@@ -44,7 +44,6 @@ const GIOCHETTI := {
 	"finta_rientro": preload("skill/finta_rientro.gd"),
 	"doppiopasso_inv": preload("skill/doppiopasso_inv.gd"),
 	"suola_180": preload("skill/suola_180.gd"),
-	"ponte": preload("skill/ponte.gd"),
 	"elastico3": preload("skill/elastico3.gd"),
 	"giro_tocco": preload("skill/giro_tocco.gd"),
 	"waka": preload("skill/waka.gd"),
@@ -55,7 +54,7 @@ const GIOCHETTI := {
 	"tornado": preload("skill/tornado.gd"),
 }
 const IDS := ["finta", "stopgo", "suola_via", "finta_rientro", "suola", "doppiopasso", "doppiopasso_inv",
-	"suola_180", "croqueta", "fintatiro", "chop", "ponte", "elastico3", "cruyff", "tacco", "pedalata", "giro_tocco",
+	"suola_180", "croqueta", "fintatiro", "chop", "elastico3", "cruyff", "tacco", "pedalata", "giro_tocco",
 	"elastico", "tunnel", "waka", "veronica", "colpetto_giro", "cucchiaio_finta", "elastico_inv", "abracadabra",
 	"veronica_classe", "sombrero", "tornado", "bicicletta"]
 const BR_RIPOSO := K.BR_RIPOSO

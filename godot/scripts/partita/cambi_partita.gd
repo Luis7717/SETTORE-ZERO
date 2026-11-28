@@ -69,13 +69,17 @@ static func gioco_fermo(m: Object) -> bool:
 
 
 ## ricorda la squadra della carriera com'è nel motore (da chiamare a cambi non in attesa, all'apertura della Rosa)
+## campi della carriera fotografati prima della partita e rimessi alla fine (istruzioni per giocatore dei salvataggi
+## vecchi, istruzioni dei posti dei moduli, calci piazzati)
+const CAMPI_PRIMA := ["istruzioni", "istrModuli", "piazzati"]
 ## fotografia della squadra prima della partita (titolari, modulo, stili, istruzioni, calci piazzati)
 func ricorda_prima(c: Object) -> void:
 	var s: Dictionary = c.s
 	prima = {"lineup": (s.lineup as Array).duplicate(), "formation": str(s.formation), "stileAtt": c.stileAtt(),
-		"stileDif": c.stileDif(), "istruzioni": (s.get("istruzioni", {}) as Dictionary).duplicate(true),
-		"piazzati": (s.get("piazzati", {}) as Dictionary).duplicate(true), "ha_istr": s.has("istruzioni"),
-		"ha_pz": s.has("piazzati")}
+		"stileDif": c.stileDif(), "campi": {}}
+	for k: String in CAMPI_PRIMA:
+		if s.get(k) is Dictionary:
+			prima.campi[k] = (s[k] as Dictionary).duplicate(true)
 
 
 ## fine partita: la carriera torna com'era prima della partita (quello cambiato nella pausa valeva solo lì) e si salva
@@ -87,9 +91,9 @@ func ripristina(c: Object) -> void:
 	var s: Dictionary = c.s
 	s.lineup = (prima.lineup as Array).duplicate()
 	s.formation = prima.formation
-	for k: String in ["istruzioni", "piazzati"]:
-		if prima["ha_istr" if k == "istruzioni" else "ha_pz"]:
-			s[k] = (prima[k] as Dictionary).duplicate(true)
+	for k: String in CAMPI_PRIMA:
+		if prima.campi.has(k):
+			s[k] = (prima.campi[k] as Dictionary).duplicate(true)
 		else:
 			s.erase(k)
 	c.setStili(prima.stileAtt, prima.stileDif) # salva

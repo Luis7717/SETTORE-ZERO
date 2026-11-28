@@ -71,6 +71,7 @@ var _clic: AudioStreamPlayer
 var _musica: AudioStreamPlayer
 var _brani: Array[String] = []   # musiche dei menu che ci sono davvero (Musiche.disponibili)
 var _brano := -1                  # indice in _brani del brano caricato
+var _coda: Array[int] = []        # brani che restano da suonare in questo giro (Musiche.mazzo)
 
 
 func _ready() -> void:
@@ -308,9 +309,15 @@ func _prepara_audio() -> void:
 		impostazioni())
 
 
-# carica nel lettore il brano dopo quello attuale (scelto a caso, mai lo stesso di fila); senza brani niente musica
+# carica nel lettore il brano dopo quello attuale (all'avvio quello di sempre, poi a mazzo: tutti prima di ripeterne
+# uno, mai lo stesso di fila); senza brani niente musica
 func _carica_brano() -> void:
-	_brano = Musiche.prossimo(_brano, _brani.size(), randf())
+	if _brano < 0 and not _brani.is_empty() and _brani[0] == Musiche.BRANI[0]:
+		_brano = 0 # all'avvio quella di sempre
+	else:
+		if _coda.is_empty():
+			_coda = Musiche.mazzo(_brani.size(), _brano, func() -> float: return randf())
+		_brano = _coda.pop_front() if not _coda.is_empty() else -1
 	_musica.stream = load(_brani[_brano]) as AudioStream if _brano >= 0 else null
 
 

@@ -15,8 +15,8 @@ extends RefCounted
 #   lato opposto a quello da cui passa il portatore (il ponte); `giro` = a quanto di lato gli passa il portatore (m).
 #   alta: `su` = punto più alto (m), `oltre` = dove cade oltre il difensore (m), `da` = da dove parte rispetto al
 #   portatore lungo la corsa (m, negativo = da dietro: il colpo di tacco) e `dh` = a che altezza (m).
-# I 13 giochetti aggiunti il 2026-11-27 (suola_via, finta_rientro, doppiopasso_inv, suola_180, ponte, elastico3, giro_tocco,
-# waka, colpetto_giro, cucchiaio_finta, abracadabra, veronica_classe, tornado) per ora hanno i numeri del giochetto da
+# I 13 giochetti aggiunti il 2026-11-27 (suola_via, finta_rientro, doppiopasso_inv, suola_180, elastico3, giro_tocco,
+# waka, colpetto_giro, cucchiaio_finta, abracadabra, veronica_classe, tornado; il ponte è stato tolto da Luis il 2026-11-28) per ora hanno i numeri del giochetto da
 # cui sono copiati (show, av, lat, vel, pallone staccato): chi li rifà li cambia insieme alla sua coreografia.
 const LISTA := [
 	{"id": "finta", "name": "Finta di corpo", "show": 0.4, "dri": 0.0, "av": 0.8, "lat": 0.8, "vel": 0.85},
@@ -30,8 +30,6 @@ const LISTA := [
 	{"id": "croqueta", "name": "Croqueta", "show": 0.55, "dri": 40.0, "av": 0.5, "lat": -1.0, "vel": 0.8},
 	{"id": "fintatiro", "name": "Finta di tiro", "show": 0.5, "dri": 40.0, "av": 1.0, "lat": 0.2, "vel": 0.65},
 	{"id": "chop", "name": "Taglio secco", "show": 0.48, "dri": 45.0, "av": 0.8, "lat": 0.8, "vel": 1.0},
-	{"id": "ponte", "name": "Ponte", "show": 0.36, "dri": 45.0, "av": 1.0, "lat": -0.2, "vel": 0.9,
-		"palla": "terra", "tk": 0.36, "oltre": 2.4, "palla_lato": 1.2, "giro": 2.4},
 	{"id": "elastico3", "name": "Triplo elastico", "show": 0.7, "dri": 48.0, "av": 1.0, "lat": 0.3, "vel": 0.5},
 	{"id": "cruyff", "name": "Finta e giro", "show": 0.6, "dri": 50.0, "av": 0.3, "lat": 1.0, "vel": 0.55},
 	{"id": "tacco", "name": "Colpo di tacco", "show": 0.5, "dri": 55.0, "av": 0.8, "lat": 0.0, "vel": 0.7},
@@ -57,7 +55,7 @@ const LISTA := [
 ]
 const PESO_BELLO := 2.0   # tra quelli che sa fare, il più difficile esce tante volte in più del più facile (1 + questo)
 const FRONTE := 0.6       # tunnel, sombrero e bicicletta solo col difensore davanti entro tanto di lato (m)
-const DAVANTI := ["tunnel", "sombrero", "bicicletta", "ponte"]
+const DAVANTI := ["tunnel", "sombrero", "bicicletta"]
 
 
 static func trova(id: String) -> Dictionary:

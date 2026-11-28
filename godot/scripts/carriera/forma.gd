@@ -66,6 +66,9 @@ static func giornata(squad: Array, giocato: Array, forma: Dictionary, infortuni:
 		forma[k] = f
 		if ha_giocato and not infortuni.has(k) and r.call() < rischio(f):
 			var g := durata(r)
+			if p.get("champ", false):
+				continue # il campione non si infortuna mai tra le partite (Luis 2026-11-28: "non salta partite");
+				# i numeri casuali si usano lo stesso (stessa carriera = stessi infortuni per gli altri)
 			infortuni[k] = g
 			nuovi.append({"id": p.id, "name": p.name, "giornate": g})
 	return nuovi

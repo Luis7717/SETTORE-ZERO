@@ -233,6 +233,35 @@ func test_rosa_calci_piazzati() -> bool:
 	return done()
 
 
+# istruzioni solo ai titolari (sono del posto, Luis 2026-11-28) e 5 formazioni salvate
+func test_rosa_istruzioni_titolari_e_formazioni_salvate() -> bool:
+	var c := _carriera()
+	_inizia(c)
+	var n := _apri("rosa")
+	n._tocca(c.s.lineup[1])
+	check(n.find_children("TastoIstruzioni", "", true, false).size() == 1, "titolare: tasto Istruzioni")
+	n.sel = null
+	n._tocca(MenuRosa.bench_order(c.bench())[0].id)
+	check(n.find_children("TastoIstruzioni", "", true, false).is_empty(), "in panchina: niente Istruzioni")
+	n.sel = null
+	n._aggiorna()
+	check(n.find_children("TastoSlot", "", true, false).size() == 1, "tasto Formazioni salvate")
+	n._apri_menu("slot")
+	eq(_bottoni(n._velo).size(), 1 + 5, "× più le 5 formazioni")
+	_bottoni(n._velo)[3].pressed.emit()   # Formazione 3
+	eq(n._menu, "slot:2", "si apre la formazione 3")
+	var sc := _bottoni(n._velo)
+	eq(sc.size(), 1 + 1, "vuota: solo Salva qui")
+	sc[1].pressed.emit()
+	check(c.testoSlot(2).begins_with(str(c.s.formation)), "salvata (%s)" % c.testoSlot(2))
+	n._apri_menu("slot:2")
+	eq(_bottoni(n._velo).size(), 1 + 2, "piena: Usa e Salva qui")
+	var dati: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SALVA))
+	check(dati.carriera.slotFormazioni is Array and dati.carriera.slotFormazioni.size() == 5, "salvato su file nel campo nuovo `slotFormazioni`")
+	_finisci(n)
+	return done()
+
+
 # i tre tasti in alto (Formazione, Attacco, Difesa) aprono il loro menu; una scelta si salva e chiude il menu
 func test_rosa_menu_formazione_e_stili() -> bool:
 	var c := _carriera()

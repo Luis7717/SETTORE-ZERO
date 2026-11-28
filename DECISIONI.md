@@ -2117,3 +2117,21 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
   stili lenti i metri non dicevano niente), il secondo palo con la distanza dal palo lontano.
 - Test `test_marcatura_stretta_in_partita` (due partite, misura solo con un avversario vicino e il pallone nella
   nostra metà): prima falliva nella batteria intera.
+
+## 2026-11-28 (pomeriggio) — Istruzioni in tre momenti, del posto, 5 formazioni, campione senza infortuni, 20 musiche
+- Luis: "per ogni giocatore con la palla, senza palla in azione offensiva e difensivo", "nomi più tecnici". Ogni ruolo
+  ha tre istruzioni (Con la palla / Fase offensiva / Fase difensiva), scelte opposte ai lati, Equilibrato in mezzo.
+  Il `ponte` è tolto ("va via la palla").
+- Nuove regolazioni: Rinvio lungo (alto sulla punta più avanzata) / Costruzione dal basso (corto al difensore libero
+  entro 35 m; i centrali si aprono, il mediano scende, i terzini si allargano); Portiere classico/libero; Conduzione
+  interna e Accentramento verso il centro (`GUIDA_DENTRO` 0); con Cerca il fondo / Conduzione interna / Accentramento
+  la CPU senza pressione passa la metà (`FASCIA_WANT`) e la corsa sceglie la strada verso il suo punto (`ai.gd`, `mirX`);
+  Pressione sul portatore entro 20 m a 1 m; Mantiene la posizione segue il gioco solo al 30%.
+- Misura (`tools/misura_istruzioni.gd`, 3 semi × 5 stili, nuova misura `dxP` = di quanto si allarga portando palla):
+  10/10 rinvio, libero, uscite, spinta, marcatura, salita, mediano, con_palla, mezzala, ripiego_coc, movimento;
+  9/10 pressing, ampiezza, ripiego, area, cross; 8/10 palla_fascia, palla_ala, palla_att, pressione; 7/10 imposta.
+  I casi storti sono quasi tutti stili che fanno già la stessa cosa (contropiede e lanci passano subito; pressing e
+  fuorigioco pressano già; fasce allarga già) o differenze piccole: lasciati così.
+- Istruzioni del posto per modulo (`s.istrModuli`), solo titolari; 5 slot (`s.slotFormazioni`); campione senza
+  infortuni (si salta in `Forma.giornata` senza cambiare i numeri casuali); 13 brani CC0 nuovi (20 in tutto), a mazzo.
+  Durate dei brani lette dalle intestazioni MP3 (ffprobe non c'è sul PC).

@@ -175,6 +175,8 @@
   `--scena=cambio` (carriera di prova su `user://prova_pausa_rosa.json`); test `tests/test_cambi_partita.gd`,
   `-s res://tests/prova_cambio.gd`, controlli in `controlli_menu.gd`.
   Il **campione non si vende** (Luis 2026-11-25): `Carriera.sell` lo rifiuta e nella Rosa ha solo il tasto Aspetto.
+  Il **campione non si infortuna** (Luis 2026-11-28): gli infortuni nascono solo tra le partite (`Forma.giornata`),
+  per il campione si saltano (stessi numeri casuali); `novita()` toglie quelli vecchi.
   Il **campione parte sempre al 100%** (Luis 2026-11-25): in partita si stanca come gli altri, ma tra le partite la
   sua forma torna a 100 (`Forma.giornata`) e in `squadraPartita` non ha mai `energy0`.
   **Energia sempre visibile** (Luis 2026-11-25, "non capisco se si sono rigenerate"): nella Rosa ogni carta ha la
@@ -260,8 +262,8 @@
   `show`): più Dribbling (`drb`) = più scelta e i difficili più spesso (`Skill.scegli`; tunnel, sombrero e bicicletta
   solo col difensore davanti), con un generatore a parte (`skillRng`: la sequenza di `rnd()` e l'esito restano
   identici); ognuno dura il suo tempo prima dello scatto (`show` 0,38-0,7 s).
-  **Base di 13 giochetti nuovi** (2026-11-27, in tutto 29): `suola_via`, `finta_rientro`, `doppiopasso_inv`, `suola_180`,
-  `ponte`, `elastico3`, `giro_tocco`, `waka`, `colpetto_giro`, `cucchiaio_finta`, `abracadabra`, `veronica_classe`,
+  **Base di 13 giochetti nuovi** (2026-11-27; il `ponte` tolto da Luis il 2026-11-28, "va via la palla": in tutto 28): `suola_via`, `finta_rientro`,
+  `doppiopasso_inv`, `suola_180`, `elastico3`, `giro_tocco`, `waka`, `colpetto_giro`, `cucchiaio_finta`, `abracadabra`, `veronica_classe`,
   `tornado`: riga in `sim/skill.gd`, voce nel registro e file `skill/<id>.gd` **provvisorio** (copia di un giochetto
   simile, coi suoi numeri): da rifare uno per uno sul gesto vero; i test comuni li prendono da soli dal registro.
   **In corsa, senza fermarsi** (Luis: "si pianta prima del giochetto"): durante il giochetto il motore porta il
@@ -505,22 +507,32 @@
   dello schermo).
 - **Istruzioni ai giocatori** (Luis 2026-11-28, `sim/istruzioni.gd` dati, `sim/istruzioni_gioco.gd` motore, strato tra
   `attacco.gd` e `parata.gd`): nella Rosa (anche nella pausa) il pannello del giocatore ha il tasto **Istruzioni**
-  (puntino giallo se ne ha di cambiate) che apre le istruzioni del ruolo del suo posto, ognuna con tre scelte; quella in
-  mezzo è sempre **Equilibrato** (= motore identico), le altre hanno nomi che dicono cosa fa il giocatore (rifatte lo
-  stesso giorno, "niente avanzato / arretrato"): terzini **Spinta** Resta bloccato / Si sovrappone e **Dove attacca**
-  Sempre in fascia / Si accentra; esterni **In fascia** Attaccato alla linea / Torna sempre; mediano **Posizione** Si
-  abbassa tra i centrali / Accompagna l'azione; centrocampista **Compito** Resta in copertura / Box to box;
-  trequartista **Compito** Aiuta il centrocampo / Seconda punta e **Senza palla** Tra le linee / Si inserisce in area;
-  ali **Ala** Resta larga / Taglia dentro (anche la guida automatica, `istrAutoGx`) e **Sui cross** Aspetta fuori area /
-  Attacca il secondo palo; attaccante **Movimento** Falso nove / Attacca la profondità e **Riferimento** Fa la boa / Sul
-  filo del fuorigioco (tagli della CPU `istrGambleK`); ali e attaccante **Senza palla** Resta su / Pressa i difensori;
-  centrali e mediano **Marcatura** Copre lo spazio / Marcatura stretta; centrali **Con la palla** Gioca semplice /
-  Imposta palla al piede (solo nella propria metà); tutti gli altri di movimento **Con la palla** Gioca semplice / Porta
-  palla (CPU: `istrWant` sulla voglia di passare; guida automatica del portatore: `istrAutoSpd`); portiere **Uscite**
-  Resta tra i pali / Esce spesso (`gkClaimBonus`). Ogni giocatore resta nel suo posto: si sposta `anchor` (altezza e
-  larghezza) e il movimento senza palla (`support`, `defend`, `istrRunBias`). Salvataggio: campo nuovo `s.istruzioni`
-  {"<id>": {chiave: scelta}} (`Carriera.istruzioni`, `setIstruzione`); `squadraPartita` mette `istr` nella copia del
-  giocatore, `cambi_partita.applica` le aggiorna nella pausa. CPU: `Istr.per_squadra` secondo i suoi stili (70% dei
+  (puntino giallo se ne ha di cambiate) che apre le istruzioni del ruolo del suo posto. **Tre per ruolo, una per
+  momento** (riordinate lo stesso giorno, Luis: "con la palla, senza palla in azione offensiva, difensivo", "nomi più
+  tecnici"): **Con la palla**, **Fase offensiva**, **Fase difensiva**; ognuna con tre scelte, in mezzo sempre
+  **Equilibrato** (= motore identico), ai lati due scelte opposte. Portiere: Rinvio lungo / Costruzione dal basso
+  (`istrRinvio` in `aiRestart` + posti sulla rimessa dal fondo), Portiere classico / Portiere libero, Resta sulla linea /
+  Uscite alte; terzini: Cerca il fondo / Conduzione interna (`istrCarryGx` CPU, `istrAutoGx` guida), Terzino bloccato /
+  Sovrapposizione, Copertura della profondità / Marcatura stretta; centrali: Appoggio corto / Conduzione in avanti,
+  Resta in linea / Difesa alta, marcatura; mediano: Gioco a due tocchi / Conduzione palla, Regista basso / Accompagna la
+  manovra, marcatura; centrocampista: due tocchi / conduzione, Mezzala di copertura / Box to box, Mantiene la posizione /
+  Pressione sul portatore; esterni: Cerca il fondo / Conduzione interna, Ampiezza / Attacca il mezzo spazio, Resta alto
+  in transizione / Ripiegamento difensivo; trequartista: due tocchi / conduzione, Gioca tra le linee / Inserimento in
+  area, Resta alto in transizione / Ripiega a centrocampo; ali: Cerca il fondo / Accentramento al tiro, Attende al
+  limite / Attacca il secondo palo, Resta alto in transizione / Pressione sui difensori; attaccante: Gioco di sponda /
+  Punta la porta, Viene incontro / Attacco della profondità (`istrGambleK`), come le ali in difesa. Le chiavi vecchie
+  (`corsia`, `fascia`, `ala`, `trequarti`, `riferimento`) non esistono più: nei salvataggi si ignorano. Ogni giocatore resta nel suo posto: si sposta `anchor` (altezza e
+  larghezza) e il movimento senza palla (`support`, `defend`, `istrRunBias`). **Istruzioni del posto, non del giocatore**
+  (Luis 2026-11-28: "valgono sul modulo... se lo sostituisco le istruzioni restano", "solo ai giocatori in campo"):
+  salvataggio `s.istrModuli` {modulo: {"<indice del posto>": {chiave: scelta}}} (`Carriera.istruzioniPosto`,
+  `setIstruzionePosto`; `istruzioni(id)` = quelle del suo posto se titolare, altrimenti {}; `setIstruzione` rifiuta i
+  panchinari); ogni modulo ha le sue. Il vecchio `s.istruzioni` per giocatore resta nel salvataggio e al primo avvio
+  passa ai posti dei titolari del modulo attuale (`_migra_istruzioni`). Nella Rosa il tasto Istruzioni c'è solo per i
+  titolari ("Istruzioni del posto · ..."). `squadraPartita` mette `istr` nella copia del giocatore,
+  `cambi_partita.applica` le aggiorna nella pausa (`CAMPI_PRIMA` fotografa anche `istrModuli`).
+  **5 formazioni salvate** (Luis 2026-11-28): nella Rosa (fuori partita) il tasto **Formazioni salvate ▾** apre 5 slot;
+  ognuno salva modulo, stili, istruzioni dei posti, titolari e calci piazzati (`Carriera.SLOT_FORMAZIONI`,
+  `slotFormazioni`, `salvaSlot`, `caricaSlot` poi `fixLineup`, `testoSlot`; campo nuovo `s.slotFormazioni`). CPU: `Istr.per_squadra` secondo i suoi stili (70% dei
   giocatori) più un po' a caso col seme (`avversarioPartita`). Senza `istr` o con Equilibrato il motore è identico
   (ganci +0 / ×1, stessa sequenza di `rnd()`). Test `tests/test_istruzioni.gd`; misura in partite vere con tutti gli stili: `-s res://tools/misura_istruzioni.gd -- --chiave=K --semi=3` (un'istruzione per processo, risultati in DECISIONI.md); foto `09_rosa_istruzioni*`
   (`prova_menu.tscn -- --tutte=DIR --solo=09_rosa`).
@@ -529,9 +541,10 @@
   nome è dello stesso paese del cognome; `Carriera.randomName` usa sempre due numeri casuali (sequenza del seme
   identica). Le liste corte del web (`NOMI`/`COGNOMI`) restano solo per i confronti col JS (`Carriera.nomi_web`,
   acceso da `test_carriera.gd`). I salvataggi vecchi tengono i loro nomi. Test `tests/test_nomi_calciatori.gd`.
-- **Musiche dei menu** (Luis 2026-11-28, "aggiungi altre canzoni", `scripts/menu/musiche.gd`): sette brani CC0 di
-  Freesound (`assets/audio/music*.mp3`, crediti in `godot/CREDITI.md`) uno dopo l'altro in ordine sparso, mai lo stesso
-  due volte di fila; tornando al menu dalla partita parte un altro brano. Test `tests/test_musiche.gd`.
+- **Musiche dei menu** (Luis 2026-11-28, "aggiungi altre canzoni", "ne metterei una ventina", `scripts/menu/musiche.gd`):
+  venti brani CC0 di Freesound (`assets/audio/music*.mp3`, crediti in `godot/CREDITI.md`); all'avvio parte sempre
+  `music.mp3` (quella di sempre), poi a **mazzo** (`Musiche.mazzo`, Fisher-Yates: tutti una volta prima di ripeterne
+  uno, il primo del mazzo nuovo mai uguale all'ultimo; coda `_coda` in `app.gd`). Test `tests/test_musiche.gd`.
 - **Stellina del campione** (Luis 2026-11-24): quando il controllato è il campione (`src.champ`) sopra di lui c'è una
   stellina gialla (`TV.stellina()`, ×`STELLA_K` 1,1) al posto del triangolo (`vista.gd` `_aggiorna_segni`).
 - **Nomi sopra i giocatori** (Luis 2026-11-26, `scripts/partita/nomi_giocatori.gd`): cognome (iniziale + cognome se

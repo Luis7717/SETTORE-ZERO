@@ -27,7 +27,7 @@ const Mercato := preload("res://scripts/carriera/mercato_squadre.gd")
 const StatG := preload("res://scripts/menu/statistiche_giocatore.gd")
 const Istr := preload("res://sim/istruzioni.gd")
 const ALTEZZA_SOPRA := 150.0       # .sqtop
-const MENU := ["formazione", "attacco", "difesa", "piazzati", "istr"]
+const MENU := ["formazione", "attacco", "difesa", "piazzati", "istr", "slot"]
 const Sotto := preload("res://sim/sottostat.gd")
 ## calci piazzati (Luis 2026-11-26): nome a schermo e sotto-statistiche utili mostrate accanto a ogni giocatore
 const PIAZZATI_NOMI := {"rig": "Rigorista", "punL": "Punizioni lontane", "punV": "Punizioni vicine", "angD": "Angolo destro", "angS": "Angolo sinistro"}
@@ -407,6 +407,12 @@ func _controlli() -> Control:
 	pz.custom_minimum_size.x = 150
 	riga_forza.add_child(pz)
 	v.add_child(riga_forza)
+	if not in_partita: # 5 formazioni salvate con tattiche e istruzioni (Luis 2026-11-28)
+		var sl := U.bottone("Formazioni salvate  ▾", "BtnFantasma", _apri_menu.bind("slot"), 32)
+		sl.name = "TastoSlot"
+		sl.add_theme_font_size_override("font_size", 13)
+		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.add_child(sl)
 	if in_partita:
 		v.add_child(U.paragrafo("Tocca un titolare e poi uno della panchina per il cambio: restano %d cambi su %d." % [cambi.restano(), cambi.MAX_CAMBI], 12.5))
 	else:
@@ -439,12 +445,25 @@ func _mostra_menu(quale: String) -> void:
 		titolo_menu = "Calci piazzati"
 		for k: String in D.Car.PIAZZATI:
 			voci.append({"id": k, "nome": PIAZZATI_NOMI[k], "spiega": _piazzato_ora(k)})
-	elif quale.begins_with("istr:"): # istruzioni del giocatore scelto (Luis 2026-11-28, sim/istruzioni.gd)
+	elif quale == "slot": # le 5 formazioni salvate
+		titolo_menu = "Formazioni salvate"
+		for k in D.Car.SLOT_FORMAZIONI:
+			var t: String = c.testoSlot(k)
+			voci.append({"id": str(k), "nome": "Formazione %d" % (k + 1), "spiega": t if t != "" else "Vuota: tocca per salvarci la squadra di adesso."})
+	elif quale.begins_with("slot:"): # usa o salva lo slot
+		var k := int(quale.get_slice(":", 1))
+		titolo_menu = "Formazione %d" % (k + 1)
+		var t: String = c.testoSlot(k)
+		if t != "":
+			voci.append({"id": "carica", "nome": "Usa questa formazione", "spiega": t + ", con titolari, istruzioni e calci piazzati."})
+		voci.append({"id": "salva", "nome": "Salva qui la squadra di adesso", "spiega": "%s · %s · %s%s" % [str(stato().formation),
+			Stili.CORTI[c.stileAtt()], Stili.CORTI[c.stileDif()], " (prende il posto di quella salvata)" if t != "" else ""]})
+	elif quale.begins_with("istr:"): # istruzioni del posto del titolare scelto (Luis 2026-11-28, sim/istruzioni.gd)
 		var pz := quale.split(":")
 		var g: Variant = c.player(int(pz[1]))
 		var ruolo := _ruolo_istr(g)
 		if pz.size() == 2: # le istruzioni del suo ruolo, ognuna con la scelta attuale
-			titolo_menu = "Istruzioni · %s" % D.pos_name(ruolo)
+			titolo_menu = "Istruzioni del posto · %s" % D.pos_name(ruolo) # valgono per chi gioca lì
 			for k: String in Istr.del_ruolo(ruolo):
 				var ora := Istr.di(c.istruzioni(g.id), k)
 				voci.append({"id": k, "nome": "%s: %s" % [Istr.nome(k), Istr.nome_scelta(k, ora)], "spiega": Istr.scelte(k)[Istr.verso(c.istruzioni(g.id), k) + 1][2]})
@@ -508,6 +527,19 @@ func _scelto(id: String, quale: String) -> void:
 	if quale == "piazzati":
 		_apri_menu("piazzati:" + id)
 		return
+	if quale == "slot":
+		_apri_menu("slot:" + id)
+		return
+	if quale.begins_with("slot:"):
+		var k := int(quale.get_slice(":", 1))
+		var c := carriera()
+		_menu = ""
+		if id == "carica" and c.caricaSlot(k):
+			toast("Formazione %d: %s" % [k + 1, c.testoSlot(k)])
+		elif id == "salva" and c.salvaSlot(k):
+			toast("Salvata nella formazione %d" % (k + 1))
+		_aggiorna()
+		return
 	if quale.begins_with("istr:"):
 		var pz := quale.split(":")
 		if pz.size() == 2:
@@ -552,9 +584,11 @@ func _tasto_stretto(b: Button) -> void:
 			b.add_theme_stylebox_override(st, copia)
 
 
-# tasto "Istruzioni" del pannello del giocatore: mostra le scelte diverse da "come sempre"; null se il ruolo non ne ha
+# tasto "Istruzioni" del pannello del titolare: mostra le scelte del suo posto diverse da "come sempre"; null se il
+# ruolo non ne ha o se è in panchina
 func _tasto_istruzioni(p: Dictionary, ruolo: String) -> Control:
-	if Istr.del_ruolo(ruolo).is_empty():
+	# solo per chi è in campo (Luis 2026-11-28): le istruzioni sono del posto, non del giocatore
+	if Istr.del_ruolo(ruolo).is_empty() or not stato().lineup.has(p.id):
 		return null
 	# segnato in giallo se ha istruzioni diverse da "come sempre" (il riassunto è nel menu)
 	var cambiate := Istr.testo(carriera().istruzioni(p.id), ruolo) != ""

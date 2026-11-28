@@ -186,7 +186,7 @@ func test_dopo_la_partita_torna_la_squadra_di_prima() -> bool:
 	var lineup0: Array = c.s.lineup.duplicate()
 	var form0 := str(c.s.formation)
 	var stili0 := [c.stileAtt(), c.stileDif()]
-	var istr0: Dictionary = (c.s.get("istruzioni", {}) as Dictionary).duplicate(true)
+	var istr0: Dictionary = (c.s.get("istrModuli", {}) as Dictionary).duplicate(true)
 	var pz0: Dictionary = c.piazzati().duplicate(true)
 	for i in 200:
 		m.step(DT)
@@ -223,7 +223,7 @@ func test_dopo_la_partita_torna_la_squadra_di_prima() -> bool:
 		var q: String = ["dopo la partita", "ricaricato"][giro]
 		eq(c.s.formation, form0, "%s: il modulo di prima" % q)
 		eq([c.stileAtt(), c.stileDif()], stili0, "%s: le tattiche di prima" % q)
-		eq(c.s.get("istruzioni", {}), istr0, "%s: le istruzioni di prima" % q)
+		eq(c.s.get("istrModuli", {}), istr0, "%s: le istruzioni di prima" % q)
 		eq(c.piazzati(), pz0, "%s: i calci piazzati di prima" % q)
 		check(not c.s.lineup.has(entra) or lineup0.has(entra), "%s: chi è entrato in partita non resta titolare" % q)
 		var c2 := Carriera.new()
