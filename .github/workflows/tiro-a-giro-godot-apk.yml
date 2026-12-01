@@ -135,7 +135,12 @@ jobs:
           "$GODOT" --headless --path godot --export-release "Android" "../build/android/${APK_NAME}" > build-export.log 2>&1 || true
           grep -iE "error|warning|export" build-export.log | head -n 60 || true
           if [ ! -f "build/android/${APK_NAME}" ]; then
-            echo "::error::Godot non ha creato l'APK"; tail -n 80 build-export.log; exit 1
+            tail -n 80 build-export.log
+            # le righe d'errore anche come annotazioni, leggibili dal riepilogo della build
+            grep -iE "error|fail|missing|not found|invalid|cannot|could not" build-export.log | head -n 15 | while IFS= read -r riga; do
+              echo "::error::${riga}"
+            done
+            echo "::error::Godot non ha creato l'APK"; exit 1
           fi
           "$ANDROID_SDK/build-tools/35.0.1/apksigner" verify --print-certs "build/android/${APK_NAME}"
           AAPT="$ANDROID_SDK/build-tools/35.0.1/aapt"

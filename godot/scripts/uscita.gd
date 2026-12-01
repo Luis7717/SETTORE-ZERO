@@ -13,8 +13,9 @@
 class_name Uscita
 extends RefCounted
 
-const FOTOGRAMMI_SCENA := 4     # fotogrammi dopo aver tolto la scena (queue_free, code dei materiali, suoni fermati)
-const FOTOGRAMMI_CACHE := 2     # fotogrammi dopo aver svuotato le cache static
+# (2026-12-01: 4 e 2 non bastavano sempre sul Mac della build, lento: lo shader restava vivo una volta su due)
+const FOTOGRAMMI_SCENA := 12    # fotogrammi dopo aver tolto la scena (queue_free, code dei materiali, suoni fermati)
+const FOTOGRAMMI_CACHE := 6     # fotogrammi dopo aver svuotato le cache static
 
 # script con risorse grafiche in variabili static: ognuno ha `static func libera_condivisi()`
 const CON_CACHE := [
@@ -57,4 +58,21 @@ static func esci(albero: SceneTree, codice: int = 0) -> void:
 		await albero.process_frame
 	# esegue i comandi grafici rimasti in coda (liberazioni chieste da altri thread)
 	RenderingServer.force_sync()
+	if OS.has_environment("GITHUB_ACTIONS"):
+		segnala_shader_vivi()
 	albero.quit(codice)
+
+
+## nella build su GitHub: shader del progetto ancora tenuti da qualcuno all'uscita, come avviso leggibile nel
+## riepilogo della build (riga "::warning::" = annotazione di GitHub; non è un errore e non ferma niente)
+static func segnala_shader_vivi() -> void:
+	var dir := DirAccess.open("res://shaders")
+	if dir == null:
+		return
+	for f: String in dir.get_files():
+		var percorso := "res://shaders/" + f.trim_suffix(".remap")
+		if not percorso.ends_with(".gdshader") or not ResourceLoader.has_cached(percorso):
+			continue
+		var sh: Resource = ResourceLoader.get_cached_ref(percorso)
+		if sh != null:
+			print("::warning::uscita: shader ancora vivo %s (riferimenti %d)" % [percorso, sh.get_reference_count() - 1])
