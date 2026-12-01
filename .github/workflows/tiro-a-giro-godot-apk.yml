@@ -139,13 +139,15 @@ jobs:
             # le righe d'errore anche come annotazioni, leggibili dal riepilogo della build
             grep -iE "error|fail|missing|not found|invalid|cannot|could not" build-export.log | head -n 15 | while IFS= read -r riga; do
               echo "::error::${riga}"
-            done
+            done || true
             echo "::error::Godot non ha creato l'APK"; exit 1
           fi
           "$ANDROID_SDK/build-tools/35.0.1/apksigner" verify --print-certs "build/android/${APK_NAME}"
           AAPT="$ANDROID_SDK/build-tools/35.0.1/aapt"
-          "$AAPT" dump badging "build/android/${APK_NAME}" | head -n 5
-          "$AAPT" dump badging "build/android/${APK_NAME}" | grep -q "package: name='${PACKAGE}'" || { echo "::error::pacchetto diverso da ${PACKAGE}"; exit 1; }
+          # su file e poi letto: con pipefail "aapt | head" fallisce (aapt chiuso a metà, SIGPIPE)
+          "$AAPT" dump badging "build/android/${APK_NAME}" > build-badging.log
+          sed -n 1,5p build-badging.log
+          grep -q "package: name='${PACKAGE}'" build-badging.log || { echo "::error::pacchetto diverso da ${PACKAGE}"; exit 1; }
           cp "build/android/${APK_NAME}" "${APK_NAME}"
           ls -la "${APK_NAME}"
 
