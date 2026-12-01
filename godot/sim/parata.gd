@@ -292,8 +292,13 @@ func _gkAutoTimed(p: R.Player, s: R.Shot) -> void:
 		return
 	paraGkDone[tm] = true
 	p.tx = gx
-	if absf(s.cx - p.x) > 1.0 or s.ch > 2.0:
-		startDive(p, s.cx, s.ch)
+	var cx: float = s.cx
+	if rifiniture and not human[tm]:
+		# portiere della CPU (2026-12-01): come quello manuale non arriva oltre il tuffo più lungo (PARA_DIVE_MAX +
+		# bravura): l'angolino vero resta gol, il tiro vicino a lui dipende dai riflessi (GK_REACT_R in match.gd)
+		cx = paraReachX(s.gx0, p.st.sv("tuf"), s.cx)
+	if absf(cx - p.x) > 1.0 or s.ch > 2.0:
+		startDive(p, cx, s.ch)
 
 
 ## quando parte il tuffo: al pallone manca PARA_LEAD, o il tempo che serve alla mano per arrivare al punto (need), ma

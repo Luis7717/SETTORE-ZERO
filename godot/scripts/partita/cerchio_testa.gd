@@ -12,6 +12,7 @@ const FONDO := Color(1, 1, 1, 0.28)   # cerchio intero, sottile, sotto l'arco
 const OMBRA := Color(0, 0, 0, 0.45)
 const PUNTI := 48
 const TESTO := "Di testa!"
+const BORDO_SCHERMO := 8.0   # punti minimi tra la scritta e il bordo dello schermo
 const TESTO_DIM := 15
 const TESTO_SU := 30.0         # punti tra il cerchio e la scritta: sopra il triangolo del giocatore controllato
 
@@ -53,5 +54,8 @@ func _draw() -> void:
 		return
 	var w := _font.get_string_size(testo, HORIZONTAL_ALIGNMENT_LEFT, -1, TESTO_DIM).x
 	var p := centro + Vector2(-w / 2.0, -raggio - TESTO_SU)
+	# col giocatore vicino al bordo la scritta resta tutta dentro lo schermo (Luis 2026-12-01: "scritte a metà")
+	p.x = clampf(p.x, BORDO_SCHERMO, maxf(BORDO_SCHERMO, size.x - w - BORDO_SCHERMO))
+	p.y = maxf(p.y, BORDO_SCHERMO + TESTO_DIM)
 	draw_string_outline(_font, p, testo, HORIZONTAL_ALIGNMENT_LEFT, -1, TESTO_DIM, 4, OMBRA)
 	draw_string(_font, p, testo, HORIZONTAL_ALIGNMENT_LEFT, -1, TESTO_DIM, colore)

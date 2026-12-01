@@ -21,6 +21,8 @@ const HW := C.HW
 const HL := C.HL
 const GW := C.GW
 const GH := C.GH
+const ALTO_FUORI := 4.0 # il dito sopra la traversa fino a tanto (m) è ancora un tiro (alto, fuori)
+const LATO_FUORI := 5.0 # ... e di lato oltre il palo fino a tanto (m)
 const NO_OFFSIDE := ["throw", "goalkick", "corner"] # ripartenze senza fuorigioco
 const PASS_SNAP := 5.0          # la linea che finisce entro tanti metri da un compagno è un passaggio a lui (m)
 const PUNTO_OGNI_PX := 5.0      # un nuovo punto della linea ogni tanti px di dito
@@ -292,7 +294,8 @@ func pick(px: float, py: float) -> Variant:
 	var beyond := gv == null or (absf((gv as Vector2).y) > HL and signf((gv as Vector2).y) == signf(gy))
 	if qv != null and beyond:
 		var q: Vector2 = qv
-		if q.y >= 0.0 and q.y < GH + 2.2 and absf(q.x) < GW / 2.0 + 3.5:
+		# anche sopra la traversa e di lato (tiro alto o fuori, Luis 2026-12-01): resta un tiro, non un passaggio
+		if q.y >= 0.0 and q.y < GH + ALTO_FUORI and absf(q.x) < GW / 2.0 + LATO_FUORI:
 			return {"x": q.x, "y": gy, "h": maxf(0.15, q.y), "goal": true}
 	if gv == null:
 		return null
@@ -378,7 +381,7 @@ func show_path() -> void:
 	var recv: R.Player = null
 	if not e.get("goal", false):
 		recv = mate_at(e.x, e.y)
-	vista.show_path(_xy(pts), "shot" if e.get("goal", false) else "pass")
+	vista.show_path(_xy(pts), "shot" if e.get("goal", false) else "pass", float(e.get("h", 0.0)) if e.get("goal", false) else 0.0)
 	# anteprima del volo vero e linea del fuorigioco (non vale su rimessa, rinvio e angolo)
 	var c: R.Player = m.ctrl[team]
 	if c == null or b.owner != c:
@@ -628,7 +631,7 @@ func _mostra_prima() -> void:
 		return
 	pts[0].x = prima_p.x
 	pts[0].y = prima_p.y
-	vista.show_path(_xy(pts), "shot" if pts[-1].get("goal", false) else "pass")
+	vista.show_path(_xy(pts), "shot" if pts[-1].get("goal", false) else "pass", float(pts[-1].get("h", 0.0)) if pts[-1].get("goal", false) else 0.0)
 
 
 ## dito alzato dopo aver disegnato dal compagno che riceve: il calcio aspetta il pallone (userQueue)

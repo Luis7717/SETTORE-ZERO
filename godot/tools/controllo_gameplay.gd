@@ -78,6 +78,15 @@ func _max(k: String, v: float) -> void:
 	tot[k] = maxf(float(tot.get(k, 0.0)), v)
 
 
+## fascia della distanza tra il tiratore e il giocatore di movimento avversario più vicino
+static func _fascia_press(m: SimMatchScript, p: R.Player) -> String:
+	var d := 99.0
+	for o: R.Player in m.players:
+		if o.team != p.team and not o.off and o.pos != "P":
+			d = minf(d, C.hyp(o.x - p.x, o.y - p.y))
+	return "a<1.5" if d < 1.5 else ("b1.5-3" if d < 3.0 else ("c3-5" if d < 5.0 else "d>5"))
+
+
 func _partita(sd: int, opz: Dictionary) -> void:
 	var tempo := float(opz.get("tempo", "150"))
 	var ta := H.mkTeam("A", float(opz.get("mia", "60")), sd * 7 + 1)
@@ -102,7 +111,8 @@ func _partita(sd: int, opz: Dictionary) -> void:
 	if meteo == "caso":
 		meteo = ["sereno", "sereno", "nuvoloso", "pioggia", "neve"][sd % 5]
 	var m := H.newMatch(sd, tempo, [true, false], ta, tb, meteo, {"portaAuto": true, "testa": true, "rifiniture": not opz.has("senza-rifiniture"),
-		"falli": not opz.has("senza-falli"), "contatti": not opz.has("senza-contatti"), "attacco": not opz.has("senza-attacco")})
+		"falli": not opz.has("senza-falli"), "contatti": not opz.has("senza-contatti"), "attacco": not opz.has("senza-attacco"),
+		"retropassaggio": true})
 	var dito := Dito.new(sd * 31 + 7)
 	var st := {"ts": 1.0, "testa_reale": -1.0, "last_restart": ["", ""], "last_restart_t": [-99.0, -99.0],
 		"pass": null, "owner_prev": null, "fermo_t": 0.0, "libera_t": 0.0, "slow": false, "ultimo_calcio": {},
@@ -285,6 +295,11 @@ func _conta(m, st: Dictionary, sdt: float) -> void:
 				if p.team == 0 and (k == "shot" or ((k == "header" or k == "volley") and not e.get("clear", false) and not e.get("sponda", false))):
 					st.tiro = ("testa_dito" if e.get("guidato", false) else k) if sub == k else sub
 					_add("tiro_fatto:" + String(st.tiro))
+					# pressione sul tiro (Luis 2026-12-01: "mi permettono un tiro troppo pulito"): giocatore di movimento
+					# avversario più vicino al tiratore, e distanza dalla porta
+					st.tiro_press = _fascia_press(m, p)
+					_add("tiro_press:" + String(st.tiro_press))
+					_add("tiro_dist_somma", int(C.hyp(p.x, C.HL - p.y)))
 					if st.get("drib_ok_p") != null:
 						st.drib_tiro = true
 				if k == "ground" or k == "loft":
@@ -299,6 +314,7 @@ func _conta(m, st: Dictionary, sdt: float) -> void:
 					_add("gol_girato")
 				if st.tiro != "":
 					_add("tiro_esito:" + String(st.tiro) + ":gol")
+					_add("gol_press:" + String(st.get("tiro_press", "?")))
 					st.tiro = ""
 				var t: int = e.team
 				var suf := "_u" if t == 0 else "_c"
@@ -706,6 +722,12 @@ func _stampa(n: int, opz: Dictionary) -> void:
 	print("  difesa            linee %.1f · contrasti subiti umano %.1f / CPU %.1f · comandi rifiutati %.1f" % [_v("dito_difesa") / N, _v("contrasto_su_u") / N, _v("contrasto_su_c") / N, _v("dito_comando_rifiutato") / N])
 	print("  dribbling CPU     riusciti %s su %.1f" % [_pct(_v("dribbling_c_ok"), _v("dribbling_c_ok") + _v("dribbling_c_ko")), (_v("dribbling_c_ok") + _v("dribbling_c_ko")) / N])
 	print("TIRI DELLA PERSONA per tipo (esito): %s" % _elenco("tiro_esito:"))
+	var nt := 0
+	for k2: String in tot.keys():
+		if k2.begins_with("tiro_press:"):
+			nt += int(tot[k2])
+	print("PRESSIONE SUI TIRI (difensore più vicino): %s · gol per fascia %s · distanza media dalla porta %.1f m" % [
+		_elenco("tiro_press:"), _elenco("gol_press:"), float(_v("tiro_dist_somma")) / maxf(1.0, nt)])
 	print("GOL UMANO per tipo: %s" % _elenco("gol_tipo_u:"))
 	print("GOL CPU per tipo:   %s" % _elenco("gol_tipo_c:"))
 	print("GOL da ripresa:     umano %s · CPU %s" % [_elenco("gol_da_u:"), _elenco("gol_da_c:")])

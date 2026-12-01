@@ -145,6 +145,8 @@ class Kick:
 	var x0: float = 0.0
 	var y0: float = 0.0
 	var rs: String = ""
+	# colpo di testa (testa.gd): il portiere lo può prendere in mano anche se viene da un compagno (retropassaggio)
+	var testa: bool = false
 
 	static func make(team_: int, kicker_: Player, type_: String, age_: float = 0.0, off_: Array = [], human_: bool = false) -> Kick:
 		var k := Kick.new()

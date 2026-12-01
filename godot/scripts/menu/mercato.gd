@@ -12,6 +12,7 @@ extends MenuSchermata
 const Fisico := preload("res://scripts/carriera/fisico.gd")
 const Mercato := preload("res://scripts/carriera/mercato_squadre.gd")
 const StatG := preload("res://scripts/menu/statistiche_giocatore.gd")
+const Ruoli := preload("res://sim/ruoli.gd")
 const FILTRI := [["T", "Tutti"], ["P", "POR"], ["D", "DIF"], ["C", "CEN"], ["A", "ATT"]]
 const DIV_CORTI := ["Prima", "Seconda", "Terza"]
 
@@ -46,6 +47,8 @@ static func _intero(v: Variant) -> bool:
 
 
 func _lista() -> Array:
+	if Mercato.e_ruolo(filtro): # ruolo preciso: prima il ruolo, poi seconda scelta, poi compatibili (per_ruolo)
+		return Mercato.per_ruolo(Mercato.lista(carriera(), divisione), filtro)
 	var l: Array = Mercato.lista(carriera(), divisione).filter(func(g: Dictionary) -> bool: return filtro == "T" or g.p.pos == filtro)
 	return D.ordina(l, func(a: Dictionary, b: Dictionary) -> int: return D.overall(b.p) - D.overall(a.p))
 
@@ -69,9 +72,24 @@ func costruisci() -> void:
 	var chips := HFlowContainer.new()
 	chips.add_theme_constant_override("h_separation", 8)
 	chips.add_theme_constant_override("v_separation", 8)
+	var gruppo := Ruoli.gruppo(filtro) if Mercato.e_ruolo(filtro) else filtro
 	for fk: Array in FILTRI:
-		chips.add_child(U.chip(fk[1], filtro == fk[0], _filtra.bind(fk[0])))
+		chips.add_child(U.chip(fk[1], gruppo == fk[0], _filtra.bind(fk[0])))
 	corpo.add_child(chips)
+	# ruoli del gruppo scelto (Luis 2026-12-01): "CEN" → CDC, CC, ES, ED, COC; toccandone uno prima quelli di quel ruolo
+	if (Ruoli.DEL_GRUPPO.get(gruppo, []) as Array).size() > 1:
+		var sotto := HFlowContainer.new()
+		sotto.name = "RuoliGruppo"
+		sotto.add_theme_constant_override("h_separation", 6)
+		sotto.add_theme_constant_override("v_separation", 6)
+		for r: String in Ruoli.DEL_GRUPPO[gruppo]:
+			var c := U.chip(r, filtro == r, _filtra.bind(gruppo if filtro == r else r))
+			c.name = "Ruolo_" + r
+			c.tooltip_text = Ruoli.nome(r)
+			sotto.add_child(c)
+		corpo.add_child(sotto)
+		if Mercato.e_ruolo(filtro):
+			corpo.add_child(U.ricco("<b>%s</b>: prima chi ha questo ruolo, poi chi lo ha come seconda scelta, poi i ruoli compatibili." % Ruoli.nome(filtro), 13.0, T.NOTE, false))
 	corpo.add_child(U.ricco("Rosa: %d/24. Tocca un giocatore per fare un'offerta alla sua squadra. Per vendere vai in <b>Rosa</b> e tocca <b>Cerca acquirenti</b>." % s.squad.size(), 13.5, T.NOTE, false))
 	var righe := U.vbox(7)
 	for g: Dictionary in _lista():
@@ -119,7 +137,10 @@ func _riga(g: Dictionary, s: Dictionary, k: String) -> Control:
 	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nome.alignment = BoxContainer.ALIGNMENT_CENTER
 	nome.add_child(U.corto(str(p.name), 15, T.TXT, T.PESO_FORTE))
-	nome.add_child(U.testo("%s · %d anni" % [str(g.squadra.short), int(p.age)], 11.5, T.DIM, T.PESO_MEDIO))
+	var riga2 := "%s · %d anni" % [str(g.squadra.short), int(p.age)]
+	if Mercato.e_ruolo(filtro) and int(g.get("livello", 0)) > 0: # ricerca per ruolo: perché è nella lista
+		riga2 += " · " + ("2ª scelta %s" % filtro if int(g.livello) == 1 else "compatibile")
+	nome.add_child(U.testo(riga2, 11.5, T.DIM, T.PESO_MEDIO))
 	h.add_child(nome)
 	h.add_child(U.valutazione(o, D.ovr_cls(o)))
 	var puo: bool = int(s.money) >= int(g.prezzo)

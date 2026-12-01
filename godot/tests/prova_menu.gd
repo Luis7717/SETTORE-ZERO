@@ -46,6 +46,7 @@ const TUTTE := [
 	["12_mercato_aperto", "mercato", {"aperto": 0, "filtro": "A"}, ""],
 	["12_mercato_statistiche", "mercato", {"aperto": 0, "filtro": "A", "statistiche": true}, ""],
 	["12_mercato_offerte", "mercato", {"scheda": "offerte"}, ""],
+	["12_mercato_ruolo", "mercato", {"filtro": "ES"}, ""],
 	["13_classifica", "classifica", null, ""],
 	["14_classifica_prima", "classifica", {"div": 0}, ""],
 	["15_calendario", "calendario", null, ""],

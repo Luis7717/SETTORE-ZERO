@@ -25,6 +25,7 @@ extends RefCounted
 const JS := preload("res://scripts/carriera/js.gd")
 const Asp := preload("res://scripts/carriera/aspetto.gd")
 const C := preload("res://sim/core.gd")
+const Ruoli := preload("res://sim/ruoli.gd")
 
 ## prezzo chiesto = valore × importanza
 const IMPORTANZA_MIGLIORE := 1.4
@@ -104,6 +105,46 @@ static func lista(c: RefCounted, d: int) -> Array:
 			g["squadra"] = t
 			out.append(g)
 	return out
+
+
+## ricerca per ruolo (Luis 2026-12-01: "portiere, ts, dc ecc non solo difensori centrocampisti o attaccanti... prima i
+## giocatori di quel ruolo e poi quelli di un ruolo compatibile"). `r` = un ruolo (TS, DC, CDC...): prima chi ce l'ha
+## come ruolo, poi come seconda scelta, poi chi ce l'ha compatibile (Ruoli.COMPATIBILI, mai i vietati), ognuno con
+## `livello` 0/1/2 e ordinati per valutazione in quel ruolo (`voto`); gli altri restano fuori.
+static func per_ruolo(l: Array, r: String) -> Array:
+	var out: Array = []
+	for g: Dictionary in l:
+		var p: Dictionary = g.p
+		var liv := livello_ruolo(p, r)
+		if liv < 0:
+			continue
+		g["livello"] = liv
+		g["voto"] = Ruoli.overall_come(p, r) if Ruoli.valido(p.get("ruolo")) else 0
+		out.append(g)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if a.livello != b.livello:
+			return a.livello < b.livello
+		return a.voto > b.voto)
+	return out
+
+
+## filtro del mercato che è un ruolo preciso (non "T" né un gruppo P/D/C/A)
+static func e_ruolo(filtro: String) -> bool:
+	return filtro.length() > 1 and Ruoli.valido(filtro)
+
+
+## 0 = è il suo ruolo, 1 = sua seconda scelta, 2 = compatibile, -1 = no
+static func livello_ruolo(p: Dictionary, r: String) -> int:
+	var mio: Variant = p.get("ruolo")
+	if not Ruoli.valido(mio):
+		return 0 if str(p.get("pos", "")) == r else -1
+	if mio == r:
+		return 0
+	if Ruoli.seconda_di(p) == r:
+		return 1
+	if r in Ruoli.COMPATIBILI.get(mio, []) and not Ruoli.vietato(p, r):
+		return 2
+	return -1
 
 
 ## un giocatore della squadra tid all'indice i ({p, i, prezzo, migliore, squadra}) o null

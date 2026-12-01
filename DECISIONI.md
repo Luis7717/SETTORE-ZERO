@@ -2135,3 +2135,29 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
 - Istruzioni del posto per modulo (`s.istrModuli`), solo titolari; 5 slot (`s.slotFormazioni`); campione senza
   infortuni (si salta in `Forma.giornata` senza cambiare i numeri casuali); 13 brani CC0 nuovi (20 in tutto), a mazzo.
   Durate dei brani lette dalle intestazioni MP3 (ffprobe non c'è sul PC).
+
+## 2026-12-01 — Scritte dentro lo schermo, retropassaggio, mercato per ruolo, musiche morbide, gol meno facili
+- Scritte tagliate: la Label della scritta grande si allargava col titolo lungo di inizio partita (579 punti su 390)
+  e non tornava stretta: tutte le scritte dopo restavano decentrate. Ora si rimette larga quanto lo schermo e il
+  carattere scende finché il testo entra. Il nome del giochetto c'era ma durava 0,7 s (compariva già sparendo): 1,5 s.
+- Retropassaggio: niente mani su calcio di piede o rimessa di un compagno; di testa sì. Il nostro portiere col
+  pallone resta fermo (il passaggio lo sceglie il dito), quello della CPU usa la solita IA del portatore.
+- Mercato: sotto DIF/CEN/ATT i ruoli; per ruolo prima il ruolo, poi seconda scelta, poi compatibili.
+- Musiche: misurate (centroide, energia sopra 4 kHz e 2-6 kHz, movimento): tolte 16 squillanti, 16 nuove CC0
+  morbide; volume per brano (tutte intorno a -21 dBFS; music.mp3, -6,7 dBFS e la più squillante, a -10 dB).
+- Gol troppo facili (Luis: Terza Divisione, Difficile, tempi da 1:30, 15-1-1 con +42, "5 tiri 4 gol", tira quasi
+  sempre in area, all'angolo, spesso su filtrante). Misure:
+  - `tools/controllo_gameplay.gd` (16 partite, 60 contro 60): prima gol umano 0,88 a partita con la CPU che parava
+    0,5 tiri; con l'aggressione vicino all'area 0,56, tiri 2,9 → 2,3, nessun tiro col difensore oltre 5 m.
+    Contro 76 la persona simulata non vince mai (0/2/10): ai livelli alti il gioco è già duro.
+  - `tools/misura_tiri_persona.gd` (rasoterra disegnato, tir 65, da 9-17 m): prima a 1,5-2,8 m dal portiere entrava
+    il 94% con portiere 55 e il 94% con 80 (la bravura non contava: reazione ~0,3 s, volo 0,43 s). Ora (reazione
+    `GK_REACT_R` 0,27 s − 0,002 × riflessi, tuffo limitato da `paraReachX`): rasoterra medio 63/50/44% (por 55/65/80),
+    angolo 77/77/64%, a giro medio 23/23/16%, angolo 70/65/45%. Provati anche 0,24 (a giro troppo difficile: angolo
+    20-40%) e 0,30 senza limite di tuffo (soglia troppo netta: medio 94% con 55 e 65% con 65).
+- Tiro dritto alto (Luis: "la traiettoria si ferma all'ingresso della porta in basso"): il motore trasformava ogni
+  linea dritta in porta in un rasoterra (th = 0) e la linea a schermo restava a terra. Ora, con rifiniture, sopra
+  0,6 m è un tiro di collo all'altezza mirata (errore di sempre: traversa e alto possibili), il dito vale fino a 4 m
+  sopra la traversa e 5 m oltre i pali, e la linea sale piano fino al punto.
+- Partite finali (16 partite 60-60): gol umano 0,31 a partita, parate CPU 1,4 (prima 0,5); 65 contro 55:
+  5 vinte, 7 pari, 0 perse, 0,92 gol a partita.

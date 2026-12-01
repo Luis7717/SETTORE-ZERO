@@ -185,7 +185,7 @@ func screen_to_goal(p: Vector2, gy: float) -> Vector3:
 	return Vector3(q.x, q.y, 1.0)
 
 
-func show_path(punti: PackedVector2Array, kind: String) -> void:
+func show_path(punti: PackedVector2Array, kind: String, _end_h: float = 0.0, _recv: Variant = null) -> void:
 	_linea_mesh.clear_surfaces()
 	if punti.size() < 2:
 		return

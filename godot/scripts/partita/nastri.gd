@@ -157,11 +157,17 @@ func mostra_linea(points: PackedVector2Array, kind: String, end_h: float, recv: 
 		nascondi_linea()
 		return
 	var shot := kind == "shot"
+	# tiro alto (2026-12-01): la linea sale piano dal pallone fino all'altezza mirata in porta (prima si alzava solo
+	# l'ultimo punto e a schermo sembrava fermarsi alla base della porta)
+	var lung: Array[float] = [0.0]
+	for i in range(1, n):
+		lung.append(lung[i - 1] + points[i].distance_to(points[i - 1]))
+	var tot: float = maxf(lung[n - 1], 0.001)
 	var pts: Array = []
 	for i in n:
 		var h := LIFT
-		if shot and i == n - 1:
-			h += end_h
+		if shot:
+			h += end_h * lung[i] / tot
 		pts.append(Vector3(points[i].x, points[i].y, h))
 	_path_mesh.clear_surfaces()
 	_path_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)

@@ -362,6 +362,7 @@ func _headPass(p: R.Player, tx: float, ty: float, skill: float, sig: float) -> v
 	b.vy = uy * v2
 	b.vh = (0.5 * G * T2 * T2 - b.h) / T2
 	b.kick = R.Kick.make(p.team, p, "ground", 0.0, [], true)
+	b.kick.testa = true
 
 
 ## primo punto del volo, vicino alla porta avversaria e ad altezza di testa, dove un compagno può arrivare in tempo
@@ -561,6 +562,7 @@ func headStrike(p: R.Player, kind: String) -> void:
 		b.vy = uy * v2
 		b.vh = (0.5 * G * T2 * T2 - b.h) / T2
 		b.kick = R.Kick.make(tm, p, "ground", 0.0, [], true)
+		b.kick.testa = head
 	if head:
 		stats.headers[tm] += 1
 		wearDown(p, "tes", WEAR_TES, WEAR_TES_MIN)

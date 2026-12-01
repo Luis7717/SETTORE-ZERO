@@ -319,6 +319,8 @@ func _carica_brano() -> void:
 			_coda = Musiche.mazzo(_brani.size(), _brano, func() -> float: return randf())
 		_brano = _coda.pop_front() if not _coda.is_empty() else -1
 	_musica.stream = load(_brani[_brano]) as AudioStream if _brano >= 0 else null
+	# volumi dei file molto diversi: ogni brano col suo correttivo (Musiche.VOLUME_DB)
+	_musica.volume_db = linear_to_db(MUSICA_VOLUME) + (Musiche.volume_db(_brani[_brano]) if _brano >= 0 else 0.0)
 
 
 ## suono breve a ogni tocco nei menu (api.click del web)

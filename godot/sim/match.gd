@@ -52,6 +52,11 @@ const CURVE_T_MIN := 1.25     # passaggio curvo: volo di almeno tanti secondi (p
 const CURVE_GROUND_M := 20.0  # con le rifiniture il passaggio curvo fino a tanti metri resta rasoterra a effetto (Godot)
 const ARC_PARTS := 8           # la curva rasoterra si controlla a tanti pezzi dritti (arcBlocked)
 const CURVE_T_EXTRA := 0.5    # ... più tanti secondi a effetto pieno (più alto)
+# tiro dritto alto (Luis 2026-12-01, "la traiettoria si ferma all'ingresso della porta in basso, non si possono tirare
+# bombe all'incrocio, né prendere la traversa o tirare alto"): con "rifiniture" la linea dritta che finisce in porta
+# sopra TIRO_ALTO_H (o sopra la traversa) è un tiro di collo dritto e forte a quell'altezza, con l'errore di sempre
+# (può finire sulla traversa o alto); sotto resta il rasoterra
+const TIRO_ALTO_H := 0.6
 const CURL_APEX_MIN := 1.4    # tiro a giro: punto più alto del volo (m) con poco effetto ...
 const CURL_APEX_MAX := 2.6    # ... e con effetto pieno
 const CURL_V_MIN := 0.75      # tiro a giro: almeno tanto della velocità del tiro normale (Luis 2026-11-24: era troppo lento,
@@ -63,6 +68,13 @@ const MATE_AT_END := 5.0      # c'è un compagno entro tanti metri dalla fine de
 const FIRST_SIG := 1.15      # di prima (spec.first): errore di mira ×1,15 ...
 const FIRST_SIG_STAT := 0.008 # ... più 0,008 per ogni punto che manca a 100 (tiro per i tiri, passaggio per il resto)
 const GK_REACT := 0.42 # tempo di reazione base del portiere del computer (s), meno la sua bravura
+# portiere della CPU sui tiri, con "rifiniture" (Luis 2026-12-01: "5 tiri 4 gol", "ho tirato male e ho segnato
+# comunque"): con 0,3 s di reazione un rasoterra da 13 m (0,43 s di volo) a 2 m da lui entrava 9 volte su 10 qualunque
+# fosse la sua bravura. Reazione più corta e legata ai riflessi (misura: tools/misura_tiri_persona.gd)
+const GK_REACT_R := 0.27     # reazione base (s) ...
+const GK_REACT_R_RIF := 0.002  # ... meno tanto per punto di riflessi ...
+const GK_REACT_R_MIN := 0.05
+const GK_REACT_R_SK := 0.3   # ... per (1,15 − tanto × forza della squadra)
 const WALL_RANGE := 30.0 # punizione entro questa distanza dalla porta: barriera (m)
 const WALL_DIST := 9.15 # distanza della barriera dal pallone (m)
 const WALL_GAP := 0.75 # spazio tra i giocatori in barriera (m)
@@ -161,6 +173,7 @@ func _init(o: Dictionary) -> void:
 	riprese = bool(o.get("riprese", false))
 	falliOn = bool(o.get("falli", false))
 	contattiOn = bool(o.get("contatti", false))
+	retroOn = bool(o.get("retropassaggio", false))
 	attaccoOn = bool(o.get("attacco", false))
 	if riprese:
 		raccattaPrepara() # raccattapalle dietro le porte (raccatta.gd)
@@ -570,7 +583,7 @@ func launch(p: R.Player, spec: Dictionary, noise: bool) -> Dictionary:
 		Tt = D / v0
 		th = maxf(0.05, th + (gauss() if noise else 0.0) * sig * 0.017 * D)
 		vh = (th + 0.5 * G * Tt * Tt) / Tt
-		if tratto and not curved:
+		if tratto and not curved and not (rifiniture and th > TIRO_ALTO_H):
 			# tiro rasoterra: rotola fino alla porta (stessa velocità, niente salita)
 			var disc2: float = v0 * v0 - 2.0 * roll * D
 			Tt = (v0 - sqrt(disc2)) / roll if disc2 > 0.0 else v0 / roll
@@ -797,6 +810,8 @@ func detectShot() -> void:
 					paraMark(sh) # bersaglio sulla porta (parata.gd)
 				b.shot = sh
 				g.reactT = maxf(0.06, GK_REACT - g.st.sv("rif") * 0.0026) * (1.25 - 0.35 * float(teams[defT].skill))
+				if rifiniture and not human[defT]:
+					g.reactT = maxf(GK_REACT_R_MIN, GK_REACT_R - g.st.sv("rif") * GK_REACT_R_RIF) * (1.15 - GK_REACT_R_SK * float(teams[defT].skill))
 				g.decided = false
 			return
 		if absf(s.x) > HW + 2.0:

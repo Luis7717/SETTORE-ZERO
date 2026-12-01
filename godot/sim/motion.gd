@@ -589,6 +589,7 @@ func foulCall(by: R.Player, on: R.Player, yellow: bool, how: String, held: bool 
 func give(p: R.Player) -> void:
 	var b := ball
 	var k := b.kick
+	var retro := retropassaggio(p, k)
 	b.owner = p
 	b.vh = 0.0
 	b.h = 0.0
@@ -617,8 +618,16 @@ func give(p: R.Player) -> void:
 	p.dx = p.x
 	p.dy = p.y
 	ev("control", {"p": p})
-	if p.pos == "P" and inOwnBox(p) and phase == "play":
+	if p.pos == "P" and inOwnBox(p) and phase == "play" and not retro:
 		setRestart("gk", p.team, p.x, p.y, p)
+	elif retro:
+		ev("retropassaggio", {"p": p})
+
+
+## retropassaggio (opzione "retropassaggio"): il pallone arriva al portiere da un calcio di piede (o da una rimessa)
+## di un compagno, non di testa: non lo può prendere in mano, lo gioca coi piedi
+func retropassaggio(p: R.Player, k: R.Kick) -> bool:
+	return retroOn and p.pos == "P" and k != null and k.team == p.team and k.kicker != p and not k.testa
 
 
 func contacts(dt: float) -> void:

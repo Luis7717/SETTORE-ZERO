@@ -376,6 +376,42 @@ static func _bottoni(n: Node) -> Array:
 	return out
 
 
+## ricerca per ruolo nel mercato (Luis 2026-12-01): CEN apre i ruoli CDC, CC, ES, ED, COC; toccando ES la lista è
+## prima gli ES, poi chi ha ES come seconda scelta, poi i compatibili (TS, AS); nessun altro
+func test_mercato_ricerca_per_ruolo() -> bool:
+	var c := _carriera()
+	_inizia(c)
+	var n := _apri("mercato", {"filtro": "C"})
+	var chip := n.find_child("Ruolo_ES", true, false) as Button
+	check(chip != null, "CEN: tasto del ruolo ES")
+	check(n.find_child("Ruolo_COC", true, false) != null, "CEN: tasto del ruolo COC")
+	check(n.find_child("Ruolo_TS", true, false) == null, "CEN: niente ruoli dei difensori")
+	if chip != null:
+		chip.pressed.emit()
+		eq(n.filtro, "ES", "filtro sul ruolo ES")
+		var l: Array = n._lista()
+		check(not l.is_empty(), "ci sono giocatori per ES")
+		var liv := -1
+		var ok := true
+		var ordine := true
+		for g: Dictionary in l:
+			var lv := MercatoSquadre.livello_ruolo(g.p, "ES")
+			ok = ok and lv >= 0 and lv == int(g.livello)
+			ordine = ordine and lv >= liv
+			liv = lv
+		check(ok, "solo ES, seconde scelte ES e compatibili")
+		check(ordine, "prima il ruolo, poi seconda scelta, poi compatibili")
+		eq(MercatoSquadre.livello_ruolo(l[0].p, "ES"), 0, "in cima un ES vero")
+		var chip2 := n.find_child("Ruolo_ES", true, false) as Button
+		check(chip2 != null and chip2.theme_type_variation == "ChipOn", "tasto ES acceso")
+	_finisci(n)
+	# il portiere resta un tasto solo, senza sotto-ruoli
+	var np := _apri("mercato", {"filtro": "P"})
+	check(np.find_child("RuoliGruppo", true, false) == null, "POR: niente sotto-ruoli")
+	_finisci(np)
+	return done()
+
+
 func test_mercato_offerta_alla_squadra() -> bool:
 	var c := _carriera()
 	_inizia(c)

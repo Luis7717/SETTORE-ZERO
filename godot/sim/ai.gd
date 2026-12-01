@@ -60,6 +60,15 @@ const AUTO_SPACE := 5.0       # spazio libero oltre il quale non conta di più (
 const AUTO_BUMP := 2.5        # punto più vicino di così a un avversario = da evitare (m)
 const AUTO_LANES := 0.35      # premio per ogni compagno con la linea di passaggio libera dal punto
 const AUTO_BOX := 1.5         # premio per i punti dentro l'area avversaria, se c'è spazio
+# CPU contro il portatore della persona vicino alla sua area (Luis 2026-12-01: "quando un giocatore si avvicina all'area
+# di rigore la CPU lo deve aggredire. Al momento corrono indietro e mi permettono un tiro troppo pulito"), con
+# "rifiniture": il difensore più vicino tra il portatore e la porta gli esce addosso di corsa (blocker) e il pressatore
+# va di corsa; prima restavano tutti nella linea e il pressatore inseguiva da dietro
+const AGGR_ZONA := 32.0       # portatore entro questi metri dalla linea di fondo della CPU
+const AGGR_LARGO := 22.0      # ... e non più largo di così dal centro (m)
+const AGGR_R := 15.0          # il blocker è al massimo a questa distanza dal portatore (m)
+const AGGR_GAP := 0.9         # si mette così davanti al portatore, sulla linea portatore-porta (m)
+const AGGR_LEAD := 0.25       # anticipa la corsa del portatore di questo tempo (s)
 const AUTO_MATES := 2         # meno compagni di così davanti al portatore: rallenta per aspettarli
 const AUTO_SPD := 0.85        # andatura normale (frazione della velocità massima)
 const AUTO_SPD_POSS := 0.6    # possesso: avanza piano
@@ -457,9 +466,42 @@ func computeChasers() -> void:
 					bd = d
 					bp = p
 		cover[tm] = null if (human[tm] or float(teams[tm].skill) < 0.42) else bp
+		blocker = [null, null]
+		if rifiniture and human[c.team] and not human[tm] and aggrZona(c, tm):
+			blocker[tm] = _aggrBlocker(c, tm)
+			if blocker[tm] != null and cover[tm] == blocker[tm]:
+				cover[tm] = null
 		chase = [null, null]
 		return
+	blocker = [null, null]
 	_computeChase(b)
+
+
+## portatore `c` vicino all'area della squadra `tm` (che difende): dentro AGGR_ZONA dalla sua linea di fondo e non largo
+func aggrZona(c: R.Player, tm: int) -> bool:
+	var dir: float = -1.0 if tm else 1.0
+	return c.y * dir + HL < AGGR_ZONA and absf(c.x) < AGGR_LARGO
+
+
+# il giocatore di movimento della squadra tm più vicino al portatore tra lui e la propria porta (entro AGGR_R); il
+# pressatore già tra lui e la porta basta da solo (va già sul pallone)
+func _aggrBlocker(c: R.Player, tm: int) -> R.Player:
+	var dir: float = -1.0 if tm else 1.0
+	var pr: R.Player = presser[tm]
+	if pr != null and (pr.y - c.y) * dir < -0.5:
+		return null
+	var bp: R.Player = null
+	var bd: float = AGGR_R
+	for p: R.Player in players:
+		if p.team != tm or p.off or p.pos == "P" or p.state != "play" or p == pr:
+			continue
+		if (p.y - c.y) * dir > -0.5: # non è tra il portatore e la porta
+			continue
+		var d: float = C.hyp(p.x - c.x, p.y - c.y)
+		if d < bd:
+			bd = d
+			bp = p
+	return bp
 
 
 # pallone libero: previsione del volo e, per ogni squadra, chi ci arriva prima (seconda parte di computeChasers)
@@ -950,6 +992,15 @@ func defend(p: R.Player) -> void:
 	var ty: float = ay
 	if phase == "play" and b.owner != null and b.owner.team != tm:
 		var c := b.owner
+		if not hum and blocker[tm] == p:
+			# vicino alla nostra area: esce addosso al portatore, davanti a lui sulla linea verso la porta
+			var ux5: float = -c.x
+			var uy5: float = own - c.y
+			var n5: float = C.orf(C.hyp(ux5, uy5), 1.0)
+			p.tx = c.x + c.vx * AGGR_LEAD + ux5 / n5 * AGGR_GAP
+			p.ty = c.y + c.vy * AGGR_LEAD + uy5 / n5 * AGGR_GAP
+			p.sprint = true
+			return
 		if (ctrl[tm] == p) if hum else (presser[tm] == p):
 			if hum: # contenimento automatico se non si tocca lo schermo
 				var ux: float = -c.x
@@ -968,8 +1019,8 @@ func defend(p: R.Player) -> void:
 				# niente scivolate (tolte anche all'IA il 2026-11-20): il pressatore ruba palla solo col contatto
 				p.tx = b.x + c.vx * 0.25
 				p.ty = b.y + c.vy * 0.25
-				if rifiniture and stD[tm].pressing:
-					p.sprint = true # pressing: si va sul portatore di corsa
+				if rifiniture and (stD[tm].pressing or (human[c.team] and aggrZona(c, tm))):
+					p.sprint = true # pressing, o portatore della persona vicino alla nostra area: si va sul portatore di corsa
 			return
 		if not hum and presser2[tm] == p and c.y * dir > (Stili.PRESS_FROM_R if rifiniture else Stili.PRESS_FROM):
 			# pressing alto: il secondo pressatore va anche lui sul portatore (con "rifiniture" poi chiude la linea, difesa.gd)
@@ -1135,6 +1186,11 @@ func _styleDefPos(p: R.Player, ax: float, ay: float, tx: float, ty: float) -> Pa
 func humanCarrierAuto(p: R.Player) -> void:
 	var tm := p.team
 	var dir: float = -1.0 if tm else 1.0
+	if p.pos == "P": # retropassaggio: il nostro portiere col pallone tra i piedi resta lì, il passaggio lo sceglie il dito
+		p.tx = p.x
+		p.ty = p.y
+		p.spdF = 0.5
+		return
 	if duelFor(tm) or fleeFor(tm):
 		p.tx = p.x * 0.9
 		p.ty = C.clamp_(p.y + dir * 8.0, -HL + 3.0, HL - 3.0)

@@ -322,7 +322,9 @@ func _crea_partita() -> void:
 		# lezioni e prove di tiro: il tiratore non parte da solo e le riprese restano immediate
 		"portaAuto": tipo() != "allenamento" and tipo() != "prove", "riprese": tipo() != "allenamento" and tipo() != "prove",
 		# falli sui contrasti da dietro e in ritardo (sim/falli.gd): non nelle lezioni e nelle prove di tiro
-		"falli": tipo() != "allenamento" and tipo() != "prove", "contatti": true})
+		"falli": tipo() != "allenamento" and tipo() != "prove", "contatti": true,
+		# retropassaggio (Luis 2026-12-01): il portiere non prende in mano il passaggio di piede di un compagno
+		"retropassaggio": true})
 	if tipo() == "allenamento":
 		tempo = Allenamento.HALF_LEN
 		if not avviata_da_app():
@@ -672,6 +674,9 @@ func _evento(e: Dictionary, adv: bool) -> void:
 			_gol(e)
 		"restart":
 			_ripartenza(e)
+		"retropassaggio": # il nostro portiere non può prenderlo in mano (sim/motion.gd retropassaggio)
+			if (e.p as R.Player).team == me:
+				hud.nota("Retropassaggio: solo coi piedi")
 		"offside":
 			hud.big("Fuorigioco", "", 1300)
 			audio.whistle()

@@ -45,3 +45,13 @@ func test_mazzo_suona_tutti_prima_di_ripetere() -> bool:
 		ultimo = m[n - 1]
 	check(Mu.BRANI[0].ends_with("/music.mp3"), "il primo della lista è quello di sempre (parte all'avvio)")
 	return done()
+
+
+## ogni brano ha il suo correttivo di volume (2026-12-01: volumi dei file da -7 a -29 dBFS) e il file c'è davvero
+func test_ogni_brano_ha_il_volume_e_il_file() -> bool:
+	for b: String in Mu.BRANI:
+		check(Mu.VOLUME_DB.has(b.get_file()), "volume del brano %s" % b.get_file())
+		check(FileAccess.file_exists(b) or ResourceLoader.exists(b), "file del brano %s" % b)
+	eq(Mu.VOLUME_DB.size(), Mu.BRANI.size(), "niente volumi di brani tolti")
+	check(Mu.volume_db("res://assets/audio/music.mp3") < -5.0, "quella di sempre (la più forte) più bassa")
+	return done()

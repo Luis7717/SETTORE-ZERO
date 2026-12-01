@@ -38,9 +38,13 @@ const BIG_TOP := 0.27             # la scritta grande sta a questa frazione dell
 # nome del giochetto del dribbling (Luis 2026-11-26: la scritta grande copriva il portatore proprio nel momento chiave):
 # più in alto (tra la cronaca e i giocatori, sotto il tabellone), più piccola e più breve
 const NOTA_TOP := 0.195
-const NOTA_DIM := 26
+const NOTA_DIM := 28
 const BIG_DIM := 46
-const NOTA_MS := 700
+const NOTA_MS := 1500             # nome del giochetto: prima 700 ms, compariva già mentre spariva (Luis 2026-12-01)
+const NOTA_CONTORNO := 9          # contorno scuro più spesso della nota: si legge anche sull'erba chiara
+const BIG_CONTORNO := 10
+const BIG_MARGINE := 14.0         # punti liberi ai lati della scritta grande (Luis 2026-12-01: "scritte a metà, fuori schermo")
+const BIG_DIM_MIN := 18           # sotto questo carattere la scritta va a capo invece di rimpicciolirsi ancora
 const FADE_DA := 0.85             # nero del taglio di scena (ripartenza lontana), poi sparisce in FADE_S
 const FADE_S := 0.35
 const RALLENTY_K := 10.0          # 1/s: il bordo del rallenty si accende e si spegne in ~0,15 s
@@ -300,7 +304,7 @@ func _crea_centro() -> void:
 	_big = _etichetta(BIG_DIM)
 	_big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_big.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
-	_big.add_theme_constant_override("outline_size", 10)
+	_big.add_theme_constant_override("outline_size", BIG_CONTORNO)
 	_big.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.4))
 	_big.add_theme_constant_override("shadow_offset_x", 0)
 	_big.add_theme_constant_override("shadow_offset_y", 4)
@@ -602,12 +606,45 @@ func nota(testo: String, classe: String = "", ms: int = NOTA_MS) -> void:
 	big(testo, classe, ms, "", true)
 
 
+## carattere della scritta grande perché `testo` (anche su più righe) stia in `largo` punti: `dim` se ci sta, sennò
+## più piccolo fino a `minimo` (Luis 2026-12-01: "Dribbling fallito" a 46 punti sbordava a destra)
+static func dim_che_entra(font: Font, testo: String, dim: int, largo: float, minimo: int = BIG_DIM_MIN, bordo: float = 0.0) -> int:
+	var d := dim
+	while d > minimo and larghezza_testo(font, testo, d) + bordo > largo:
+		d -= 1
+	return d
+
+
+static func larghezza_testo(font: Font, testo: String, dim: int) -> float:
+	var w := 0.0
+	for riga in testo.split("\n"):
+		w = maxf(w, font.get_string_size(riga, HORIZONTAL_ALIGNMENT_LEFT, -1, dim).x)
+	return w
+
+
+## larghezza utile per la scritta grande: area sicura meno i margini
+func largo_big() -> float:
+	var s := _sicura if _sicura.size.x > 0.0 else get_viewport().get_visible_rect()
+	return s.size.x - 2.0 * BIG_MARGINE
+
+
 ## scritta grande al centro (big() del web); classe "g" = gialla, "b" = rossa; alta = piccola e più su (nota())
 func big(testo: String, classe: String = "", ms: int = 1400, piccolo: String = "", alta: bool = false) -> void:
 	_big_alta = alta
-	_big.add_theme_font_size_override("font_size", NOTA_DIM if alta else BIG_DIM)
-	_big.position.y = get_viewport().get_visible_rect().size.y * big_top(alta)
+	var tutto := get_viewport().get_visible_rect().size
+	var largo := largo_big()
+	var font := _big.get_theme_font("font")
+	_big.add_theme_constant_override("outline_size", NOTA_CONTORNO if alta else BIG_CONTORNO)
+	_big.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8 if alta else 0.55))
+	var bordo := float(NOTA_CONTORNO if alta else BIG_CONTORNO)
+	var dim := dim_che_entra(font, testo, NOTA_DIM if alta else BIG_DIM, largo, BIG_DIM_MIN, bordo)
+	if larghezza_testo(font, testo, dim) + bordo > largo: # anche al minimo non entra: a capo tra le parole
+		testo = _a_capo(testo, font, dim, largo - bordo)
+	_big.add_theme_font_size_override("font_size", dim)
 	_big.text = testo
+	# la Label si allarga da sola col testo lungo e non torna più stretta: si rimette larga quanto lo schermo, centrata
+	_big.size = Vector2(tutto.x, 0)
+	_big.position = Vector2(0, tutto.y * big_top(alta))
 	var colore := GIALLO if classe == "g" else (ROSSO if classe == "b" else Color.WHITE)
 	_big.add_theme_color_override("font_color", colore)
 	_big_sotto.text = piccolo

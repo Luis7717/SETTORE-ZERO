@@ -35,29 +35,30 @@ Tutti da Freesound, **CC0 1.0**, ritagliati per il web (dettagli e tempi in `ass
 | audio/whistle_long.mp3 | https://freesound.org/people/SpliceSound/sounds/218318/ | SpliceSound |
 | audio/kick.mp3 | https://freesound.org/people/bittermelonheart/sounds/555042/ | bittermelonheart |
 | audio/music.mp3 | https://freesound.org/people/neko_4444/sounds/739064/ | neko_4444 |
-| audio/music_uplifting.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/670819/ | Seth_Makes_Sounds |
 | audio/music_commercial.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/660452/ | Seth_Makes_Sounds |
-| audio/music_summer.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/820076/ | Seth_Makes_Sounds |
-| audio/music_pop.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/686610/ | Seth_Makes_Sounds |
-| audio/music_dance.mp3 | https://freesound.org/people/evanjones4/sounds/320089/ | evanjones4 |
-| audio/music_rock.mp3 | https://freesound.org/people/Prime45/sounds/470766/ | Prime45 |
-| audio/music_chiprock.mp3 | https://freesound.org/people/Bertsz/sounds/545455/ | Bertsz |
-| audio/music_8bit.mp3 | https://freesound.org/people/michorvath/sounds/412344/ | michorvath |
 | audio/music_happy.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/722428/ | Seth_Makes_Sounds |
-| audio/music_edm.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/684707/ | Seth_Makes_Sounds |
-| audio/music_electropop.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/686777/ | Seth_Makes_Sounds |
-| audio/music_funk.mp3 | https://freesound.org/people/szegvari/sounds/639262/ | szegvari |
-| audio/music_latin.mp3 | https://freesound.org/people/szegvari/sounds/619557/ | szegvari |
-| audio/music_electro.mp3 | https://freesound.org/people/deleted_user_7306958/sounds/395484/ | mr bleh (utente cancellato) |
-| audio/music_hardrock.mp3 | https://freesound.org/people/shortiefoeva2/sounds/411081/ | shortiefoeva2 |
 | audio/music_orchestral.mp3 | https://freesound.org/people/MusicByMisterbates/sounds/608811/ | MusicByMisterbates |
-| audio/music_epic.mp3 | https://freesound.org/people/edtijo/sounds/218744/ | edtijo |
-| audio/music_groove.mp3 | https://freesound.org/people/NovaTrax/sounds/655472/ | NovaTrax |
-| audio/music_boogie.mp3 | https://freesound.org/people/Prime45/sounds/489851/ | Prime45 |
+| audio/music_lofipiano.mp3 | https://freesound.org/people/ZHR%C3%98/sounds/688675/ | ZHRØ |
+| audio/music_easygoing.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/691837/ | Seth_Makes_Sounds |
+| audio/music_synth.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/676858/ | Seth_Makes_Sounds |
+| audio/music_lofibeat.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/687006/ | Seth_Makes_Sounds |
+| audio/music_schmoop.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/722425/ | Seth_Makes_Sounds |
+| audio/music_lofi70.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/664145/ | Seth_Makes_Sounds |
+| audio/music_fuzzy.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/680134/ | Seth_Makes_Sounds |
+| audio/music_chillgame.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/706018/ | Seth_Makes_Sounds |
+| audio/music_calmlofi.mp3 | https://freesound.org/people/FortHell0/sounds/746329/ | FortHell0 |
+| audio/music_chitarra.mp3 | https://freesound.org/people/TheWandermiles/sounds/449812/ | TheWandermiles |
+| audio/music_lincoln.mp3 | https://freesound.org/people/TheWandermiles/sounds/582263/ | TheWandermiles |
+| audio/music_relax.mp3 | https://freesound.org/people/szegvari/sounds/558651/ | szegvari |
+| audio/music_ambient.mp3 | https://freesound.org/people/SondreDrakensson/sounds/506495/ | SondreDrakensson |
+| audio/music_faro.mp3 | https://freesound.org/people/jcmbo369/sounds/819108/ | jcmbo369 |
+| audio/music_sera.mp3 | https://freesound.org/people/mochadaddy/sounds/712772/ | mochadaddy |
+| audio/music_notte.mp3 | https://freesound.org/people/GaryRea/sounds/730752/ | GaryRea |
 
-Le musiche dei menu (dal 2026-11-28 venti, a rotazione: `scripts/menu/musiche.gd`) sono l'anteprima MP3 di qualità
-alta di Freesound (`cdn.freesound.org/previews/..._hq.mp3`), intere e senza ritocchi; licenza CC0 controllata sulla
-pagina di ognuna il 2026-11-28.
+Le musiche dei menu (venti, a rotazione: `scripts/menu/musiche.gd`) sono l'anteprima MP3 di qualità alta di
+Freesound (`cdn.freesound.org/previews/..._hq.mp3`), intere e senza ritocchi. Il 2026-12-01 (Luis: "troppo
+squillanti") sono state tolte le più brillanti e movimentate e sostituite con brani morbidi da sottofondo (lofi, piano,
+chitarra, ambient); licenza CC0 controllata sulla pagina di ognuna il 2026-11-28 (le vecchie) e il 2026-12-01 (le nuove).
 
 `audio/cori.wav` (2026-11-22): coro dello stadio **sintetizzato da noi** (`tools/cori_sintesi.gd`, rifatto con
 `tools/genera_cori.gd`): melodia originale, voci a dente di sega col filtro della vocale "o", battimani di rumore,

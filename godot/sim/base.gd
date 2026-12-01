@@ -63,6 +63,7 @@ var chase: Array = [null, null]
 var presser: Array = [null, null]
 var presser2: Array = [null, null] # pressing alto (stili.gd): il secondo che va sul portatore
 var cover: Array = [null, null]
+var blocker: Array = [null, null]  # ai.gd: chi esce addosso al portatore della persona vicino all'area della CPU
 var offLine: Array = [HL, HL]
 var autoDef: Array = [true, true] # squadra umana senza palla: false = chi non ha linea né dito resta fermo (allenamento "Recupera palla")
 var predT: float = 0.0
@@ -124,6 +125,9 @@ var rifiniture: bool = false
 # falli sui contrasti da dietro o in ritardo (opzione "falli" della partita, falli.gd; la accende il gioco, spenta nelle
 # lezioni, nelle prove di tiro e nei confronti col JS)
 var falliOn: bool = false
+# retropassaggio (Luis 2026-12-01, opzione "retropassaggio" della partita, la accende il gioco): il portiere non prende
+# in mano un passaggio di piede o una rimessa di un compagno (di testa sì), lo gioca coi piedi come un altro
+var retroOn: bool = false
 var autoSpd: Array = [1.0, 1.0]
 var autoSpr: Array = [false, false]   # fuorigioco: linea comune dei difensori (y nel verso d'attacco della squadra)
 

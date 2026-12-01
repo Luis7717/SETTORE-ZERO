@@ -31,7 +31,7 @@ class VistaFinta:
 	func screen_to_field(p: Vector2) -> Vector2:
 		return Vector2((p.x - 195.0) / 6.0, (600.0 - p.y) / 6.0)
 
-	func show_path(punti: PackedVector2Array, k: String) -> void:
+	func show_path(punti: PackedVector2Array, k: String, _end_h: float = 0.0, _recv: Variant = null) -> void:
 		path = punti
 		kind = k
 

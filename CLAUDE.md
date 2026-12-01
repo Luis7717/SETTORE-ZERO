@@ -73,7 +73,7 @@
   Sotto `max(CURVE_MIN_M 1,2 m, CURVE_MIN_FRAC 15% della lunghezza)` è **dritta** = **rasoterra** (ma il passaggio dritto
   più lungo di `TRATTO_LOFT_M` 25 m o con un avversario sulla linea, `blocked`, va **alto ma dritto**, Luis 2026-11-23; passaggio rasoterra che
   arriva al compagno a `GROUND_ARRIVE` 5 m/s o si ferma dove finisce la linea nello spazio; tiro rasoterra che rotola
-  fino al punto della porta). Sopra è **curva** = **a effetto e alta**: gira dal lato della curva disegnata (la pancia del
+  fino al punto della porta; **tiro dritto alto**, Godot con `rifiniture`, Luis 2026-12-01: linea dritta che finisce in porta sopra `TIRO_ALTO_H` 0,6 m = tiro forte e dritto a quell'altezza, con l'errore di sempre, quindi traversa o alto possibili; il dito vale come tiro fino a `ALTO_FUORI` 4 m sopra la traversa e `LATO_FUORI` 5 m oltre il palo, in `gesti.gd`; la linea a schermo sale piano fino al punto mirato, test `tests/test_tiro_alto.gd`). Sopra è **curva** = **a effetto e alta**: gira dal lato della curva disegnata (la pancia del
   volo è quella della linea) e si alza scavalcando chi sta in mezzo, di più con più curva (`CURVE_T_MIN`,
   `CURVE_T_EXTRA`; tiro a giro con punto più alto `CURL_APEX_MIN..MAX`, entra all'altezza dove finisce la linea). Anche il
   cross: dritto rasoterra, curvo alto (apre il fermatempo del colpo di testa); `isCross` tolto. L'IA (senza `tratto`)
@@ -217,6 +217,10 @@
   `tests/test_sottostat_motore.gd`; misura: `tools/controllo_gameplay.gd -- --sotto`.
   **Mercato con le squadre** (Luis 2026-11-25, `scripts/carriera/mercato_squadre.gd`, menu `mercato.gd`): si compra
   dagli 11 delle squadre della CPU (divisione e ruolo in alto; `[id squadra, indice]` di `aiMatchTeam(t, formazioneDi(t))`);
+  **ricerca per ruolo** (Luis 2026-12-01): sotto DIF/CEN/ATT compaiono i ruoli del gruppo (TS DC TD; CDC CC ES ED COC;
+  AS ATT AD, `Ruoli.DEL_GRUPPO`); toccandone uno la lista è prima chi ha quel ruolo, poi chi lo ha come seconda scelta,
+  poi i compatibili (`Ruoli.COMPATIBILI`, mai i vietati), ognuno ordinato per valutazione in quel ruolo
+  (`MercatoSquadre.per_ruolo`, `livello_ruolo`; nella riga "2ª scelta ES" / "compatibile"); POR resta un tasto solo;
   prezzo chiesto = valore ×1,4 per il migliore della squadra, ×1,15 per gli altri; offerta da −20% a +20% a passi del 5%:
   ≥ prezzo accetta, dall'85% controfferta al prezzo (si accetta), sotto rifiuta; una offerta per giocatore a giornata
   (`s.trattative`). Il comprato entra con id nuovo e la squadra lo perde per la stagione (`s.ceduti`, azzerato a fine
@@ -281,7 +285,13 @@
   telecamera della regia sta dalla parte opposta al lato del dribbling (45°, `GIRO`; nel **tunnel quasi dritta**,
   `GIRO_SKILL` 12°: il difensore di fronte a gambe aperte), più vicina (`DRIB_DIST` 7,5 m). Dopo lo scatto il rallenty
   dura ancora secondo il giochetto (`DOPO_SKILL`). Il **nome del giochetto** è una nota piccola in alto
-  (`hud.nota`, non copre il portatore). **Fallito**: affondo del difensore con l'interno del piede, il portatore cade
+  (`hud.nota`, non copre il portatore; dal 2026-12-01 dura `NOTA_MS` 1,5 s, prima 0,7 s e quasi non si vedeva).
+  **Scritte della partita sempre dentro lo schermo** (Luis 2026-12-01, "scritte a metà, fuori schermo"): la Label
+  della scritta grande si allargava col titolo lungo di inizio partita e non tornava stretta, così le scritte dopo
+  ("Fuorigioco", "Dribbling fallito"...) restavano decentrate e tagliate; ora `big()` la rimette larga quanto lo
+  schermo a ogni scritta e rimpicciolisce il carattere finché il testo entra (`dim_che_entra`, margini `BIG_MARGINE`,
+  al minimo `BIG_DIM_MIN` va a capo); "Di testa!"/"Respingi!" sopra il cerchio restano dentro i bordi. Test
+  `tests/test_scritte_hud.gd`. **Fallito**: affondo del difensore con l'interno del piede, il portatore cade
   su un ginocchio con una mano a terra e si rialza (`DRIB_KO_STUN` 0,6 s fermo).
   **Portatore di corsa** (`figura.gd` `_corsa_col_pallone`): busto più dritto, braccia strette che vanno a tempo con
   le gambe. I dribbling dell'IA tengono i giochetti di prima (`giochetti.gd`). **Test**: `tests/test_skill.gd` (motore,
@@ -445,6 +455,22 @@
   (`raccattaFuoriRete`; prima, col pallone fermo nel fondo della rete, diventava NaN e trascinava pallone e telecamera);
   la telecamera scarta pose non finite (`posa_valida` in `telecamera_partita.gd`). Controllo a schermo spento, partite
   vere col dito finto: `-s res://tools/controllo_telecamera.gd -- --semi=4 --da=100 --nodi`; test `tests/test_nero.gd`.
+- **Retropassaggio** (Luis 2026-12-01, opzione `"retropassaggio": true` del Match messa dal gioco, `retroOn`): il
+  portiere che riceve un calcio di piede o una rimessa di un compagno non lo prende in mano (niente ripresa "gk",
+  `retropassaggio()` in `give()` di `sim/motion.gd`, evento `retropassaggio`, nota "Retropassaggio: solo coi piedi"
+  per la mia squadra): lo gioca coi piedi (CPU: `carrierAI`; il nostro resta fermo e il passaggio lo sceglie il dito).
+  Di testa sì (`Kick.testa`, messo dai colpi di testa di `testa.gd`). Test `tests/test_retropassaggio.gd`.
+- **CPU che aggredisce vicino all'area** (Luis 2026-12-01, "corrono indietro e mi permettono un tiro troppo pulito",
+  con `rifiniture`): col portatore della persona entro `AGGR_ZONA` 32 m dalla linea di fondo della CPU (e non oltre
+  `AGGR_LARGO` 22 m dal centro) il giocatore più vicino tra lui e la porta (`blocker`, `_aggrBlocker` in `sim/ai.gd`)
+  gli esce addosso di corsa davanti sulla linea verso la porta (`AGGR_GAP`), e il pressatore va di corsa. Misura:
+  riga PRESSIONE SUI TIRI di `tools/controllo_gameplay.gd`.
+- **Portiere della CPU sui tiri** (Luis 2026-12-01, "5 tiri 4 gol", "ho tirato male e segnato comunque", con
+  `rifiniture`): reazione più corta e legata ai riflessi (`GK_REACT_R` 0,27 s − `GK_REACT_R_RIF` × `rif`, × (1,15 −
+  0,3 × forza della squadra), in `detectShot` di `sim/match.gd`; prima ~0,3 s e un rasoterra da 13 m a 2 m da lui
+  entrava 9 volte su 10 qualunque fosse la bravura) e tuffo che non arriva oltre `paraReachX` come il manuale
+  (`_gkAutoTimed` in `sim/parata.gd`): l'angolino resta gol, il tiro vicino a lui dipende dalla bravura. Il portiere
+  automatico della persona resta com'era. Misura: `-s res://tools/misura_tiri_persona.gd -- [N] [tir]`.
 - **Portiere** (Luis 2026-11-23): **predefinito automatico** (`gkManuale` false nelle Impostazioni, chiave nuova del
   salvataggio; la vecchia `autoGk` resta ma non conta, `Carriera.portiere_auto`): para il motore di sempre, secondo
   tiro e precisione del tiratore contro la bravura del portiere (misure: `tests/parate_fasce.gd`).
@@ -542,9 +568,13 @@
   identica). Le liste corte del web (`NOMI`/`COGNOMI`) restano solo per i confronti col JS (`Carriera.nomi_web`,
   acceso da `test_carriera.gd`). I salvataggi vecchi tengono i loro nomi. Test `tests/test_nomi_calciatori.gd`.
 - **Musiche dei menu** (Luis 2026-11-28, "aggiungi altre canzoni", "ne metterei una ventina", `scripts/menu/musiche.gd`):
-  venti brani CC0 di Freesound (`assets/audio/music*.mp3`, crediti in `godot/CREDITI.md`); all'avvio parte sempre
+  venti brani CC0 di Freesound (`assets/audio/music*.mp3`, crediti in `godot/CREDITI.md`), dal 2026-12-01 solo
+  **morbidi da sottofondo** (Luis: "alcune sono troppo squillanti": tolte rock, 8bit, EDM, funk ecc., al loro posto
+  lofi, piano, chitarra, ambient, scelte misurando brillantezza, acuti e movimento); all'avvio parte sempre
   `music.mp3` (quella di sempre), poi a **mazzo** (`Musiche.mazzo`, Fisher-Yates: tutti una volta prima di ripeterne
-  uno, il primo del mazzo nuovo mai uguale all'ultimo; coda `_coda` in `app.gd`). Test `tests/test_musiche.gd`.
+  uno, il primo del mazzo nuovo mai uguale all'ultimo; coda `_coda` in `app.gd`). Volume per brano
+  (`Musiche.VOLUME_DB`, i file vanno da -7 a -29 dBFS): tutti intorno a -21 dBFS, `music.mp3` (la più forte) -10 dB.
+  Test `tests/test_musiche.gd`.
 - **Stellina del campione** (Luis 2026-11-24): quando il controllato è il campione (`src.champ`) sopra di lui c'è una
   stellina gialla (`TV.stellina()`, ×`STELLA_K` 1,1) al posto del triangolo (`vista.gd` `_aggiorna_segni`).
 - **Nomi sopra i giocatori** (Luis 2026-11-26, `scripts/partita/nomi_giocatori.gd`): cognome (iniziale + cognome se
