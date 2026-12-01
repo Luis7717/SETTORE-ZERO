@@ -142,12 +142,25 @@ jobs:
             done || true
             echo "::error::Godot non ha creato l'APK"; exit 1
           fi
-          "$ANDROID_SDK/build-tools/35.0.1/apksigner" verify --print-certs "build/android/${APK_NAME}"
-          AAPT="$ANDROID_SDK/build-tools/35.0.1/aapt"
-          # su file e poi letto: con pipefail "aapt | head" fallisce (aapt chiuso a metà, SIGPIPE)
-          "$AAPT" dump badging "build/android/${APK_NAME}" > build-badging.log
-          sed -n 1,5p build-badging.log
-          grep -q "package: name='${PACKAGE}'" build-badging.log || { echo "::error::pacchetto diverso da ${PACKAGE}"; exit 1; }
+          ls -la build/android
+          # ogni controllo: se fallisce, le sue ultime righe anche come annotazioni (leggibili dal riepilogo)
+          controlla() {
+            local nome="$1"; shift
+            if ! "$@" > "build-$nome.log" 2>&1; then
+              tail -n 8 "build-$nome.log" | while IFS= read -r riga; do echo "::error::$nome: ${riga}"; done || true
+              echo "::error::$nome non riuscito"; exit 1
+            fi
+            sed -n 1,8p "build-$nome.log"
+          }
+          BT="$ANDROID_SDK/build-tools/35.0.1"
+          ls "$BT" | xargs echo "build-tools:"
+          controlla firma "$BT/apksigner" verify --print-certs "build/android/${APK_NAME}"
+          if [ -x "$BT/aapt" ]; then
+            controlla pacchetto "$BT/aapt" dump badging "build/android/${APK_NAME}"
+          else
+            controlla pacchetto "$BT/aapt2" dump badging "build/android/${APK_NAME}"
+          fi
+          grep -q "package: name='${PACKAGE}'" build-pacchetto.log || { echo "::error::pacchetto diverso da ${PACKAGE}: $(head -n 1 build-pacchetto.log)"; exit 1; }
           cp "build/android/${APK_NAME}" "${APK_NAME}"
           ls -la "${APK_NAME}"
 
