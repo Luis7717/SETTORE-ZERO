@@ -98,6 +98,10 @@ jobs:
           # anche la partita da sola (la scena principale ora è il menu)
           "$GODOT" --headless --path godot res://scenes/partita.tscn -- --esci-dopo=3 2>&1 | tee -a build-run.log
           if grep -E "SCRIPT ERROR|^ERROR:|Parse Error" build-run.log; then
+            # le prime righe d'errore (con la riga dopo, che dice dove) anche come annotazioni, leggibili dal riepilogo
+            grep -E -A2 "SCRIPT ERROR|^ERROR:|Parse Error" build-run.log | head -n 12 | while IFS= read -r riga; do
+              echo "::error::${riga}"
+            done
             echo "::error::la scena di prova stampa errori (vedi sopra)"; exit 1
           fi
           [ "$(grep -c "FPS medi" build-run.log)" -ge 2 ] || { echo "::error::la scena di prova non è arrivata in fondo"; exit 1; }
