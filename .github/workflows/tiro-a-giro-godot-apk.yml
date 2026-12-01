@@ -155,11 +155,9 @@ jobs:
           BT="$ANDROID_SDK/build-tools/35.0.1"
           ls "$BT" | xargs echo "build-tools:"
           controlla firma "$BT/apksigner" verify --print-certs "build/android/${APK_NAME}"
-          if [ -x "$BT/aapt" ]; then
-            controlla pacchetto "$BT/aapt" dump badging "build/android/${APK_NAME}"
-          else
-            controlla pacchetto "$BT/aapt2" dump badging "build/android/${APK_NAME}"
-          fi
+          # aapt legge tutto ma finisce con un codice d'errore per le icone adattive (mipmap-anydpi-v26): conta il nome
+          "$BT/aapt" dump badging "build/android/${APK_NAME}" > build-pacchetto.log 2>&1 || true
+          sed -n 1,3p build-pacchetto.log
           grep -q "package: name='${PACKAGE}'" build-pacchetto.log || { echo "::error::pacchetto diverso da ${PACKAGE}: $(head -n 1 build-pacchetto.log)"; exit 1; }
           cp "build/android/${APK_NAME}" "${APK_NAME}"
           ls -la "${APK_NAME}"
