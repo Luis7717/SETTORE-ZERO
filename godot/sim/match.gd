@@ -980,6 +980,7 @@ func step(dt: float) -> void:
 			setupKickoff(nextKick)
 		return
 	think(dt)
+	allungoStep() # Scatto col pallone allungato (duel.gd): il portatore corre a riprenderlo
 	movePlayers(dt)
 	updateBall(dt)
 	updateDuel(dt)
@@ -1133,6 +1134,8 @@ func updateCtrl(_dt: float, force: bool = false) -> void:
 			c = b.owner
 		elif headWin != null and headWin.team == tm:
 			c = headWin.p # colpo di testa controllato: comanda chi deve colpire
+		elif b.owner == null and b.kick != null and b.kick.type == "allungo" and b.kick.team == tm and b.kick.kicker != null:
+			c = b.kick.kicker # Scatto col pallone allungato (duel.gd): resta a chi lo rincorre, col suo scatto
 		elif phase == "restart" or phase == "goal":
 			if c == null or c.pos == "P" or force:
 				c = _nearestCtrl(tm)

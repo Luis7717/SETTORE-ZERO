@@ -226,10 +226,11 @@ func test_calcio_la_clip_parte_dal_contatto_quando_il_motore_calcia() -> bool:
 	p.kickAnim = 0.0
 	f.posa(p, 0.3, ctx(m))
 	m.ball.kick = R.Kick.make(0, p, "shot")
+	m.ball.vh = 3.0 # tiro dritto che sale (bomba): collo pieno (Luis 2026-12-01; rasoterra e a giro = piatto)
 	p.kickAnim = 0.35
 	f.posa(p, 1.0 / 60.0, ctx(m))
 	var c: String = f.mocap.clip
-	check(c.begins_with("collo_") or c.begins_with("rigore"), "tiro = collo pieno o rigore: %s" % c)
+	check(c.begins_with("collo_"), "tiro dritto e alto = collo pieno: %s" % c)
 	f.free()
 	return done()
 
@@ -394,4 +395,19 @@ func test_senza_mocap_tornano_le_pose_calcolate() -> bool:
 	eq(f.mocap.clip, "", "spento: nessuna clip")
 	check(not f.mocap.al_posto_delle_pose(), "spento: pose calcolate")
 	f.free()
+	return done()
+
+
+# tiro di collo o di piatto (Luis 2026-12-01): con i tiri veri del motore (test_tiro_alto.gd: linea dritta bassa, alta, curva)
+func test_tiro_di_precisione_col_piatto_bomba_di_collo() -> bool:
+	var TA := preload("res://tests/test_tiro_alto.gd")
+	var t: Object = TA.new()
+	var a: Array = t.scena(true)
+	var m: Object = a[0]
+	var ras: Dictionary = m.launch(a[1], {"type": "shot", "tx": -2.5, "ty": C.HL, "th": 0.2, "tratto": true, "human": true}, false)
+	var bomba: Dictionary = m.launch(a[1], {"type": "shot", "tx": -2.5, "ty": C.HL, "th": 2.1, "tratto": true, "human": true}, false)
+	var giro: Dictionary = m.launch(a[1], {"type": "shot", "tx": -2.5, "ty": C.HL, "th": 1.5, "curve": 4.0, "tratto": true, "human": true}, false)
+	eq(FM.clip_tiro(float(ras.vh), float(ras.cax), float(ras.cay)), "piatto", "rasoterra di precisione: piatto")
+	eq(FM.clip_tiro(float(bomba.vh), float(bomba.cax), float(bomba.cay)), "collo", "dritto e forte in alto: collo")
+	eq(FM.clip_tiro(float(giro.vh), float(giro.cax), float(giro.cay)), "piatto", "a giro: piatto (interno)")
 	return done()

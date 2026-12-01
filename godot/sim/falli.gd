@@ -89,7 +89,7 @@ func foulTackle(o: R.Player, c: R.Player) -> bool:
 ## Ritorna true se c'è stato fallo (gioco fermo o vantaggio).
 func lateFoul() -> bool:
 	var k := ball.kick
-	if k == null or k.age > LATE_T or k.kicker == null:
+	if k == null or k.age > LATE_T or k.kicker == null or k.type == "allungo": # pallone allungato dallo Scatto: non è un calcio
 		return false
 	var c: R.Player = k.kicker
 	if c.off or c.pos == "P" or c.team != k.team:

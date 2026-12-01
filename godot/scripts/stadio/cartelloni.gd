@@ -33,8 +33,10 @@ const MARCHI := [
 	["LATTERIA ALPINA", "LATTE DI MONTAGNA", "#2b7bb9", "#ffffff", "peaks"],
 	["TAXI 777", "SEMPRE IN ORARIO", "#e5b800", "#111111", "check"],
 	["CARTOLERIA LUNA", "QUADERNI E SOGNI", "#3a3f9e", "#ffe9a8", "moon"],
-	["AUTO CORTI", "GUIDA SICURA", "#a11d1d", "#ffffff", "wheel"],
+	# Luis 2026-12-01: "tra gli sponsor che appaiono più spesso metti Creabox" (al posto di AUTO CORTI, ultima riga)
+	["CREABOX", "SPONSOR UFFICIALE", "#1f3a5f", "#ffb703", "square"],
 ]
+const CREABOX := 15            # riga di Creabox: un giro su due è suo (riga_del_giro)
 
 var _mat: ShaderMaterial
 var _t := 0.0
@@ -92,7 +94,14 @@ func linea(a: Vector3, b: Vector3, verso: Vector3, inizio: float, telaio: Materi
 	add_child(box)
 
 
-## giro degli sponsor (tempo vero): il giro k mostra lo sponsor (5k mod 16); un giro su quattro è a mosaico
+## sponsor del giro k: i giri pari Creabox, i dispari gli altri 15 a turno (4 è primo con 15: li fa tutti)
+static func riga_del_giro(k: int) -> int:
+	if k % 2 == 0:
+		return CREABOX
+	return ((k / 2) * 4) % CREABOX
+
+
+## giro degli sponsor (tempo vero): il giro k mostra lo sponsor riga_del_giro(k); un giro su quattro (dispari) è a mosaico
 func aggiorna(dt: float) -> void:
 	_t += dt
 	var giro := FERMO + CAMBIO
@@ -100,9 +109,9 @@ func aggiorna(dt: float) -> void:
 	var f := fmod(_t, giro) / CAMBIO
 	var cambiando := k > 0 and f < 1.0
 	var a := k - 1 if cambiando else k
-	_mat.set_shader_parameter("riga_a", float((a * 5) % 16))
+	_mat.set_shader_parameter("riga_a", float(riga_del_giro(a)))
 	_mat.set_shader_parameter("mosaico_a", 1.0 if a % 4 == 3 else 0.0)
-	_mat.set_shader_parameter("riga_b", float((k * 5) % 16))
+	_mat.set_shader_parameter("riga_b", float(riga_del_giro(k)))
 	_mat.set_shader_parameter("mosaico_b", 1.0 if k % 4 == 3 else 0.0)
 	_mat.set_shader_parameter("cambio", f if cambiando else 0.0)
 

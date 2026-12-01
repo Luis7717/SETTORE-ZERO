@@ -47,6 +47,13 @@ func costruisci() -> void:
 		carriera().reset()
 		vai("nuova_carriera"))
 	corpo.add_child(w)
+	# numero della versione (Luis 2026-12-01: "così almeno riesco a capire" se l'app si è aggiornata)
+	corpo.add_child(U.testo("Versione %s" % versione(), 13.0, T.TXT, T.PESO_MEDIO, HORIZONTAL_ALIGNMENT_CENTER))
+
+
+## numero della versione dell'app (application/config/version di project.godot, uguale a short_version dell'IPA)
+static func versione() -> String:
+	return str(ProjectSettings.get_setting("application/config/version", "?"))
 
 
 func _opzioni(st: Dictionary, nome: String, chiave: String, valori: Array, predefinito: Variant) -> void:

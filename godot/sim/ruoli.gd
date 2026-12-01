@@ -57,22 +57,22 @@ const SECONDE := {
 ## terzini e ali non si scambiano mai (Luis 2026-11-27: "i terzini non possono mai fare le ali, al massimo gli
 ## esterni"): nessuna seconda scelta tra loro, malus pieno da linea lontana e autoLineup/fixLineup non li mettono lì
 const VIETATI := {"TS": ["AS", "AD"], "TD": ["AS", "AD"], "AS": ["TS", "TD"], "AD": ["TS", "TD"]}
-## esterno dello stesso lato: prende il posto di una seconda scelta vietata (salvataggi di prima)
-const ESTERNO := {"TS": "ES", "AS": "ES", "TD": "ED", "AD": "ED"}
 const SPECCHIO := {"TS": "TD", "TD": "TS", "ES": "ED", "ED": "ES", "AS": "AD", "AD": "AS"}
 ## fascia del ruolo: -1 sinistra, 1 destra, 0 centro
 const LATO := {"TS": -1, "ES": -1, "AS": -1, "TD": 1, "ED": 1, "AD": 1}
 
 # quanto rende fuori dal suo ruolo (moltiplica tiro, passaggi, dribbling, difesa, testa; come il vecchio POSPEN)
-const F_SECONDA := 0.98        # nella seconda scelta
-const F_COMPATIBILE := 0.97    # in un ruolo compatibile
-const F_SPECCHIO := 0.94       # stesso ruolo sull'altra fascia
-const F_GRUPPO := 0.9          # altro ruolo della stessa linea (DC terzino, COC centrocampista, punta ala)
-const F_VICINO := 0.86         # linea accanto (difesa ⇄ centrocampo, centrocampo ⇄ attacco)
-const F_LONTANO := 0.72        # difesa ⇄ attacco (ala in difesa centrale, terzino ala: VIETATI)
-const F_PORTIERE := 0.6        # portiere fuori dalla porta, o un altro in porta (come prima)
-## sotto questo fattore la Rosa segna "fuori ruolo"
-const F_FUORI := 0.96
+# (Luis 2026-12-01: "abbassalo ad 80 il compatibile, la seconda scelta invece gioca al 95%", e tutti gli altri più
+# giù di conseguenza; prima 0,98 / 0,97 / 0,94 / 0,90 / 0,86 / 0,72)
+const F_SECONDA := 0.95        # nella seconda scelta
+const F_COMPATIBILE := 0.8     # in un ruolo compatibile
+const F_SPECCHIO := 0.75       # stesso ruolo sull'altra fascia
+const F_GRUPPO := 0.7          # altro ruolo della stessa linea (DC terzino, COC centrocampista, punta ala)
+const F_VICINO := 0.65         # linea accanto (difesa ⇄ centrocampo, centrocampo ⇄ attacco)
+const F_LONTANO := 0.55        # difesa ⇄ attacco (ala in difesa centrale, terzino ala: VIETATI)
+const F_PORTIERE := 0.6        # portiere fuori dalla porta, o un altro in porta (come prima; in porta conta `por` al massimo 25)
+## sotto questo fattore la Rosa segna "fuori ruolo": tutto tranne il suo ruolo e la seconda scelta
+const F_FUORI := 0.9
 
 ## pesi della valutazione complessiva per ruolo: sotto-statistiche (e `tes`), somma 1
 const PESI := {
@@ -226,9 +226,10 @@ static func fattore(p: Dictionary, posto: String, portiere: float = F_PORTIERE) 
 	return F_VICINO
 
 
-## terzino in un posto da ala o ala in un posto da terzino (VIETATI): la formazione automatica non ce li mette mai
+## terzino in un posto da ala o ala in un posto da terzino (VIETATI): la formazione automatica non ce li mette mai.
+## Se però è la sua seconda scelta non è vietato (Luis 2026-12-01: "mi rimangio" il divieto sulla seconda scelta)
 static func vietato(p: Dictionary, posto: String) -> bool:
-	return (VIETATI.get(di(p), []) as Array).has(posto)
+	return (VIETATI.get(di(p), []) as Array).has(posto) and seconda_di(p) != posto
 
 
 ## valutazione mostrata nel suo ruolo
@@ -294,17 +295,14 @@ static func assegna_rosa(squad: Array, lineup: Array, posti_modulo: Array) -> in
 	return fatti
 
 
-## `ruolo2` giusto: niente per il portiere, mai uguale al ruolo; se manca o è sbagliato lo sceglie seconda(); un
-## terzino con un'ala come seconda scelta (o un'ala con un terzino) prende l'esterno dello stesso lato
+## `ruolo2` giusto: niente per il portiere, mai uguale al ruolo; se manca o è sbagliato lo sceglie seconda().
+## Terzino con un'ala come seconda scelta (o ala con un terzino): dal 2026-12-01 resta (Luis: "mi rimangio" il divieto)
 static func sistema_seconda(p: Dictionary) -> void:
 	var r := di(p)
 	if r == "P":
 		p.erase("ruolo2")
 		return
 	var s: Variant = p.get("ruolo2")
-	if valido(s) and (VIETATI.get(r, []) as Array).has(s):
-		p["ruolo2"] = ESTERNO[r]
-		return
 	if not valido(s) or s == r or s == "P":
 		p["ruolo2"] = seconda(p)
 

@@ -2161,3 +2161,20 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
   sopra la traversa e 5 m oltre i pali, e la linea sale piano fino al punto.
 - Partite finali (16 partite 60-60): gol umano 0,31 a partita, parate CPU 1,4 (prima 0,5); 65 contro 55:
   5 vinte, 7 pari, 0 perse, 0,92 gol a partita.
+
+## 2026-12-01 (sera) — build 0.1.1
+- **Scatto col difensore davanti ma decentrato** (`sbarra` in `godot/sim/duel.gd`): soglie scelte da me, `SCATTO_AVANTI`
+  2,5 m (oltre ha il tempo di chiudere: duello) e `SCATTO_LATO` 1,6 m (due corpi, `SEP_R` 0,9 m, più un passo), con
+  la posizione fra 0,25 s per chi taglia la strada; lo Scatto si apre da `DUEL_R` 7 m per questi (prima `FLEE_R` 4 m:
+  il caso della foto di Luis, difensore a ~4,1 m, non apriva niente). Allungo: pallone a velocità di scatto + 3 m/s,
+  ripreso dopo ~1,2 s, ~1,2 m più avanti del solito; l'avversario che ci arriva lo prende sempre (niente rimbalzo),
+  non conta come calcio per i falli in ritardo (con, i falli salivano a 4,9 a partita; senza, 2,7).
+- **Tiro di collo o di piatto** (`clip_tiro` in `figura_mocap.gd`): piatto se rasoterra (vh < 0,3) o a giro (effetto
+  > 0,5 m/s²), collo se dritto e alto; i due clip da rigore restano per l'IA senza `kick` (prima i tiri sceglievano a
+  rotazione collo/rigore1/rigore2).
+- **Malus di ruolo** (Luis: compatibile 80%, seconda 95%; poi "abbasso tutti"): 0,95 / 0,80 / 0,75 / 0,70 / 0,65 /
+  0,55, portiere fuori dalla porta 0,6 come prima; badge "fuori ruolo" sotto 0,90.
+- **Creabox** sui cartelloni al posto di AUTO CORTI, un giro su due e mai a mosaico; colori e slogan scelti da me in
+  attesa di quelli veri.
+- **APK Android**: chiave di prova `android/debug.keystore` nel repo (password pubblica "android"): niente segreti da
+  impostare, e sempre la stessa chiave così gli aggiornamenti si installano sopra. Non adatta al Play Store.

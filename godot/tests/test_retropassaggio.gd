@@ -84,3 +84,33 @@ func test_senza_opzione_come_prima() -> bool:
 		var r := arriva(a[0], a[1])
 		check(r.preso and r.mani, "seme %d: senza opzione il portiere lo prende in mano" % sd)
 	return done()
+
+
+## passaggio disegnato dalla persona (squadra 0) al suo portiere, come nel gioco (tratto, human, opzioni del gioco)
+func passaggio_persona(sd: int, gk_auto: bool, tipo: String = "ground") -> Array:
+	var m := H.scene(sd, [true, false])
+	m.rifiniture = true
+	m.retroOn = true
+	m.portaAuto = true
+	m.paraCtl = true
+	m.autoGk[0] = gk_auto
+	for p: R.Player in m.players:
+		H.wake(p, (p.i % 11 - 5) * 5.0, 25.0 + (p.team - 0.5) * 2.0)
+	var g := m.gk(0)
+	H.wake(g, 1.0, -C.HL + 4.0)
+	var d: R.Player = m.team(0)[3]
+	H.wake(d, 6.0, -C.HL + 24.0)
+	H.give(m, d)
+	m.kick(d, {"type": tipo, "tx": g.x, "ty": g.y, "tratto": true, "human": true})
+	m.events.clear()
+	return [m, g]
+
+
+func test_passaggio_della_persona_niente_mani() -> bool:
+	for auto in [true, false]:
+		for sd in [2, 9, 21]:
+			var a := passaggio_persona(sd, auto)
+			var r := arriva(a[0], a[1])
+			check(r.preso, "seme %d auto %s: il portiere arriva sul pallone" % [sd, auto])
+			check(not r.mani, "seme %d auto %s: non lo prende in mano" % [sd, auto])
+	return done()

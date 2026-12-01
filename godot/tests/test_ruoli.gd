@@ -99,16 +99,19 @@ func test_compatibili_e_malus() -> bool:
 	for coppia: Array in [["TS", "AS"], ["TS", "AD"], ["TD", "AD"], ["TD", "AS"], ["AS", "TS"], ["AD", "TD"], ["AS", "TD"]]:
 		eq(Ruoli.fattore(_gioc(coppia[0]), coppia[1]), Ruoli.F_LONTANO, "%s non fa mai %s: malus da linea lontana" % coppia)
 		check(Ruoli.vietato(_gioc(coppia[0]), coppia[1]), "%s su %s: vietato" % coppia)
-	eq(Ruoli.fattore(_gioc("TS", "AS"), "AS"), Ruoli.F_LONTANO, "terzino con l'ala come seconda (salvataggio di prima): niente sconto")
+	eq(Ruoli.fattore(_gioc("TS", "AS"), "AS"), Ruoli.F_SECONDA, "terzino con l'ala come seconda: vale come seconda scelta (Luis 2026-12-01)")
+	eq(Ruoli.fattore(_gioc("TS", "DC"), "AS"), Ruoli.F_LONTANO, "terzino senza l'ala come seconda: sull'ala resta lontano")
 	check(not Ruoli.vietato(_gioc("TS"), "ES") and not Ruoli.vietato(_gioc("AS"), "ES"), "l'esterno sì")
 	eq(Ruoli.fattore(_gioc("DC"), "DC"), 1.0, "nel suo ruolo niente malus")
 	eq(Ruoli.fattore(_gioc("DC", "TD"), "TD"), Ruoli.F_SECONDA, "seconda scelta: quasi niente")
 	eq(Ruoli.fattore(_gioc("TS"), "TD"), Ruoli.F_SPECCHIO, "altra fascia")
 	eq(Ruoli.fattore(_gioc("AS"), "DC"), Ruoli.F_LONTANO, "ala in difesa centrale: molto penalizzata")
 	eq(Ruoli.fattore(_gioc("ATT"), "P"), Ruoli.F_PORTIERE, "in porta come prima")
-	check(Ruoli.F_SECONDA > Ruoli.F_COMPATIBILE and Ruoli.F_COMPATIBILE > Ruoli.F_FUORI and Ruoli.F_FUORI > Ruoli.F_SPECCHIO
-		and Ruoli.F_SPECCHIO > Ruoli.F_GRUPPO and Ruoli.F_GRUPPO > Ruoli.F_VICINO and Ruoli.F_VICINO > Ruoli.F_LONTANO
-		and Ruoli.F_LONTANO > Ruoli.F_PORTIERE, "malus in ordine di distanza")
+	check(Ruoli.F_SECONDA > Ruoli.F_FUORI and Ruoli.F_FUORI > Ruoli.F_COMPATIBILE and Ruoli.F_COMPATIBILE > Ruoli.F_SPECCHIO
+		and Ruoli.F_SPECCHIO > Ruoli.F_GRUPPO and Ruoli.F_GRUPPO > Ruoli.F_VICINO and Ruoli.F_VICINO > Ruoli.F_LONTANO,
+		"malus in ordine di distanza (Luis 2026-12-01: seconda scelta 95%, compatibile 80%)")
+	eq(Ruoli.F_SECONDA, 0.95, "seconda scelta 95%")
+	eq(Ruoli.F_COMPATIBILE, 0.8, "compatibile 80%")
 	for r: String in Ruoli.TUTTI:
 		if r == "P":
 			continue
@@ -290,11 +293,14 @@ func test_cpu_coi_ruoli_e_statistiche_coerenti() -> bool:
 
 ## Luis 2026-11-27: "i terzini non possono mai fare le ali, al massimo gli esterni come dicevamo"
 func test_terzini_mai_ali() -> bool:
-	# seconda scelta vietata (salvataggi di prima): diventa l'esterno dello stesso lato
-	for caso: Array in [["TS", "AS", "ES"], ["TS", "AD", "ES"], ["TD", "AD", "ED"], ["TD", "AS", "ED"], ["AS", "TS", "ES"], ["AD", "TD", "ED"]]:
+	# Luis 2026-12-01 ("mi rimangio"): terzino con l'ala come seconda scelta (o ala col terzino) resta così e lì rende
+	# come una seconda scelta; senza, terzino sull'ala resta vietato
+	for caso: Array in [["TS", "AS"], ["TS", "AD"], ["TD", "AD"], ["TD", "AS"], ["AS", "TS"], ["AD", "TD"]]:
 		var p := _gioc(caso[0], caso[1])
 		Ruoli.sistema_seconda(p)
-		eq(p.ruolo2, caso[2], "%s con seconda %s → %s" % caso)
+		eq(p.ruolo2, caso[1], "%s con seconda %s: resta" % caso)
+		check(not Ruoli.vietato(p, caso[1]), "%s con seconda %s: lì non è vietato" % caso)
+		eq(Ruoli.fattore(p, caso[1]), Ruoli.F_SECONDA, "%s sul posto %s (sua seconda scelta): come seconda scelta" % caso)
 	var ok := _gioc("TS", "DC")
 	Ruoli.sistema_seconda(ok)
 	eq(ok.ruolo2, "DC", "seconda scelta permessa: resta")
@@ -306,8 +312,8 @@ func test_terzini_mai_ali() -> bool:
 			var x: float = semi[k % 3]
 			Sotto.crea(g, JS.rng32(1000 + k))
 			Ruoli.modella(g, r, func() -> float: return x)
-			check(not Ruoli.vietato({"ruolo": r}, g.ruolo2), "%s generato: seconda %s" % [r, g.ruolo2])
-	# migrazione al caricamento: un terzino con l'ala come seconda torna esterno
+			check(not (Ruoli.VIETATI.get(r, []) as Array).has(g.ruolo2), "%s generato: seconda %s (le generate restano naturali)" % [r, g.ruolo2])
+	# al caricamento: un terzino con l'ala come seconda la tiene
 	var c := _nuova("migra.json")
 	var td: Variant = null
 	for p: Dictionary in c.s.squad:
@@ -320,10 +326,10 @@ func test_terzini_mai_ali() -> bool:
 	var c2 := CarrieraScript.new()
 	c2.percorso = c.percorso
 	c2.load()
-	eq(c2.player(td.id).ruolo2, "ED", "caricato: il TD con seconda AD ora ha ED")
-	# campione creato con una seconda scelta vietata
+	eq(c2.player(td.id).ruolo2, "AD", "caricato: il TD con seconda AD la tiene")
+	# campione terzino con l'ala come seconda scelta
 	var ch: Dictionary = c2.addChampion({"name": "Terzino", "ruolo": "TS", "ruolo2": "AS", "look": {}, "num": 3})
-	eq(ch.ruolo2, "ES", "campione terzino: l'ala come seconda diventa esterno")
+	eq(ch.ruolo2, "AS", "campione terzino: l'ala come seconda resta")
 	# formazione automatica: tutti i difensori diventano terzini fortissimi (7 per 4 posti di difesa), centrocampisti
 	# centrali forti, esterni e attaccanti scarsi: senza il divieto i terzini in più andrebbero sulle ali (99 × 0,72
 	# contro 30), col divieto no (in attacco al centro sì: non è vietato)

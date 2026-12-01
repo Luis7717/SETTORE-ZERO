@@ -1,0 +1,171 @@
+# APK Android della versione Godot di Tiro a Giro (Luis 2026-12-01: "Godot vale anche per gli apk? ... prova a farlo").
+# Stesso progetto godot/ dell'IPA (preset "Android" di godot/export_presets.cfg, pacchetto it.tiroagiro.godot).
+#
+# Passi: Godot 4.7.2 per Linux + template Android (in cache) → JDK 17 e pezzi dell'SDK Android → importa il progetto →
+# prova la scena senza schermo → esporta l'APK (senza Gradle: il template già compilato di Godot) firmato con la
+# chiave di prova android/debug.keystore (password pubblica "android", come la chiave di debug di Godot: solo per
+# installarlo a mano; per il Play Store servirebbe una chiave vera nei segreti di GitHub) → release
+# "tiro-a-giro-godot-apk". Sempre la stessa chiave: la versione nuova si installa sopra la vecchia senza perdere i
+# salvataggi.
+name: Tiro a Giro Godot APK
+
+on:
+  push:
+    branches: [tiro-a-giro]
+    paths:
+      - 'godot/**'
+      - 'android/**'
+      - '.github/workflows/tiro-a-giro-godot-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiro-a-giro-godot-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_TAG: 4.7.2-stable
+  GODOT_TPL: 4.7.2.stable
+  APK_NAME: TiroAGiro3D.apk
+  PACKAGE: it.tiroagiro.godot
+  RELEASE_TAG: tiro-a-giro-godot-apk
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Godot e template Android dalla cache
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot-ci
+          key: godot-${{ env.GODOT_TAG }}-linux-android-v1
+
+      - name: Scarica Godot e i template Android (solo se non sono in cache)
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/godot-ci
+          cd ~/godot-ci
+          BASE="https://github.com/godotengine/godot/releases/download/${GODOT_TAG}"
+          curl -fsSL --retry 5 --retry-delay 10 -o SHA512-SUMS.txt "$BASE/SHA512-SUMS.txt"
+          for f in "Godot_v${GODOT_TAG}_linux.x86_64.zip" "Godot_v${GODOT_TAG}_export_templates.tpz"; do
+            echo "::group::scarico $f"
+            curl -fSL --retry 5 --retry-delay 10 -o "$f" "$BASE/$f"
+            grep "  $f\$" SHA512-SUMS.txt | sha512sum -c -
+            echo "::endgroup::"
+          done
+          unzip -q "Godot_v${GODOT_TAG}_linux.x86_64.zip"
+          mv "Godot_v${GODOT_TAG}_linux.x86_64" godot
+          chmod +x godot
+          mkdir -p templates
+          # dei template servono solo gli APK già compilati di Android (senza Gradle)
+          unzip -q -j "Godot_v${GODOT_TAG}_export_templates.tpz" templates/android_debug.apk templates/android_release.apk templates/version.txt -d templates
+          rm -f ./*.zip ./*.tpz
+          ls -la ~/godot-ci ~/godot-ci/templates
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: SDK Android (platform-tools, build-tools 35.0.1, platform 35)
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          test -n "$SDK" && test -d "$SDK" || { echo "::error::SDK Android non trovato sulla macchina"; exit 1; }
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SM" || { echo "::error::sdkmanager non trovato in $SDK"; ls -la "$SDK" "$SDK/cmdline-tools" || true; exit 1; }
+          yes | "$SM" --sdk_root="$SDK" --licenses > /dev/null || true
+          "$SM" --sdk_root="$SDK" "platform-tools" "build-tools;35.0.1" "platforms;android-35" > /dev/null
+          test -x "$SDK/platform-tools/adb" || { echo "::error::manca adb"; exit 1; }
+          test -x "$SDK/build-tools/35.0.1/apksigner" || { echo "::error::manca apksigner"; exit 1; }
+          echo "ANDROID_SDK=$SDK" >> "$GITHUB_ENV"
+
+      - name: Installa Godot, template e impostazioni dell'editor
+        run: |
+          set -euo pipefail
+          GODOT="$HOME/godot-ci/godot"
+          test -x "$GODOT" || { echo "::error::Godot non trovato in ~/godot-ci"; ls -la ~/godot-ci; exit 1; }
+          "$GODOT" --version
+          TPL="$HOME/.local/share/godot/export_templates/${GODOT_TPL}"
+          mkdir -p "$TPL"
+          cp ~/godot-ci/templates/android_debug.apk ~/godot-ci/templates/android_release.apk ~/godot-ci/templates/version.txt "$TPL/"
+          test "$(tr -d '[:space:]' < "$TPL/version.txt")" = "${GODOT_TPL}" || { echo "::error::template di un'altra versione"; exit 1; }
+          # percorsi di Java e dell'SDK (stesse chiavi dell'editor: export/android/...); il file lo legge l'editor all'avvio
+          mkdir -p ~/.config/godot
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' \
+            "$JAVA_HOME" "$ANDROID_SDK" > ~/.config/godot/editor_settings-4.7.tres
+          cat ~/.config/godot/editor_settings-4.7.tres
+          echo "GODOT=$GODOT" >> "$GITHUB_ENV"
+
+      - name: Importa il progetto
+        run: |
+          set -euo pipefail
+          "$GODOT" --headless --path godot --import 2>&1 | tee build-import.log | grep -E "ERROR|WARNING" || true
+          test -d godot/.godot/imported || { echo "::error::importazione non riuscita"; exit 1; }
+
+      - name: Prova la scena senza schermo
+        run: |
+          set -euo pipefail
+          "$GODOT" --headless --path godot -- --esci-dopo=3 2>&1 | tee build-run.log
+          "$GODOT" --headless --path godot res://scenes/partita.tscn -- --esci-dopo=3 2>&1 | tee -a build-run.log
+          if grep -E "SCRIPT ERROR|^ERROR:|Parse Error" build-run.log; then
+            grep -E -A2 "SCRIPT ERROR|^ERROR:|Parse Error" build-run.log | head -n 12 | while IFS= read -r riga; do
+              echo "::error::${riga}"
+            done
+            echo "::error::la scena di prova stampa errori (vedi sopra)"; exit 1
+          fi
+          [ "$(grep -c "FPS medi" build-run.log)" -ge 2 ] || { echo "::error::la scena di prova non è arrivata in fondo"; exit 1; }
+
+      - name: Esporta l'APK
+        env:
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: ${{ github.workspace }}/android/debug.keystore
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: android
+        run: |
+          set -euo pipefail
+          mkdir -p build/android
+          "$GODOT" --headless --path godot --export-release "Android" "../build/android/${APK_NAME}" > build-export.log 2>&1 || true
+          grep -iE "error|warning|export" build-export.log | head -n 60 || true
+          if [ ! -f "build/android/${APK_NAME}" ]; then
+            echo "::error::Godot non ha creato l'APK"; tail -n 80 build-export.log; exit 1
+          fi
+          "$ANDROID_SDK/build-tools/35.0.1/apksigner" verify --print-certs "build/android/${APK_NAME}"
+          AAPT="$ANDROID_SDK/build-tools/35.0.1/aapt"
+          "$AAPT" dump badging "build/android/${APK_NAME}" | head -n 5
+          "$AAPT" dump badging "build/android/${APK_NAME}" | grep -q "package: name='${PACKAGE}'" || { echo "::error::pacchetto diverso da ${PACKAGE}"; exit 1; }
+          cp "build/android/${APK_NAME}" "${APK_NAME}"
+          ls -la "${APK_NAME}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TiroAGiro3D-apk
+          path: ${{ env.APK_NAME }}
+
+      - name: Log in caso di errore
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TiroAGiro3D-apk-log
+          path: |
+            build-*.log
+          if-no-files-found: ignore
+
+      - name: Pubblica come release scaricabile
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release delete "$RELEASE_TAG" --yes --cleanup-tag || true
+          gh release create "$RELEASE_TAG" "$APK_NAME" \
+            --title "Tiro a Giro 3D (Godot, APK Android)" \
+            --notes "Versione Godot per Android, build automatica dal commit ${GITHUB_SHA}. Firmata con una chiave di prova: si installa a mano (permetti l'installazione da questa fonte). Telefoni Android a 64 bit (arm64) con Vulkan." \
+            --target "${GITHUB_SHA}" --prerelease

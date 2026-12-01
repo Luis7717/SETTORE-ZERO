@@ -125,8 +125,10 @@
   restano in `core.gd`; il 3-5-2 del gioco, due mediani bassi e trequartista alto, è in `C.FORMATIONS_GODOT`, usato solo
   dalle squadre con `"moduli": true` = `squadraPartita`/`avversarioPartita`; `C.schema(modulo)`, `C.schema_ruoli`).
   **Malus fuori ruolo** (`Ruoli.fattore`, in `C.effStats(src, gruppo, ruoloPosto)` e nella valutazione): suo ruolo 1;
-  seconda scelta 0,98; compatibili 0,97 (`COMPATIBILI`: TS⇄ES, TD⇄ED, ES⇄AS, ED⇄AD, ATT⇄COC, DC⇄CDC, CC→COC ma non
-  COC→CC); altra fascia 0,94; stessa linea 0,90; linea accanto 0,86; difesa⇄attacco 0,72; porta 0,6 (e `por` al massimo 25) come prima. Chi non ha `ruolo` usa `POSPEN` come sempre.
+  seconda scelta 0,95; compatibili 0,80 (`COMPATIBILI`: TS⇄ES, TD⇄ED, ES⇄AS, ED⇄AD, ATT⇄COC, DC⇄CDC, CC→COC ma non
+  COC→CC); altra fascia 0,75; stessa linea 0,70; linea accanto 0,65; difesa⇄attacco 0,55; porta 0,6 (e `por` al massimo 25) come prima
+  (Luis 2026-12-01: "abbassalo ad 80 il compatibile, la seconda scelta 95%", e gli altri giù di conseguenza; prima
+  0,98 / 0,97 / 0,94 / 0,90 / 0,86 / 0,72). Badge "fuori ruolo" sotto `F_FUORI` 0,90: tutto tranne ruolo e seconda scelta. Chi non ha `ruolo` usa `POSPEN` come sempre.
   **Valutazione per ruolo** (`Ruoli.PESI`, sulle sotto-statistiche; `Carriera.overall`/`overallAs` la usano per chi ha
   `ruolo`, il portiere e chi non ce l'ha restano con la formula del web): `tara()` fa sì che un giocatore "generico"
   valga in media come prima, quindi valore e prezzi non si spostano. **Giocatori generati** (rosa nuova `_rosa_nuova`,
@@ -138,10 +140,10 @@
   `_sistema_posti` scambia i titolari finché migliora. `Carriera.ruoli = false` (solo `test_carriera.gd`) = tutto come
   il web. A schermo: sigla del ruolo su carte, Rosa ("DC · 2ª CDC", "in campo TS (fuori ruolo)"), Mercato, Statistiche
   (nome del ruolo e seconda scelta), editor del campione (12 ruoli); badge arancio sulla carta solo se fuori ruolo
-  davvero (fattore sotto `F_FUORI` 0,96). **Terzini mai ali** (Luis 2026-11-27, "al massimo gli esterni"):
-  terzino⇄ala (`Ruoli.VIETATI`, anche dello stesso lato) = 0,72 come difesa⇄attacco, mai seconda scelta tra loro
-  (`sistema_seconda` cambia un'ala seconda scelta di un terzino, o viceversa, nell'esterno del lato del ruolo,
-  `ESTERNO`: vale per i salvataggi vecchi e per il campione); `autoLineup`/`fixLineup`/`schieraSani`/`_sistema_posti`
+  davvero (fattore sotto `F_FUORI` 0,90). **Terzini mai ali** (Luis 2026-11-27, "al massimo gli esterni"):
+  terzino⇄ala (`Ruoli.VIETATI`, anche dello stesso lato) = 0,72 come difesa⇄attacco; **ma se è la sua seconda scelta
+  vale come seconda scelta** (Luis 2026-12-01, "mi rimangio" il divieto: `vietato()` è falso sul posto di `ruolo2`,
+  `sistema_seconda` non la cambia più; le seconde scelte generate restano quelle naturali di `SECONDE`); `autoLineup`/`fixLineup`/`schieraSani`/`_sistema_posti`
   non ce li mettono (`_punti_posto`, `PENALE_VIETATO`: solo se non c'è proprio nessun altro). Test `tests/test_ruoli.gd`.
 - **Rosa e tattica nella pausa** (Godot, Luis 2026-11-24): nelle partite della carriera (campionato, amichevole) la
   pausa e l'intervallo hanno il tasto **Rosa e tattica**: la Rosa del menu (`rosa.gd` con `{"in_partita": true, "cambi",
@@ -348,6 +350,16 @@
   normale in fretta (`USCITA_K_OK`): prima 1,3 s veri al 30% e ritorno lento, a schermo sembrava fermo ("è migliorato
   ma sembra ancora che si fermi"). Test `test_dopo_il_dribbling_riuscito_non_si_ferma`; misura in partite vere:
   `-s res://tools/diag_dopo_dribbling.gd -- --partite=3 --solo-dribbling [--righe]`.
+  **Davanti ma decentrato = Scatto** (Luis 2026-12-01, "se il difensore non mi sbarra la strada vorrei avere lo scatto
+  per passarlo", con `rifiniture`, `sbarra()` in `sim/duel.gd`): l'avversario più avanti per linee apre il duello solo
+  se sbarra la strada; se è poco più avanti (fino a `SCATTO_AVANTI` 2,5 m) e fuori dalla linea di corsa di almeno
+  `SCATTO_LATO` 1,6 m (anche dove sarà fra `SCATTO_ANTICIPO` 0,25 s, se taglia verso la strada) è una fuga col tasto
+  Scatto; con un decentrato più vicino di chi sbarra la strada più avanti vince lo Scatto. **Pallone allungato**
+  (Luis: "il giocatore si allunga la palla un pochino sul primo tocco"): lo Scatto stacca il pallone (`allungo`, calcio
+  `"allungo"`) a velocità di scatto + `ALLUNGO_V` 3 m/s; il portatore non lo riprende prima di `ALLUNGO_T` 0,3 s e ci
+  corre sopra di scatto (`allungoStep`, il controllo resta a lui), il difensore saltato no (`noP` per `BURST_SHAKE`),
+  gli altri sì: chi sta subito dietro lo ruba. Circa 1,2 m più avanti del solito, ripreso dopo ~1,2 s. Test
+  `tests/test_scatto_decentrato.gd`.
 - La finta è stata tolta (2026-11-20).
 - **Tiro da girato** (Godot, Luis 2026-11-25, con `rifiniture`, costanti `GIRATA_*` in `godot/sim/base.gd`): col corpo
   (`fx`, `fy`) girato oltre 60° rispetto al tiro il tiro è via via più debole e impreciso, al massimo da 150° in su
@@ -611,6 +623,16 @@
   --solo=saluto`; misure: `-s res://tools/misura_esultanza.gd -- --id=saluto --t=2`; test `tests/test_esultanze.gd`.
 - Allenamento libero (tiri/punizioni/rigori a punti, record nel campo `prove` del salvataggio): `scripts/partita/prove_tiro*.gd`, menu `scripts/menu/allenamento_libero.gd`, prova `-- --prove=tiri --bot`.
 - Meteo e ora della partita: `scripts/partita/meteo.gd` (prove: `--meteo=sereno|nuvoloso|pioggia|neve`, `--ora=giorno|tramonto|notte`).
+- **Numero della versione** (Luis 2026-12-01): ogni nuova build alza la versione di uno (0.1.0 → 0.1.1 → 0.1.2 ...):
+  `config/version` in `godot/project.godot` e `application/short_version` (+1 anche `application/version`) del preset
+  iOS in `godot/export_presets.cfg` e `version/name` (+1 anche `version/code`) del preset Android, sempre uguali
+  (`tests/test_versione.gd`); si legge in fondo alle Impostazioni.
+- **APK Android** (Luis 2026-12-01, "prova a farlo"): preset `Android` in `godot/export_presets.cfg` (solo arm64,
+  senza Gradle, pacchetto `it.tiroagiro.godot`), workflow `.github/workflows/tiro-a-giro-godot-apk.yml` (Linux,
+  JDK 17, SDK 35, push su `tiro-a-giro` che tocca `godot/**` o `android/**`) → release **`tiro-a-giro-godot-apk`**,
+  `TiroAGiro3D.apk`. Firmato con la chiave di prova `android/debug.keystore` (password pubblica "android", alias
+  `androiddebugkey`): sempre la stessa, così la versione nuova si installa sopra la vecchia; per il Play Store
+  servirebbe una chiave vera nei segreti di GitHub. Mai provato su un telefono Android.
 - Build: workflow `.github/workflows/tiro-a-giro-godot-ipa.yml` (push su `tiro-a-giro` che tocca `godot/**`) →
   release **`tiro-a-giro-godot-ipa`**, `TiroAGiroGodot.ipa`, bundle `it.tiroagiro.godot` ("Tiro a Giro 3D"), iOS 15+,
   chip A12+. Il workflow dell'IPA web parte solo a mano (Luis 2026-11-27: serve solo la build Godot).

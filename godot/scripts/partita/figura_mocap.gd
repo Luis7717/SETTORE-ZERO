@@ -45,6 +45,10 @@ const NEAR_BALL := 2.2
 const CALCIO_CORSA := 3.5      # m/s: dopo il contatto, se il motore lo fa già correre così, la clip esce prima
 const CALCIO_DOPO := 0.35      # s di clip dopo il contatto prima di poter uscire per la corsa
 const YAW_MAX := 1.7           # rad: al massimo si gira così verso il pallone calciato
+# tiro di precisione (Luis 2026-12-01: "se è di collo, dritto e potente, o se è di precisione, piede di piatto"):
+# rasoterra (in volo sotto TIRO_PIATTO_VH m/s verso l'alto) o a giro (effetto sopra TIRO_PIATTO_CURL m/s²) = piatto
+const TIRO_PIATTO_VH := 0.3
+const TIRO_PIATTO_CURL := 0.5
 const TIRO_GIRATO := deg_to_rad(90.0) # tiro col corpo girato più di così rispetto al pallone (2026-11-25): niente collo
                               # pieno, un tocco di piatto (il motore lo fa debole e impreciso, sim/base.gd GIRATA_*)
 const ESULTA_RAGGIO := 14.0    # m dal marcatore
@@ -303,6 +307,8 @@ func _calcio(p: Object, b: Object, ripresa: String) -> void:
 		n = "piatto_" + _piede
 	elif tk == "loft":
 		n = "collo_" + _piede
+	elif tk == "shot":
+		n = clip_tiro(b.vh, b.cax, b.cay) + "_" + _piede
 	else:
 		n = ["collo", "rigore1", "rigore2"][(_n_calci + p.i) % 3] + "_" + _piede
 	if not _lib.has_animation(n):
@@ -318,6 +324,13 @@ func _calcio(p: Object, b: Object, ripresa: String) -> void:
 		_avvia(n, "calcio", _contatto, ENTRA_CALCIO, 1.0)
 	# il corpo si gira verso dove va il pallone (in campo l'angolo tra lo sguardo e la velocità del pallone)
 	yaw = clampf(a, -YAW_MAX, YAW_MAX)
+
+
+## clip del tiro in gioco: "piatto" per il tiro di precisione (rasoterra o a giro), "collo" per quello dritto e forte
+static func clip_tiro(vh: float, cax: float, cay: float) -> String:
+	if vh < TIRO_PIATTO_VH or Vector2(cax, cay).length() > TIRO_PIATTO_CURL:
+		return "piatto"
+	return "collo"
 
 
 # marcatore + i compagni più vicini a lui (al massimo ESULTA_COMPAGNI entro ESULTA_RAGGIO); clip scelta col seme

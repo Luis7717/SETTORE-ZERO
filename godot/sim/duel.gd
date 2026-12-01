@@ -52,6 +52,18 @@ const BURST_SIDE := 0.6    # ... con tanto di lato per metro in avanti (~31°), 
 # automatica secondo lo stile; e la fuga non si riapre per BURST_FLEE_CD s di partita (prima tornava dopo FLEE_CD,
 # quando il portatore fermo sulla meta veniva ripreso, e il rallenty lo lasciava lì).
 const BURST_FLEE_CD := 3.5
+# Avversario davanti ma decentrato (Luis 2026-12-01: "se il difensore non mi sbarra la strada vorrei avere lo scatto per
+# passarlo", con "rifiniture"): poco più avanti (fino a SCATTO_AVANTI per linee) e fuori dalla linea di corsa di almeno
+# SCATTO_LATO (anche dove sarà fra SCATTO_ANTICIPO s, se si sposta per chiudere) = fuga con lo Scatto, non duello.
+const SCATTO_AVANTI := 2.5
+const SCATTO_LATO := 1.6
+const SCATTO_ANTICIPO := 0.25
+# ... e lo Scatto (con "rifiniture") si allunga il pallone col primo tocco: parte avanti più veloce del portatore di
+# ALLUNGO_V m/s e lui non lo può riprendere per ALLUNGO_T s: chi sta subito dietro il difensore saltato può rubarlo.
+const ALLUNGO_V := 3.0
+const ALLUNGO_T := 0.3
+const ALLUNGO_MIRA := 0.3   # ... e corre verso dove sarà il pallone fra tanto (s)
+const ALLUNGO_CORSA := 1.22 # = 1 + SPRINT_BONUS di motion.gd: il portatore nello Scatto corre di scatto
 const DRIB_CARRY := 6.0     # dopo il giochetto (portaAuto) la corsa punta così più avanti, per non frenare (m)
 # ... e per tanto (s) dopo lo scatto la guida automatica non rallenta ad aspettare i compagni (finito lo slancio
 # scendeva a ~3,7 m/s e sembrava fermarsi, Luis 2026-11-25 "sembra ancora che si fermi"); pressato protegge palla
@@ -182,6 +194,22 @@ func aheadLine(c: R.Player, o: R.Player) -> bool:
 	return (o.y - c.y) * (1.0 if c.team == 0 else -1.0) > LEVEL_TOL
 
 
+# o sbarra la strada a c: più avanti per linee e (con "rifiniture") non decentrato rispetto alla corsa di c. Se o è
+# poco più avanti ma fuori dalla linea di corsa, per la persona è una fuga (Scatto), non un duello.
+func sbarra(c: R.Player, o: R.Player) -> bool:
+	if not aheadLine(c, o):
+		return false
+	if not rifiniture:
+		return true
+	var dir: float = 1.0 if c.team == 0 else -1.0
+	if (o.y - c.y) * dir > SCATTO_AVANTI:
+		return true
+	var rd := runDir(c)
+	var lat: float = absf((o.x - c.x) * rd[1] - (o.y - c.y) * rd[0])
+	var lat2: float = absf((o.x + o.vx * SCATTO_ANTICIPO - c.x) * rd[1] - (o.y + o.vy * SCATTO_ANTICIPO - c.y) * rd[0])
+	return minf(lat, lat2) < SCATTO_LATO
+
+
 # avversario più vicino davanti al portatore entro `Rr` (lines: anche più avanti "per linee", per il duello della persona)
 func frontOpp(c: R.Player, Rr: float, lines: bool = false) -> R.Player:
 	var best: R.Player = null
@@ -190,7 +218,7 @@ func frontOpp(c: R.Player, Rr: float, lines: bool = false) -> R.Player:
 		if o.team == c.team or o.off or o.stun > 0.0 or beaten(o, c) or (o.state != "play" and o.state != "prep"):
 			continue
 		var d: float = C.hyp(o.x - c.x, o.y - c.y)
-		if d < bd and frontDot(c, o) > DUEL_FRONT and (not lines or aheadLine(c, o)):
+		if d < bd and frontDot(c, o) > DUEL_FRONT and (not lines or sbarra(c, o)):
 			bd = d
 			best = o
 	return best
@@ -216,7 +244,7 @@ func updateDuel(dt: float) -> void:
 			why = "gioco fermo"
 		elif b.owner != d.p:
 			why = "passaggio" if (b.owner == null and b.kick != null and b.kick.kicker == d.p) else "palla persa"
-		elif d.o.off or C.hyp(d.o.x - d.p.x, d.o.y - d.p.y) > DUEL_END_R or frontDot(d.p, d.o) < DUEL_BEHIND or not aheadLine(d.p, d.o):
+		elif d.o.off or C.hyp(d.o.x - d.p.x, d.o.y - d.p.y) > DUEL_END_R or frontDot(d.p, d.o) < DUEL_BEHIND or not (aheadLine(d.p, d.o) if d.side != 0.0 else sbarra(d.p, d.o)):
 			why = "lontano"
 		elif d.t >= DUEL_MAX and d.side == 0.0: # col dribbling prenotato decide DRIB_BOOK_MAX
 			why = "tempo"
@@ -237,6 +265,11 @@ func updateDuel(dt: float) -> void:
 	var o := frontOpp(c, DUEL_R, true)
 	if o == null:
 		return
+	if rifiniture:
+		# un avversario decentrato più vicino di chi sbarra la strada più avanti: prima si passa lui con lo Scatto
+		var f := sideOpp(c, FLEE_R)
+		if f != null and C.hyp(f.x - c.x, f.y - c.y) < C.hyp(o.x - c.x, o.y - c.y):
+			return
 	duel = R.Duel.new()
 	duel.team = c.team
 	duel.p = c
@@ -264,12 +297,14 @@ func fleeFor(tm: int) -> bool:
 # avversario più vicino alla pari o dietro il portatore (per linee) entro `Rr`
 func sideOpp(c: R.Player, Rr: float) -> R.Player:
 	var best: R.Player = null
-	var bd: float = Rr
+	var bd: float = INF
 	for o: R.Player in players:
 		if o.team == c.team or o.off or o.stun > 0.0 or beaten(o, c) or o.state != "play":
 			continue
 		var d: float = C.hyp(o.x - c.x, o.y - c.y)
-		if d < bd and not aheadLine(c, o):
+		# avversario davanti ma decentrato (con "rifiniture"): lo Scatto si apre da dove si sarebbe aperto il duello
+		var r: float = maxf(Rr, DUEL_R) if (rifiniture and aheadLine(c, o)) else Rr
+		if d < minf(bd, r) and not sbarra(c, o):
 			bd = d
 			best = o
 	return best
@@ -291,7 +326,7 @@ func updateFlee(dt: float) -> void:
 			why = "passaggio" if (b.owner == null and b.kick != null and b.kick.kicker == f.p) else "palla persa"
 		elif duel != null:
 			why = "duello"
-		elif f.o.off or f.o.stun > 0.0 or C.hyp(f.o.x - f.p.x, f.o.y - f.p.y) > FLEE_END_R or aheadLine(f.p, f.o):
+		elif f.o.off or f.o.stun > 0.0 or C.hyp(f.o.x - f.p.x, f.o.y - f.p.y) > FLEE_END_R or sbarra(f.p, f.o):
 			why = "lontano"
 		elif f.t >= FLEE_MAX:
 			why = "tempo"
@@ -355,7 +390,48 @@ func burst(p: R.Player, o: R.Player) -> void:
 		move[tm] = mv
 	if auto:
 		p.aiT = 0.0 # la guida automatica, ripresa, sceglie subito una direzione nuova (non quella di prima dello scatto)
+	if rifiniture and ball.owner == p:
+		allungo(p, o, rx, ry)
 	ev("burst", {"p": p, "o": o})
+
+
+# primo tocco dello Scatto (con "rifiniture"): il pallone parte avanti nel verso dello scatto, più veloce del portatore;
+# lui lo riprende correndo (non prima di ALLUNGO_T), il difensore saltato no (BURST_SHAKE), gli altri sì
+func allungo(p: R.Player, o: R.Player, rx: float, ry: float) -> void:
+	var b := ball
+	var v: float = vmax(p) * BURST_SPD * ALLUNGO_CORSA + ALLUNGO_V
+	b.owner = null
+	b.vx = rx * v
+	b.vy = ry * v
+	b.vh = 0.0
+	b.h = 0.0
+	b.ct = 0.0
+	b.shot = null
+	b.kick = R.Kick.make(p.team, p, "allungo", 0.0, [], true)
+	b.kick.x0 = b.x
+	b.kick.y0 = b.y
+	if b.last != p:
+		b.prev = b.last
+		b.last = p
+	if o != null:
+		b.noP = o
+		b.noT = BURST_SHAKE
+
+
+# finché il pallone allungato dallo Scatto è libero, chi l'ha toccato ci corre sopra di scatto (dopo il pensiero dell'IA)
+func allungoStep() -> void:
+	var b := ball
+	var k := b.kick
+	if b.owner != null or k == null or k.type != "allungo" or phase != "play":
+		return
+	var p := k.kicker
+	if p == null or p.off or p.state != "play" or p.stun > 0.0:
+		return
+	p.tx = b.x + b.vx * ALLUNGO_MIRA
+	p.ty = b.y + b.vy * ALLUNGO_MIRA
+	p.sprint = true
+	p.spdF = 1.0
+	p.aiT = maxf(p.aiT, 0.2)
 
 
 # Verso dello Scatto: quello di corsa. Col portatore umano automatico (portaAuto, con "rifiniture") che protegge palla, si correva

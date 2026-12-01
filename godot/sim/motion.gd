@@ -646,6 +646,8 @@ func contacts(dt: float) -> void:
 	for p: R.Player in players:
 		if p.off or p.state != "play" or p.stun > 0.0 or (b.noP == p and b.noT > 0.0) or dblBan(p) or headSkip(p):
 			continue
+		if b.kick != null and b.kick.type == "allungo" and b.kick.kicker == p and b.kick.age < ALLUNGO_T:
+			continue # Scatto (duel.gd allungo): il pallone allungato col primo tocco non si riprende subito
 		if contattiOn and shielded(p):
 			continue # contatti.gd: passaggio della persona che parte bene, l'avversario addosso non lo prende subito
 		var isGk: bool = p.pos == "P" and inOwnBox(p)
@@ -711,6 +713,10 @@ func contacts(dt: float) -> void:
 	# squadra umana: un passaggio avversario intercettato (anche in corsa) si controlla sempre, niente rimbalzi né deviazioni.
 	# L'IA resta com'era: deviazioni e respinte quando la palla arriva forte (realismo, ed equilibrio già misurato)
 	if not isGk2 and not mate and b.shot == null and b.kick != null and b.kick.type != "shot" and human[p.team]:
+		give(p)
+		return
+	# pallone allungato dallo Scatto (duel.gd allungo): l'avversario che ci arriva lo ruba, niente rimbalzi
+	if not isGk2 and not mate and b.kick != null and b.kick.type == "allungo":
 		give(p)
 		return
 	var fresh: bool = b.kick != null and b.kick.age < 0.22 and sp > 6.0
