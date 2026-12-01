@@ -2178,3 +2178,8 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
   attesa di quelli veri.
 - **APK Android**: chiave di prova `android/debug.keystore` nel repo (password pubblica "android"): niente segreti da
   impostare, e sempre la stessa chiave così gli aggiornamenti si installano sopra. Non adatta al Play Store.
+
+## 2026-12-01 (notte) — build 0.1.2
+- **Tempo da 1 minuto** (Luis: "facciamo 1 minuto per tempo"): scelta "1:00" (`half` 60) nelle Impostazioni, accanto
+  a 1:30 / 2:30 / 4:00 / 6:00; predefinito sempre 2:30. Motore invariato (`halfLen` qualunque); il fischio che lascia
+  finire l'azione (`FISCHIO_MAX` 25 s) resta uguale.
