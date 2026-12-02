@@ -703,5 +703,5 @@
   `androiddebugkey`): sempre la stessa, così la versione nuova si installa sopra la vecchia; per il Play Store
   servirebbe una chiave vera nei segreti di GitHub. Mai provato su un telefono Android.
 - Build: workflow `.github/workflows/tiro-a-giro-godot-ipa.yml` (push su `tiro-a-giro` che tocca `godot/**`) →
-  release **`tiro-a-giro-godot-ipa`**, `TiroAGiroGodot.ipa`, bundle `it.tiroagiro.godot` ("Tiro a Giro 3D"), iOS 15+,
+  release **`tiro-a-giro-godot-ipa`**, `TiroAGiroGodot-<versione>.ipa` (versione nel nome dal 2026-12-02: l'app GitHub riapriva la copia vecchia col nome uguale), bundle `it.tiroagiro.godot` ("Tiro a Giro 3D"), iOS 15+,
   chip A12+. Il workflow dell'IPA web parte solo a mano (Luis 2026-11-27: serve solo la build Godot).

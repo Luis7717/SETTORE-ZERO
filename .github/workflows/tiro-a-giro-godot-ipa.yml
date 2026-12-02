@@ -190,10 +190,16 @@ jobs:
             if [ -f "ipa/TiroAGiroGodot-ipa-$r/${IPA_NAME}" ]; then SCELTA="$r"; break; fi
           done
           if [ -z "$SCELTA" ]; then echo "::error::nessuna macchina ha prodotto l'IPA"; ls -R ipa || true; exit 1; fi
-          cp "ipa/TiroAGiroGodot-ipa-$SCELTA/${IPA_NAME}" "${IPA_NAME}"
-          ls -la "${IPA_NAME}"
+          # il file pubblicato porta la versione nel nome (Luis 2026-12-02: l'app GitHub riapriva la copia vecchia con
+          # lo stesso nome): versione letta dall'Info.plist dentro l'IPA, così è sempre quella vera
+          VERS=$(unzip -p "ipa/TiroAGiroGodot-ipa-$SCELTA/${IPA_NAME}" 'Payload/*.app/Info.plist' \
+            | python3 -c "import plistlib,sys; print(plistlib.loads(sys.stdin.buffer.read())['CFBundleShortVersionString'])")
+          if ! [[ "$VERS" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::versione non leggibile dall'IPA: '$VERS'"; exit 1; fi
+          FILE="${APP_NAME}-${VERS}.ipa"
+          cp "ipa/TiroAGiroGodot-ipa-$SCELTA/${IPA_NAME}" "$FILE"
+          ls -la "$FILE"
           gh release delete "$RELEASE_TAG" --yes --cleanup-tag || true
-          gh release create "$RELEASE_TAG" "$IPA_NAME" \
-            --title "Tiro a Giro 3D (Godot, IPA)" \
-            --notes "Versione Godot in costruzione, build automatica dal commit ${GITHUB_SHA} (compilata su ${SCELTA}). IPA non firmata: installala con TrollStore, Sideloadly o AltStore. Convive con l'app web (bundle diverso: ${BUNDLE_ID})." \
+          gh release create "$RELEASE_TAG" "$FILE" \
+            --title "Tiro a Giro 3D ${VERS} (Godot, IPA)" \
+            --notes "Versione ${VERS}. Versione Godot in costruzione, build automatica dal commit ${GITHUB_SHA} (compilata su ${SCELTA}). IPA non firmata: installala con TrollStore, Sideloadly o AltStore. Convive con l'app web (bundle diverso: ${BUNDLE_ID})." \
             --target "${GITHUB_SHA}" --prerelease
