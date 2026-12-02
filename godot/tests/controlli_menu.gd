@@ -102,6 +102,55 @@ func test_rosa_due_tocchi_scambiano_titolare_e_panchina() -> bool:
 	return done()
 
 
+# Luis 2026-12-02: "al posto di sostituire i giocatori toccando uno e poi l'altro vorrei si facesse trascinandoli".
+# Il tocco sceglie e toglie (niente più confronto); trascinando una carta su un'altra i due si scambiano
+func test_rosa_trascinando_si_scambia() -> bool:
+	var c := _carriera()
+	_inizia(c)
+	var n := _apri("rosa")
+	var a := 9 if not c.player(c.s.lineup[9]).get("champ", false) else 8
+	var b := 10 if not c.player(c.s.lineup[10]).get("champ", false) else 7
+	var ta: Variant = c.s.lineup[a]
+	var tb: Variant = c.s.lineup[b]
+	n._tocca_carta(ta)
+	eq(n.sel, ta, "un tocco sceglie")
+	n._tocca_carta(tb)
+	eq(n.sel, tb, "un tocco su un altro sceglie l'altro (niente confronto)")
+	eq(n.tgt, null, "niente confronto")
+	n._tocca_carta(tb)
+	eq(n.sel, null, "toccato di nuovo si toglie")
+	eq(c.s.lineup[a], ta, "i tocchi non scambiano")
+	# carte del campo messe al loro posto (nel runner dei test non c'è un fotogramma che le disponga)
+	n._campo.size = Vector2(358, 420)
+	n._disponi_carte()
+	var ca: Control = n._carta_di(ta)
+	var cb: Control = n._carta_di(tb)
+	check(ca != null and cb != null and ca.trascinabile and cb.trascinabile, "carte trascinabili")
+	var dove: Vector2 = cb.get_global_rect().get_center()
+	n._prendi(ta, ca.get_global_rect().get_center())
+	check(n._fantasma != null, "presa: la copia segue il dito")
+	n._trascina(ta, dove)
+	eq(n._sotto, cb, "la carta sotto il dito è quella di arrivo")
+	n._lascia(ta, dove)
+	eq(c.s.lineup[a], tb, "lasciata sull'altra: scambiati (1)")
+	eq(c.s.lineup[b], ta, "lasciata sull'altra: scambiati (2)")
+	check(n._fantasma == null, "copia tolta")
+	# lasciata nel vuoto: niente
+	n._campo.size = Vector2(358, 420)
+	n._disponi_carte()
+	n._prendi(tb, n._carta_di(tb).get_global_rect().get_center())
+	n._lascia(tb, Vector2(-500, -500))
+	eq(c.s.lineup[a], tb, "lasciata fuori: resta tutto com'era")
+	# panchina → titolare con le stesse regole di sempre
+	var riserva: Variant = MenuRosa.bench_order(c.bench())[0].id
+	check(n._scambia_con(riserva, ta), "panchina su titolare: cambio")
+	eq(c.s.lineup[b], riserva, "la riserva entra")
+	var r2: Variant = MenuRosa.bench_order(c.bench())[1].id
+	check(not n._scambia_con(r2, MenuRosa.bench_order(c.bench())[2].id), "panchina su panchina: niente")
+	_finisci(n)
+	return done()
+
+
 # Luis 2026-11-24: si modifica solo il campione creato all'inizio. Nella Rosa il tasto Aspetto c'è solo per lui;
 # l'editor non apre l'aspetto degli altri giocatori
 func test_aspetto_solo_del_campione() -> bool:

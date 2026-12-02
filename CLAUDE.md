@@ -145,6 +145,14 @@
   vale come seconda scelta** (Luis 2026-12-01, "mi rimangio" il divieto: `vietato()` è falso sul posto di `ruolo2`,
   `sistema_seconda` non la cambia più; le seconde scelte generate restano quelle naturali di `SECONDE`); `autoLineup`/`fixLineup`/`schieraSani`/`_sistema_posti`
   non ce li mettono (`_punti_posto`, `PENALE_VIETATO`: solo se non c'è proprio nessun altro). Test `tests/test_ruoli.gd`.
+- **Scambi trascinando** (Godot, Luis 2026-12-02: "al posto di sostituire i giocatori toccando uno e poi l'altro vorrei
+  si facesse trascinandoli"): nella Rosa (anche nella pausa) il tocco sceglie un giocatore (pannello in alto) o lo
+  toglie; per scambiare si trascina la carta su un'altra (`MenuCarta` segnali `presa`/`trascinata`/`lasciata`, in
+  `rosa.gd` `_prendi`/`_trascina`/`_lascia` → `_scambia_con`, stesse regole di prima: cambi della partita, campione,
+  infortunati). Copia della carta sopra il dito, originale sbiadita, badge verdi/rossi sulle altre, quella sotto il
+  dito respira. In panchina la carta si prende solo tirandola su o giù (`MenuCarta.prende`): di lato scorre la
+  panchina. Il vecchio percorso a tocchi (`_tocca`, `pick_card`) resta per prove e controlli. Controllo
+  `test_rosa_trascinando_si_scambia`; prova a schermo `prova_menu.tscn -- --schermata=rosa "--azioni=tieni:x0,y0,x1,y1,ms;foto:..."`.
 - **Rosa e tattica nella pausa** (Godot, Luis 2026-11-24): nelle partite della carriera (campionato, amichevole) la
   pausa e l'intervallo hanno il tasto **Rosa e tattica**: la Rosa del menu (`rosa.gd` con `{"in_partita": true, "cambi",
   "carriera"}`) si apre sopra la partita ferma, senza Aspetto, Vendi né altre schermate, con "Cambi N/5" (quanti restano)
@@ -418,12 +426,12 @@
   si scelgono solo nella versione Godot (`godot/scripts/partita/meteo.gd`, col seme; in campionato secondo la giornata).
 - **Colpo di testa controllato** (Godot, Luis 2026-11-22, `godot/sim/testa.gd`): pallone alto di un compagno (cross,
   lancio, angolo) che sta per arrivare ad altezza di testa a un nostro attaccante entro 17 m dalla porta avversaria =
-  **fermatempo**: il tempo si **ferma del tutto** (niente rallenty, Luis 2026-11-23) per **3 secondi veri**
+  **fermatempo**: il tempo si **ferma del tutto** (niente rallenty, Luis 2026-11-23) per **4 secondi veri** (3 fino al 2026-12-02, Luis: "aggiungi 1 secondo")
   (`TESTA_FERMATEMPO_S` in `scripts/partita/fermatempo_testa.gd`; se il dito sta ancora disegnando si aspetta che lo
   alzi), visuale vicina come nel tiro (`head_view` in `camfit.gd`: chi colpisce grande in basso, la porta sopra),
   controllo a chi colpisce, come col pallone nel rallenty (dito vicino a lui = linea, lontano = trascinando gira la visuale), cerchio giallo intorno a lui che si svuota con la scritta piccola "Di testa!". Linea col dito
   verso la porta = colpo di testa lì (precisione secondo `tes`), verso un compagno o il campo = sponda; disegnata la
-  linea il tempo torna normale e il colpo parte appena arriva il pallone. **Finiti i 3 secondi senza linea il pallone è perso** (`headExpire`: non si disegna più) (nessun
+  linea il tempo torna normale e il colpo parte appena arriva il pallone. **Finiti i 4 secondi senza linea il pallone è perso** (`headExpire`: non si disegna più) (nessun
   compagno lo tocca: passa sopra, lo prende la difesa o il portiere). Senza fermatempo i colpi di testa restano
   automatici come prima. Il cross alto si disegna col tratto curvo. Il fermatempo si apre solo se nessun avversario
   (portiere compreso) arriva sul pallone chiaramente prima; il difensore che arriva insieme se lo contende in salto
@@ -437,7 +445,7 @@
   e il nostro **vince il salto**, deciso col seme prima di aprire (`headDuelRoll`: come `aerialDuel`, `tes` più
   anticipo). In difesa la scritta è "Respingi!" e la linea è sempre un passaggio/rinvio di testa (anche se finisce in
   porta, `headCanShoot`); sul passaggio si tira solo entro 17 m dalla porta. Passaggio di testa lungo al massimo
-  `HEAD_PASS_MAX` 30 m. **Senza linea entro 3 s, o col salto perso, colpisce l'avversario** (`headGive`: lui di testa
+  `HEAD_PASS_MAX` 30 m. **Senza linea entro 4 s, o col salto perso, colpisce l'avversario** (`headGive`: lui di testa
   con la sua IA, tiro o respinta se può, altrimenti `headRivalHit` a un compagno libero più avanti; il nostro non tocca
   il pallone). Senza avversario attaccato tutto come prima: il lancio sulla fascia si controlla e si corre. I cross in
   attacco (`kind` "att") restano identici. Prove: `--scena=testa_difesa|testa_difesa_linea|testa_passaggio|
@@ -483,6 +491,11 @@
   entrava 9 volte su 10 qualunque fosse la bravura) e tuffo che non arriva oltre `paraReachX` come il manuale
   (`_gkAutoTimed` in `sim/parata.gd`): l'angolino resta gol, il tiro vicino a lui dipende dalla bravura. Il portiere
   automatico della persona resta com'era. Misura: `-s res://tools/misura_tiri_persona.gd -- [N] [tir]`.
+- **Portiere che guarda il pallone** (Luis 2026-12-02: "il portiere è spesso girato di spalle... deve essere girato
+  solo se sta tornando da un'uscita", con `rifiniture`, `gkGuardaPalla` in `sim/motion.gd`): entro `GK_GIRO_M` 16 m dal
+  centro della sua porta, andando indietro o di lato (meno di `GK_AVANTI_COS` verso il campo), resta girato verso il
+  pallone (la figura fa i passi all'indietro, `RETRO_V`); più lontano, tornando, si gira e corre. In partite vere era di
+  spalle il 30% delle volte, ora 0% (`test_portiere_vicino_alla_porta_non_da_le_spalle` in `tests/test_portiere_lontano.gd`).
 - **Portiere** (Luis 2026-11-23): **predefinito automatico** (`gkManuale` false nelle Impostazioni, chiave nuova del
   salvataggio; la vecchia `autoGk` resta ma non conta, `Carriera.portiere_auto`): para il motore di sempre, secondo
   tiro e precisione del tiratore contro la bravura del portiere (misure: `tests/parate_fasce.gd`).
@@ -623,6 +636,10 @@
   --solo=saluto`; misure: `-s res://tools/misura_esultanza.gd -- --id=saluto --t=2`; test `tests/test_esultanze.gd`.
 - Allenamento libero (tiri/punizioni/rigori a punti, record nel campo `prove` del salvataggio): `scripts/partita/prove_tiro*.gd`, menu `scripts/menu/allenamento_libero.gd`, prova `-- --prove=tiri --bot`.
 - Meteo e ora della partita: `scripts/partita/meteo.gd` (prove: `--meteo=sereno|nuvoloso|pioggia|neve`, `--ora=giorno|tramonto|notte`).
+- **Tempo da 1 minuto** (Luis 2026-12-02, "mettimelo fisso a 1 minuto"): le carriere nuove partono con un tempo da
+  1:00 e i salvataggi vecchi passano a 1:00 una volta sola (`Carriera.tempo1min`, chiave nuova `s.tempo1min`, in
+  `novita()`); poi la durata scelta nelle Impostazioni resta. Nei confronti col JS (`test_carriera.gd`) resta il 2:30
+  del web. Test `test_tempo_fisso_a_un_minuto` in `tests/test_carriera_b.gd`.
 - **Numero della versione** (Luis 2026-12-01): ogni nuova build alza la versione di uno (0.1.0 → 0.1.1 → 0.1.2 ...):
   `config/version` in `godot/project.godot` e `application/short_version` (+1 anche `application/version`) del preset
   iOS in `godot/export_presets.cfg` e `version/name` (+1 anche `version/code`) del preset Android, sempre uguali

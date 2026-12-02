@@ -6,8 +6,11 @@
 # In partita (Rosa e tattica dalla pausa, in_partita()): "USCITO" su chi è già uscito (grigia, non rientra) ed
 # "ESPULSO" col cartellino rosso sull'espulso.
 # Disegnata tutta in _draw (un nodo per carta: la Rosa ne ha fino a 24 e si ridisegna a ogni tocco).
-# Un tocco (dito giù e su senza spostarsi) manda `toccata`; trascinando, il movimento passa a chi sta sotto
-# (la panchina scorre di lato).
+# Un tocco (dito giù e su senza spostarsi) manda `toccata`. Trascinando (Luis 2026-12-02: "al posto di sostituire i
+# giocatori toccando uno e poi l'altro vorrei si facesse trascinandoli") la carta si prende: `presa`, poi `trascinata`
+# a ogni movimento e `lasciata` quando il dito si alza (posizioni sullo schermo); la Rosa sposta una copia sotto il dito
+# e scambia col giocatore dove la si lascia. In panchina (in_panchina) il trascinamento di lato fa scorrere la panchina
+# come prima: la carta si prende solo tirandola più in su (o giù) che di lato.
 class_name MenuCarta
 extends Control
 
@@ -15,6 +18,9 @@ const T := preload("res://scripts/menu/tema_menu.gd")
 const D := preload("res://scripts/menu/menu_dati.gd")
 
 signal toccata(id: Variant)
+signal presa(id: Variant, pos: Vector2)
+signal trascinata(id: Variant, pos: Vector2)
+signal lasciata(id: Variant, pos: Vector2)
 
 const W := 64.0
 const H := 70.0
@@ -46,9 +52,12 @@ var forma := 100                 # 0..100
 var infortunio := 0              # giornate che mancano (0 = sano)
 var stato_partita := ""          # in partita: "uscito", "espulso" o ""
 var capitano := false            # il campione è il capitano: "C" gialla accanto al ritratto (Luis 2026-11-26)
+var trascinabile := false        # la Rosa la fa prendere col dito (presa / trascinata / lasciata)
+var in_panchina := false         # in panchina: di lato scorre la panchina, si prende solo tirando su o giù
 
 var _t := 0.0
 var _giu := Vector2.INF
+var _tira := false               # la carta è presa e segue il dito
 var _sb := StyleBoxFlat.new()
 
 
@@ -118,14 +127,34 @@ func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
 		if ev.pressed:
 			_giu = ev.position
+			_tira = false
+		elif _tira:
+			accept_event()
+			_tira = false
+			_giu = Vector2.INF
+			lasciata.emit(id, get_global_transform() * ev.position)
 		elif _giu != Vector2.INF:
 			if ev.position.distance_to(_giu) <= TOCCO_MAX:
 				accept_event()
 				toccata.emit(id)
 			_giu = Vector2.INF
-	elif ev is InputEventMouseMotion and _giu != Vector2.INF:
-		if ev.position.distance_to(_giu) > TOCCO_MAX:
-			_giu = Vector2.INF
+	elif ev is InputEventMouseMotion:
+		if _tira:
+			accept_event()
+			trascinata.emit(id, get_global_transform() * ev.position)
+		elif _giu != Vector2.INF:
+			var d: Vector2 = ev.position - _giu
+			if d.length() > TOCCO_MAX:
+				_giu = Vector2.INF
+				if prende(d, trascinabile, in_panchina):
+					_tira = true
+					accept_event()
+					presa.emit(id, get_global_transform() * ev.position)
+
+
+## uno spostamento d del dito (oltre TOCCO_MAX) prende la carta? In panchina solo se va più su/giù che di lato
+static func prende(d: Vector2, trascinabile_: bool, panchina: bool) -> bool:
+	return trascinabile_ and (not panchina or absf(d.y) > absf(d.x))
 
 
 func _draw() -> void:

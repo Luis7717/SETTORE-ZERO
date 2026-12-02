@@ -245,7 +245,8 @@ func foto(percorso: String) -> void:
 	print("foto: ", p)
 
 
-## azioni separate da ";": tocca:x,y  trascina:x0,y0,x1,y1,ms  aspetta:s  foto:percorso
+## azioni separate da ";": tocca:x,y  trascina:x0,y0,x1,y1,ms  tieni:x0,y0,x1,y1,ms (come trascina, ma il dito resta
+## giù: per fotografare a metà; si alza col prossimo trascina o tocca)  aspetta:s  foto:percorso
 func azioni(testo: String) -> void:
 	for a in testo.split(";", false):
 		var kv := a.split(":", true, 1)
@@ -257,6 +258,9 @@ func azioni(testo: String) -> void:
 			"trascina":
 				var p := v.split(",")
 				await trascina(Vector2(float(p[0]), float(p[1])), Vector2(float(p[2]), float(p[3])), float(p[4]) / 1000.0)
+			"tieni":
+				var p := v.split(",")
+				await trascina(Vector2(float(p[0]), float(p[1])), Vector2(float(p[2]), float(p[3])), float(p[4]) / 1000.0, false)
 			"aspetta":
 				await aspetta(float(v))
 			"foto":
@@ -278,7 +282,7 @@ func tocca(p: Vector2) -> void:
 	await get_tree().process_frame
 
 
-func trascina(a: Vector2, b: Vector2, durata: float) -> void:
+func trascina(a: Vector2, b: Vector2, durata: float, alza := true) -> void:
 	var giu := InputEventMouseButton.new()
 	giu.button_index = MOUSE_BUTTON_LEFT
 	giu.pressed = true
@@ -298,6 +302,9 @@ func trascina(a: Vector2, b: Vector2, durata: float) -> void:
 		mv.button_mask = MOUSE_BUTTON_MASK_LEFT
 		get_viewport().push_input(mv)
 		prima = p
+	if not alza:
+		await get_tree().process_frame
+		return
 	var su := giu.duplicate() as InputEventMouseButton
 	su.pressed = false
 	su.position = b

@@ -112,3 +112,14 @@ func test_tocchi_scegli_confronta_scambia() -> bool:
 	s = Rosa.pick_card({"sel": 99, "tgt": null}, lineup, 3, sparito)
 	eq(s.sel, 3, "scelto venduto: si riparte dal nuovo tocco")
 	return done()
+
+
+# Luis 2026-12-02 (scambi trascinando): la carta si prende oltre il tocco; in panchina solo tirandola su o giù, di lato
+# scorre la panchina
+func test_carta_si_prende_trascinando() -> bool:
+	const Carta := preload("res://scripts/menu/carta_giocatore.gd")
+	check(Carta.prende(Vector2(30, 2), true, false), "in campo: anche di lato")
+	check(Carta.prende(Vector2(3, -30), true, true), "in panchina: verso l'alto")
+	check(not Carta.prende(Vector2(30, 5), true, true), "in panchina di lato: scorre la panchina")
+	check(not Carta.prende(Vector2(3, -30), false, false), "non trascinabile")
+	return done()

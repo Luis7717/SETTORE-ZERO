@@ -34,6 +34,12 @@ const INT_MIN := 0.6
 const INT_MAX := 1.35
 const SPRINT_BONUS := 0.22  # velocità in più nello scatto a energia piena (a energia bassa rende meno); era 0,16, poco visibile
 const SPRINT_DRAIN := 3.5   # lo scatto consuma energia questo numero di volte più in fretta della corsa
+# Portiere che guarda il pallone (Luis 2026-12-02: "il portiere è spesso girato di spalle, deve essere girato solo se
+# sta tornando da un'uscita", con "rifiniture"): entro GK_GIRO_M dal centro della sua porta, quando si sposta
+# indietro o di lato (meno di GK_AVANTI_COS verso il campo) resta girato verso il pallone (passi indietro e laterali);
+# più lontano, tornando verso la porta, si gira e corre come prima.
+const GK_GIRO_M := 16.0
+const GK_AVANTI_COS := 0.5
 const RECOVER_V := 2.5      # sotto questa velocità (camminata, fermo) l'energia si recupera (m/s)
 const RECOVER_RATE := 0.004 # energia recuperata al secondo camminando o da fermi
 const ADV_TIME := 2.5       # vantaggio: entro questo tempo, se la squadra perde palla, si torna alla punizione (s)
@@ -201,6 +207,17 @@ func kickoffClear(taker: R.Player, still: bool) -> void:
 			p.y = y
 
 
+## il portiere (senza pallone) vicino alla sua porta che va indietro o di lato: resta girato verso il pallone
+func gkGuardaPalla(p: R.Player, b: R.Ball) -> bool:
+	if not rifiniture or p.pos != "P" or b.owner == p:
+		return false
+	var dir: float = -1.0 if p.team else 1.0
+	if C.hyp(p.x, p.y + HL * dir) > GK_GIRO_M:
+		return false # lontano dalla porta (rientro da un'uscita): si gira e corre
+	var v: float = C.hyp(p.vx, p.vy)
+	return v > 0.0 and p.vy * dir < GK_AVANTI_COS * v
+
+
 # corsa verso il punto (tx, ty), orientamento, stanchezza (ramo 'play' di movePlayers)
 func _moveRunning(p: R.Player, dt: float, b: R.Ball) -> void:
 	var dx: float = p.tx - p.x
@@ -240,6 +257,13 @@ func _moveRunning(p: R.Player, dt: float, b: R.Ball) -> void:
 		else:
 			lx = p.fx
 			ly = p.fy
+	if v > 0.8 and gkGuardaPalla(p, b):
+		var bx: float = b.x - p.x
+		var by: float = b.y - p.y
+		var bn: float = C.hyp(bx, by)
+		if bn > 0.8:
+			lx = bx / bn
+			ly = by / bn
 	var k: float = minf(1.0, dt * ((8.0 + p.st.sv("agi") * 0.05) if b.owner == p else 12.0))
 	p.fx += (lx - p.fx) * k
 	p.fy += (ly - p.fy) * k

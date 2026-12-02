@@ -181,3 +181,61 @@ func test_lancio_lungo_niente_tuffo_anticipato() -> bool:
 	note("lanci lunghi rilevati come tiro: %d su %d" % [visti, sd])
 	check(visti >= 4, "abbastanza lanci verso la porta (%d)" % visti)
 	return done()
+
+
+# Luis 2026-12-02: "il portiere è spesso girato di spalle, non deve succedere, deve essere girato solo se sta tornando da
+# un'uscita". Vicino alla porta (GK_GIRO_M) il portiere che va indietro o di lato guarda il pallone (motion.gd
+# gkGuardaPalla, con "rifiniture"); misura in partite vere CPU contro CPU: volte in cui dà le spalle al campo
+func _spalle(rifiniture: bool) -> Array:
+	const M := preload("res://sim/motion.gd")
+	var conta := [0, 0]
+	for sd in 3:
+		H.playMatch({"seed": 60 + sd, "halfLen": 90.0, "mode": "ai", "extra": {"rifiniture": rifiniture}}, func(m: SimMatchScript) -> void:
+			if m.phase != "play":
+				return
+			for tm in 2:
+				var g: R.Player = m.gk(tm)
+				if g == null or g.state != "play" or m.ball.owner == g or C.hyp(g.vx, g.vy) < 0.8:
+					continue
+				var dir: float = -1.0 if tm else 1.0
+				if C.hyp(g.x, g.y + C.HL * dir) > M.GK_GIRO_M - 1.0:
+					continue
+				conta[1] += 1
+				if g.fy * dir < -0.3: # guarda verso la sua porta
+					conta[0] += 1)
+	return conta
+
+
+func test_portiere_vicino_alla_porta_non_da_le_spalle() -> bool:
+	var prima := _spalle(false)
+	var ora := _spalle(true)
+	var f_prima: float = float(prima[0]) / maxf(1.0, prima[1])
+	var f_ora: float = float(ora[0]) / maxf(1.0, ora[1])
+	note("portiere vicino alla porta in movimento girato di spalle: %.1f%% senza, %.1f%% con rifiniture (%d passi)" % [f_prima * 100.0, f_ora * 100.0, ora[1]])
+	check(ora[1] > 100, "il portiere si muove vicino alla porta")
+	check(f_ora < 0.02, "con rifiniture quasi mai di spalle: %.1f%%" % (f_ora * 100.0))
+	return done()
+
+
+func test_portiere_lontano_torna_girato() -> bool:
+	var m := H.scene(3, [false, false])
+	m.rifiniture = true
+	var g := m.gk(0)
+	H.wake(g, 0.0, -C.HL + 25.0) # 25 m fuori: rientro da un'uscita
+	g.vx = 0.0
+	g.vy = -5.0
+	check(not m.gkGuardaPalla(g, m.ball), "lontano dalla porta, tornando, si gira e corre")
+	H.wake(g, 0.0, -C.HL + 6.0)
+	g.vx = 0.0
+	g.vy = -3.0
+	check(m.gkGuardaPalla(g, m.ball), "vicino alla porta, indietro: guarda il pallone")
+	g.vx = 3.0
+	g.vy = 0.0
+	check(m.gkGuardaPalla(g, m.ball), "vicino alla porta, di lato: guarda il pallone")
+	g.vx = 0.0
+	g.vy = 4.0
+	check(not m.gkGuardaPalla(g, m.ball), "esce verso il campo: guarda dove corre")
+	m.rifiniture = false
+	g.vy = -3.0
+	check(not m.gkGuardaPalla(g, m.ball), "senza rifiniture come il web")
+	return done()

@@ -288,6 +288,29 @@ func test_salvataggio_vecchio_senza_campi_nuovi_si_carica() -> bool:
 	return done()
 
 
+# Luis 2026-12-02: "mettimelo fisso a 1 minuto". Carriera nuova a 1:00; salvataggio vecchio a 2:30 passa a 1:00 una
+# volta sola; dopo, la durata scelta nelle Impostazioni resta
+func test_tempo_fisso_a_un_minuto() -> bool:
+	var c := _nuova("tempo.json")
+	eq(c.s.settings.half, 60, "carriera nuova: 1:00")
+	var st: Dictionary = c.s.duplicate(true)
+	st.erase("tempo1min")
+	st.settings.half = 150
+	Salv.scrivi(c.percorso, st)
+	var c2 := CarrieraScript.new()
+	c2.percorso = c.percorso
+	check(c2.load(), "salvataggio vecchio caricato")
+	eq(c2.s.settings.half, 60, "salvataggio vecchio a 2:30: passa a 1:00")
+	c2.s.settings.half = 240 # poi la persona sceglie 4:00
+	c2.save()
+	var c3 := CarrieraScript.new()
+	c3.percorso = c.percorso
+	check(c3.load(), "ricaricato")
+	eq(c3.s.settings.half, 240, "la scelta dopo resta")
+	c.reset()
+	return done()
+
+
 func test_salva_e_ricarica_coi_campi_nuovi() -> bool:
 	var c := _nuova("andata_b.json")
 	var ch := _campione(c)

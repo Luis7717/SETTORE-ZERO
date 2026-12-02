@@ -4,7 +4,7 @@
 # perso (headExpire nel motore); nel salto conteso (difesa, passaggio alto) il colpo passa all'avversario.
 extends RefCounted
 
-const TESTA_FERMATEMPO_S := 3.0  # durata del fermatempo in secondi veri (Luis 2026-11-22)
+const TESTA_FERMATEMPO_S := 4.0  # durata del fermatempo in secondi veri (Luis 2026-11-22: 3 s; 2026-12-02 "aggiungi 1 secondo")
 const SCRITTA_DIFESA := "Respingi!" # salto conteso vinto in difesa (kind "def"): la linea è un passaggio o un rinvio
 
 

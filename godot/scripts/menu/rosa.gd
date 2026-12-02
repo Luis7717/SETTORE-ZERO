@@ -1,8 +1,11 @@
 # Rosa stile FUT (squad() di src/ui.js e src/ui-squad.js): schermata ferma con in alto le formazioni (o il
 # pannello del giocatore scelto, o il confronto tra due giocatori), il campo visto dall'alto con le carte degli
 # 11 titolari ai posti della formazione e la panchina che scorre di lato.
-# Tocchi (MenuRosa.pick_card): uno sceglie, un secondo giocatore scambiabile apre il confronto, toccarlo ancora
-# (o "Scambia") li scambia; i badge verdi/rossi dicono quanto cambia la squadra con lo scambio.
+# Scambi trascinando (Luis 2026-12-02: "al posto di sostituire i giocatori toccando uno e poi l'altro vorrei si
+# facesse trascinandoli"): il tocco sceglie un giocatore (pannello in alto) o lo toglie; trascinando una carta se ne
+# sposta una copia sotto il dito, le altre mostrano i badge verdi/rossi (quanto cambia la squadra con lo scambio),
+# quella sotto il dito respira e lasciandola lì i due si scambiano (_scambia_con, stesse regole di prima). Il vecchio
+# percorso a tocchi (MenuRosa.pick_card, _tocca: scegli, confronto, scambia) resta per le prove e i controlli.
 # Forma e infortuni (solo Godot): carte con croce rossa e barretta della forma; un infortunato non entra in campo.
 # In alto tre tasti uguali (Luis 2026-11-24, rosa_scelte.gd): Formazione (8, C.FORMATIONS), Attacco e Difesa (stili di
 # gioco, sim/stili.gd); ognuno mostra la scelta attuale e apre un menu a comparsa con una riga di spiegazione per
@@ -27,7 +30,7 @@ const Mercato := preload("res://scripts/carriera/mercato_squadre.gd")
 const Pacchetti := preload("res://scripts/carriera/pacchetti.gd")
 const StatG := preload("res://scripts/menu/statistiche_giocatore.gd")
 const Istr := preload("res://sim/istruzioni.gd")
-const ALTEZZA_SOPRA := 150.0       # .sqtop
+const ALTEZZA_SOPRA := 162.0       # .sqtop (150 nel web; 162 perché "Formazioni salvate" si veda intero, Luis 2026-12-02)
 const MENU := ["formazione", "attacco", "difesa", "piazzati", "istr", "slot"]
 const Sotto := preload("res://sim/sottostat.gd")
 ## calci piazzati (Luis 2026-11-26): nome a schermo e sotto-statistiche utili mostrate accanto a ogni giocatore
@@ -40,6 +43,9 @@ const TASTO_STRETTO := 92.0       # px: Statistiche e Istruzioni quando sono tut
 const TASTO_STRETTO_FONT := 13    # ... col carattere più piccolo ...
 const TASTO_STRETTO_MARGINE := 6.0 # ... e meno margine ai lati
 const Z_MENU := 50                # menu a comparsa sopra tutte le carte
+const FANTASMA_K := 1.12          # la copia della carta presa è un po' più grande ...
+const FANTASMA_SU := 18.0         # ... e sta tanti px sopra il dito, che non la copra
+const PRESA_ALFA := 0.35          # la carta presa resta al suo posto, sbiadita
 
 var sel: Variant = null
 var tgt: Variant = null
@@ -58,6 +64,10 @@ var _rate := func(p: Dictionary, r: String) -> int: return D.overall_as(p, r)
 var in_partita := false            # aperta dalla pausa della partita (modo partita)
 var cambi: Object = null           # CambiPartita (scripts/partita/cambi_partita.gd), solo in modo partita
 var _carriera_partita: Object = null  # carriera della partita (arg "carriera"; senza, quella dell'App)
+var _carte_panchina: Array = []    # carte della panchina (per trovare quella sotto il dito)
+var _fantasma: Control = null      # copia della carta presa che segue il dito
+var _presa: Control = null         # carta presa (resta al suo posto, sbiadita)
+var _sotto: Control = null         # carta sotto il dito mentre si trascina
 
 
 func prepara() -> void:
@@ -162,12 +172,14 @@ func costruisci() -> void:
 	_panchina.mouse_filter = Control.MOUSE_FILTER_PASS
 	var riga := U.hbox(6)
 	riga.add_child(U.spazio(0, 10))
+	_carte_panchina = []
 	for p: Dictionary in bench:
 		var box := Control.new()
 		box.custom_minimum_size = Vector2(Carta.W, Carta.H + 8)
 		box.mouse_filter = Control.MOUSE_FILTER_PASS
 		var carta := _carta(p, "", sp, F)
 		carta.position = Vector2(0, 3)
+		_carte_panchina.append(carta)
 		box.add_child(carta)
 		riga.add_child(box)
 	riga.add_child(U.spazio(0, 10))
@@ -225,7 +237,12 @@ func _carta(p: Dictionary, slot_pos: String, sp: Variant, F: Array) -> MenuCarta
 	# energia: in partita quella vera del motore, fuori la forma tra le partite (il campione sempre 100)
 	carta.fisico(cambi.energia(p.id) if in_partita else carriera().forma_di(p.id), carriera().infortunio(p.id))
 	carta.in_partita(_stato_partita(p.id))
-	carta.toccata.connect(_tocca)
+	carta.toccata.connect(_tocca_carta)
+	carta.trascinabile = true
+	carta.in_panchina = slot_pos == ""
+	carta.presa.connect(_prendi)
+	carta.trascinata.connect(_trascina)
+	carta.lasciata.connect(_lascia)
 	return carta
 
 
@@ -305,42 +322,176 @@ func _disegna_campo() -> void:
 
 
 # ---------------------------------------------------------------- tocchi
+## tocco su una carta: la sceglie (pannello del giocatore) o, se era già scelta, la toglie. Gli scambi si trascinano.
+func _tocca_carta(id: Variant) -> void:
+	if U.al_tocco.is_valid():
+		U.al_tocco.call()
+	if _vietato_toast(id):
+		return
+	sel = null if sel == id else id
+	tgt = null
+	just = null
+	_aggiorna()
+
+
+## espulso o già uscito (in partita): avvisa e ritorna true
+func _vietato_toast(id: Variant) -> bool:
+	var vietato := _stato_partita(id)
+	if vietato == "":
+		return false
+	var c := carriera()
+	var nome: String = c.player(id).name if c.player(id) != null else "?"
+	toast(("%s è espulso: non si può cambiare" if vietato == "espulso" else "%s è già uscito: non può rientrare") % nome)
+	return true
+
+
+## percorso a tocchi (MenuRosa.pick_card: scegli, confronto, scambia); lo usano le prove e i controlli
 func _tocca(id: Variant) -> void:
 	if U.al_tocco.is_valid():
 		U.al_tocco.call()
-	var c := carriera()
-	var s := stato()
-	var vietato := _stato_partita(id)
-	if vietato != "":
-		var nome: String = c.player(id).name if c.player(id) != null else "?"
-		toast(("%s è espulso: non si può cambiare" if vietato == "espulso" else "%s è già uscito: non può rientrare") % nome)
+	if _vietato_toast(id):
 		return
-	var nuovo := Rosa.pick_card({"sel": sel, "tgt": tgt}, s.lineup, id, func(x: Variant) -> bool: return c.player(x) != null)
-	if in_partita and nuovo.swap != null:
-		var err: String = cambi.errore_scambio(s.lineup, nuovo.swap[0], nuovo.swap[1], func(x: Variant) -> String: return str(c.player(x).name))
-		if err != "":
-			sel = null
-			tgt = null
-			just = null
-			toast(err)
-			return
-	if nuovo.swap != null and not in_partita and c.campioneInPanchina(nuovo.swap[0], nuovo.swap[1]):
-		toast("%s è il tuo campione: resta sempre in campo" % c.campione().name)
-		nuovo = {"sel": null, "tgt": null, "just": null, "swap": null}
-	if nuovo.swap != null and c.entraInfortunato(nuovo.swap[0], nuovo.swap[1]):
-		var chi: Variant = nuovo.swap[1] if s.lineup.has(nuovo.swap[0]) else nuovo.swap[0]
-		toast("%s è infortunato: non può giocare (ancora %d)" % [c.player(chi).name, c.infortunio(chi)])
-		nuovo = {"sel": null, "tgt": null, "just": null, "swap": null}
+	var c := carriera()
+	var nuovo := Rosa.pick_card({"sel": sel, "tgt": tgt}, stato().lineup, id, func(x: Variant) -> bool: return c.player(x) != null)
 	if nuovo.swap != null:
-		var prima: Array = s.lineup.duplicate()
-		c.swap(nuovo.swap[0], nuovo.swap[1], in_partita)
-		if in_partita and stato().lineup != prima:
-			cambi.registra(prima, nuovo.swap[0], nuovo.swap[1])
-			_pillola_cambi()
+		_scambia_con(nuovo.swap[0], nuovo.swap[1])
+		return
 	sel = nuovo.sel
 	tgt = nuovo.tgt
 	just = nuovo.just
 	_aggiorna()
+
+
+## scambia a e b (titolare con panchina o due titolari) con le regole di sempre: cambi della partita, campione
+## sempre in campo fuori partita, infortunati fuori. Ritorna true se li ha scambiati.
+func _scambia_con(a: Variant, b: Variant) -> bool:
+	var c := carriera()
+	var s := stato()
+	sel = null
+	tgt = null
+	just = null
+	if a == b or c.player(a) == null or c.player(b) == null:
+		_aggiorna()
+		return false
+	if _vietato_toast(a) or _vietato_toast(b):
+		return false
+	if not Rosa.can_swap(s.lineup, a, b):
+		toast("Trascinalo su un giocatore in campo")
+		return false
+	if in_partita:
+		var err: String = cambi.errore_scambio(s.lineup, a, b, func(x: Variant) -> String: return str(c.player(x).name))
+		if err != "":
+			toast(err)
+			return false
+	if not in_partita and c.campioneInPanchina(a, b):
+		toast("%s è il tuo campione: resta sempre in campo" % c.campione().name)
+		return false
+	if c.entraInfortunato(a, b):
+		var chi: Variant = b if s.lineup.has(a) else a
+		toast("%s è infortunato: non può giocare (ancora %d)" % [c.player(chi).name, c.infortunio(chi)])
+		return false
+	var prima: Array = s.lineup.duplicate()
+	c.swap(a, b, in_partita)
+	if in_partita and stato().lineup != prima:
+		cambi.registra(prima, a, b)
+		_pillola_cambi()
+	just = [a, b]
+	_aggiorna()
+	return true
+
+
+# ---------------------------------------------------------------- trascinamento
+## carta presa col dito: copia che segue il dito, originale sbiadita, badge dello scambio su tutte le altre
+func _prendi(id: Variant, pos: Vector2) -> void:
+	_lascia_fantasma()
+	var c := carriera()
+	var p: Variant = c.player(id)
+	var carta := _carta_di(id)
+	if p == null or carta == null:
+		return
+	if _vietato_toast(id):
+		return
+	if U.al_tocco.is_valid():
+		U.al_tocco.call()
+	var F: Array = C.schema_ruoli(stato().formation)
+	var f := Carta.new()
+	f.imposta(p, carta.ruolo if not carta.in_panchina else "", carta.faccia_svg, null)
+	f.ritratto = carta.ritratto
+	f.fisico(carta.forma, carta.infortunio)
+	f.segna(true, false, false)
+	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	f.top_level = true
+	f.z_index = 100
+	f.scale = carta.get_global_transform().get_scale() * FANTASMA_K
+	add_child(f)
+	_fantasma = f
+	_presa = carta
+	carta.modulate.a = PRESA_ALFA
+	for k: Control in _tutte_le_carte():
+		if k != carta:
+			k.delta = _delta(c.player(k.id), p, F)
+			k.queue_redraw()
+	_trascina(id, pos)
+
+
+func _trascina(_id: Variant, pos: Vector2) -> void:
+	if _fantasma == null or not is_instance_valid(_fantasma):
+		return
+	# la copia sta sopra il dito (non sotto: il dito la coprirebbe)
+	_fantasma.global_position = pos - Vector2(Carta.W * _fantasma.scale.x / 2.0, Carta.H * _fantasma.scale.y + FANTASMA_SU)
+	var t := _carta_sotto(pos)
+	if t == _sotto:
+		return
+	if _sotto != null and is_instance_valid(_sotto):
+		_sotto.segna(false, false, false)
+	_sotto = t
+	if t != null:
+		t.segna(false, true, false)
+
+
+func _lascia(id: Variant, pos: Vector2) -> void:
+	var t := _carta_sotto(pos)
+	_lascia_fantasma()
+	if t != null:
+		_scambia_con(id, t.id)
+	else:
+		_aggiorna() # niente sotto il dito: tutto torna com'era
+
+
+func _lascia_fantasma() -> void:
+	if _fantasma != null and is_instance_valid(_fantasma):
+		_fantasma.queue_free()
+	_fantasma = null
+	if _presa != null and is_instance_valid(_presa):
+		_presa.modulate.a = 1.0
+	_presa = null
+	_sotto = null
+
+
+func _tutte_le_carte() -> Array:
+	var out: Array = []
+	for k: Variant in _carte_campo + _carte_panchina:
+		if k != null and is_instance_valid(k):
+			out.append(k)
+	return out
+
+
+func _carta_di(id: Variant) -> Control:
+	for k: Control in _tutte_le_carte():
+		if k.id == id:
+			return k
+	return null
+
+
+## carta sotto il punto pos dello schermo (non quella presa); in panchina solo dentro la parte che si vede
+func _carta_sotto(pos: Vector2) -> Control:
+	for k: Control in _tutte_le_carte():
+		if k == _presa or not k.get_global_rect().has_point(pos):
+			continue
+		if k.in_panchina and (_panchina == null or not _panchina.get_global_rect().has_point(pos)):
+			continue
+		return k
+	return null
 
 
 func _aggiorna() -> void:
@@ -434,13 +585,17 @@ func _controlli() -> Control:
 	if not in_partita: # 5 formazioni salvate con tattiche e istruzioni (Luis 2026-11-28)
 		var sl := U.bottone("Formazioni salvate  ▾", "BtnFantasma", _apri_menu.bind("slot"), 32)
 		sl.name = "TastoSlot"
-		sl.add_theme_font_size_override("font_size", 13)
+		# scritta gialla e marcata, ben leggibile (Luis 2026-12-02)
+		sl.add_theme_font_size_override("font_size", 14)
+		sl.add_theme_font_override("font", T.font(T.PESO_NERO))
+		for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			sl.add_theme_color_override(k, T.GOLD)
 		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		v.add_child(sl)
 	if in_partita:
-		v.add_child(U.paragrafo("Tocca un titolare e poi uno della panchina per il cambio: restano %d cambi su %d." % [cambi.restano(), cambi.MAX_CAMBI], 12.5))
+		v.add_child(U.paragrafo("Trascina uno della panchina su un titolare per il cambio: restano %d cambi su %d." % [cambi.restano(), cambi.MAX_CAMBI], 12.5))
 	else:
-		v.add_child(U.paragrafo("Tocca un giocatore per vederlo, poi un altro per scambiarli.", 12.5))
+		v.add_child(U.paragrafo("Tocca un giocatore per vederlo, trascinalo su un altro per scambiarli.", 12.5))
 	return v
 
 
@@ -703,7 +858,7 @@ func _pannello_giocatore(p: Dictionary, F: Array) -> Control:
 	var ti := _tasto_istruzioni(p, str(at.role)) # nella riga dei tasti (Luis 2026-11-28)
 	if in_partita: # in partita niente Aspetto né Vendi
 		var st := _stato_partita(p.id)
-		var nota := "Espulso: non si può cambiare" if st == "espulso" else ("Già uscito: non rientra" if st == "uscito" else "Tocca un altro per scambiarli")
+		var nota := "Espulso: non si può cambiare" if st == "espulso" else ("Già uscito: non rientra" if st == "uscito" else "Trascinalo su un altro per scambiarli")
 		var rn := U.hbox(8)
 		var tn := U.testo(nota, 12.5, T.BAD if st != "" else T.DIM, T.PESO_FORTE, HORIZONTAL_ALIGNMENT_CENTER)
 		tn.size_flags_horizontal = Control.SIZE_EXPAND_FILL

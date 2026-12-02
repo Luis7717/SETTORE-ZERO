@@ -70,6 +70,7 @@ const CHAMP_LEVEL := 62
 # nomi (Luis 2026-11-26): nomi sopra i giocatori in partita, "tutti" (rallenty: i miei; in gioco: il portatore) / "pallone" (sempre portatore e controllato) / "nessuno"
 # gkManuale (Luis 2026-11-23): parata col dito, fermatempo e bersaglio, da provare; predefinito no = portiere automatico,
 # anche per i salvataggi vecchi (la vecchia chiave autoGk resta nel salvataggio ma non conta più: portiere_auto)
+const TEMPO_UN_MINUTO := 60      # s di un tempo (tempo1min)
 const SETTINGS_DEFAULT := {"half": 150, "diff": 1, "sound": true, "autoGk": false, "music": true, "vibra": true, "momenti": false, "gkManuale": false, "nomi": "tutti"}
 const ROUNDS := 18           # giornate di una stagione del web (10 squadre, andata e ritorno): giornate() = quelle vere
 const SQUAD_MAX := 24
@@ -79,7 +80,7 @@ const STAT_KEYS := ["vel", "fis", "dri", "tir", "dif", "pas", "por"]
 ## chiavi dello stato che ha solo la versione Godot (fase B): semeB = seme dei numeri casuali delle novità,
 ## forma/infortuni/progressi = per id del giocatore (testo), obiettivo = {stagione, div, tipo, posto}, rivale = id
 const CHIAVI_GODOT := ["semeB", "forma", "infortuni", "progressi", "obiettivo", "rivale", "stileAtt", "stileDif",
-	"voti", "progVoti", "metaStagione", "metaCpu", "ceduti", "trattative", "offerte", "inVendita", "piazzati", "pacchetti", "champions", "coppe"]
+	"voti", "progVoti", "metaStagione", "metaCpu", "ceduti", "trattative", "offerte", "inVendita", "piazzati", "pacchetti", "champions", "coppe", "tempo1min"]
 ## calci piazzati che la persona può affidare a un giocatore (s.piazzati: {chiave: id o null = automatico}):
 ## rigorista, punizioni lontane e vicine, angolo destro e sinistro (stesse chiavi del motore, SimMatch.PIAZZATI)
 const PIAZZATI := ["rig", "punL", "punV", "angD", "angS"]
@@ -104,6 +105,10 @@ var soloCampione := true
 ## ruolo per posto, le statistiche dei giocatori generati seguono il ruolo. false solo nei confronti col JS
 ## (giocatori senza `ruolo`: tutto come il web)
 var ruoli := true
+## durata di un tempo fissa a 1:00 (Luis 2026-12-02: "mettimelo fisso a 1 minuto"): le carriere nuove partono da 60 s
+## e quelle vecchie passano a 60 s una volta sola (s.tempo1min); poi la scelta nelle Impostazioni resta libera.
+## false solo nei confronti col JS (test_carriera.gd), dove resta il 2:30 del web
+var tempo1min := true
 static var nomi_web := false   # true solo nei confronti col JS (test_carriera.gd): nomi delle liste corte del web
 ## ruoli della rosa nuova, nell'ordine in cui create() genera i giocatori di ogni gruppo (i primi due sono i più forti)
 ## punti tolti a un terzino su un'ala (o un'ala da terzino) nella formazione automatica: mai, se c'è un altro
@@ -1234,6 +1239,9 @@ func novita() -> void:
 	if not s.get("coppe") is Array:
 		s["coppe"] = []
 	Pacchetti.prepara(s) # pacchetti di giocatori (Luis 2026-12-01): s.pacchetti con i valori predefiniti
+	if tempo1min and s.get("tempo1min") != true and s.get("settings") is Dictionary:
+		s.settings["half"] = TEMPO_UN_MINUTO
+		s["tempo1min"] = true
 	s["piazzati"] = piazzati() # calci piazzati: chiavi mancanti = automatico, chi non è più in rosa si toglie
 	# stili di gioco della mia squadra (fase D): mancanti o sconosciuti = equilibrati, come prima
 	s["stileAtt"] = Stili.valido_att(s.get("stileAtt"))

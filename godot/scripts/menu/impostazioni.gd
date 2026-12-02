@@ -16,7 +16,7 @@ func costruisci() -> void:
 	if s.is_empty():
 		return
 	var st: Dictionary = s.get("settings", {})
-	_opzioni(st, "Durata di un tempo", "half", [[60, "1:00"], [90, "1:30"], [150, "2:30"], [240, "4:00"], [360, "6:00"]], 150)
+	_opzioni(st, "Durata di un tempo", "half", [[60, "1:00"], [90, "1:30"], [150, "2:30"], [240, "4:00"], [360, "6:00"]], 60)
 	_opzioni(st, "Difficoltà avversari", "diff", [[0, "Facile"], [1, "Normale"], [2, "Difficile"]], 1)
 	_opzioni(st, "Portiere", "gkManuale", [[false, "Automatico"], [true, "Manuale (prova)"]], false)
 	_opzioni(st, "Nomi sopra i giocatori", "nomi", [["tutti", "Rallenty e portatore"], ["pallone", "Sempre pallone e controllato"], ["nessuno", "Nessuno"]], "tutti")

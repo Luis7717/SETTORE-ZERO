@@ -192,14 +192,14 @@ func test_cross_curvo_disegnato_apre_il_fermatempo() -> bool:
 	return done()
 
 
-# Luis 2026-11-23: niente rallenty, il tempo si ferma del tutto per TESTA_FERMATEMPO_S secondi veri (3 s); finiti
+# Luis 2026-11-23: niente rallenty, il tempo si ferma del tutto per TESTA_FERMATEMPO_S secondi veri (4 s dal 2026-12-02, prima 3); finiti
 # senza linea il pallone è perso (headExpire): non si disegna più e nessun compagno lo tocca
-func test_fermatempo_ferma_il_tempo_tre_secondi() -> bool:
-	eq(FT.TESTA_FERMATEMPO_S, 3.0, "durata del fermatempo")
-	check(FT.fermo(0.0, false) and FT.fermo(2.9, false), "senza linea il tempo resta fermo per 3 s")
-	check(not FT.fermo(3.0, false), "finiti i 3 s il tempo riparte")
+func test_fermatempo_ferma_il_tempo_quattro_secondi() -> bool:
+	eq(FT.TESTA_FERMATEMPO_S, 4.0, "durata del fermatempo")
+	check(FT.fermo(0.0, false) and FT.fermo(3.9, false), "senza linea il tempo resta fermo per 4 s")
+	check(not FT.fermo(4.0, false), "finiti i 4 s il tempo riparte")
 	check(not FT.fermo(1.0, true), "con la linea il tempo riparte subito")
-	near(FT.frazione(1.5), 0.5, 1e-9, "a metà il cerchio è pieno a metà")
+	near(FT.frazione(FT.TESTA_FERMATEMPO_S / 2.0), 0.5, 1e-9, "a metà il cerchio è pieno a metà")
 	var provati := 0
 	for sd in range(1, 7):
 		var a := cross(sd)
