@@ -1,11 +1,11 @@
-# Musiche dei menu (Luis 2026-11-28, "aggiungi altre canzoni", "non volevo sostituire quella che c'era già"): una lista
-# di brani CC0 (crediti in CREDITI.md). All'avvio parte sempre quella di prima (BRANI[0]), poi gli altri a mazzo
-# (mazzo(): tutti in ordine sparso prima di ripeterne uno, mai lo stesso due volte di fila). La partita resta senza
+# Musiche dei menu (Luis 2026-11-28, "aggiungi altre canzoni"): una lista di brani CC0 (crediti in CREDITI.md), a
+# mazzo fin dall'avvio (mazzo(): tutti in ordine sparso prima di ripeterne uno, mai lo stesso due volte di fila).
+# La canzone di prima (music.mp3, Race song loop) è stata tolta (Luis 2026-12-02: "la canzone originale (la prima)
+# toglila è troppo rumorosa"), e Slow World Relax (music_relax.mp3, Luis 2026-12-02: "sembra horror, tremolante e creepy"). La partita resta senza
 # musica (app.gd); tornando al menu parte il brano dopo.
 extends RefCounted
 
 const BRANI: Array[String] = [
-	"res://assets/audio/music.mp3",            # Race song loop (neko_4444), quella di prima
 	"res://assets/audio/music_commercial.mp3", # Free Commercial Song (Seth_Makes_Sounds)
 	"res://assets/audio/music_happy.mp3",      # Fun Little Happy Song (Seth_Makes_Sounds)
 	"res://assets/audio/music_orchestral.mp3", # Uplifting Dramatic Soundtrack (MusicByMisterbates)
@@ -22,7 +22,6 @@ const BRANI: Array[String] = [
 	"res://assets/audio/music_calmlofi.mp3",   # Calm Lofi Ambient (FortHell0)
 	"res://assets/audio/music_chitarra.mp3",   # Acoustic Guitar and Keys - Plains Soundtrack (TheWandermiles)
 	"res://assets/audio/music_lincoln.mp3",    # Lincoln Soundtrack (TheWandermiles)
-	"res://assets/audio/music_relax.mp3",      # Slow World Relax (szegvari)
 	"res://assets/audio/music_ambient.mp3",    # Overlook (uplifting ambient loop) (SondreDrakensson)
 	"res://assets/audio/music_faro.mp3",       # TheEternalLighthouse, piano lento (jcmbo369)
 	"res://assets/audio/music_sera.mp3",       # Evening Chores (mochadaddy)
@@ -31,9 +30,8 @@ const BRANI: Array[String] = [
 
 
 ## volume di ogni brano in dB (2026-12-01): i file hanno volumi molto diversi (RMS da -7 a -29 dBFS); così suonano
-## tutti intorno a -21 dBFS senza superare il picco. music.mp3 (la più forte e squillante, Luis la vuole tenere) -10 dB
+## tutti intorno a -21 dBFS senza superare il picco
 const VOLUME_DB := {
-	"music.mp3": -10.0,
 	"music_commercial.mp3": 1.9,
 	"music_happy.mp3": 0.3,
 	"music_orchestral.mp3": -4.0,
@@ -48,7 +46,6 @@ const VOLUME_DB := {
 	"music_calmlofi.mp3": -4.6,
 	"music_chitarra.mp3": 7.9,
 	"music_lincoln.mp3": 2.9,
-	"music_relax.mp3": 4.1,
 	"music_ambient.mp3": 0.2,
 	"music_faro.mp3": 0.2,
 	"music_sera.mp3": 7.6,

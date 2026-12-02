@@ -8,6 +8,7 @@
 #   registra(m)                ogni fotogramma dopo i passi del motore (prende un campione ogni PASSO s di gioco)
 #   applica(m, t) / ripristina(m)   attorno a vista.update_view: stato interpolato al tempo di gioco t (m.time)
 #   tiro_prima(t)              tempo del calcio (l'ultimo prima di t) che ha portato al gol, per la linea del tiro
+#   tiratore_prima(t)          chi l'ha calciato (la telecamera del replay lo inquadra fino al tiro)
 #   traiettoria(t0, t1)        punti del pallone Vector3(x, y, h) tra t0 e t1
 extends RefCounted
 
@@ -112,6 +113,19 @@ func applicato() -> bool:
 ## tempo dell'ultimo calcio partito prima di t (il tiro del gol); NAN se nel buffer non c'è
 ## (dopo il gol il motore toglie il calcio dal pallone: i campioni senza calcio in fondo si saltano)
 func tiro_prima(t: float) -> float:
+	return _calcio_prima(t)[1]
+
+
+## chi ha calciato l'ultimo calcio partito prima di t (chi ha segnato, anche di testa); null se non c'è
+func tiratore_prima(t: float) -> Object:
+	var k: Variant = _calcio_prima(t)[0]
+	if k == null or not (k is Object) or not ("kicker" in k):
+		return null
+	return k.kicker
+
+
+# [calcio, tempo d'inizio] dell'ultimo calcio partito prima di t; [null, NAN] se nel buffer non c'è
+func _calcio_prima(t: float) -> Array:
 	var calcio: Variant = null
 	var inizio := NAN
 	for j in range(_n - 1, -1, -1):
@@ -127,7 +141,7 @@ func tiro_prima(t: float) -> float:
 		if k != calcio:
 			break
 		inizio = c.t
-	return inizio
+	return [calcio, inizio]
 
 
 ## punti del pallone (Vector3(x, y, h)) dei campioni tra t0 e t1 compresi

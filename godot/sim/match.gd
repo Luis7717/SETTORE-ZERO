@@ -23,6 +23,8 @@ class_name SimMatch
 extends "parata.gd"
 
 # Calci da fermo (Luis 2026-11-21): chi batte non può toccare il pallone una seconda volta finché non l'ha toccato un altro.
+const PEN_RUNUP := 3.5     # rigore con "rifiniture": il rigorista aspetta a tanto dal pallone per la rincorsa (m) ...
+const PEN_RUNUP_ANG := 0.45 # ... un po' di lato (rad)
 const GK_GOALKICK_Y := 1.2 # rinvio dal fondo avversario con "rifiniture": l'altro portiere sta a tanto dalla sua linea (m, come gkAI a gioco fermo)
 # statistiche dettagliate (sottostat.gd) nei calci (subCalcio)
 const SUB_TIRO_VICINO := 18.0 # tiro fino a tanto dal bersaglio = Finalizzazione `fin`, oltre = Tiri da lontano `lon` (m)
@@ -418,6 +420,9 @@ func setRestart(type: String, tm: int, x: float, y: float, taker: R.Player = nul
 		place(gk(opp), 0.0, dir * (HL - 0.4))
 		place(gk(tm), 0.0, own + dir * 14.0)
 		place(taker, 0.0, y - dir * 0.9)
+		if rifiniture: # rincorsa (Luis 2026-12-02): aspetta PEN_RUNUP dietro il pallone, un po' di lato
+			var lato: float = 1.0 if taker.i % 2 == 0 else -1.0
+			place(taker, lato * PEN_RUNUP * sin(PEN_RUNUP_ANG), y - dir * PEN_RUNUP * cos(PEN_RUNUP_ANG))
 	if type != "gk":
 		var fx: float = 0.0 if type == "penalty" else C.clamp_(x * 0.3, -10.0, 10.0)
 		var fy: float
@@ -435,6 +440,9 @@ func setRestart(type: String, tm: int, x: float, y: float, taker: R.Player = nul
 		if type == "throw" or type == "corner":
 			b.x = C.clamp_(b.x, -HW + 0.2, HW - 0.2)
 			b.y = C.clamp_(b.y, -HL + 0.2, HL - 0.2)
+		if type == "penalty" and rifiniture: # pallone sul dischetto, il rigorista è indietro per la rincorsa
+			b.x = x
+			b.y = y
 	b.owner = taker
 	b.last = taker
 	b.prev = null
@@ -453,6 +461,17 @@ func setRestart(type: String, tm: int, x: float, y: float, taker: R.Player = nul
 	rs.t = 0.0
 	rs.wait = 1.1 + rnd() * 0.7 + (0.8 if type == "penalty" else 0.0) + (0.5 if cut else 0.0) + (0.6 if wallSide != 0.0 else 0.0)
 	rs.wallSide = wallSide
+	if type == "penalty" and rifiniture:
+		# rigore con la rincorsa (riprese.gd: kick → pend, il rigorista corre sul pallone e calcia da runupHit):
+		# pallone fermo sul dischetto (posato), verso del calcio = la porta
+		rs.rinc = true
+		rs.posato = true
+		rs.kx = b.x
+		rs.ky = b.y
+		rs.sx = b.x
+		rs.sy = b.y
+		rs.sfx = 0.0
+		rs.sfy = dir
 	restart = rs
 	predT = 0.0
 	updateCtrl(0.0, true)

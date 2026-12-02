@@ -134,3 +134,32 @@ func test_scatto_gia_in_avanti_non_cambia() -> bool:
 	near(rd[1], rr[1], 1e-9, "y uguale")
 	m.dispose()
 	return done()
+
+
+# Luis 2026-12-02: "dopo aver ripreso palla le frecce blu devono sparire". La squadra 1 ha il pallone, i nostri n. 5
+# e n. 8 hanno la loro linea di difesa; il n. 5 ruba palla: con "rifiniture" le linee spariscono tutte (anche la sua),
+# senza resta la sua (come il JS: followRun la toglie solo a chi non ha il pallone)
+static func linee_dopo_il_recupero(rif: bool) -> int:
+	var m := H.scene(3)
+	m.rifiniture = rif
+	var avv: R.Player = m.players[11 + 9]
+	var a: R.Player = m.players[5]
+	var c: R.Player = m.players[8]
+	H.wake(avv, 0.0, 5.0)
+	H.wake(a, 1.0, 9.0)
+	H.wake(c, -6.0, 9.0)
+	m.give(avv)
+	m.userRun(0, a, [{"x": 0.0, "y": 6.0}])
+	m.userRun(0, c, [{"x": -3.0, "y": 4.0}])
+	var prima: int = m.runs[0].size()
+	m.give(a)
+	m.step(DT) # assign: followRun toglie le linee di chi non ha il pallone
+	var dopo: int = m.runs[0].size()
+	m.dispose()
+	return prima * 10 + dopo
+
+
+func test_ripreso_il_pallone_le_linee_di_difesa_spariscono() -> bool:
+	eq(linee_dopo_il_recupero(true), 20, "due linee prima, nessuna dopo il recupero")
+	eq(linee_dopo_il_recupero(false), 21, "senza rifiniture resta la linea di chi ha rubato palla (come prima)")
+	return done()

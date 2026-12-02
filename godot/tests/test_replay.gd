@@ -136,6 +136,19 @@ func test_tiro_prima_salta_il_pallone_senza_calcio_dopo_il_gol() -> bool:
 		buf.registra(m)
 	near(buf.tiro_prima(m.time), t0 + DT, ReplayBuffer.PASSO + 1e-6, "inizio del tiro")
 	check(is_nan(ReplayBuffer.new().tiro_prima(1.0)), "buffer vuoto: NAN")
+	check(buf.tiratore_prima(m.time) == m.players[9], "chi ha tirato")
+	check(ReplayBuffer.new().tiratore_prima(1.0) == null, "buffer vuoto: nessuno")
+	return done()
+
+
+# Luis 2026-12-02 ("replay del gol di testa non si vede il giocatore"): fino al tiro si guarda chi segna, poi il pallone
+func test_replay_guarda_chi_segna_fino_al_tiro() -> bool:
+	eq(Replay.peso_tiratore(1.0, 2.0), 1.0, "prima del tiro: chi segna")
+	eq(Replay.peso_tiratore(2.0, 2.0), 1.0, "al tiro: ancora lui")
+	var meta := Replay.peso_tiratore(2.0 + Replay.SEGUE_DOPO / 2.0, 2.0)
+	check(meta > 0.2 and meta < 0.8, "a metà passa al pallone (%.2f)" % meta)
+	eq(Replay.peso_tiratore(2.0 + Replay.SEGUE_DOPO, 2.0), 0.0, "poi il pallone")
+	eq(Replay.peso_tiratore(1.0, NAN), 0.0, "senza tiro nel buffer: il pallone")
 	return done()
 
 

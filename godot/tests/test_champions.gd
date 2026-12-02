@@ -157,7 +157,17 @@ func test_ricomincia_da_capo() -> bool:
 	for g in 5:
 		c.finishMatch(2, 1)
 	c.s.money = 99999
+	c.setCrest({"shape": 3, "icon": 5})
+	var stemma: String = JSON.stringify(c.s.crest)
+	var cresciuto: Dictionary = c.campione()
+	cresciuto.tir = 99 # statistiche del campione cresciute giocando
+	c.s.obiettivi.totali["gol"] = 40
 	c.ricomincia()
+	eq(JSON.stringify(c.s.crest), stemma, "stesso stemma")
+	check(int(c.campione().tir) < 99, "statistiche del campione da capo (%d)" % int(c.campione().tir))
+	eq(int(c.s.obiettivi.totali.get("gol", 0)), 0, "obiettivi da zero")
+	eq((c.s.history as Array).size(), 0, "niente storia")
+	check(bool(c.s.get("tutDone", false)), "tutorial saltato")
 	eq(str(c.s.club), "Prova Champions", "stessa squadra")
 	eq(int(c.s.day), 0, "giornata 0")
 	eq(int(c.s.season), 1, "stagione 1")

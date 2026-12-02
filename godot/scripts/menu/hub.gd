@@ -10,6 +10,7 @@ const Dirigenza := preload("res://scripts/carriera/dirigenza.gd")
 const Meteo := preload("res://scripts/partita/meteo.gd")
 const Stili := preload("res://sim/stili.gd")
 const Pacchetti := preload("res://scripts/carriera/pacchetti.gd")
+const Obiettivi := preload("res://scripts/carriera/obiettivi.gd")
 const GIORNATE := 18
 const PULSA := 2.4                 # s: un respiro del pulsante GIOCA (uiPulse)
 
@@ -33,6 +34,8 @@ func costruisci() -> void:
 	if not _bonus_fatto: # crediti del primo accesso del giorno (Luis 2026-12-01, pacchetti.gd accesso())
 		_bonus_fatto = true
 		_bonus = Pacchetti.accesso(c)
+	for x: Dictionary in Obiettivi.controlla(c): # traguardi che non vengono dalle partite (pacchetti aperti)
+		corpo.add_child(U.bb("[color=#ffd93d][b]★ Traguardo: %s[/b][/color] +%s" % [U.esc(str(x.testo)), D.fmt_money(float(x.crediti))], 13.5, Color("#d7e1f3")))
 	if not _bonus.is_empty():
 		var serie := int(_bonus.serie)
 		corpo.add_child(U.bb("[color=#ffd93d][b]Bonus del giorno: +%d crediti[/b][/color]%s" % [int(_bonus.crediti),
@@ -69,6 +72,8 @@ func costruisci() -> void:
 	if last is Dictionary:
 		corpo.add_child(_ultima(last, str(s.club)))
 
+	# obiettivi del giorno e traguardi (Luis 2026-12-02, obiettivi.gd): casella larga sopra le otto
+	corpo.add_child(_casella("trophy", "Obiettivi", _sotto_obiettivi(s), "obiettivi", cs[0]))
 	# caselle
 	var g := U.griglia(2, 10, 10)
 	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -90,6 +95,16 @@ func costruisci() -> void:
 	corpo.add_child(m)
 	# allenamento libero (tiri, punizioni, rigori a punti): casella larga sotto le otto
 	corpo.add_child(_casella("goal", "Allenamento libero", "Tiri, punizioni, rigori: batti il record", "allenamento_libero", cs[0]))
+
+
+## sottotitolo della casella Obiettivi: quanti giornalieri fatti oggi e le stelle dei traguardi
+static func _sotto_obiettivi(s: Dictionary) -> String:
+	var gg := Obiettivi.giornalieri(s)
+	var fatti := gg.filter(func(g: Dictionary) -> bool: return g.completato).size()
+	var stelle := 0
+	for t: Dictionary in Obiettivi.traguardi(s):
+		stelle += int(t.fatti)
+	return "Oggi %d/%d fatti · ★ %d traguardi" % [fatti, gg.size(), stelle]
 
 
 ## sottotitolo della casella Pacchetti: un pacchetto da finire, il benvenuto gratis o i crediti

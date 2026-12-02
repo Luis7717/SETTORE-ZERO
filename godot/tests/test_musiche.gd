@@ -43,7 +43,7 @@ func test_mazzo_suona_tutti_prima_di_ripetere() -> bool:
 		eq(visti.size(), n, "ognuno una volta sola")
 		check(m[0] != ultimo, "il giro non riparte col brano appena finito")
 		ultimo = m[n - 1]
-	check(Mu.BRANI[0].ends_with("/music.mp3"), "il primo della lista è quello di sempre (parte all'avvio)")
+	check(not Mu.BRANI.any(func(b: String) -> bool: return b.ends_with("/music.mp3")), "la canzone di prima è tolta (Luis 2026-12-02: troppo rumorosa)")
 	return done()
 
 
@@ -53,5 +53,4 @@ func test_ogni_brano_ha_il_volume_e_il_file() -> bool:
 		check(Mu.VOLUME_DB.has(b.get_file()), "volume del brano %s" % b.get_file())
 		check(FileAccess.file_exists(b) or ResourceLoader.exists(b), "file del brano %s" % b)
 	eq(Mu.VOLUME_DB.size(), Mu.BRANI.size(), "niente volumi di brani tolti")
-	check(Mu.volume_db("res://assets/audio/music.mp3") < -5.0, "quella di sempre (la più forte) più bassa")
 	return done()

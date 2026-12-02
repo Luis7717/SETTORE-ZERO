@@ -63,16 +63,17 @@ const LATO := {"TS": -1, "ES": -1, "AS": -1, "TD": 1, "ED": 1, "AD": 1}
 
 # quanto rende fuori dal suo ruolo (moltiplica tiro, passaggi, dribbling, difesa, testa; come il vecchio POSPEN)
 # (Luis 2026-12-01: "abbassalo ad 80 il compatibile, la seconda scelta invece gioca al 95%", e tutti gli altri più
-# giù di conseguenza; prima 0,98 / 0,97 / 0,94 / 0,90 / 0,86 / 0,72)
-const F_SECONDA := 0.95        # nella seconda scelta
-const F_COMPATIBILE := 0.8     # in un ruolo compatibile
+# giù di conseguenza; prima 0,98 / 0,97 / 0,94 / 0,90 / 0,86 / 0,72). Luis 2026-12-02: "secondo ruolo 98% e
+# compatibile 92% (li ho rivalutati)"; gli altri restano
+const F_SECONDA := 0.98        # nella seconda scelta
+const F_COMPATIBILE := 0.92    # in un ruolo compatibile
 const F_SPECCHIO := 0.75       # stesso ruolo sull'altra fascia
 const F_GRUPPO := 0.7          # altro ruolo della stessa linea (DC terzino, COC centrocampista, punta ala)
 const F_VICINO := 0.65         # linea accanto (difesa ⇄ centrocampo, centrocampo ⇄ attacco)
 const F_LONTANO := 0.55        # difesa ⇄ attacco (ala in difesa centrale, terzino ala: VIETATI)
 const F_PORTIERE := 0.6        # portiere fuori dalla porta, o un altro in porta (come prima; in porta conta `por` al massimo 25)
 ## sotto questo fattore la Rosa segna "fuori ruolo": tutto tranne il suo ruolo e la seconda scelta
-const F_FUORI := 0.9
+const F_FUORI := 0.95 # tra compatibile (0,92) e seconda scelta (0,98)
 
 ## pesi della valutazione complessiva per ruolo: sotto-statistiche (e `tes`), somma 1
 const PESI := {

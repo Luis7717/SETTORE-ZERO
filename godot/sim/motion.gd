@@ -615,6 +615,11 @@ func give(p: R.Player) -> void:
 	var k := b.kick
 	var retro := retropassaggio(p, k)
 	b.owner = p
+	# "rifiniture" (Luis 2026-12-02, "dopo aver ripreso palla le frecce blu devono sparire"): ripreso il pallone le
+	# linee di difesa della squadra finiscono tutte, anche quella di chi l'ha preso (followRun la toglieva solo agli
+	# altri: la sua restava a schermo e tornava valida se perdeva di nuovo palla)
+	if rifiniture and not runs[p.team].is_empty():
+		runs[p.team] = []
 	b.vh = 0.0
 	b.h = 0.0
 	b.ct = 0.0

@@ -33,6 +33,13 @@ const PORTA_H := 2.8           # ... e d'altezza
 const LATO_FUORI := 4.0        # visuale "lato": m oltre la linea laterale,
 const LATO_DIETRO := 7.0       # ... dietro il pallone (verso la propria metà),
 const LATO_H := 3.2            # ... e d'altezza
+# chi segna (Luis 2026-12-02, "replay del gol di testa non si vede il giocatore"): fino al tiro la telecamera inquadra
+# lui, non il pallone (sul cross il pallone arriva dalla fascia e chi colpisce entrava nell'inquadratura stretta dello
+# schermo verticale solo per un attimo); dopo il tiro passa al pallone in SEGUE_DOPO s di gioco
+const SEGUE_DOPO := 0.5
+const TIRATORE_H := 1.2        # m: altezza guardata su chi segna (busto e testa)
+const LATO_VICINO := 17.0      # visuale "lato": fino al tiro la telecamera sta a tanti m di lato da chi segna (non
+                               # oltre la linea laterale + LATO_FUORI), così non è una figurina a 35 m
 
 var buffer := ReplayBuffer.new()
 var stato := "spento"          # "spento", "attesa" (gol visto), "fermo" (motore fermo prima del calcio d'inizio), "in_onda"
@@ -43,6 +50,7 @@ var _visuale_forzata := ""     # prove: --replay=porta|lato
 var _festa_finita := false
 var _t_gol := 0.0
 var _t_tiro := NAN
+var _tiratore: Object = null   # chi ha segnato (R.Player del motore; nel replay ha le posizioni registrate)
 var _t := 0.0                  # tempo di gioco del replay (m.time registrato)
 var _t0 := 0.0
 var _t1 := 0.0
@@ -122,6 +130,7 @@ func avvia(vista: Node, hud: Node) -> bool:
 		_chiudi()
 		return false
 	_t_tiro = buffer.tiro_prima(_t_gol)
+	_tiratore = buffer.tiratore_prima(_t_gol)
 	_scala = maxf(1.0, durata_vera(_t0, _t1, _t_tiro) / DURATA_MAX)
 	_t = _t0
 	visuale = "porta" if _rng.randf() < 0.55 else "lato"
@@ -148,6 +157,14 @@ static func velocita(t: float, t_tiro: float) -> float:
 	if t >= t_tiro - LENTO_PRIMA and t <= t_tiro + LENTO_DOPO:
 		return LENTO
 	return VELOCE
+
+
+## quanto la telecamera guarda chi segna invece del pallone al tempo di gioco t: 1 fino al tiro, poi scende a 0 in
+## SEGUE_DOPO s; 0 se il tiro non è nel buffer
+static func peso_tiratore(t: float, t_tiro: float) -> float:
+	if is_nan(t_tiro):
+		return 0.0
+	return 1.0 - smoothstep(0.0, SEGUE_DOPO, t - t_tiro)
 
 
 ## quanti secondi veri dura il replay da t0 a t1 (senza l'accelerazione di DURATA_MAX)
@@ -207,17 +224,25 @@ func _muovi_telecamera(m: Object, vista: Node, dt: float) -> void:
 	var bx: float = b.x
 	var by: float = b.y
 	var bh: float = b.h
+	var w := peso_tiratore(_t, _t_tiro) if _tiratore != null and m.players.has(_tiratore) else 0.0
+	if w > 0.0: # chi segna al posto del pallone (le sue posizioni sono quelle registrate: buffer.applica)
+		bx = lerpf(bx, _tiratore.x, w)
+		by = lerpf(by, _tiratore.y, w)
+		bh = lerpf(bh, TIRATORE_H, w)
 	var gy := _lato_porta * Coord.HL
 	var pos: Vector3
 	var look: Vector3
 	if visuale == "porta":
+		# (bx, by, bh = pallone, o chi segna fino al tiro)
 		# dietro la linea di fondo, di fianco al palo (la rete non copre), bassa: si vede arrivare l'azione e il
 		# pallone entrare. Il lato è quello opposto al pallone, così il tiro viene verso la telecamera di sbieco
 		pos = Vector3(_lato_cam * (Coord.GW / 2.0 + PORTA_FIANCO), PORTA_H, gy + _lato_porta * PORTA_DIETRO)
 		look = Vector3(bx * 0.7, 0.6 + bh * 0.5, lerpf(by, gy, 0.2))
 	else:
 		# dalla linea laterale più vicina al pallone, bassa, un po' dietro l'azione
-		pos = Vector3(_lato_cam * (Coord.HW + LATO_FUORI), LATO_H, by - _lato_porta * LATO_DIETRO)
+		var x_linea := _lato_cam * (Coord.HW + LATO_FUORI)
+		var x_vicino := clampf(bx + _lato_cam * LATO_VICINO, -absf(x_linea), absf(x_linea))
+		pos = Vector3(lerpf(x_linea, x_vicino, w), LATO_H, by - _lato_porta * LATO_DIETRO)
 		look = Vector3(bx * 0.6, 0.6 + bh * 0.5, lerpf(by, gy, 0.25))
 	if not _cam_pronta:
 		_cam_pos = pos

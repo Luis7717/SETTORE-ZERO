@@ -61,6 +61,13 @@ const SCATTO_ANTICIPO := 0.25
 # ... e lo Scatto (con "rifiniture") si allunga il pallone col primo tocco: parte avanti più veloce del portatore di
 # ALLUNGO_V m/s e lui non lo può riprendere per ALLUNGO_T s: chi sta subito dietro il difensore saltato può rubarlo.
 const ALLUNGO_V := 3.0
+# ... e (Luis 2026-12-02, "il controllo palla voglio che determina quanto un giocatore si allunga il pallone in uno
+# scatto") quel di più dipende dal Controllo palla (`ctl`): ALLUNGO_V a ALLUNGO_CTL0, ALLUNGO_CTL_K m/s in meno per
+# punto sopra (in più sotto), tra ALLUNGO_V_MIN e ALLUNGO_V_MAX (ctl 95 ≈ 1,25 m/s, ctl 45 ≈ 3,75 m/s)
+const ALLUNGO_CTL0 := 60.0
+const ALLUNGO_CTL_K := 0.05
+const ALLUNGO_V_MIN := 1.0
+const ALLUNGO_V_MAX := 4.5
 const ALLUNGO_T := 0.3
 const ALLUNGO_MIRA := 0.3   # ... e corre verso dove sarà il pallone fra tanto (s)
 const ALLUNGO_CORSA := 1.22 # = 1 + SPRINT_BONUS di motion.gd: il portatore nello Scatto corre di scatto
@@ -399,7 +406,7 @@ func burst(p: R.Player, o: R.Player) -> void:
 # lui lo riprende correndo (non prima di ALLUNGO_T), il difensore saltato no (BURST_SHAKE), gli altri sì
 func allungo(p: R.Player, o: R.Player, rx: float, ry: float) -> void:
 	var b := ball
-	var v: float = vmax(p) * BURST_SPD * ALLUNGO_CORSA + ALLUNGO_V
+	var v: float = vmax(p) * BURST_SPD * ALLUNGO_CORSA + allungoV(p)
 	b.owner = null
 	b.vx = rx * v
 	b.vy = ry * v
@@ -416,6 +423,12 @@ func allungo(p: R.Player, o: R.Player, rx: float, ry: float) -> void:
 	if o != null:
 		b.noP = o
 		b.noT = BURST_SHAKE
+
+
+# quanto il pallone dello Scatto va più veloce del portatore (m/s): meno col Controllo palla alto
+func allungoV(p: R.Player) -> float:
+	var ctl: float = p.st.sv("ctl") if p.st != null else ALLUNGO_CTL0
+	return C.clamp_(ALLUNGO_V + (ALLUNGO_CTL0 - ctl) * ALLUNGO_CTL_K, ALLUNGO_V_MIN, ALLUNGO_V_MAX)
 
 
 # finché il pallone allungato dallo Scatto è libero, chi l'ha toccato ci corre sopra di scatto (dopo il pensiero dell'IA)

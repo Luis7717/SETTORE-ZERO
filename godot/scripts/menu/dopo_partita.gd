@@ -87,6 +87,9 @@ func costruisci() -> void:
 		if off != null:
 			corpo.add_child(off)
 		corpo.add_child(_soldi(res))
+	var obi: Variant = (arg as Dictionary).get("obiettivi") if arg is Dictionary else null
+	if obi is Array and not (obi as Array).is_empty():
+		corpo.add_child(carta_obiettivi(obi))
 	var stagione: Variant = res.get("season") if res is Dictionary else null
 	if _tabellino is Dictionary and not (_tabellino as Dictionary).is_empty():
 		var dati := {"m": m, "tabellino": _tabellino, "title": r.get("title", ""), "dopo": arg}
@@ -286,6 +289,23 @@ func _novita(res: Dictionary) -> Control:
 	carta.add_child(v)
 	for t: String in righe:
 		v.add_child(U.bb(t, 13.5, Color("#d7e1f3")))
+	return carta
+
+
+## obiettivi completati con questa partita (App.ultimo_esito.obiettivi, Obiettivi.dopo_partita): giornalieri e
+## traguardi coi crediti già dati
+static func carta_obiettivi(obi: Array) -> Control:
+	var carta := U.pannello("Carta")
+	var v := U.vbox(6)
+	carta.add_child(v)
+	v.add_child(U.bb("[color=#ffd93d][b]Obiettivi completati[/b][/color]", 14, T.TXT))
+	for x: Variant in obi:
+		if not x is Dictionary:
+			continue
+		var tipo := str(x.get("tipo", ""))
+		var segno := "★ Traguardo:" if tipo == "traguardo" else ("✓ Oggi:" if tipo == "giornaliero" else "✓")
+		v.add_child(U.bb("%s %s  [color=#4aeb9f][b]+%s[/b][/color]" % [segno, U.esc(str(x.get("testo", ""))),
+			D.fmt_money(float(x.get("crediti", 0)))], 13.5, Color("#d7e1f3")))
 	return carta
 
 

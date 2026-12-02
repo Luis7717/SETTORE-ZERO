@@ -47,9 +47,9 @@ func costruisci() -> void:
 			rc.text = "Sicuro? Si riparte dalla Terza Divisione"
 			return
 		carriera().ricomincia()
-		vai("hub"))
+		vai("hub")) # come una nuova carriera, ma senza tutorial (Luis 2026-12-02: "in pratica salto il tutorial")
 	corpo.add_child(rc)
-	corpo.add_child(U.paragrafo("Stessa squadra e stesso campione (aspetto e ruolo), ma tutto il resto riparte da zero: rosa, crediti, divisione e pacchetti.", 12.5, T.DIM, T.PESO_MEDIO))
+	corpo.add_child(U.paragrafo("Come una nuova carriera, senza rifare squadra e campione: restano nome, maglie, stemma e l'aspetto e il ruolo del campione (le sue statistiche ripartono). Tutto il resto da zero: rosa, crediti, divisione, pacchetti e obiettivi. Il tutorial si salta.", 12.5, T.DIM, T.PESO_MEDIO))
 	var w := U.bottone("Cancella la carriera salvata", "BtnFantasma", Callable())
 	w.pressed.connect(func() -> void:
 		if U.al_tocco.is_valid():

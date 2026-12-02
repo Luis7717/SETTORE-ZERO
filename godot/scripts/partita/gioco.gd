@@ -1373,19 +1373,23 @@ func _prepara_scena(nome: String) -> void:
 			_scena_giro(att, nome == "giro_linea")
 		"dribbling", "dribbling_ok", "dribbling_ko": # duello col difensore davanti, poi il tasto Dribbling (regia del dribbling)
 			_scena_dribbling(att, nome)
-		"testa", "testa_linea": # cross dalla destra verso il n. 10 in area: fermatempo del colpo di testa
+		"testa", "testa_linea", "testa_gol": # cross dalla destra verso il n. 10 in area: fermatempo del colpo di testa
+			# (testa_gol: il dito disegna verso la porta e si alza, il colpo parte: gol di testa e replay)
 			_metti_in_gioco()
 			var dt_ := 1.0 if me == 0 else -1.0
 			var cr: R.Player = m.team(me)[7]
 			_sposta(att, 1.0, dt_ * (C.HL - 9.0))
-			_sposta(cr, 24.0, dt_ * (C.HL - 12.0))
+			# testa_gol: il cross parte più avanti del n. 10, così non è fuorigioco
+			_sposta(cr, 24.0, dt_ * (C.HL - (7.0 if nome == "testa_gol" else 12.0)))
 			m.ball.owner = cr
 			m.ball.last = cr
 			m.ball.x = cr.x
 			m.ball.y = cr.y + 0.6 * dt_
 			m.ctrl[me] = cr
+			if replay != null:
+				replay.buffer.svuota() # niente salto dai posti del calcio d'inizio nel replay
 			m.kick(cr, {"type": "loft", "tx": att.x - 1.5, "ty": att.y + dt_ * 1.0})
-			if nome == "testa_linea":
+			if nome == "testa_linea" or nome == "testa_gol":
 				while not m.headFor(me):
 					await get_tree().process_frame
 				await get_tree().create_timer(0.8).timeout
@@ -1395,6 +1399,10 @@ func _prepara_scena(nome: String) -> void:
 				gesti.down(Vector2(a.x, a.y), Time.get_ticks_msec())
 				for i in range(1, 13):
 					gesti.move_ev(Vector2(a.x, a.y).lerp(Vector2(b.x, b.y), i / 12.0))
+				if nome == "testa_gol": # portiere fuori dai pali e colpo verso la porta: gol quasi sicuro, per il replay
+					_sposta(m.team(1 - me)[0], 12.0, dt_ * (C.HL - 1.0))
+					gesti.cancel()
+					m.userHeader(me, {"goal": true, "tx": -1.5, "th": 1.0})
 		"testa_difesa", "testa_difesa_linea", "testa_passaggio", "testa_passaggio_linea", "testa_fascia":
 			_scena_testa_contesa(nome)
 		"curva", "prima": # curva: passaggio curvo disegnato e tenuto (volo alto a effetto); prima: calcio di prima in attesa

@@ -668,6 +668,13 @@ func assign(p: R.Player) -> void:
 		p.tx = p.wall.x
 		p.ty = p.wall.y
 		return
+	# rigore con "rifiniture" (Luis 2026-12-02, "i giocatori avversari entrano in area e si mettono davanti alla
+	# porta"): finché non si calcia tutti restano fermi al posto fuori area dato da setRestart (portieri a parte)
+	if rifiniture and phase == "restart" and restart.type == "penalty" and p.pos != "P":
+		p.tx = p.x
+		p.ty = p.y
+		p.sprint = false
+		return
 	if (headWin != null or headGive != null) and headRun(p):
 		return
 	var mv: R.Move = move[tm] if (hum and ctrl[tm] == p) else null

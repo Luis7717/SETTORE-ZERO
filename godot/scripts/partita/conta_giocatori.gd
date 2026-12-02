@@ -9,7 +9,8 @@
 #   per squadra passaggi tentati e riusciti e km corsi; la mappa dei tiri (posizione di chi tira ed esito: gol,
 #   parato, respinto, fuori); per i giocatori della persona palle perse (contrasto subito o passaggio preso
 #   dall'avversario) e gol subiti mentre erano in campo, e l'elenco di chi è sceso in campo (anche chi entra con
-#   un cambio) con nome, ruolo, numero e campione; cartellini (gialli, rossi) per la pagella.
+#   un cambio) con nome, ruolo, numero e campione; cartellini (gialli, rossi) per la pagella; gol di testa (gol_testa)
+#   e ruolo del posto (ruolo) per gli obiettivi (scripts/carriera/obiettivi.gd).
 extends RefCounted
 
 const R := preload("res://sim/records.gd")
@@ -62,7 +63,7 @@ func _segna_in_campo(players: Array) -> void:
 		var k := _chiave(p)
 		_in_campo.append(k)
 		if not _schierati.has(k):
-			_schierati[k] = {"id": p.src.get("id", k), "name": p.name, "pos": p.pos,
+			_schierati[k] = {"id": p.src.get("id", k), "name": p.name, "pos": p.pos, "ruolo": p.ruolo,
 				"champ": bool(p.src.get("champ", false)), "num": int(p.src.get("num", 0))}
 			_ordine.append(k)
 
@@ -107,6 +108,7 @@ func _evento(e: Dictionary) -> void:
 			_chiudi_tiro("fuori")
 		"goal":
 			var tiro_gol := not _tiro_aperto.is_empty() and int(_tiro_aperto.team) == int(e.team)
+			var di_testa := tiro_gol and str(_tiro_aperto.kind) == "header"
 			_chiudi_tiro("gol" if tiro_gol else "fuori")
 			if int(e.team) != squadra:
 				for k: String in _in_campo:
@@ -115,6 +117,8 @@ func _evento(e: Dictionary) -> void:
 			if sc != null and not e.get("og", false):
 				_somma(sc, "gol")
 				_somma(sc, "in_porta")
+				if di_testa: # obiettivi (obiettivi.gd): gol di testa; non è una chiave della crescita
+					_somma(sc, "gol_testa")
 			var asx: Variant = e.get("assist")
 			if asx != null:
 				_somma(asx, "assist")

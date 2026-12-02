@@ -105,6 +105,7 @@ var _palla_vista_h := 0.0     # altezza del pallone mostrato (sotto del pallone 
 var _rng := RandomNumberGenerator.new()
 var _yaw_owner: Object = null
 var _yaw_dopo := 0.0             # secondi veri da quando _yaw_owner ha lasciato il pallone (visuale girata che resta)
+var _yaw_dif := false            # visuale girata in difesa o sul calcio d'inizio (camuser.gd hold_yaw)
 var _ball: MeshInstance3D
 var _ball_sh: MeshInstance3D
 var _ball_sh_mat: StandardMaterial3D
@@ -183,6 +184,7 @@ func setup(match_: SimMatch, me_: int) -> void:
 	_coreo.clear()
 	_yaw_owner = null
 	_yaw_dopo = 0.0
+	_yaw_dif = false
 	user_yaw = 0.0
 	_zoom_t = -1.0
 	t = 0.0
@@ -269,9 +271,13 @@ func update_view(dt_game: float, dt_real: float) -> void:
 	# (così si vede il passaggio dopo); poi torna dolcemente dritta (src/camuser.js, camuser.gd hold_yaw)
 	if cam_drag:
 		_yaw_owner = b.owner
+		_yaw_dif = CU.defense_cam_on(m, me) or CU.kickoff_cam_on(m) # girata in difesa o sul calcio d'inizio
+	elif _yaw_dif and CU.possesso(m, me) and not CU.kickoff_cam_on(m):
+		_yaw_dif = false # ripreso il pallone: da qui valgono le regole dell'attacco
+		_yaw_owner = b.owner
 	var same: bool = b.owner == _yaw_owner
 	_yaw_dopo = 0.0 if (same or cam_drag) else _yaw_dopo + maxf(0.0, dt_real)
-	var hold: bool = CU.hold_yaw(m, me, same, _yaw_dopo) or drawing or cam_drag
+	var hold: bool = CU.hold_yaw(m, me, same, _yaw_dopo, _yaw_dif) or drawing or cam_drag
 	user_yaw = CU.relax_yaw(user_yaw, hold, dt_real)
 	if not replay:
 		cam.aggiorna(m, me, dt_game, dt_real, drawing, cam_drag, user_yaw, _zoom_t, dribbling_cam)

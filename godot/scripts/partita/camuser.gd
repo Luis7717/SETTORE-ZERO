@@ -25,9 +25,22 @@ static func throw_cam_on(m: Object, tm: int) -> bool:
 	return m != null and m.phase == "restart" and m.restart != null and m.restart.type == "throw" and m.restart.team == tm and m.restart.sulPosto()
 
 
-## ripresa con la visuale alle spalle del battitore che si gira col dito: calcio d'angolo (di chiunque) o nostra rimessa
+## calcio d'inizio (di chiunque, Luis 2026-12-02 "calcio d'inizio deve avere telecamera ruotabile"): pallone fermo
+## a centrocampo, la visuale si gira col dito (dal battitore nostro si disegna il passaggio)
+static func kickoff_cam_on(m: Object) -> bool:
+	return m != null and m.phase == "restart" and m.restart != null and m.restart.type == "kickoff" and m.restart.scena == ""
+
+
+## ripresa con la visuale che si gira col dito: calcio d'angolo (di chiunque), nostra rimessa, calcio d'inizio
 static func restart_cam_on(m: Object, tm: int) -> bool:
-	return corner_cam_on(m) or throw_cam_on(m, tm)
+	return corner_cam_on(m) or throw_cam_on(m, tm) or kickoff_cam_on(m)
+
+
+## in difesa (Luis 2026-12-02, "anche quando si difende voglio sia ruotabile"): gioco in corso e il possesso non è
+## nostro (pallone agli avversari o libero non da un nostro passaggio). Il dito che parte di lato gira la visuale,
+## quello tenuto fermo muove il controllato come prima (gesti.gd)
+static func defense_cam_on(m: Object, tm: int) -> bool:
+	return m != null and m.phase == "play" and not possesso(m, tm)
 
 
 ## visuale che si può girare: calcio d'angolo, oppure rallenty (gioco, pallone a un giocatore di tm, duello, fuga o area di tiro)
@@ -56,7 +69,7 @@ static func ball_cam_on(m: Object, tm: int) -> bool:
 ## la visuale si può girare trascinando il dito lontano dal portatore: rallenty, riprese, colpo di testa, o semplicemente
 ## col pallone nostro in gioco
 static func drag_cam_on(m: Object, tm: int) -> bool:
-	return user_cam_on(m, tm) or ball_cam_on(m, tm)
+	return user_cam_on(m, tm) or ball_cam_on(m, tm) or defense_cam_on(m, tm)
 
 
 ## possesso nostro in gioco: pallone a un nostro giocatore o nostro passaggio (non tiro) in volo
@@ -72,8 +85,12 @@ static func possesso(m: Object, tm: int) -> bool:
 ## la visuale girata resta? same = il pallone ce l'ha ancora chi lo aveva quando si è girata la visuale (restano
 ## anche rallenty e riprese, come prima); dopo = secondi veri da quando quel portatore ha lasciato il pallone: finché
 ## il possesso è nostro (passaggio a un compagno) resta per CAM_USER_PASS_HOLD, così si vede il passaggio dopo
-static func hold_yaw(m: Object, tm: int, same: bool, dopo: float) -> bool:
-	if same and drag_cam_on(m, tm):
+## dif = la visuale è stata girata in difesa o sul calcio d'inizio: resta finché si difende (anche se gli avversari si
+## passano il pallone) o finché il calcio d'inizio non parte
+static func hold_yaw(m: Object, tm: int, same: bool, dopo: float, dif: bool = false) -> bool:
+	if same and (user_cam_on(m, tm) or ball_cam_on(m, tm)):
+		return true
+	if dif and (defense_cam_on(m, tm) or kickoff_cam_on(m)):
 		return true
 	return possesso(m, tm) and dopo < CAM_USER_PASS_HOLD
 

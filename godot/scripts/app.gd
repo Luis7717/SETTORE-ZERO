@@ -46,6 +46,7 @@ const DiviseScript := preload("res://scripts/carriera/divise.gd")
 const NomiGiocatori := preload("res://scripts/partita/nomi_giocatori.gd")
 const ReteLan := preload("res://scripts/rete/rete_lan.gd")
 const Musiche := preload("res://scripts/menu/musiche.gd")
+const Obiettivi := preload("res://scripts/carriera/obiettivi.gd")
 const MUSICA_VOLUME := 0.35     # come Sfx.music del web (gain 0,35)
 const CLIC_HZ := 520.0          # tocco: come Sfx.click del web (triangolo 520 Hz, 0,05 s, volume 0,12)
 const CLIC_DURATA := 0.05
@@ -294,7 +295,12 @@ func _fine_partita(esito: Dictionary, titolo: String) -> void:
 			res = null
 		else:
 			res = carriera.dopoPartita(res, esito)
-	ultimo_esito = {"esito": esito, "res": res, "titolo": titolo + (" · abbandonata" if esito.abbandonata else ""), "tipo": tipo}
+	# obiettivi giornalieri e traguardi (obiettivi.gd): partite della carriera (campionato, Champions, amichevole)
+	var obiettivi: Array = []
+	if (tipo == "campionato" or tipo == "amichevole") and not esito.abbandonata and carriera.s is Dictionary and not (carriera.s as Dictionary).is_empty():
+		obiettivi = Obiettivi.dopo_partita(carriera, esito, res)
+	ultimo_esito = {"esito": esito, "res": res, "titolo": titolo + (" · abbandonata" if esito.abbandonata else ""), "tipo": tipo,
+		"obiettivi": obiettivi}
 	if carriera.tieniCampione(): # sostituito in partita (Rosa e tattica): fuori partita torna titolare
 		carriera.save()
 	if esito.abbandonata:
@@ -350,15 +356,12 @@ func _prepara_audio() -> void:
 		impostazioni())
 
 
-# carica nel lettore il brano dopo quello attuale (all'avvio quello di sempre, poi a mazzo: tutti prima di ripeterne
-# uno, mai lo stesso di fila); senza brani niente musica
+# carica nel lettore il brano dopo quello attuale (a mazzo fin dall'avvio: tutti prima di ripeterne uno, mai lo stesso
+# di fila); senza brani niente musica
 func _carica_brano() -> void:
-	if _brano < 0 and not _brani.is_empty() and _brani[0] == Musiche.BRANI[0]:
-		_brano = 0 # all'avvio quella di sempre
-	else:
-		if _coda.is_empty():
-			_coda = Musiche.mazzo(_brani.size(), _brano, func() -> float: return randf())
-		_brano = _coda.pop_front() if not _coda.is_empty() else -1
+	if _coda.is_empty():
+		_coda = Musiche.mazzo(_brani.size(), _brano, func() -> float: return randf())
+	_brano = _coda.pop_front() if not _coda.is_empty() else -1
 	_musica.stream = load(_brani[_brano]) as AudioStream if _brano >= 0 else null
 	# volumi dei file molto diversi: ogni brano col suo correttivo (Musiche.VOLUME_DB)
 	_musica.volume_db = linear_to_db(MUSICA_VOLUME) + (Musiche.volume_db(_brani[_brano]) if _brano >= 0 else 0.0)

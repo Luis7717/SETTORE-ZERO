@@ -39,6 +39,7 @@ const Stili := preload("res://sim/stili.gd")
 const Mercato := preload("res://scripts/carriera/mercato_squadre.gd")
 const Ruoli := preload("res://sim/ruoli.gd")
 const Pacchetti := preload("res://scripts/carriera/pacchetti.gd")
+const Obiettivi := preload("res://scripts/carriera/obiettivi.gd")
 const Champions := preload("res://scripts/carriera/champions.gd")
 
 const FORMATIONS := C.FORMATIONS
@@ -80,7 +81,7 @@ const STAT_KEYS := ["vel", "fis", "dri", "tir", "dif", "pas", "por"]
 ## chiavi dello stato che ha solo la versione Godot (fase B): semeB = seme dei numeri casuali delle novità,
 ## forma/infortuni/progressi = per id del giocatore (testo), obiettivo = {stagione, div, tipo, posto}, rivale = id
 const CHIAVI_GODOT := ["semeB", "forma", "infortuni", "progressi", "obiettivo", "rivale", "stileAtt", "stileDif",
-	"voti", "progVoti", "metaStagione", "metaCpu", "ceduti", "trattative", "offerte", "inVendita", "piazzati", "pacchetti", "champions", "coppe", "tempo1min"]
+	"voti", "progVoti", "metaStagione", "metaCpu", "ceduti", "trattative", "offerte", "inVendita", "piazzati", "pacchetti", "champions", "coppe", "tempo1min", "obiettivi"]
 ## calci piazzati che la persona può affidare a un giocatore (s.piazzati: {chiave: id o null = automatico}):
 ## rigorista, punizioni lontane e vicine, angolo destro e sinistro (stesse chiavi del motore, SimMatch.PIAZZATI)
 const PIAZZATI := ["rig", "punL", "punV", "angD", "angS"]
@@ -540,12 +541,18 @@ func setLook(id: int, look: Variant) -> bool:
 ## ricomincia da capo (Luis 2026-12-01: "restartare da capo senza dover rifare personaggio e squadra"): carriera nuova
 ## (Terza Divisione, rosa nuova, 250 crediti, pacchetti da zero) con lo stesso nome, divisa, stemma e impostazioni
 ## della squadra e lo stesso campione (nome, ruoli, aspetto, numero, esultanza, fisico), di nuovo al livello iniziale
+## Ricomincia da capo (Luis 2026-12-01; 2026-12-02: "deve cancellare tutto quello che si è giocato ma deve tenere il
+## campione (come è fatto, non le statistiche) e lo stemma... come fare nuova carriera"): carriera nuova come
+## dall'editor (create + campione) con nome, maglie, stemma, stile della divisa, impostazioni e aspetto/ruolo/numero/
+## esultanza/fisico del campione; statistiche del campione, rosa, soldi, pacchetti, obiettivi e record da zero.
+## Il tutorial si salta ("in pratica salto il tutorial"): tutDone resta vero, il menu va all'hub (impostazioni.gd).
 func ricomincia() -> void:
 	var prima: Dictionary = s
 	var ch: Variant = campione()
 	create(str(prima.club), int(prima.kit))
 	s.crest = prima.get("crest", s.crest)
 	s.kitStyle = prima.get("kitStyle", s.kitStyle)
+	s["tutDone"] = true # il tutorial non si rifà
 	if prima.get("settings") is Dictionary:
 		s.settings = (prima.settings as Dictionary).duplicate(true)
 	if ch is Dictionary:
@@ -1239,6 +1246,7 @@ func novita() -> void:
 	if not s.get("coppe") is Array:
 		s["coppe"] = []
 	Pacchetti.prepara(s) # pacchetti di giocatori (Luis 2026-12-01): s.pacchetti con i valori predefiniti
+	Obiettivi.prepara(s) # obiettivi giornalieri e traguardi (Luis 2026-12-02): s.obiettivi con i valori predefiniti
 	if tempo1min and s.get("tempo1min") != true and s.get("settings") is Dictionary:
 		s.settings["half"] = TEMPO_UN_MINUTO
 		s["tempo1min"] = true

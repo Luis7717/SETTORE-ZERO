@@ -34,7 +34,6 @@ Tutti da Freesound, **CC0 1.0**, ritagliati per il web (dettagli e tempi in `ass
 | audio/whistle.mp3 | https://freesound.org/people/Rosa-Orenes256/sounds/538422/ | Rosa-Orenes256 |
 | audio/whistle_long.mp3 | https://freesound.org/people/SpliceSound/sounds/218318/ | SpliceSound |
 | audio/kick.mp3 | https://freesound.org/people/bittermelonheart/sounds/555042/ | bittermelonheart |
-| audio/music.mp3 | https://freesound.org/people/neko_4444/sounds/739064/ | neko_4444 |
 | audio/music_commercial.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/660452/ | Seth_Makes_Sounds |
 | audio/music_happy.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/722428/ | Seth_Makes_Sounds |
 | audio/music_orchestral.mp3 | https://freesound.org/people/MusicByMisterbates/sounds/608811/ | MusicByMisterbates |
@@ -49,13 +48,12 @@ Tutti da Freesound, **CC0 1.0**, ritagliati per il web (dettagli e tempi in `ass
 | audio/music_calmlofi.mp3 | https://freesound.org/people/FortHell0/sounds/746329/ | FortHell0 |
 | audio/music_chitarra.mp3 | https://freesound.org/people/TheWandermiles/sounds/449812/ | TheWandermiles |
 | audio/music_lincoln.mp3 | https://freesound.org/people/TheWandermiles/sounds/582263/ | TheWandermiles |
-| audio/music_relax.mp3 | https://freesound.org/people/szegvari/sounds/558651/ | szegvari |
 | audio/music_ambient.mp3 | https://freesound.org/people/SondreDrakensson/sounds/506495/ | SondreDrakensson |
 | audio/music_faro.mp3 | https://freesound.org/people/jcmbo369/sounds/819108/ | jcmbo369 |
 | audio/music_sera.mp3 | https://freesound.org/people/mochadaddy/sounds/712772/ | mochadaddy |
 | audio/music_notte.mp3 | https://freesound.org/people/GaryRea/sounds/730752/ | GaryRea |
 
-Le musiche dei menu (venti, a rotazione: `scripts/menu/musiche.gd`) sono l'anteprima MP3 di qualità alta di
+Le musiche dei menu (diciotto, a rotazione: `scripts/menu/musiche.gd`) sono l'anteprima MP3 di qualità alta di
 Freesound (`cdn.freesound.org/previews/..._hq.mp3`), intere e senza ritocchi. Il 2026-12-01 (Luis: "troppo
 squillanti") sono state tolte le più brillanti e movimentate e sostituite con brani morbidi da sottofondo (lofi, piano,
 chitarra, ambient); licenza CC0 controllata sulla pagina di ognuna il 2026-11-28 (le vecchie) e il 2026-12-01 (le nuove).

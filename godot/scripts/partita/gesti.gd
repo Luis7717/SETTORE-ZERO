@@ -98,6 +98,7 @@ var dito := -1                   # indice del dito giù (−1 = nessuno): un dit
 var drawing := false             # col pallone, mentre si disegna (rallenty più forte, visuale larga)
 var cam_on := false              # la visuale sta girando col dito
 var yaw0 := 0.0
+var move_partito := false        # il dito tenuto ha già mosso il controllato (poi niente più visuale in difesa)
 var cam_used := false            # la persona ha già girato la visuale almeno una volta (per la scritta d'aiuto)
 var runner: R.Player = null      # giocatore della linea di difesa
 ## anteprima del calcio che si sta disegnando, per l'HUD: punti del volo {x, y, h}, linea del fuorigioco, ricevitore
@@ -152,6 +153,7 @@ func down(p: Vector2, now_ms: int, indice: int = 0) -> void:
 	y = p.y
 	t0 = now_ms
 	moved = 0.0
+	move_partito = false
 	var T := team
 	var b := m.ball
 	var c: R.Player = m.ctrl[T]
@@ -326,6 +328,15 @@ func move_ev(p: Vector2, indice: int = 0) -> void:
 				_mostra_prima()
 			else:
 				show_path()
+	elif mode == "move" and not move_partito and VD.defense_cam_on(partita, team) and VD.is_cam_drag(x - sx, y - sy):
+		# in difesa (Luis 2026-12-02): il dito che parte subito di lato gira la visuale; tenuto fermo (TENUTO_MS) muove
+		# il controllato come prima, e dopo segue il dito anche di lato
+		mode = "cam"
+		cam_on = true
+		cam_used = true
+		yaw0 = vista.user_yaw
+		vista.user_yaw = VD.drag_yaw(yaw0, x - sx, dim.x)
+		vista.cam_drag = true
 	elif mode == "dpath":
 		var last: Dictionary = pts[-1]
 		if Vector2(x - last.sx, y - last.sy).length() >= PUNTO_OGNI_PX:
@@ -585,6 +596,7 @@ func update(now_ms: int) -> void:
 			# dito lontano dal giocatore controllato = scatto; vicino = corsa normale
 			var c: R.Player = partita.ctrl[team] if partita != null else null
 			out.move(g.x, g.y, true, c != null and C.hyp(g.x - c.x, g.y - c.y) > SimMatchScript.SPRINT_DIST)
+			move_partito = true
 	if mode == "draw":
 		var m := partita
 		var c: R.Player = m.ctrl[team] if m != null else null

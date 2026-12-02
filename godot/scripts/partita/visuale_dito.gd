@@ -25,9 +25,22 @@ static func throw_cam_on(m: SimMatchScript, tm: int) -> bool:
 	return m != null and m.phase == "restart" and m.restart != null and m.restart.type == "throw" and m.restart.team == tm and m.restart.sulPosto()
 
 
-## ripresa con la visuale alle spalle del battitore che si gira col dito: calcio d'angolo (di chiunque) o nostra rimessa
+## calcio d'inizio (di chiunque, Luis 2026-12-02 "calcio d'inizio deve avere telecamera ruotabile"): pallone fermo
+## a centrocampo, la visuale si gira col dito (dal battitore nostro si disegna il passaggio)
+static func kickoff_cam_on(m: SimMatchScript) -> bool:
+	return m != null and m.phase == "restart" and m.restart != null and m.restart.type == "kickoff" and m.restart.scena == ""
+
+
+## ripresa con la visuale che si gira col dito: calcio d'angolo (di chiunque), nostra rimessa, calcio d'inizio
 static func restart_cam_on(m: SimMatchScript, tm: int) -> bool:
-	return corner_cam_on(m) or throw_cam_on(m, tm)
+	return corner_cam_on(m) or throw_cam_on(m, tm) or kickoff_cam_on(m)
+
+
+## in difesa (Luis 2026-12-02, "anche quando si difende voglio sia ruotabile"): gioco in corso e il possesso non è
+## nostro (pallone agli avversari o libero non da un nostro passaggio). Il dito che parte di lato gira la visuale,
+## quello tenuto fermo muove il controllato come prima (gesti.gd)
+static func defense_cam_on(m: SimMatchScript, tm: int) -> bool:
+	return m != null and m.phase == "play" and not possesso(m, tm)
 
 
 ## visuale che si può girare: calcio d'angolo, oppure rallenty (in gioco, pallone a un giocatore di tm, duello, fuga o area di tiro)
@@ -55,7 +68,17 @@ static func ball_cam_on(m: SimMatchScript, tm: int) -> bool:
 
 ## la visuale si può girare col dito: rallenty, riprese e colpo di testa (user_cam_on) o pallone nostro in gioco
 static func drag_cam_on(m: SimMatchScript, tm: int) -> bool:
-	return user_cam_on(m, tm) or ball_cam_on(m, tm)
+	return user_cam_on(m, tm) or ball_cam_on(m, tm) or defense_cam_on(m, tm)
+
+
+## possesso nostro in gioco: pallone a un nostro giocatore o nostro passaggio (non tiro) in volo
+static func possesso(m: SimMatchScript, tm: int) -> bool:
+	if m == null or m.phase != "play":
+		return false
+	var b: Object = m.ball
+	if b.owner != null:
+		return b.owner.team == tm
+	return b.kick != null and b.kick.team == tm and b.kick.type != "shot"
 
 
 ## angolo mentre si trascina: parte da yaw0 e segue lo spostamento orizzontale dx (px) rispetto alla larghezza w (px)

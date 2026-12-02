@@ -537,11 +537,12 @@ func test_senza_pallone_trascinare_muove_come_prima() -> bool:
 	var porta: R.Player = m.team(1)[9]
 	H.wake(porta, -10.0, 20.0)
 	H.give(m, porta)
-	check(not VD.drag_cam_on(m, 0), "pallone avversario: niente visuale")
+	check(VD.drag_cam_on(m, 0), "pallone avversario: in difesa la visuale si gira (Luis 2026-12-02)")
 	g.down(Vector2(100.0, 250.0), 1000)
+	g.update(1000 + g.TENUTO_MS + 20) # dito tenuto: muove il giocatore, poi segue il dito anche di lato
 	for p in linea(Vector2(100.0, 250.0), Vector2(300.0, 250.0)).slice(1):
 		g.move_ev(p)
-	eq(g.mode, "move", "trascinare = muovere il giocatore")
+	eq(g.mode, "move", "tenuto e trascinato = muovere il giocatore")
 	eq(v.user_yaw, 0.0, "nessuna rotazione")
 	g.cancel()
 	return done()
@@ -781,4 +782,61 @@ func test_colpo_di_testa_linea_corta_non_fa_niente() -> bool:
 	trascina(linea(a, a + Vector2(8.0, -8.0), 4))
 	eq(reg.nomi(), [], "nessun ordine")
 	check(m.headFor(0), "il fermatempo aspetta ancora la linea")
+	return done()
+
+
+# Luis 2026-12-02: sul calcio d'inizio nostro dito lontano dal battitore = visuale, vicino = passaggio; su quello della
+# CPU tutto lo schermo gira la visuale
+func test_calcio_d_inizio_visuale_girabile() -> bool:
+	prepara()
+	m.setRestart("kickoff", 1, 0.0, 0.0)
+	g.down(Vector2(60.0, 300.0), 1000)
+	eq(g.mode, "cam", "calcio d'inizio della CPU: visuale")
+	for p in linea(Vector2(60.0, 300.0), Vector2(220.0, 300.0)).slice(1):
+		g.move_ev(p)
+	g.up(Vector2(220.0, 300.0), 1300)
+	check(v.user_yaw < -0.3, "visuale girata (%s)" % v.user_yaw)
+	eq(reg.calls.size(), 0, "nessun ordine")
+	v.user_yaw = 0.0
+	m.setRestart("kickoff", 0, 0.0, 0.0)
+	m.restart.t = 1.0
+	var t: R.Player = m.restart.taker
+	m.ctrl[0] = t
+	t.stun = 0.0
+	g.down(Vector2(30.0, 120.0), 2000)
+	eq(g.mode, "cam", "calcio d'inizio nostro, lontano dal battitore: visuale")
+	g.up(Vector2(30.0, 120.0), 2050)
+	var compagno: R.Player = m.team(0)[10] if t != m.team(0)[10] else m.team(0)[9]
+	H.wake(compagno, -8.0, -6.0)
+	trascina(linea(sch(m.ball.x, m.ball.y, 0.3), sch(compagno.x, compagno.y)))
+	eq(reg.nomi(), ["kick"], "dal pallone = passaggio")
+	return done()
+
+
+# Luis 2026-12-02: in difesa il dito che parte di lato gira la visuale; tenuto fermo muove il controllato come prima
+func test_difesa_dito_di_lato_gira_la_visuale_tenuto_muove() -> bool:
+	prepara()
+	var avv: R.Player = m.players[14]
+	H.wake(avv, 0.0, 12.0)
+	H.give(m, avv)
+	eq(m.hint(0), "defend", "difesa")
+	var parte := Vector2(40.0, 200.0)
+	check(g.near_own(parte.x, parte.y) == null, "il dito non parte su un nostro giocatore")
+	g.down(parte, 1000)
+	for p in linea(parte, Vector2(240.0, 200.0)).slice(1):
+		g.move_ev(p)
+	eq(g.mode, "cam", "di lato subito: visuale")
+	g.update(1100)
+	g.up(Vector2(240.0, 200.0), 1200)
+	check(v.user_yaw < -0.5, "visuale girata (%s)" % v.user_yaw)
+	eq(reg.calls.size(), 0, "il controllato non si è mosso")
+	# dito tenuto fermo, poi di lato: muove il controllato
+	g.down(parte, 3000)
+	g.update(3000 + g.TENUTO_MS + 20)
+	for p in linea(parte, Vector2(240.0, 200.0)).slice(1):
+		g.move_ev(p)
+	g.update(3400)
+	eq(g.mode, "move", "tenuto: resta il movimento")
+	check(reg.nomi().has("move"), "il controllato segue il dito")
+	g.up(Vector2(240.0, 200.0), 3500)
 	return done()

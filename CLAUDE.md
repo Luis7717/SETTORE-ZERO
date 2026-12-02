@@ -125,10 +125,10 @@
   restano in `core.gd`; il 3-5-2 del gioco, due mediani bassi e trequartista alto, è in `C.FORMATIONS_GODOT`, usato solo
   dalle squadre con `"moduli": true` = `squadraPartita`/`avversarioPartita`; `C.schema(modulo)`, `C.schema_ruoli`).
   **Malus fuori ruolo** (`Ruoli.fattore`, in `C.effStats(src, gruppo, ruoloPosto)` e nella valutazione): suo ruolo 1;
-  seconda scelta 0,95; compatibili 0,80 (`COMPATIBILI`: TS⇄ES, TD⇄ED, ES⇄AS, ED⇄AD, ATT⇄COC, DC⇄CDC, CC→COC ma non
+  seconda scelta 0,98; compatibili 0,92 (Luis 2026-12-02, "li ho rivalutati"; `COMPATIBILI`: TS⇄ES, TD⇄ED, ES⇄AS, ED⇄AD, ATT⇄COC, DC⇄CDC, CC→COC ma non
   COC→CC); altra fascia 0,75; stessa linea 0,70; linea accanto 0,65; difesa⇄attacco 0,55; porta 0,6 (e `por` al massimo 25) come prima
   (Luis 2026-12-01: "abbassalo ad 80 il compatibile, la seconda scelta 95%", e gli altri giù di conseguenza; prima
-  0,98 / 0,97 / 0,94 / 0,90 / 0,86 / 0,72). Badge "fuori ruolo" sotto `F_FUORI` 0,90: tutto tranne ruolo e seconda scelta. Chi non ha `ruolo` usa `POSPEN` come sempre.
+  0,98 / 0,97 / 0,94 / 0,90 / 0,86 / 0,72). Badge "fuori ruolo" sotto `F_FUORI` 0,95: tutto tranne ruolo e seconda scelta. Chi non ha `ruolo` usa `POSPEN` come sempre.
   **Valutazione per ruolo** (`Ruoli.PESI`, sulle sotto-statistiche; `Carriera.overall`/`overallAs` la usano per chi ha
   `ruolo`, il portiere e chi non ce l'ha restano con la formula del web): `tara()` fa sì che un giocatore "generico"
   valga in media come prima, quindi valore e prezzi non si spostano. **Giocatori generati** (rosa nuova `_rosa_nuova`,
@@ -140,7 +140,7 @@
   `_sistema_posti` scambia i titolari finché migliora. `Carriera.ruoli = false` (solo `test_carriera.gd`) = tutto come
   il web. A schermo: sigla del ruolo su carte, Rosa ("DC · 2ª CDC", "in campo TS (fuori ruolo)"), Mercato, Statistiche
   (nome del ruolo e seconda scelta), editor del campione (12 ruoli); badge arancio sulla carta solo se fuori ruolo
-  davvero (fattore sotto `F_FUORI` 0,90). **Terzini mai ali** (Luis 2026-11-27, "al massimo gli esterni"):
+  davvero (fattore sotto `F_FUORI` 0,95). **Terzini mai ali** (Luis 2026-11-27, "al massimo gli esterni"):
   terzino⇄ala (`Ruoli.VIETATI`, anche dello stesso lato) = 0,72 come difesa⇄attacco; **ma se è la sua seconda scelta
   vale come seconda scelta** (Luis 2026-12-01, "mi rimangio" il divieto: `vietato()` è falso sul posto di `ruolo2`,
   `sistema_seconda` non la cambia più; le seconde scelte generate restano quelle naturali di `SECONDE`); `autoLineup`/`fixLineup`/`schieraSani`/`_sistema_posti`
@@ -339,7 +339,15 @@
   La visuale girata resta finché lo stesso portatore ha il pallone; dopo un passaggio a un compagno resta ancora
   `CAM_USER_PASS_HOLD` 4 s finché il possesso è nostro (si vede il passaggio dopo; trascinando di nuovo resta col nuovo
   portatore), perso il possesso torna subito dritta piano (`hold_yaw` in `camuser.gd`, letto da `vista.gd`). Senza
-  pallone (difesa) niente cambia. Le frecce d'aiuto dell'HUD restano solo nei rallenty. Prova:
+  pallone vedi sotto. Le frecce d'aiuto dell'HUD restano solo nei rallenty.
+  **Calcio d'inizio e difesa** (Luis 2026-12-02, "calcio d'inizio deve avere telecamera ruotabile", "anche quando si
+  difende voglio sia ruotabile", `kickoff_cam_on` / `defense_cam_on` in `camuser.gd` e `visuale_dito.gd`): sul calcio
+  d'inizio (di chiunque) dito lontano dal battitore nostro = trascinando gira la visuale (vicino = passaggio), su
+  quello della CPU tutto lo schermo; in difesa (gioco in corso, possesso non nostro) il dito che parte **subito di
+  lato** gira la visuale, quello **tenuto fermo** (`TENUTO_MS`) muove il controllato come prima e poi segue il dito
+  anche di lato (`move_partito` in `gesti.gd`), il dito su un nostro giocatore disegna la linea come prima. Girata
+  lì resta finché si difende anche se gli avversari si passano il pallone (`_yaw_dif` in `vista.gd`, `hold_yaw(...,
+  dif)`), ripreso il pallone torna dritta piano. Test in `tests/test_camuser.gd` e `tests/test_gesti.gd`. Prova:
   `res://scenes/partita.tscn -- --scena=giro|giro_linea`.
 - **Scatto** (fuga, Luis 2026-11-21): si divide il campo in linee parallele alle linee di porta. Avversario a meno di
   4 m **alla pari o dietro** il portatore (non più avanti di 0,5 m verso la porta avversaria, `LEVEL_TOL`) = niente duello:
@@ -366,7 +374,9 @@
   (Luis: "il giocatore si allunga la palla un pochino sul primo tocco"): lo Scatto stacca il pallone (`allungo`, calcio
   `"allungo"`) a velocità di scatto + `ALLUNGO_V` 3 m/s; il portatore non lo riprende prima di `ALLUNGO_T` 0,3 s e ci
   corre sopra di scatto (`allungoStep`, il controllo resta a lui), il difensore saltato no (`noP` per `BURST_SHAKE`),
-  gli altri sì: chi sta subito dietro lo ruba. Circa 1,2 m più avanti del solito, ripreso dopo ~1,2 s. Test
+  gli altri sì: chi sta subito dietro lo ruba. Circa 1,2 m più avanti del solito, ripreso dopo ~1,2 s. **Quanto si
+  allunga lo decide il Controllo palla** (Luis 2026-12-02, `allungoV` in `sim/duel.gd`): `ALLUNGO_V` 3 m/s a `ctl` 60,
+  `ALLUNGO_CTL_K` 0,05 m/s in meno per punto sopra (in più sotto), tra 1 e 4,5 m/s (ctl 95 ≈ 1,25, ctl 45 ≈ 3,75). Test
   `tests/test_scatto_decentrato.gd`.
 - La finta è stata tolta (2026-11-20).
 - **Tiro da girato** (Godot, Luis 2026-11-25, con `rifiniture`, costanti `GIRATA_*` in `godot/sim/base.gd`): col corpo
@@ -379,6 +389,14 @@
   arriva quando il pallone esce dalla zona, il portiere lo tiene, c'è un vantaggio o il gioco si ferma (fuori, fallo,
   gol; il rigore si batte), al massimo `FISCHIO_MAX` 25 s dopo. L'orologio resta a 45'/90'. Test `tests/test_fischio.gd`.
 - Calcio d'angolo: telecamera alle spalle del battitore; dito vicino al battitore = cross, lontano = trascinando si gira la visuale.
+- **Replay del gol: si vede chi segna** (Luis 2026-12-02, "replay del goal di testa non si vede il giocatore",
+  `scripts/partita/replay.gd`): fino al tiro la telecamera del replay inquadra chi ha segnato (`buffer.tiratore_prima`,
+  il calciatore dell'ultimo calcio), non il pallone, poi passa al pallone in `SEGUE_DOPO` 0,5 s di gioco
+  (`peso_tiratore`); nella visuale "lato" fino al tiro si avvicina a lui (`LATO_VICINO` 17 m, prima restava sulla
+  linea laterale a ~35 m). Prima sul cross il pallone arrivava dalla fascia e chi colpiva di testa entrava
+  nell'inquadratura stretta dello schermo verticale solo per un attimo. Prova: `res://scenes/partita.tscn --
+  --scena=testa_gol --seme=1 --replay=porta|lato --schermata=DIR/r.png --ogni=0.25 --dopo=14` (cross, colpo di testa
+  dato al motore, portiere fuori dai pali); test `test_replay_guarda_chi_segna_fino_al_tiro`.
 - **Rimessa laterale nostra** (Godot, Luis 2026-11-23): quando il battitore è sulla linea (`restart.sulPosto()`) la
   telecamera entra piano alle spalle del battitore, fuori dal campo, girata verso il campo e un po' verso la porta
   avversaria (`throw_view` in `camfit.gd`, `_throw_step` in `telecamera_partita.gd`), col battitore in basso al centro;
@@ -390,6 +408,12 @@
   restano dentro il campo (`throwRoom`, dopo `assign`): almeno `THROW_ROOM_MIN` 4,5 m dalla linea, +0,1 m per metro di
   distanza lungo la linea fino a 7 m; i compagni d'appoggio si smarcano a 8-11 m dal battitore (`offerSupport`).
   Misura: `-s res://tools/misura_rimesse.gd -- --partite=40`; prova: `--scena=fuori_lato_cpu` (rimessa della CPU).
+- **Rigore con la rincorsa** (Luis 2026-12-02, "nel rigore i giocatori avversari entrano in area e si mettono davanti
+  alla porta", "nel rigore metti la rincorsa", con `rifiniture`, `setRestart("penalty")` in `sim/match.gd`): finché non
+  si calcia tutti (portieri a parte) restano fermi al posto fuori area dato da `setRestart` (`assign` in `sim/ai.gd`);
+  il pallone è sul dischetto (`posato`) e il rigorista aspetta `PEN_RUNUP` 3,5 m indietro, un po' di lato
+  (`PEN_RUNUP_ANG`); al calcio (dito o CPU) prende la rincorsa e calcia dal pallone (`rinc`/`pend` di `riprese.gd`,
+  `runupHit`). Test `tests/test_rigore_rincorsa.gd`.
 - **Calcio d'inizio** (Godot, Luis 2026-11-24, opzione `rifiniture`): nel cerchio di centrocampo (9,15 m) solo il
   battitore; tutti gli altri fuori dal cerchio e nella propria metà finché il pallone non è calciato (anche dopo un gol
   e nel secondo tempo): `kickoffClear` in `godot/sim/motion.gd` (messi in campo e ogni passo dell'attesa) e bersagli
@@ -405,6 +429,11 @@
   dietro la palla nella loro posizione; la linea disegnata ha sempre la precedenza. Contrasto un po' "magnetico" per chi
   muove la persona; un passaggio avversario intercettato dà il possesso. La scivolata del giocatore è stata tolta. Raggio di
   intercetto = difesa del difensore contro passaggio di chi passa.
+- **Linee blu che spariscono al recupero** (Luis 2026-12-02, "dopo aver ripreso palla le frecce blu devono
+  sparire", con `rifiniture`, `give()` in `sim/motion.gd`): appena la squadra riprende il pallone tutte le sue linee di
+  difesa finiscono, anche quella di chi l'ha preso (`followRun` la toglieva solo agli altri: la sua restava a schermo e
+  tornava valida se perdeva di nuovo palla). Test `test_ripreso_il_pallone_le_linee_di_difesa_spariscono` in
+  `tests/test_rifiniture.gd`.
 - **Contatti e recupero palla** (Godot, Luis 2026-11-24, `godot/sim/contatti.gd`, opzione `"contatti": true` del Match
   messa dal gioco, spenta nei confronti col JS): i giocatori si spingono via morbidamente sotto `SEP_R` 0,9 m tra i centri
   (le figure ×1,25 a 0,7 m si compenetravano; chi va addosso perde la velocità verso l'altro, il portatore non viene
@@ -595,10 +624,11 @@
 - **Musiche dei menu** (Luis 2026-11-28, "aggiungi altre canzoni", "ne metterei una ventina", `scripts/menu/musiche.gd`):
   venti brani CC0 di Freesound (`assets/audio/music*.mp3`, crediti in `godot/CREDITI.md`), dal 2026-12-01 solo
   **morbidi da sottofondo** (Luis: "alcune sono troppo squillanti": tolte rock, 8bit, EDM, funk ecc., al loro posto
-  lofi, piano, chitarra, ambient, scelte misurando brillantezza, acuti e movimento); all'avvio parte sempre
-  `music.mp3` (quella di sempre), poi a **mazzo** (`Musiche.mazzo`, Fisher-Yates: tutti una volta prima di ripeterne
+  lofi, piano, chitarra, ambient, scelte misurando brillantezza, acuti e movimento); `music.mp3` (quella di prima) è
+  stata tolta (Luis 2026-12-02, "troppo rumorosa"), e anche Slow World Relax (`music_relax.mp3`, "sembra horror,
+  tremolante e creepy"): ora sono diciotto, a **mazzo** fin dall'avvio (`Musiche.mazzo`, Fisher-Yates: tutti una volta prima di ripeterne
   uno, il primo del mazzo nuovo mai uguale all'ultimo; coda `_coda` in `app.gd`). Volume per brano
-  (`Musiche.VOLUME_DB`, i file vanno da -7 a -29 dBFS): tutti intorno a -21 dBFS, `music.mp3` (la più forte) -10 dB.
+  (`Musiche.VOLUME_DB`, i file vanno da -7 a -29 dBFS): tutti intorno a -21 dBFS.
   Test `tests/test_musiche.gd`.
 - **Stellina del campione** (Luis 2026-11-24): quando il controllato è il campione (`src.champ`) sopra di lui c'è una
   stellina gialla (`TV.stellina()`, ×`STELLA_K` 1,1) al posto del triangolo (`vista.gd` `_aggiorna_segni`).
@@ -671,6 +701,19 @@
   in rosa ma la **potenzia** (`DOPPI_LIVELLI`: 1 doppione +1, 3 +3, 6 +5 valutazione, `potenzia`, `stato_carta`), al
   massimo si scarta. **Bonus giornaliero** (`accesso`): 60 crediti +15 per giorno di fila, al massimo 150, stato in
   `s.pacchetti.accesso`, riga nell'hub. Equilibrio: `tools/bilancio_crediti.gd` (righe in DECISIONI.md).
+- **Obiettivi** (Luis 2026-12-02, "obiettivi giornalieri che ti danno crediti", "obiettivi per tutto il gioco, dai
+  più bassi ai più alti... tipo fai 3 assist con il tuo COC"; logica `scripts/carriera/obiettivi.gd`, schermata
+  `scripts/menu/obiettivi.gd`, casella larga nell'hub sopra le otto): **3 giornalieri** al giorno (data del telefono)
+  dal mazzo `GIORNALIERI`, scelti col seme della carriera e della data (stessi tutto il giorno, chiavi diverse),
+  crediti appena fatti, `BONUS_TUTTI` 100 per tutti e tre; **traguardi** a scale (`TRAGUARDI`: partite, vittorie,
+  gol, gol del campione, assist, porta inviolata, goleade, triplette, gol di testa, assist dei COC, gol degli ATT, dei
+  difensori, assist delle fasce, dribbling, recuperi, parate, pacchetti aperti, promozioni, Prima Divisione,
+  Champions), soglie e crediti crescenti. Contano le partite della carriera non abbandonate (campionato, Champions,
+  amichevole): `App._fine_partita` → `Obiettivi.dopo_partita(carriera, esito, res)` (conteggi dal tabellino di
+  `conta_giocatori.gd`, che ora segna anche `ruolo` del posto e `gol_testa`), completati in `ultimo_esito.obiettivi`
+  e nella carta "Obiettivi completati" del dopo partita; i pacchetti aperti si controllano entrando nell'hub
+  (`controlla`). Salvataggio: chiave nuova `s.obiettivi` {giorno, oggi, fatti, tutti, totali, presi}. Test
+  `tests/test_obiettivi.gd`, controllo `test_obiettivi_hub_schermata_e_dopo_partita`.
 - **Ritratti 3D nei menu** (Luis 2026-12-02, "un'immagine a 45 gradi del modello in game al posto delle facce
   semplici"): `scripts/menu/ritratti.gd` (nodo `Ritratti` sulla radice) fotografa il modello della partita (Figura)
   fermo, girato di `ANGOLO` 45°, testa e spalle (`CAM`), con la maglia della squadra e lo stile della divisa, in una
@@ -684,6 +727,9 @@
 - **Ricomincia da capo** (Luis 2026-12-01, "restartare da capo senza dover rifare personaggio e squadra"):
   Impostazioni → "Ricomincia da capo" (doppia conferma) → `Carriera.ricomincia()`: carriera nuova con lo stesso club,
   maglie, stemma, impostazioni e lo stesso campione (aspetto, ruolo, numero, esultanza), statistiche da capo.
+  Luis 2026-12-02 ("deve cancellare tutto quello che si è giocato... come fare nuova carriera", "in pratica salto il
+  tutorial"): rosa, crediti, pacchetti, obiettivi, storia e record da zero, statistiche del campione da capo, poi
+  dritti all'hub senza tutorial (`tutDone` vero). Test `test_ricomincia_da_capo` in `tests/test_champions.gd`.
 - **20 squadre per divisione** (Luis 2026-12-01): `Carriera.nSquadre` 20 (10 solo nei confronti col JS,
   `test_carriera.gd`), 38 giornate (`giornate()`; `ROUNDS` 18 resta per il web), 3 promosse e 3 retrocesse
   (`promossi(n)`), obiettivi della dirigenza in scala (`Dirigenza.tipo_per/posto_per`), premi in scala. I

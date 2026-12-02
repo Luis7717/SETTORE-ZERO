@@ -134,3 +134,19 @@ func test_caso_della_foto_di_luis() -> bool:
 		eq(m.fleeFor(0), true, "seme %d: Scatto" % sd)
 		m.dispose()
 	return done()
+
+
+# Luis 2026-12-02: "il controllo palla voglio che determina quanto un giocatore si allunga il pallone in uno scatto"
+func test_il_controllo_palla_decide_quanto_si_allunga() -> bool:
+	var gap := {}
+	for ctl in [45.0, 60.0, 95.0]:
+		var s := _scena(5, 2.5, 1.5)
+		var p: R.Player = s[1]
+		p.st.sub["ctl"] = ctl
+		var r := _scatta(s, 2.0)
+		check(r.ok and r.staccato and r.chi == p, "ctl %d: Scatto e pallone ripreso" % int(ctl))
+		gap[ctl] = float(r.gap)
+		s[0].dispose()
+	check(gap[45.0] > gap[60.0] + 0.3 and gap[60.0] > gap[95.0] + 0.3,
+		"più controllo, pallone più vicino (45: %.2f, 60: %.2f, 95: %.2f m)" % [gap[45.0], gap[60.0], gap[95.0]])
+	return done()

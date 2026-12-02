@@ -105,7 +105,7 @@ func test_col_pallone_in_gioco_la_visuale_si_gira_e_resta_finche_il_possesso_e_n
 	eq(CU.ball_cam_on(m, 0), true, "pallone nostro in gioco")
 	eq(CU.drag_cam_on(m, 0), true, "si gira col dito")
 	eq(CU.ball_cam_on(m, 1), false, "non per l'altra squadra")
-	eq(CU.drag_cam_on(m, 1), false, "... nemmeno col dito")
+	eq(CU.drag_cam_on(m, 1), true, "l'altra squadra difende: anche lei la gira (Luis 2026-12-02)")
 	eq(CU.ball_cam_on(null, 0), false, "senza partita")
 	# stesso portatore: resta sempre
 	check(CU.hold_yaw(m, 0, true, 99.0), "stesso portatore: resta")
@@ -178,4 +178,39 @@ func test_visuale_larga_girata_il_portatore_resta_a_schermo() -> bool:
 			check(v.ok, "inquadratura impossibile a %s°" % deg)
 			check(TC.in_frame(v, Vector3(carrier.x, 0, carrier.y), CF.WIDE_MARGIN) and TC.in_frame(v, Vector3(carrier.x, 2.3, carrier.y), CF.WIDE_MARGIN),
 				"portatore fuori a %s° (%s)" % [deg, "area" if zone else "duello"])
+	return done()
+
+
+# Luis 2026-12-02: "calcio d'inizio deve avere telecamera ruotabile", "anche quando si difende voglio sia ruotabile":
+# sul calcio d'inizio (di chiunque) e in difesa la visuale si gira; girata lì resta finché si difende anche se gli
+# avversari si passano il pallone, e torna dritta quando il possesso è di nuovo nostro
+func test_calcio_d_inizio_e_difesa_visuale_girabile() -> bool:
+	var m := H.scene(1, [true, false])
+	m.setRestart("kickoff", 1, 0.0, 0.0)
+	eq(CU.kickoff_cam_on(m), true, "calcio d'inizio della CPU")
+	eq(CU.restart_cam_on(m, 0), true, "... la visuale si gira")
+	check(CU.hold_yaw(m, 0, false, 99.0, true), "girata sul calcio d'inizio: resta finché non parte")
+	m.setRestart("kickoff", 0, 0.0, 0.0)
+	eq(CU.user_cam_on(m, 0), true, "calcio d'inizio nostro")
+	m.setRestart("goalkick", 0, 0.0, -C.HL + 5.0)
+	eq(CU.kickoff_cam_on(m), false, "rinvio dal fondo: no")
+	# difesa: pallone agli avversari
+	m.phase = "play"
+	var avv: R.Player = m.players[14]
+	var avv2: R.Player = m.players[15]
+	H.wake(avv, 0.0, 10.0)
+	H.wake(avv2, 8.0, 0.0)
+	H.give(m, avv)
+	eq(CU.defense_cam_on(m, 0), true, "pallone avversario: difesa")
+	eq(CU.drag_cam_on(m, 0), true, "in difesa si gira col dito")
+	eq(CU.defense_cam_on(m, 1), false, "non per chi attacca")
+	check(CU.hold_yaw(m, 0, false, 99.0, true), "girata in difesa: resta")
+	m.kick(avv, {"type": "pass", "tx": avv2.x, "ty": avv2.y})
+	check(CU.hold_yaw(m, 0, false, 99.0, true), "anche col passaggio avversario in volo")
+	H.give(m, avv2)
+	check(CU.hold_yaw(m, 0, false, 99.0, true), "e al compagno che lo riceve")
+	check(not CU.hold_yaw(m, 0, false, 99.0, false), "senza averla girata in difesa: torna dritta come prima")
+	H.give(m, m.players[9])
+	eq(CU.defense_cam_on(m, 0), false, "ripreso il pallone: non è più difesa")
+	check(not CU.hold_yaw(m, 0, false, 99.0, true), "e la visuale della difesa torna dritta")
 	return done()

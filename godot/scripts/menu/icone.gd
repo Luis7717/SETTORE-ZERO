@@ -18,6 +18,7 @@ const ICONS := {
 	"howto": '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17h.01"/>',
 	"goal": '<path d="M3 19V6h18v13M1.5 19h21"/><path d="M8 6v13M13 6v13M18 6v13M3 10.5h18M3 15h18" stroke-opacity=".45"/>',
 	"settings": '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+	"trophy": '<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3.5M8 20.5h8M9.5 17.5h5"/>',
 }
 # disegni di "Come si gioca" (HOW_ILL), 80×80 a tratto
 const HOW_ILL := [

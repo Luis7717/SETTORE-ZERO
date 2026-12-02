@@ -10,8 +10,9 @@ const JS := preload("res://scripts/carriera/js.gd")
 const FIXTURE := "res://tests/fixtures/carriera_menu.json"
 const SALVA := "user://test_menu_schermate.json"
 const SCHERMATE := ["principale", "nuova_carriera", "hub", "rosa", "mercato", "classifica", "calendario", "amichevole",
-	"uno_contro_uno", "impostazioni", "come_si_gioca", "editor", "dopo_partita", "fine_stagione", "statistiche", "pacchetti"]
+	"uno_contro_uno", "impostazioni", "come_si_gioca", "editor", "dopo_partita", "fine_stagione", "statistiche", "pacchetti", "obiettivi"]
 const ProvaMenu := preload("res://tests/prova_menu.gd")
+const Ob := preload("res://scripts/carriera/obiettivi.gd")
 const Stili := preload("res://sim/stili.gd")
 const MercatoSquadre := preload("res://scripts/carriera/mercato_squadre.gd")
 const Sotto := preload("res://sim/sottostat.gd")
@@ -563,6 +564,37 @@ func test_pacchetti_apri_tieni_scarta() -> bool:
 	check(_bottoni(r).any(func(b: Button) -> bool: return b.text.begins_with("Scarta +")), "tasto Scarta +N")
 	_finisci(r)
 	return done()
+
+
+# Luis 2026-12-02: obiettivi giornalieri e traguardi (obiettivi.gd): casella nell'hub, schermata con i 3 di oggi e
+# le scale, carta "Obiettivi completati" nel dopo partita
+func test_obiettivi_hub_schermata_e_dopo_partita() -> bool:
+	var c := _carriera()
+	_inizia(c)
+	var hub := _apri("hub")
+	check(_bottoni_con_testo(hub, "Obiettivi") == 1, "c'è la casella Obiettivi")
+	_finisci(hub)
+	_inizia(c)
+	var o := _apri("obiettivi")
+	check(_etichette_che_contengono(o, "Oggi") >= 1 and _etichette_che_contengono(o, "Traguardi") >= 1, "sezioni Oggi e Traguardi")
+	check(_etichette_che_contengono(o, "/") >= 3 + Ob.TRAGUARDI.size(), "una barra con N/M per riga")
+	_finisci(o)
+	_inizia(c)
+	var dp := _apri("dopo_partita", {"esito": {"gol_a": 1, "gol_b": 0, "me": 0}, "res": null, "titolo": "Prova",
+		"obiettivi": [{"testo": "Vinci una partita", "crediti": 100, "tipo": "giornaliero"}]})
+	var ricchi := dp.find_children("*", "RichTextLabel", true, false)
+	check(ricchi.any(func(r: RichTextLabel) -> bool: return r.get_parsed_text().contains("Obiettivi completati")), "carta degli obiettivi")
+	check(ricchi.any(func(r: RichTextLabel) -> bool: return r.get_parsed_text().contains("Vinci una partita")), "l'obiettivo fatto")
+	_finisci(dp)
+	return done()
+
+
+func _etichette_che_contengono(n: Node, t: String) -> int:
+	var k := 0
+	for l: Node in n.find_children("*", "", true, false):
+		if (l is Label and (l as Label).text.findn(t) >= 0) or (l is RichTextLabel and (l as RichTextLabel).get_parsed_text().findn(t) >= 0):
+			k += 1
+	return k
 
 
 func _bottoni_con_testo(n: Node, t: String) -> int:
