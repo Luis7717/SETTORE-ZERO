@@ -9,8 +9,13 @@ const I := preload("res://scripts/menu/icone.gd")
 const Dirigenza := preload("res://scripts/carriera/dirigenza.gd")
 const Meteo := preload("res://scripts/partita/meteo.gd")
 const Stili := preload("res://sim/stili.gd")
+const Pacchetti := preload("res://scripts/carriera/pacchetti.gd")
 const GIORNATE := 18
 const PULSA := 2.4                 # s: un respiro del pulsante GIOCA (uiPulse)
+
+
+var _bonus_fatto := false
+var _bonus := {}
 
 
 func prepara() -> void:
@@ -25,6 +30,13 @@ func costruisci() -> void:
 	if s.is_empty():
 		vai.call_deferred("principale")
 		return
+	if not _bonus_fatto: # crediti del primo accesso del giorno (Luis 2026-12-01, pacchetti.gd accesso())
+		_bonus_fatto = true
+		_bonus = Pacchetti.accesso(c)
+	if not _bonus.is_empty():
+		var serie := int(_bonus.serie)
+		corpo.add_child(U.bb("[color=#ffd93d][b]Bonus del giorno: +%d crediti[/b][/color]%s" % [int(_bonus.crediti),
+			" · %d giorni di fila" % serie if serie > 1 else " · torna domani per averne di più"], 13.5, Color("#d7e1f3")))
 	var d: int = c.div()
 	var tab: Array = c.table(d)
 	var pos := 1
@@ -62,7 +74,7 @@ func costruisci() -> void:
 	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var tiles := [
 		["squad", "Rosa", "Formazione e titolari", "rosa"],
-		["market", "Mercato", _sotto_mercato(s), "mercato"],
+		["market", "Mercato", _sotto_mercato(s), "mercato"] if Pacchetti.MERCATO_VISIBILE else ["pack", "Pacchetti", _sotto_pacchetti(s), "pacchetti"],
 		["table", "Classifica", "%d° su 10" % pos, "classifica"],
 		["calendar", "Calendario", "Risultati e prossime", "calendario"],
 		["friendly", "Amichevole", "Allenati senza rischi", "amichevole"],
@@ -78,6 +90,15 @@ func costruisci() -> void:
 	corpo.add_child(m)
 	# allenamento libero (tiri, punizioni, rigori a punti): casella larga sotto le otto
 	corpo.add_child(_casella("goal", "Allenamento libero", "Tiri, punizioni, rigori: batti il record", "allenamento_libero", cs[0]))
+
+
+## sottotitolo della casella Pacchetti: un pacchetto da finire, il benvenuto gratis o i crediti
+static func _sotto_pacchetti(s: Dictionary) -> String:
+	if not Pacchetti.in_attesa(s).is_empty():
+		return "● Giocatori da scegliere"
+	if not bool(Pacchetti.stato(s).benvenuto):
+		return "● Pacchetto gratis!"
+	return D.fmt_money(float(s.get("money", 0)))
 
 
 ## sottotitolo della casella Mercato: quante offerte aspettano risposta (mercato con le squadre)
@@ -103,7 +124,10 @@ func _carta_prossima(nm: Dictionary, me: Dictionary, k1: Color) -> Control:
 	var v := U.vbox(0)
 	cs[1].add_child(v)
 	var top := U.hbox(8)
-	top.add_child(U.testo("GIORNATA %d DI %d" % [int(nm.day), GIORNATE], 12, Color("#b7c7e3"), T.PESO_NERO))
+	if nm.get("coppa", false): # Champions (champions.gd): turno o finale
+		top.add_child(U.testo("FINALE DI CHAMPIONS" if nm.get("finale", false) else "CHAMPIONS · TURNO %d DI 7" % int(nm.turno), 12, T.GOLD, T.PESO_NERO))
+	else:
+		top.add_child(U.testo("GIORNATA %d DI %d" % [int(nm.day), c.giornate()], 12, Color("#b7c7e3"), T.PESO_NERO))
 	top.add_child(U.riempi())
 	if c.isDerby(nm.opp):
 		var derby := U.pannello_stile(T.stile(Color("#ff4d5e"), 999, Color(0, 0, 0, 0), 0, Vector4(10, 3, 10, 3)))
@@ -115,7 +139,7 @@ func _carta_prossima(nm: Dictionary, me: Dictionary, k1: Color) -> Control:
 	v.add_child(top)
 	# previsione: la stessa che troverà la partita (app.gd → Meteo.per_giornata)
 	var st := stato()
-	var prev := Meteo.per_giornata(int(st.get("seed", 0)), int(st.get("season", 1)), int(nm.day))
+	var prev := Meteo.per_giornata(int(st.get("seed", 0)), int(st.get("season", 1)), int(ceil(float(nm.day) * Meteo.GIORNATE / c.giornate())))
 	v.add_child(U.spazio(4))
 	v.add_child(U.testo(Meteo.testo(prev), 12, Color("#b7c7e3"), T.PESO_NERO))
 	v.add_child(U.spazio(12))
@@ -137,7 +161,7 @@ func _carta_prossima(nm: Dictionary, me: Dictionary, k1: Color) -> Control:
 	v.add_child(U.spazio(8))
 	v.add_child(U.bb("[center]Loro: [color=#eef3fb][b]%s[/b][/color][/center]" % U.esc(Stili.testo(sa.att, sa.dif)), 12, T.DIM))
 	v.add_child(U.spazio(18))
-	v.add_child(U.barra((float(nm.day) - 1.0) / GIORNATE, 5.0))
+	v.add_child(U.barra((float(nm.day) - 1.0) / c.giornate(), 5.0))
 	v.add_child(U.spazio(12))
 	v.add_child(U.spazio(12))
 	var gioca_btn := U.bottone("GIOCA", "BtnGrande", func() -> void: gioca("campionato"))

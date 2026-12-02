@@ -110,7 +110,7 @@ func _fine_stagione(st: Dictionary) -> void:
 		CarrieraScript.DIV_NAMES[st.div], st.outcome, CarrieraScript.fmtMoney(st.prize), CarrieraScript.fmtMoney(st.bonus)])
 	print("nuova stagione %d in %s, %d squadre in classifica, soldi %s" % [c.s.season, CarrieraScript.DIV_NAMES[st.newDiv], tab.size(), CarrieraScript.fmtMoney(c.s.money)])
 	print("salvato %s · ricaricato dal file %s · uguale: %s" % [salvato, c2.fonte, "sì" if diff == "" else "NO " + diff])
-	get_tree().quit(0 if salvato and diff == "" and _giornate == CarrieraScript.ROUNDS else 1)
+	get_tree().quit(0 if salvato and diff == "" and _giornate == _app.carriera.giornate() else 1)
 
 
 # ---------------------------------------------------------------- uscite dalla pausa

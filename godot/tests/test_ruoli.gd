@@ -36,6 +36,7 @@ func _nuova(nome_file: String, coi_ruoli := true, seme := 77) -> CarrieraScript:
 	c.ruoli = coi_ruoli
 	c.percorso = DIR + nome_file
 	Salv.cancella(c.percorso)
+	c.nSquadre = 10 # rosa del seme 77 come la volevano questi test (con 20 squadre i numeri casuali della creazione cambiano)
 	c.create("Prova Ruoli", 2, seme)
 	return c
 

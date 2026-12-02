@@ -78,6 +78,8 @@ const C := preload("res://sim/core.gd")
 const R := preload("res://sim/records.gd")
 const Squadre := preload("res://scripts/partita/squadre_prova.gd")
 const Gesti := preload("res://scripts/partita/gesti.gd")
+const Lockstep := preload("res://scripts/rete/lockstep.gd")
+const ReteLan := preload("res://scripts/rete/rete_lan.gd")
 const VD := preload("res://scripts/partita/visuale_dito.gd")
 const VistaFinta := preload("res://scripts/partita/vista_finta.gd")
 const AudioPartita := preload("res://scripts/partita/audio_partita.gd")
@@ -131,6 +133,12 @@ const TITOLO := "Amichevole"
 
 var m: SimMatchScript = null
 var me := 0
+## 1 contro 1 in Wi-Fi (scripts/rete/lockstep.gd): le due partite avanzano a turni insieme; null = partita normale
+var ls: Object = null
+var rete: Node = null
+var _rete_ferma := false        # l'altro è andato via
+var _ombra: Object = null       # --rete-prova: partita dell'"altro telefono"
+var _ls_ombra: Object = null
 var stato := "attesa"         # "attesa" (prima di partire), "partita" o "fine"
 var paused := false
 var ts := 1.0                 # velocità del tempo attuale (1 = normale)
@@ -315,22 +323,43 @@ func _crea_partita() -> void:
 		if not _opzioni.has("tempo"): # --tempo vince anche dall'app (prove veloci)
 			tempo = float(_avvio.get("durata_tempo", TEMPO_PREDEFINITO))
 	_seme_partita = seme
+	if not avviata_da_app() and _opzioni.has("me"): # prove: --me=1 = la persona è la squadra 1 (come chi entra nel 1 contro 1)
+		me = clampi(int(_opzioni.me), 0, 1)
 	var auto_gk: bool = _avvio.get("autoGk", false)
 	meteo = Meteo.per_partita(_avvio, _opzioni, seme, tipo() == "allenamento" or tipo() == "prove")
-	m = SimMatchScript.new({"seed": seme, "halfLen": tempo, "human": [me == 0, me == 1],
-		"autoGk": [auto_gk and me == 0, auto_gk and me == 1], "teams": squadre, "meteo": meteo.meteo, "testa": true, "parata": true, "rifiniture": true, "attacco": true,
+	var due := bool(_avvio.get("rete", false)) or _opzioni.has("rete-prova") # 1 contro 1: tutte e due col dito, portieri automatici
+	var opz_m := {"seed": seme, "halfLen": tempo, "human": [me == 0 or due, me == 1 or due],
+		"autoGk": [(auto_gk and me == 0) or due, (auto_gk and me == 1) or due], "teams": squadre, "meteo": meteo.meteo, "testa": true, "parata": true, "rifiniture": true, "attacco": true,
 		# lezioni e prove di tiro: il tiratore non parte da solo e le riprese restano immediate
 		"portaAuto": tipo() != "allenamento" and tipo() != "prove", "riprese": tipo() != "allenamento" and tipo() != "prove",
 		# falli sui contrasti da dietro e in ritardo (sim/falli.gd): non nelle lezioni e nelle prove di tiro
 		"falli": tipo() != "allenamento" and tipo() != "prove", "contatti": true,
 		# retropassaggio (Luis 2026-12-01): il portiere non prende in mano il passaggio di piede di un compagno
-		"retropassaggio": true})
+		"retropassaggio": true}
+	m = SimMatchScript.new(opz_m)
+	if _opzioni.has("rete-prova"): # prova del 1 contro 1 senza rete: l'altro telefono è una partita ombra qui dentro
+		_ombra = SimMatchScript.new(opz_m.duplicate(true))
 	if tipo() == "allenamento":
 		tempo = Allenamento.HALF_LEN
 		if not avviata_da_app():
 			squadre[1] = Allenamento.squadra_ospite()
 	gesti = Gesti.new()
 	gesti.out = Gesti.ComandiPartita.new(m, me)
+	if _avvio.get("rete", false): # 1 contro 1: i comandi passano dalla rete e valgono per tutti e due i telefoni
+		ls = Lockstep.new(m, me)
+		ls.trattieni = func() -> bool: return replay != null and replay.trattieni(m, Lockstep.DT)
+		gesti.out = ls.comandi()
+		rete = ReteLan.di(get_tree())
+		ls.invia = rete.manda
+		rete.messaggio.connect(_messaggio_rete)
+		rete.scollegato.connect(_rete_persa)
+	if _ombra != null:
+		ls = Lockstep.new(m, me)
+		ls.trattieni = func() -> bool: return replay != null and replay.trattieni(m, Lockstep.DT)
+		gesti.out = ls.comandi()
+		_ls_ombra = Lockstep.new(_ombra, 1 - me)
+		ls.invia = func(msg: Dictionary) -> void: _ls_ombra.ricevi(bytes_to_var(var_to_bytes(msg)))
+		_ls_ombra.invia = func(msg: Dictionary) -> void: ls.ricevi(bytes_to_var(var_to_bytes(msg)))
 	conta = ContaGiocatori.new(me)
 
 
@@ -465,7 +494,10 @@ func _velocita_testa(dt: float) -> float:
 		_testa_reale += dt
 	if FermatempoTesta.fermo(_testa_reale, false) or gesti.mode == "head":
 		return 0.0
-	m.headExpire()
+	if ls != null:
+		ls.comando("expire")
+	else:
+		m.headExpire()
 	_testa_reale = -1.0
 	return 1.0
 
@@ -490,7 +522,10 @@ func _passo_rallenty(dt: float) -> void:
 	if allenamento == null and prove == null and not _drib.attiva(): # il dribbling non si chiude a metà
 		p = TimerRallenty.portatore_in_rallenty(m, me)
 	if _rallenty.passo(dt, p, gesti.drawing):
-		m.userCalm(me)
+		if ls != null:
+			ls.comando("calm")
+		else:
+			m.userCalm(me)
 
 
 ## cerchietto bianco sopra il portatore che si svuota coi secondi del rallenty
@@ -554,6 +589,14 @@ func _passi_motore(dt: float) -> void:
 	else:
 		_scena_veloce = false
 	var n := maxi(1, ceili(sdt / PASSO_MAX)) if sdt > 0.0 else 0 # tempo fermo (colpo di testa): nessun passo
+	if ls != null: # 1 contro 1: turni fissi insieme all'altro telefono, alla velocità più lenta delle due
+		ls.scala_mia = clampf(sdt / dt, 0.0, 1.0) if dt > 0.0 else 1.0
+		var turni: int = ls.passo(dt)
+		if _ls_ombra != null:
+			_ls_ombra.passo(dt * (0.5 if Engine.get_process_frames() % 3 == 0 else 1.5)) # fotogrammi diversi
+		sdt = turni * Lockstep.DT
+		n = 0
+		hud.suggerimento("In attesa dell'avversario..." if ls.attese > 30 else "", false)
 	if allenamento != null:
 		allenamento.before()
 	if prove != null:
@@ -863,7 +906,9 @@ func _notification(what: int) -> void:
 func _dribbling() -> void:
 	if stato != "partita" or paused:
 		return
-	if m.fleeFor(me):
+	if ls != null:
+		ls.comando("sprint" if m.fleeFor(me) else "dribble")
+	elif m.fleeFor(me):
 		m.userSprint(me)
 	else:
 		m.userDribble(me)
@@ -872,6 +917,12 @@ func _dribbling() -> void:
 # ---------------------------------------------------------------- pausa, intervallo, fine
 func _mostra_pausa() -> void:
 	if stato != "partita" or paused:
+		return
+	if ls != null: # 1 contro 1: la partita non si ferma, la pausa offre solo di uscire
+		_menu_sotto = "pausa"
+		_testo_esci = "Esci dalla sfida"
+		paused = true
+		hud.mostra_pausa(_testo_esci, false)
 		return
 	paused = true
 	gesti.cancel()
@@ -895,6 +946,9 @@ func _riprendi() -> void:
 
 
 func _mostra_intervallo() -> void:
+	if ls != null: # 1 contro 1: niente pausa, il secondo tempo parte da solo dopo 5 s (uguale per tutti e due)
+		hud.big("Intervallo", "", 3000, "%d – %d" % [m.score[0], m.score[1]])
+		return
 	paused = true
 	gesti.cancel()
 	hud.mostra_dribbling(false)
@@ -1034,11 +1088,22 @@ func _finisci(forfait: bool) -> void:
 			get_tree().create_timer(1.5).timeout.connect(_nuova_partita)
 	if _opzioni.has("esci-a-fine"):
 		print(riassunto())
+		if _ombra != null:
+			print(prova_rete_esito())
 		if not (_opzioni.has("schermata") and _opzioni.has("alla-fine")):
 			_esci()
 
 
 ## dati della schermata di fine partita
+## --rete-prova: alla fine le due partite devono essere identiche
+func prova_rete_esito() -> String:
+	if _ombra == null:
+		return ""
+	var uguali: bool = Lockstep.impronta(m) == Lockstep.impronta(_ombra)
+	return "rete-prova: turni %d/%d, risultato %s / %s, %s, desync %s" % [ls.tick, _ls_ombra.tick, str(m.score), str(_ombra.score),
+		"uguali" if uguali else "DIVERSE", ls.desync or _ls_ombra.desync]
+
+
 func dati_fine() -> Dictionary:
 	var g0: int = m.score[0]
 	var g1: int = m.score[1]
@@ -1117,6 +1182,8 @@ func _titolo() -> String:
 # nella partita di prova si mostra la schermata di fine come prima
 func _esci_dalla_pausa() -> void:
 	_perdi_cambi_in_attesa()
+	if rete != null: # 1 contro 1: l'altro vince a tavolino
+		rete.manda({"t": "esci"})
 	if not avviata_da_app():
 		_finisci(true)
 		return
@@ -1134,6 +1201,13 @@ func _esci_dalla_pausa() -> void:
 
 ## risultato per chi ha avviato la partita (una volta sola)
 func esito() -> Dictionary:
+	var e := _esito_base()
+	if ls != null: # 1 contro 1: nel dopo partita le sigle vere delle due squadre (non "AMI")
+		e["squadre"] = [{"short": str(m.teams[0].short), "kit": {}}, {"short": str(m.teams[1].short), "kit": {}}]
+	return e
+
+
+func _esito_base() -> Dictionary:
 	return {"gol_a": m.score[0], "gol_b": m.score[1], "marcatori": m.goalsLog.duplicate(),
 		"statistiche": m.stats.duplicate(true), "abbandonata": abbandonata, "tipo": tipo(), "me": me,
 		"derby": bool(_avvio.get("derby", false)), "conteggi": conta.per_giocatore() if conta != null else {},
@@ -1156,6 +1230,28 @@ func _emetti_finita() -> void:
 		return
 	_finita_emessa = true
 	finita.emit(esito())
+
+
+# ---------------------------------------------------------------- 1 contro 1 in Wi-Fi
+func _messaggio_rete(msg: Dictionary) -> void:
+	if ls == null:
+		return
+	if str(msg.get("t", "")) == "esci":
+		_rete_persa()
+		return
+	ls.ricevi(msg)
+
+
+## l'altro telefono è uscito o si è scollegato: la partita finisce, chi resta vince a tavolino (almeno 3-0)
+func _rete_persa() -> void:
+	if _rete_ferma or stato != "partita":
+		return
+	_rete_ferma = true
+	m.score[me] = maxi(3, m.score[me])
+	m.score[1 - me] = mini(m.score[1 - me], m.score[me] - 1) if m.score[1 - me] >= m.score[me] else m.score[1 - me]
+	hud.big("L'avversario ha lasciato la sfida", "", 2500)
+	paused = false
+	_finisci(false)
 
 
 # ---------------------------------------------------------------- prove da riga di comando

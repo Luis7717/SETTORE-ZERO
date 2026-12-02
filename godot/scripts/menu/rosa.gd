@@ -24,6 +24,7 @@ const Fisico := preload("res://scripts/carriera/fisico.gd")
 const Stili := preload("res://sim/stili.gd")
 const Scelte := preload("res://scripts/menu/rosa_scelte.gd")
 const Mercato := preload("res://scripts/carriera/mercato_squadre.gd")
+const Pacchetti := preload("res://scripts/carriera/pacchetti.gd")
 const StatG := preload("res://scripts/menu/statistiche_giocatore.gd")
 const Istr := preload("res://sim/istruzioni.gd")
 const ALTEZZA_SOPRA := 150.0       # .sqtop
@@ -219,6 +220,7 @@ func _stato_partita(id: Variant) -> String:
 func _carta(p: Dictionary, slot_pos: String, sp: Variant, F: Array) -> MenuCarta:
 	var carta := Carta.new()
 	carta.imposta(p, slot_pos, MenuFaccia.svg_tondo(D.look_of(p), _colori[0], _colori[1], MenuFaccia.fondo_di(_k1)), _delta(p, sp, F))
+	carta.ritratto = {"look": D.look_of(p), "maglia": _colori[0], "colletto": _colori[1], "fondo": MenuFaccia.fondo_di(_k1)}
 	carta.segna(sel == p.id, tgt == p.id, just is Array and (just as Array).has(p.id))
 	# energia: in partita quella vera del motore, fuori la forma tra le partite (il campione sempre 100)
 	carta.fisico(cambi.energia(p.id) if in_partita else carriera().forma_di(p.id), carriera().infortunio(p.id))
@@ -377,7 +379,29 @@ func _formazione(f: String) -> void:
 	_chiudi()
 
 
-## "Cerca acquirenti" (mercato con le squadre): il giocatore va in lista e alla giornata dopo arriva un'offerta
+## "Scarta" (pacchetti, Luis 2026-12-01: "i giocatori poi si possono solo scartare per crediti"): il primo tocco
+## chiede conferma (il tasto diventa "Conferma"), il secondo scarta e dà i crediti secondo il livello
+var _scarta_id: Variant = null
+
+
+func _scarta(id: int) -> void:
+	if _scarta_id != id:
+		_scarta_id = id
+		ridisegna()
+		return
+	_scarta_id = null
+	var c := carriera()
+	var p: Variant = c.player(id)
+	var cr: int = Pacchetti.scarto(c, p) if p != null else 0
+	var err := Pacchetti.scarta(c, id)
+	if err != "":
+		toast(err)
+		return
+	sel = null
+	toast("Scartato: +%d crediti" % cr)
+
+
+## "Cerca acquirenti" (mercato con le squadre, nascosto finché Pacchetti.MERCATO_VISIBILE è falso): il giocatore va in lista e alla giornata dopo arriva un'offerta
 ## (Mercato → Offerte); toccato di nuovo, esce dalla lista
 func _cerca_acquirenti(id: int) -> void:
 	var s := stato()
@@ -645,7 +669,7 @@ func _pannello_giocatore(p: Dictionary, F: Array) -> Control:
 		info += " · energia %d%%" % (cambi.energia(p.id) if in_partita else c.forma_di(p.id))
 	if at.where != D.pos_name(D.ruolo_di(p)) and at.where != "Panchina":
 		info += " · in campo %s%s" % [at.where, " (fuori ruolo)" if D.fuori_ruolo(p, str(at.role)) else ""]
-	info += " · %d anni · %s" % [int(p.age), D.fmt_money(D.value(p))]
+	info += " · %d anni" % int(p.age)
 	if p.get("num") != null:
 		info += " · n. %d" % int(p.num)
 	var riga_info := U.paragrafo(info, 11.5, T.DIM, T.PESO_MEDIO) # va a capo: coi puntini si perdevano età e valore
@@ -708,8 +732,13 @@ func _pannello_giocatore(p: Dictionary, F: Array) -> Control:
 		bt.add_child(stat)
 		v.add_child(bt)
 		return pann
-	var gia := Mercato.in_vendita(stato(), p.id)
-	var vendi := U.bottone("In vendita · togli" if gia else "Cerca acquirenti", "BtnFantasma", _cerca_acquirenti.bind(int(p.id)), 44)
+	var vendi: Button
+	if Pacchetti.MERCATO_VISIBILE:
+		var gia := Mercato.in_vendita(stato(), p.id)
+		vendi = U.bottone("In vendita · togli" if gia else "Cerca acquirenti", "BtnFantasma", _cerca_acquirenti.bind(int(p.id)), 44)
+	else:
+		var cr := Pacchetti.scarto(c, p)
+		vendi = U.bottone("Conferma +%d" % cr if _scarta_id == p.id else "Scarta +%d" % cr, "BtnFantasma", _scarta.bind(int(p.id)), 44)
 	vendi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stat.custom_minimum_size.x = TASTO_STAT if ti == null else TASTO_STRETTO
 	bt.add_child(vendi)

@@ -5,6 +5,7 @@ class_name MenuFaccia
 extends Control
 
 const D := preload("res://scripts/menu/menu_dati.gd")
+const Ritratti := preload("res://scripts/menu/ritratti.gd")
 
 const CAP := "M11.2 16C11 9 15 6.5 20 6.5S29 9 28.8 16C27 12.5 24 11 20 11S13 12.5 11.2 16Z"
 const CAP_HIGH := "M11.2 14.5C11 8.5 15 6.2 20 6.2S29 8.5 28.8 14.5C27.5 11 24 9.6 20 9.6S12.5 11 11.2 14.5Z"
@@ -14,6 +15,7 @@ const MOUSTACHE := "M16.6 22.7Q20 21.2 23.4 22.7Q20 23.5 16.6 22.7Z"
 const GOATEE := '<ellipse cx="20" cy="25.7" rx="2.2" ry="1.6"'
 const FONDO_BASE := Color("#1c2b49")   # .fp: radial-gradient(var(--k1m40-1c2b49), #0d1626)
 const FONDO_FUORI := "#0d1626"
+const CERCHIO_LATI := 40
 
 var look: Dictionary = {}:
 	set(v):
@@ -47,10 +49,50 @@ func _draw() -> void:
 	if lato < 1.0:
 		return
 	var r := Rect2((size - Vector2(lato, lato)) / 2.0, Vector2(lato, lato))
+	if disegna_ritratto(self, r, look, maglia, colletto, fondo if tondo else ""):
+		return
 	var s := svg_tondo(look, maglia, colletto, fondo) if tondo else svg(look, maglia, colletto, false)
 	var t := MenuSvg.texture(s, lato * MenuSvg.scala_schermo() / 40.0)
 	if t != null:
 		draw_texture_rect(t, r, false)
+
+
+## ritratto 3D (ritratti.gd): con fondo_hex dentro il tondo col fondo della squadra, con "" la foto intera (carte FUT);
+## false se non è ancora pronto (allora la faccina). Chi disegna si ridisegna da solo quando la foto arriva.
+static func disegna_ritratto(ci: CanvasItem, r: Rect2, lk: Dictionary, shirt: String, collar: String, fondo_hex: String) -> bool:
+	if not Ritratti.attivi() or not ci.is_inside_tree():
+		return false
+	var rt: Node = Ritratti.di(ci.get_tree())
+	if not ci.has_meta("ritratto_atteso"):
+		ci.set_meta("ritratto_atteso", true)
+		rt.pronto.connect(func(_k: String) -> void:
+			if is_instance_valid(ci):
+				ci.queue_redraw())
+	var t: Texture2D = rt.chiedi(lk, shirt, collar)
+	if t == null:
+		return false
+	if fondo_hex == "":
+		ci.draw_texture_rect(t, r, false)
+		return true
+	var tf := MenuSvg.texture(svg_fondo(fondo_hex), r.size.x * MenuSvg.scala_schermo() / 40.0)
+	if tf != null:
+		ci.draw_texture_rect(tf, r, false)
+	# la foto ritagliata a cerchio: poligono rotondo con la texture sopra
+	var punti := PackedVector2Array()
+	var uv := PackedVector2Array()
+	for i in CERCHIO_LATI:
+		var a := TAU * i / CERCHIO_LATI
+		var u := Vector2(cos(a), sin(a)) * 0.5
+		uv.append(u + Vector2(0.5, 0.5))
+		punti.append(r.get_center() + u * r.size.x)
+	ci.draw_colored_polygon(punti, Color.WHITE, uv, t)
+	ci.draw_arc(r.get_center(), r.size.x * 0.485, 0.0, TAU, 48, Color(1, 1, 1, 0.12), maxf(1.0, r.size.x * 0.03), true)
+	return true
+
+
+## solo il fondo del tondo (sfumato nel colore della squadra)
+static func svg_fondo(fondo_hex: String) -> String:
+	return '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">' 		+ '<defs><radialGradient id="g" cx="50%%" cy="35%%" r="70%%"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></radialGradient></defs>' % [fondo_hex, FONDO_FUORI] 		+ '<circle cx="20" cy="20" r="20" fill="url(#g)"/></svg>'
 
 
 ## colore #rrggbb scurito (f < 1) o schiarito (f > 1)

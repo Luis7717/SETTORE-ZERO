@@ -27,22 +27,51 @@ static func posto_forza(mia: int, altre: Array) -> int:
 	return n
 
 
-## tipo di obiettivo dalla divisione d (0 = Prima) e dal posto tra le forze
-static func tipo_per(d: int, posto: int) -> String:
+## tipo di obiettivo dalla divisione d (0 = Prima) e dal posto tra le forze, in una divisione di n squadre
+## (con 20 squadre i posti raddoppiano: Luis 2026-12-01)
+static func tipo_per(d: int, posto: int, n: int = 10) -> String:
+	var k := n / 10.0
 	if d == 0:
-		return "titolo" if posto == 1 else ("meta" if posto <= 5 else "salvezza")
-	return "promozione" if posto <= 2 else ("meta" if posto <= 6 else "salvezza")
+		return "titolo" if posto == 1 else ("meta" if posto <= int(5 * k) else "salvezza")
+	return "promozione" if posto <= int(2 * k) else ("meta" if posto <= int(6 * k) else "salvezza")
+
+
+## posto da raggiungere di un tipo con n squadre (10: come TIPI; 20: promozione 3, metà 10, salvezza 17)
+static func posto_per(t: String, n: int) -> int:
+	if n <= 10:
+		return int(TIPI[t][0])
+	var sale := 2 if n <= 10 else 3
+	match t:
+		"titolo":
+			return 1
+		"promozione":
+			return sale
+		"meta":
+			return n / 2
+	return n - sale
 
 
 static func nuovo(stagione: int, d: int, mia: int, altre: Array) -> Dictionary:
-	var t := tipo_per(d, posto_forza(mia, altre))
-	return {"stagione": stagione, "div": d, "tipo": t, "posto": int(TIPI[t][0])}
+	var n := altre.size() + 1
+	var t := tipo_per(d, posto_forza(mia, altre), n)
+	return {"stagione": stagione, "div": d, "tipo": t, "posto": posto_per(t, n)}
 
 
 static func testo(ob: Variant) -> String:
 	if not ob is Dictionary or not TIPI.has(ob.get("tipo")):
 		return ""
-	return String(TIPI[ob.tipo][1])
+	var t: String = ob.tipo
+	var p := int(ob.get("posto", TIPI[t][0]))
+	if p == int(TIPI[t][0]):
+		return String(TIPI[t][1])
+	match t:
+		"promozione":
+			return "Promozione (primi %d posti)" % p
+		"meta":
+			return "Metà classifica (primi %d)" % p
+		"salvezza":
+			return "Salvezza (non negli ultimi 3)"
+	return String(TIPI[t][1])
 
 
 ## fine stagione: obiettivo ob, posto finale pos, incasso della divisione base, cassa attuale soldi.
@@ -54,11 +83,11 @@ static func valuta(ob: Dictionary, pos: int, base: int, soldi: int) -> Dictionar
 	var msg: String
 	if riuscito:
 		delta = int(round(base * float(TIPI[t][2])))
-		msg = "La dirigenza è contenta, obiettivo raggiunto: %s." % TIPI[t][1]
+		msg = "La dirigenza è contenta, obiettivo raggiunto: %s." % testo(ob)
 	else:
 		delta = -mini(maxi(soldi, 0), int(round(base * PENALITA)))
-		msg = "La dirigenza è delusa, obiettivo mancato: %s." % TIPI[t][1]
-	return {"tipo": t, "testo": TIPI[t][1], "riuscito": riuscito, "soldi": delta, "messaggio": msg}
+		msg = "La dirigenza è delusa, obiettivo mancato: %s." % testo(ob)
+	return {"tipo": t, "testo": testo(ob), "riuscito": riuscito, "soldi": delta, "messaggio": msg}
 
 
 ## rivale nella divisione `ids` (senza "me"): resta quella di prima se è ancora lì, altrimenti la forza più vicina

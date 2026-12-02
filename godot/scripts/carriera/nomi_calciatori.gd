@@ -158,6 +158,23 @@ static func nome(a: float, b: float) -> String:
 	return n.left(1) + ". " + String(c[0])
 
 
+## zona di provenienza di ogni paese di PAESI (stesso ordine), per gli indizi dell'apertura dei pacchetti
+const ZONE := ["Italia", "Spagna", "Portogallo e Brasile", "Sudamerica", "Francia e Belgio", "Europa centrale",
+	"Olanda", "Isole britanniche", "Nord Europa", "Europa dell'Est", "Mediterraneo e Medio Oriente", "Africa",
+	"Asia, Oceania e America"]
+
+
+## zona di provenienza dal nome breve "L. Ferrante" (dal cognome); "" se il cognome non è nelle liste
+static func zona(nome_breve: String) -> String:
+	_prepara()
+	var i := nome_breve.find(". ")
+	var cognome := nome_breve.substr(i + 2) if i >= 0 else nome_breve
+	for c: Array in _cognomi:
+		if c[0] == cognome:
+			return ZONE[mini(int(c[1]), ZONE.size() - 1)]
+	return ""
+
+
 ## quanti cognomi in tutto (per i test)
 static func quanti_cognomi() -> int:
 	_prepara()

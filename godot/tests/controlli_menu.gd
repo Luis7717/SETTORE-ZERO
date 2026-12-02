@@ -10,11 +10,12 @@ const JS := preload("res://scripts/carriera/js.gd")
 const FIXTURE := "res://tests/fixtures/carriera_menu.json"
 const SALVA := "user://test_menu_schermate.json"
 const SCHERMATE := ["principale", "nuova_carriera", "hub", "rosa", "mercato", "classifica", "calendario", "amichevole",
-	"uno_contro_uno", "impostazioni", "come_si_gioca", "editor", "dopo_partita", "fine_stagione", "statistiche"]
+	"uno_contro_uno", "impostazioni", "come_si_gioca", "editor", "dopo_partita", "fine_stagione", "statistiche", "pacchetti"]
 const ProvaMenu := preload("res://tests/prova_menu.gd")
 const Stili := preload("res://sim/stili.gd")
 const MercatoSquadre := preload("res://scripts/carriera/mercato_squadre.gd")
 const Sotto := preload("res://sim/sottostat.gd")
+const Pacchetti := preload("res://scripts/carriera/pacchetti.gd")
 
 var _andate: Array = []
 var _app_carriera: Variant = null
@@ -314,7 +315,8 @@ func test_statistiche_dalla_rosa_e_dal_mercato() -> bool:
 		if p.get("champ", false):
 			eq(_bottoni_con(n, "Aspetto"), 1, "campione: Aspetto resta")
 		else:
-			eq(_bottoni_con(n, "Cerca acquirenti"), 1, "%s: Cerca acquirenti resta" % caso[1])
+			# col mercato nascosto (pacchetti, Luis 2026-12-01) al posto di Cerca acquirenti c'è Scarta
+			check(_bottoni(n).any(func(b: Button) -> bool: return b.text == "Cerca acquirenti" or b.text.begins_with("Scarta +")), "%s: Scarta (o Cerca acquirenti) resta" % caso[1])
 		if tasti.is_empty():
 			_finisci(n)
 			_inizia(c)
@@ -459,6 +461,67 @@ func test_mercato_offerta_alla_squadra() -> bool:
 	check(dp._offerte_mercato({}) == null, "senza offerte niente carta")
 	_finisci(dp)
 	return done()
+
+
+# Pacchetti (Luis 2026-12-01): il mercato non c'è nell'hub, c'è Pacchetti; Apri = animazione (velo sopra la
+# schermata) che si chiude coi tocchi; poi Tieni mette in rosa e Scarta (due tocchi) dà i crediti
+func test_pacchetti_apri_tieni_scarta() -> bool:
+	var c := _carriera()
+	_inizia(c)
+	var hub := _apri("hub")
+	eq(_bottoni_con_testo(hub, "Mercato"), 0, "niente Mercato nell'hub")
+	check(_bottoni(hub).any(func(b: Button) -> bool: return b.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == "Pacchetti")), "c'è la casella Pacchetti")
+	_finisci(hub)
+	_inizia(c)
+	c.s.money = 1000
+	var n := _apri("pacchetti")
+	var soldi := int(c.s.money)
+	n._apri("argento")
+	eq(int(c.s.money), soldi - 350, "350 crediti tolti")
+	check(n.apertura != null and is_instance_valid(n.apertura), "parte l'animazione")
+	var giri := 0
+	while n.apertura != null and giri < 400:
+		n.apertura.tocco()
+		n.apertura._process(0.5)
+		giri += 1
+		if n.apertura != null and n.apertura._fase == "fine":
+			var ap: Control = n.apertura
+			ap.finita.emit()
+			ap.queue_free()
+	check(giri < 400, "l'animazione finisce coi tocchi (%d)" % giri)
+	var squadra: int = c.s.squad.size()
+	eq(_bottoni_con(n, "Tieni"), 3, "3 carte da scegliere")
+	n._tieni(0)
+	eq(c.s.squad.size(), squadra + 1, "Tieni: in rosa")
+	soldi = int(c.s.money)
+	n._scarta(0)
+	eq(int(c.s.money), soldi, "il primo tocco chiede conferma")
+	n._scarta(0)
+	check(int(c.s.money) > soldi, "Scarta: crediti")
+	n._scarta_tutti()
+	n._scarta_tutti()
+	check(Pacchetti.in_attesa(c.s).is_empty(), "pacchetto finito")
+	_finisci(n)
+	# nella Rosa il tasto è Scarta, non Cerca acquirenti
+	_inizia(c)
+	var panchinaro: Variant = null
+	for q: Dictionary in c.s.squad:
+		if not c.s.lineup.has(q.id) and not q.get("champ", false):
+			panchinaro = q.id
+			break
+	var r := _apri("rosa", {"sel": panchinaro})
+	eq(_bottoni_con(r, "Cerca acquirenti"), 0, "niente Cerca acquirenti")
+	check(_bottoni(r).any(func(b: Button) -> bool: return b.text.begins_with("Scarta +")), "tasto Scarta +N")
+	_finisci(r)
+	return done()
+
+
+func _bottoni_con_testo(n: Node, t: String) -> int:
+	var k := 0
+	for l: Node in n.find_children("*", "Label", true, false):
+		if (l as Label).text == t:
+			k += 1
+	return k
 
 
 func test_impostazioni_salvate_subito() -> bool:

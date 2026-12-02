@@ -65,3 +65,20 @@ ogni cambio al motore si fa in tutte e due, con le fixture rigenerate.
 - **Altezza e corporatura** dei giocatori (2026-11-22, fatta, da provare sull'iPhone): basso/medio/alto e
   snello/normale/robusto, si vedono sulla figura e cambiano le statistiche in partita; il campione li sceglie
   nell'editor. Numeri in `DECISIONI.md`.
+
+## Notte del 2026-12-01 → build unica finale (Luis: "prosegui fino alla build finale con tutto", "non aver bisogno di me")
+Richieste testuali di Luis, da fare tutte prima della build:
+1. Pacchetti al posto del mercato (fatto: pacchetti.gd, carta_fut, apertura_pacchetto) — versione 0.1.3.
+2. "Solo il protagonista da adesso in poi sale di livello dopo le partite" (niente crescita di metà stagione per gli altri miei).
+3. Impostazioni: "restartare da capo senza dover rifare personaggio e squadra".
+4. "Ogni categoria deve avere 20 squadre non 10".
+5. Champions: in Prima Divisione, se la stagione prima (in Prima) si è arrivati tra le prime 3, si gioca la Champions: le
+   prime 3 del campionato + squadre inedite con giocatori molto forti.
+6. Ogni 10° pacchetto di ogni tipo: giocatore assicurato forte (bronzo ≥70, argento ≥75, oro ≥80, pacchetto speciale
+   del sabato e domenica ≥90).
+7. Crediti all'accesso giornaliero (calibrati da me). "Equilibra il gioco".
+8. Lo stesso giocatore si può ritrovare; non va in rosa due volte: il doppione potenzia (1 doppione = +1 valutazione,
+   altri 2 = +3, altri 3 = +5), poi non sale più e si scarta per crediti.
+9. 1 contro 1 locale (Wi-Fi, con la propria rosa).
+Stato: tutte e 9 fatte nella build 0.1.3 (dettagli in CLAUDE.md e DECISIONI.md). Da provare sui telefoni: il 1 contro 1
+su due telefoni nella stessa rete Wi-Fi, il permesso della rete locale su iPhone.

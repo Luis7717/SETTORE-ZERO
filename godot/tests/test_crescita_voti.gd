@@ -96,7 +96,7 @@ func test_carriera_meta_stagione_alla_nona_giornata() -> bool:
 	var avv_id: String = c.s.divs[c.div()][0] if c.s.divs[c.div()][0] != "me" else c.s.divs[c.div()][1]
 	var avv_prima: Dictionary = c.squadraCpu(c.team(avv_id)).players[3].duplicate(true)
 	var meta_vista := 0
-	for g in CarrieraScript.ROUNDS:
+	for g in c.giornate():
 		var gioc: Array = []
 		for id: Variant in c.s.lineup:
 			var p: Dictionary = c.player(id)
@@ -106,7 +106,9 @@ func test_carriera_meta_stagione_alla_nona_giornata() -> bool:
 		res = c.dopoPartita(res, {"gol_a": 1, "gol_b": 0, "me": 0, "conteggi": {}, "tabellino": {"giocatori": gioc}})
 		if res.has("meta_stagione"):
 			meta_vista += 1
-			eq(g, CarrieraScript.ROUNDS / 2 - 1, "metà stagione dopo la 9ª partita")
+			eq(_somma(altro), stat_prima, "metà stagione: la mia rosa non cambia (solo il campione cresce)")
+			eq((res.meta_stagione.rosa as Array).size(), 0, "nessuna riga per la mia rosa")
+			eq(g, c.giornate() / 2 - 1, "metà stagione a metà delle giornate")
 			check(not (res.meta_stagione.cpu as Array).is_empty(), "anche gli avversari")
 			var avv_dopo: Dictionary = c.squadraCpu(c.team(avv_id)).players[3]
 			eq(int(avv_dopo.age), int(avv_prima.age) + 1, "avversario: +1 anno dal girone di ritorno")
@@ -114,5 +116,6 @@ func test_carriera_meta_stagione_alla_nona_giornata() -> bool:
 			eq(_somma(altro), stat_prima, "fuori dalla metà stagione le statistiche non cambiano (giornata %d)" % (g + 1))
 	eq(meta_vista, 1, "una sola metà stagione a stagione")
 	eq(int(ch.age), eta_ch, "il campione non invecchia nemmeno a fine stagione")
-	eq(int(altro.age), eta_altro + 1, "gli altri: +1 anno a stagione (a metà, non anche alla fine)")
+	# solo il campione sale di livello (Luis 2026-12-01): gli altri della mia rosa non invecchiano e non cambiano
+	eq(int(altro.age), eta_altro, "gli altri della mia rosa non invecchiano (solo il campione cresce)")
 	return done()

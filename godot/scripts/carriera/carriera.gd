@@ -38,6 +38,8 @@ const Fisico := preload("res://scripts/carriera/fisico.gd")
 const Stili := preload("res://sim/stili.gd")
 const Mercato := preload("res://scripts/carriera/mercato_squadre.gd")
 const Ruoli := preload("res://sim/ruoli.gd")
+const Pacchetti := preload("res://scripts/carriera/pacchetti.gd")
+const Champions := preload("res://scripts/carriera/champions.gd")
 
 const FORMATIONS := C.FORMATIONS
 const DIV_NAMES := ["Prima Divisione", "Seconda Divisione", "Terza Divisione"]
@@ -55,6 +57,13 @@ const NOMI := ["Luca", "Marco", "Matteo", "Andrea", "Davide", "Simone", "Paolo",
 const COGNOMI := ["Ferrante", "Morandi", "Castoldi", "Bellucci", "Rinaldi", "Sartori", "Galvani", "Pedretti", "Zanella", "Corradi", "Mazzoleni", "Tessari", "Bonfanti", "Carrara", "Negri", "Valsecchi", "Lodi", "Fumagalli", "Brambilla", "Ronchi", "Pagani", "Stella", "Orlandi", "Vitali", "Marchetti", "Donati", "Ferri", "Gatti", "Monti", "Pellegrini", "Barone", "Serra", "Fontana", "Basile", "Caruso", "Rizzi", "Santoro", "Diallo", "Novak", "Petrov", "Silva", "Moreau", "Jansen", "Kovac", "Mensah", "Okoye", "Yilmaz", "Lindqvist", "Duarte", "Benali"]
 const PRE := ["Atletico", "Sporting", "Real", "Virtus", "Olimpia", "Dinamo", "Unione", "Pro", "Fortitudo", "Aurora", "Audace", "Robur", "Libertas", "Polisportiva", "Città di"]
 const TOWN := ["Borgoalto", "Roccamarina", "Valdoro", "Monteluce", "Pietrafina", "Castelvento", "Fontechiara", "Portosole", "Collebruno", "Torrelunga", "Rivabianca", "Selvascura", "Pontenero", "Campofiore", "Acquadolce", "Vignarossa", "Poggiosereno", "Lagoverde", "Serralta", "Montefalco Nuovo", "Pratolungo", "Casalbruna", "Villastella", "Costadoro", "Fiumechiaro", "Roveredo Alto", "Sassoforte", "Terranova Ligure", "Marebello", "Querciagrande", "Boscofermo", "Pianoro Sole"]
+## altre città per i campionati a 20 squadre (Luis 2026-12-01: "ogni categoria deve avere 20 squadre non 10")
+const TOWN2 := ["Rocca d'Elmo", "Valfredda", "Montebuio", "Castelrame", "Pietrasanta Alta", "Lidobello", "Borgomarino",
+	"Fossalunga", "Colleverde", "Pozzoscuro", "Rivachiara", "Malgrate Sole", "Ventolina", "Sorgente", "Granaiolo",
+	"Torrebianca", "Castagneto Basso", "Campolargo", "Vallecupa", "Ponteferro", "Mulinello", "Dorsale", "Cervasca",
+	"Ripalta", "Belpasso Nuovo", "Calanchi", "Olmeta", "Saline Rosse", "Faroalto", "Brezzana", "Montargento",
+	"Pescorotto", "Querceto", "Castelmare", "Acquaviva Alta", "Fornace", "Rocchetta Sole", "Valbruna", "Lucerna",
+	"Gorgonero"]
 ## campione creato nell'editor: un buon giovane della Terza Divisione (le squadre lì stanno tra 50 e 60)
 const CHAMP_LEVEL := 62
 # momenti: false = partita intera, true = momenti chiave (~10 azioni, il resto simulato: scripts/partita/momenti.gd)
@@ -62,7 +71,7 @@ const CHAMP_LEVEL := 62
 # gkManuale (Luis 2026-11-23): parata col dito, fermatempo e bersaglio, da provare; predefinito no = portiere automatico,
 # anche per i salvataggi vecchi (la vecchia chiave autoGk resta nel salvataggio ma non conta più: portiere_auto)
 const SETTINGS_DEFAULT := {"half": 150, "diff": 1, "sound": true, "autoGk": false, "music": true, "vibra": true, "momenti": false, "gkManuale": false, "nomi": "tutti"}
-const ROUNDS := 18           # giornate di una stagione (10 squadre, andata e ritorno)
+const ROUNDS := 18           # giornate di una stagione del web (10 squadre, andata e ritorno): giornate() = quelle vere
 const SQUAD_MAX := 24
 const SQUAD_MIN := 14
 const MARKET_SIZE := 20
@@ -70,7 +79,7 @@ const STAT_KEYS := ["vel", "fis", "dri", "tir", "dif", "pas", "por"]
 ## chiavi dello stato che ha solo la versione Godot (fase B): semeB = seme dei numeri casuali delle novità,
 ## forma/infortuni/progressi = per id del giocatore (testo), obiettivo = {stagione, div, tipo, posto}, rivale = id
 const CHIAVI_GODOT := ["semeB", "forma", "infortuni", "progressi", "obiettivo", "rivale", "stileAtt", "stileDif",
-	"voti", "progVoti", "metaStagione", "metaCpu", "ceduti", "trattative", "offerte", "inVendita", "piazzati"]
+	"voti", "progVoti", "metaStagione", "metaCpu", "ceduti", "trattative", "offerte", "inVendita", "piazzati", "pacchetti", "champions", "coppe"]
 ## calci piazzati che la persona può affidare a un giocatore (s.piazzati: {chiave: id o null = automatico}):
 ## rigorista, punizioni lontane e vicine, angolo destro e sinistro (stesse chiavi del motore, SimMatch.PIAZZATI)
 const PIAZZATI := ["rig", "punL", "punV", "angD", "angS"]
@@ -84,6 +93,13 @@ var percorso := Salv.PERCORSO
 ## stagione, il campione cresce giocando e non invecchia (crescita_voti.gd, Luis 2026-11-25); i numeri casuali
 ## di _crescita si usano lo stesso
 var crescitaRosa := false
+## squadre per divisione delle carriere nuove (Luis 2026-12-01: 20; il web e i confronti col JS: 10). I salvataggi
+## vecchi a 10 passano a 20 all'inizio della stagione dopo (_allarga_divisioni)
+var nSquadre := 20
+## solo il campione sale di livello (Luis 2026-12-01, "solo il protagonista da adesso in poi sale di livello dopo le
+## partite"): a metà stagione la mia rosa non invecchia e non cambia (gli altri migliorano coi doppioni dei
+## pacchetti, pacchetti.gd); gli avversari cambiano come prima
+var soloCampione := true
 ## ruoli specifici (sim/ruoli.gd, Luis 2026-11-26): ogni giocatore ha `ruolo` e `ruolo2`, la formazione chiede un
 ## ruolo per posto, le statistiche dei giocatori generati seguono il ruolo. false solo nei confronti col JS
 ## (giocatori senza `ruolo`: tutto come il web)
@@ -299,7 +315,7 @@ func completa(st: Dictionary) -> Dictionary:
 		for id: String in d:
 			if not st.teams.has(id):
 				st.teams[id] = {"id": id, "name": "Squadra " + id, "short": id.left(3).to_upper(), "kit": 0, "rating": 55, "seed": Asp.hash32(id)}
-	st.day = clampi(st.day, 0, ROUNDS)
+	st.day = clampi(st.day, 0, giornate_di(st))
 	sett.half = clampi(int(sett.half), 30, 99999)
 	sett.diff = clampi(int(sett.diff), 0, 2)
 	if not _calendario_valido(st):
@@ -309,7 +325,7 @@ func completa(st: Dictionary) -> Dictionary:
 		autoLineup()
 	else:
 		fixLineup()
-	if st.day >= ROUNDS: # stagione finita ma non chiusa (salvataggio a metà): la si chiude adesso
+	if st.day >= giornate_di(st): # stagione finita ma non chiusa (salvataggio a metà): la si chiude adesso
 		endSeason()
 	novita()
 	return st
@@ -339,10 +355,10 @@ func _calendario_valido(st: Dictionary) -> bool:
 	if not st.get("fix") is Array or st.fix.size() != 3 or not st.get("tab") is Dictionary:
 		return false
 	for d in 3:
-		if not st.fix[d] is Array or st.fix[d].size() != ROUNDS:
+		if not st.fix[d] is Array or st.fix[d].size() != giornate_di(st):
 			return false
-		for giornata: Variant in st.fix[d]: # ogni giornata: 5 partite [casa, ospiti] tra squadre della divisione
-			if not giornata is Array or giornata.size() != 5:
+		for giornata: Variant in st.fix[d]: # ogni giornata: metà delle squadre partite [casa, ospiti] della divisione
+			if not giornata is Array or giornata.size() != (st.divs[d] as Array).size() / 2:
 				return false
 			for hw: Variant in giornata:
 				if not hw is Array or hw.size() != 2 or not st.divs[d].has(hw[0]) or not st.divs[d].has(hw[1]):
@@ -397,10 +413,10 @@ func create(name: String, kit: int, seme: int = -1) -> void:
 		"kitStyle": Asp.normalizeKitStyle(null), "money": 250, "season": 1, "day": 0, "nextId": 1, "teams": {},
 		"divs": [[], [], []], "squad": [], "market": [], "settings": SETTINGS_DEFAULT.duplicate(), "tut": 0,
 		"history": [], "last": null}
-	var towns: Array = JS.v8_sort(TOWN.duplicate(), func(_a: Variant, _b: Variant) -> float: return r.call() - 0.5)
+	var towns: Array = JS.v8_sort((TOWN + TOWN2 if nSquadre > 10 else TOWN).duplicate(), func(_a: Variant, _b: Variant) -> float: return r.call() - 0.5)
 	var k := 0
 	for d in 3:
-		for i in 10:
+		for i in nSquadre:
 			if d == 2 and i == 0:
 				s.teams.me = {"id": "me", "name": name, "short": _sigla(name, "[^A-Za-zÀ-ú]", "MIA"), "kit": kit, "rating": 0}
 				s.divs[d].append("me")
@@ -516,6 +532,26 @@ func setLook(id: int, look: Variant) -> bool:
 
 ## campione dell'editor: entra in rosa con ruolo, aspetto e numero scelti; se il numero era di un altro,
 ## l'altro ne riceve uno libero. opz = {name, pos, look, num}
+## ricomincia da capo (Luis 2026-12-01: "restartare da capo senza dover rifare personaggio e squadra"): carriera nuova
+## (Terza Divisione, rosa nuova, 250 crediti, pacchetti da zero) con lo stesso nome, divisa, stemma e impostazioni
+## della squadra e lo stesso campione (nome, ruoli, aspetto, numero, esultanza, fisico), di nuovo al livello iniziale
+func ricomincia() -> void:
+	var prima: Dictionary = s
+	var ch: Variant = campione()
+	create(str(prima.club), int(prima.kit))
+	s.crest = prima.get("crest", s.crest)
+	s.kitStyle = prima.get("kitStyle", s.kitStyle)
+	if prima.get("settings") is Dictionary:
+		s.settings = (prima.settings as Dictionary).duplicate(true)
+	if ch is Dictionary:
+		var p := addChampion({"name": ch.name, "pos": ch.pos, "ruolo": ch.get("ruolo"), "ruolo2": ch.get("ruolo2"),
+			"look": ch.get("look"), "num": ch.get("num")})
+		for k: String in ["esultanza", "altezza", "corporatura"]:
+			if ch.has(k):
+				p[k] = ch[k]
+	save()
+
+
 func addChampion(opz: Dictionary) -> Dictionary:
 	var id: int = s.nextId
 	s.nextId += 1
@@ -546,6 +582,18 @@ func addChampion(opz: Dictionary) -> Dictionary:
 	return p
 
 
+## giornate della stagione: andata e ritorno tra le squadre della divisione (18 con 10 squadre, 38 con 20)
+static func giornate_di(st: Dictionary) -> int:
+	var n := 10
+	if st.get("divs") is Array and not (st.divs as Array).is_empty() and st.divs[0] is Array:
+		n = maxi(2, (st.divs[0] as Array).size())
+	return (n - 1) * 2
+
+
+func giornate() -> int:
+	return giornate_di(s)
+
+
 func div() -> int:
 	for d in s.divs.size():
 		if s.divs[d].has("me"):
@@ -554,6 +602,8 @@ func div() -> int:
 
 
 func team(id: String) -> Variant:
+	if not s.teams.has(id) and id.begins_with("ch"):
+		return Champions.squadra(self, id) # squadre inedite della Champions
 	return s.teams.get(id)
 
 
@@ -612,7 +662,11 @@ func myRating() -> int:
 ## prossima partita: {home, opp (squadra), day (1..18), div}; null a stagione finita
 func nextMatch() -> Variant:
 	var d := div()
-	if s.day >= ROUNDS:
+	if nSquadre > 10: # turno di Champions se è il suo momento (Luis 2026-12-01, champions.gd)
+		var ch: Variant = Champions.prossima(self)
+		if ch != null:
+			return ch
+	if s.day >= giornate():
 		return null
 	var m: Array = []
 	for x: Array in s.fix[d][s.day]:
@@ -965,6 +1019,8 @@ func finishMatch(my: int, opp: int, log: Array = []) -> Dictionary:
 	if nextMatch() == null:
 		return {} # stagione già finita: niente da registrare
 	var nm: Dictionary = nextMatch()
+	if nm.get("coppa", false):
+		return _finisci_coppa(nm, my, opp, log)
 	var res := {"income": 0, "wages": 0, "others": [], "grown": []}
 	s.teams.me.rating = myRating()
 	for dd in 3:
@@ -1009,8 +1065,37 @@ func finishMatch(my: int, opp: int, log: Array = []) -> Dictionary:
 	s.last = {"opp": nm.opp.name, "my": my, "op": opp, "day": s.day + 1}
 	s.day += 1
 	refreshMarket(5)
-	if s.day >= ROUNDS:
+	if s.day >= giornate():
 		res["season"] = endSeason()
+	save()
+	return res
+
+
+## partita di Champions (champions.gd): incasso più alto, stipendi come sempre, presenze e gol; il campionato non
+## avanza. res.coppa = {turno, finale, altri, vinta, persa, eliminato, premio}
+func _finisci_coppa(nm: Dictionary, my: int, opp: int, log: Array) -> Dictionary:
+	var res := {"income": 0, "wages": 0, "others": [], "grown": []}
+	var base: int = DIV_INCOME[0]
+	var vinto := base * 0.5 if my > opp else (base * 0.2 if my == opp else 0.0)
+	res.income = JS.jround((base * (1.0 if nm.home else 0.6) + vinto + my * base * 0.05) * Champions.INCASSO_K)
+	var tot := 0
+	for p: Dictionary in s.squad:
+		tot += value(p)
+	res.wages = JS.jround(tot * 0.014)
+	s.money += res.income - res.wages
+	for id: Variant in s.lineup:
+		var p: Variant = player(id)
+		if p != null:
+			p.apps += 1
+	for g: Variant in log:
+		if g is Dictionary and g.get("team") == 0 and g.get("scorer") is Dictionary:
+			var p: Variant = player(g.scorer.id)
+			if p != null:
+				p.goals += 1
+	_crescita(res)
+	res["coppa"] = Champions.registra(self, my, opp)
+	res.others = res.coppa.altri
+	s.last = {"opp": nm.opp.name, "my": my, "op": opp, "day": s.day, "coppa": true}
 	save()
 	return res
 
@@ -1039,6 +1124,32 @@ func _crescita(res: Dictionary) -> void:
 			res.grown.append(p.name)
 
 
+## promossi e retrocessi per divisione: 2 con 10 squadre (web), 3 con 20
+static func promossi(n: int) -> int:
+	return 2 if n <= 10 else 3
+
+
+## salvataggi vecchi a 10 squadre (Luis 2026-12-01: 20 per categoria): a fine stagione ogni divisione si riempie
+## di squadre nuove fino a nSquadre (numeri casuali propri, non quelli della carriera)
+func _allarga_divisioni() -> void:
+	var r := JS.rng32(Asp.hash32("allarga", s.get("semeB", 0), int(s.season)))
+	var nomi: Array = s.teams.values().map(func(t: Dictionary) -> String: return str(t.get("name", "")))
+	var citta: Array = (TOWN + TOWN2).filter(func(c: String) -> bool: return not nomi.any(func(n: String) -> bool: return n.ends_with(" " + c)))
+	var k := 0
+	while s.teams.has("t%d" % k):
+		k += 1
+	for d in 3:
+		while (s.divs[d] as Array).size() < nSquadre:
+			var id := "t%d" % k
+			k += 1
+			var town: String = citta.pop_front() if not citta.is_empty() else "Nuova %d" % k
+			var t := {"id": id, "name": String(pick(r, PRE)) + " " + town, "short": _sigla(town, "[^A-Za-z]", ""),
+				"kit": int(floor(r.call() * KITS.size())), "rating": JS.jround(DIV_LVL[d][0] + r.call() * (DIV_LVL[d][1] - DIV_LVL[d][0])),
+				"seed": int(floor(r.call() * 1e9))}
+			s.teams[id] = t
+			s.divs[d].append(id)
+
+
 ## fine stagione: premi, promozioni e retrocessioni, età e calo dei vecchi, nuovo calendario e mercato.
 ## Ritorna {pos, prize, bonus, outcome: "up"|"down"|"stay"|"champ", div, newDiv, retired}
 func endSeason() -> Dictionary:
@@ -1048,16 +1159,18 @@ func endSeason() -> Dictionary:
 	for i in tabs[d].size():
 		if tabs[d][i].id == "me":
 			pos = i + 1
-	var prize := JS.jround(DIV_INCOME[d] * (11 - pos) * 0.6)
+	var n: int = tabs[d].size()
+	var prize := JS.jround(DIV_INCOME[d] * (11 - pos) * 0.6) if n == 10 else JS.jround(DIV_INCOME[d] * (n + 1 - pos) * 0.6 * 10.0 / n)
+	var sale := promossi(n)
 	var outcome := "stay"
 	var nd: Array = [[], [], []]
 	for x in 3:
 		for i in tabs[x].size():
 			var t: Dictionary = tabs[x][i]
 			var to := x
-			if i < 2 and x > 0:
+			if i < sale and x > 0:
 				to = x - 1
-			elif i >= 8 and x < 2:
+			elif i >= tabs[x].size() - sale and x < 2:
 				to = x + 1
 			nd[to].append(t.id)
 			if t.id == "me":
@@ -1072,6 +1185,12 @@ func endSeason() -> Dictionary:
 	s.money += prize + bonus
 	s.history.append({"season": s.season, "div": d, "pos": pos, "outcome": outcome})
 	s.divs = nd
+	_allarga_divisioni()
+	if nSquadre > 10: # Champions la stagione dopo se ho chiuso la Prima tra le prime 3 (champions.gd)
+		if d == 0:
+			Champions.qualifica(self, tabs[0], int(s.season) + 1)
+		else:
+			s["champions"] = null
 	s.season += 1
 	for p: Dictionary in s.squad:
 		if not crescitaRosa:
@@ -1110,6 +1229,11 @@ func novita() -> void:
 		if not Sotto.ha(p):
 			Sotto.crea(p, JS.rng32(Asp.hash32("sub", s.semeB, p.id)))
 	_ruoli_rosa()
+	if not s.has("champions"): # Champions (Luis 2026-12-01): null = non la gioco
+		s["champions"] = null
+	if not s.get("coppe") is Array:
+		s["coppe"] = []
+	Pacchetti.prepara(s) # pacchetti di giocatori (Luis 2026-12-01): s.pacchetti con i valori predefiniti
 	s["piazzati"] = piazzati() # calci piazzati: chiavi mancanti = automatico, chi non è più in rosa si toglie
 	# stili di gioco della mia squadra (fase D): mancanti o sconosciuti = equilibrati, come prima
 	s["stileAtt"] = Stili.valido_att(s.get("stileAtt"))
@@ -1235,7 +1359,7 @@ func _crescita_voti(res: Dictionary, esito: Dictionary, mie: int, loro: int) -> 
 	var gioc: Variant = tab.get("giocatori") if tab is Dictionary else null
 	if gioc is Array and not gioc.is_empty():
 		CrescitaVoti.dopo_partita(s.squad, Voti.calcola(gioc, mie, loro), s.voti)
-	if res.get("season") == null and int(s.day) >= ROUNDS / 2 and int(s.metaStagione) != int(s.season):
+	if res.get("season") == null and int(s.day) >= giornate() / 2 and int(s.metaStagione) != int(s.season):
 		res["meta_stagione"] = metaStagione()
 
 
@@ -1244,7 +1368,7 @@ func _crescita_voti(res: Dictionary, esito: Dictionary, mie: int, loro: int) -> 
 ## Ritorna {rosa: righe di CrescitaVoti.meta_stagione, cpu: [{id, name, short, media}] dalla migliore}
 func metaStagione() -> Dictionary:
 	s.metaStagione = int(s.season)
-	var rosa := CrescitaVoti.meta_stagione(s.squad, s.voti, _rng_novita("meta"), func(p: Dictionary) -> int: return overall(p))
+	var rosa: Array = [] if soloCampione else CrescitaVoti.meta_stagione(s.squad, s.voti, _rng_novita("meta"), func(p: Dictionary) -> int: return overall(p))
 	var medie := {}
 	var cpu: Array = []
 	for id: String in s.tab:
@@ -1672,6 +1796,7 @@ func dopoPartita(res: Dictionary, esito: Dictionary) -> Dictionary:
 	else:
 		res["infortuni"] = Forma.giornata(s.squad, s.lineup.duplicate(), s.forma, s.infortuni, _rng_novita("infortuni"))
 		res["cambi"] = schieraSani()
-	res["offerte"] = Mercato.ricevi(self, _rng_novita("offerte")) # offerte delle squadre per i miei giocatori
+	# offerte delle squadre per i miei giocatori: solo col mercato visibile (Luis 2026-12-01: mercato da parte)
+	res["offerte"] = Mercato.ricevi(self, _rng_novita("offerte")) if Pacchetti.MERCATO_VISIBILE else []
 	save()
 	return res

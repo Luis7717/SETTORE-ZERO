@@ -5,6 +5,8 @@
 extends MenuSchermata
 
 const Dirigenza := preload("res://scripts/carriera/dirigenza.gd")
+const Champions := preload("res://scripts/carriera/champions.gd")
+const CHAMPIONS := 3            # scheda della Champions (dopo le tre divisioni), se la gioco
 const COLONNE := ["G", "V", "N", "P", "DR", "PT"]
 const LARGHEZZA_NUM := 20.0
 
@@ -26,7 +28,13 @@ func costruisci() -> void:
 	var nomi := D.div_names()
 	for i in nomi.size():
 		chips.add_child(U.chip(str(nomi[i]).split(" ")[0], i == d, _scheda.bind(i)))
+	var ch: Variant = Champions.stato(stato())
+	if ch != null:
+		chips.add_child(U.chip("Champions", d == CHAMPIONS, _scheda.bind(CHAMPIONS)))
 	corpo.add_child(chips)
+	if d == CHAMPIONS and ch != null:
+		_champions(ch)
+		return
 
 	var tab := U.vbox(5)
 	tab.add_child(_riga_titoli())
@@ -48,8 +56,28 @@ func costruisci() -> void:
 	corpo.add_child(leg)
 	if posto_ob > 0:
 		corpo.add_child(U.paragrafo("Obiettivo della dirigenza: %s." % Dirigenza.testo(ob), 13.5))
-	var nota := ("Le prime due salgono di divisione. " if d > 0 else "La prima vince il titolo. ") + ("Le ultime due retrocedono." if d < 2 else "")
+	var n: int = righe.size()
+	var sale: int = c.promossi(n)
+	var quante := "due" if sale == 2 else "tre"
+	var nota := ("Le prime %s salgono di divisione. " % quante if d > 0 else "La prima vince il titolo, le prime tre giocano la Champions la stagione dopo. ") + ("Le ultime %s retrocedono." % quante if d < 2 else "")
 	corpo.add_child(U.paragrafo(nota, 13.5))
+
+
+## girone della Champions: classifica, prossimo turno o finale, vincitore
+func _champions(ch: Dictionary) -> void:
+	var c := carriera()
+	var tab := U.vbox(5)
+	tab.add_child(_riga_titoli())
+	var righe := Champions.classifica(c)
+	for i in righe.size():
+		tab.add_child(_riga(righe[i], i, CHAMPIONS))
+	corpo.add_child(tab)
+	var testo := "Girone di sola andata: le prime due giocano la finale. Turni giocati: %d di %d." % [mini(int(ch.turno), (ch.fix as Array).size()), (ch.fix as Array).size()]
+	if ch.finale is Array:
+		testo = "Finale: %s contro %s." % [str(c.team(ch.finale[0]).name), str(c.team(ch.finale[1]).name)]
+	if str(ch.vincitore) != "":
+		testo = "Champions vinta da %s!" % ("te" if ch.vincitore == "me" else str(c.team(ch.vincitore).name))
+	corpo.add_child(U.paragrafo(testo, 13.5))
 
 
 func _scheda(i: int) -> void:
@@ -74,8 +102,10 @@ func _riga_titoli() -> Control:
 func _riga(r: Dictionary, i: int, d: int) -> Control:
 	var c := carriera()
 	var me: bool = r.id == "me"
-	var su := (i < 2 and d > 0) or (i == 0 and d == 0)
-	var giu := i >= 8 and d < 2
+	var n: int = (stato().divs[0] as Array).size()
+	var sale: int = c.promossi(n)
+	var su := (i < sale and d > 0 and d < CHAMPIONS) or (i == 0 and d == 0) or (i < 2 and d == CHAMPIONS)
+	var giu := i >= n - sale and d < 2
 	var p := U.pannello("RigaTabMe" if me else "RigaTab")
 	p.custom_minimum_size.y = 46
 	var h := U.hbox(0)

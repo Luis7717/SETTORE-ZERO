@@ -16,17 +16,21 @@ func prepara() -> void:
 
 func costruisci() -> void:
 	var r: Dictionary = arg if arg is Dictionary else {}
-	corpo.add_child(U.bb("Un anno in più per tutti (il campione no). Le statistiche cambiano adesso, una volta a metà stagione: con la [b]media dei voti[/b] e l'[b]età[/b] (i giovani crescono, i più vecchi calano).", 14, Color("#d7e1f3")))
 	var rosa: Array = r.get("rosa", []) if r.get("rosa") is Array else []
+	if rosa.is_empty(): # solo il campione cresce (Luis 2026-12-01): la mia rosa non cambia
+		corpo.add_child(U.bb("Nella tua squadra cresce solo il tuo [b]campione[/b], giocando. Gli altri si migliorano coi [b]doppioni[/b] dei pacchetti.", 14, Color("#d7e1f3")))
+	else:
+		corpo.add_child(U.bb("Un anno in più per tutti (il campione no). Le statistiche cambiano adesso, una volta a metà stagione: con la [b]media dei voti[/b] e l'[b]età[/b] (i giovani crescono, i più vecchi calano).", 14, Color("#d7e1f3")))
 	rosa = rosa.duplicate()
 	rosa.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.dopo) - int(a.prima) > int(b.dopo) - int(b.prima))
-	var carta := U.pannello("Carta")
-	var v := U.vbox(9)
-	carta.add_child(v)
-	v.add_child(U.testo("La tua rosa", 16, T.TXT, T.PESO_NERO))
-	for g: Dictionary in rosa:
-		v.add_child(U.bb(riga_giocatore(g), 13, Color("#d7e1f3")))
-	corpo.add_child(carta)
+	if not rosa.is_empty():
+		var carta := U.pannello("Carta")
+		var v := U.vbox(9)
+		carta.add_child(v)
+		v.add_child(U.testo("La tua rosa", 16, T.TXT, T.PESO_NERO))
+		for g: Dictionary in rosa:
+			v.add_child(U.bb(riga_giocatore(g), 13, Color("#d7e1f3")))
+		corpo.add_child(carta)
 	var cpu := _mia_divisione(r.get("cpu", []) if r.get("cpu") is Array else [])
 	if not cpu.is_empty():
 		var c2 := U.pannello("Carta")

@@ -71,9 +71,11 @@ func test_svg_di_godot_si_disegna() -> bool:
 
 
 func test_soldi_valutazioni_e_fasce() -> bool:
-	eq(D.fmt_money(250), "250 k€", "k€")
-	eq(D.fmt_money(1234), "1,23 M€", "M€")
-	eq(D.fmt_money(-1500), "-1,50 M€", "negativo")
+	# soldi = crediti (Luis 2026-12-01, pacchetti)
+	eq(D.fmt_money(250), "250 crediti", "crediti")
+	eq(D.fmt_money(1234), "1.234 crediti", "migliaia col punto")
+	eq(D.fmt_money(-1500), "-1.500 crediti", "negativo")
+	eq(D.fmt_money(1234567), "1.234.567 crediti", "milioni")
 	eq(D.ovr_cls(75), "o4", "o4")
 	eq(D.ovr_cls(65), "o3", "o3")
 	eq(D.ovr_cls(55), "o2", "o2")

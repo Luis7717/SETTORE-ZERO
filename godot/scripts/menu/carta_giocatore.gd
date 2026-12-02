@@ -41,6 +41,7 @@ var scelta := false
 var confronto := false
 var appena := false
 var faccia_svg := ""
+var ritratto := {}                # {look, maglia, colletto, fondo}: ritratto 3D (ritratti.gd) al posto della faccina
 var forma := 100                 # 0..100
 var infortunio := 0              # giornate che mancano (0 = sano)
 var stato_partita := ""          # in partita: "uscito", "espulso" o ""
@@ -165,7 +166,10 @@ func _draw() -> void:
 	_rett(rp, T.POS_BG.get(D.gruppo(ruolo), T.PANEL2), 5)
 	draw_string(f_pos, Vector2(rp.position.x + 4, rp.position.y + 10.5), nr, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color.WHITE)
 	# ritratto
-	if faccia_svg != "":
+	var rr := Rect2((W - 30.0) / 2.0, 20, 30, 30)
+	if not ritratto.is_empty() and MenuFaccia.disegna_ritratto(self, rr, ritratto.look, ritratto.maglia, ritratto.colletto, ritratto.fondo):
+		pass
+	elif faccia_svg != "":
 		var tx := MenuSvg.texture(faccia_svg, 30.0 * MenuSvg.scala_schermo() / 40.0)
 		if tx != null:
 			draw_texture_rect(tx, Rect2((W - 30.0) / 2.0, 20, 30, 30), false)

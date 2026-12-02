@@ -215,7 +215,12 @@ func _soldi(res: Dictionary) -> Control:
 	v.add_child(_voce("Stipendi", "−" + D.fmt_money(float(res.get("wages", 0))), T.BAD, true))
 	if int(res.get("derby", 0)) > 0:
 		v.add_child(_voce("Premio del derby", "+" + D.fmt_money(float(res.derby)), T.GOOD, true))
+	var coppa: Variant = res.get("coppa")
+	if coppa is Dictionary and int(coppa.get("premio", 0)) > 0:
+		v.add_child(_voce("Champions vinta!" if coppa.get("vinta", false) else "Finale di Champions", "+" + D.fmt_money(float(coppa.premio)), T.GOLD, true))
 	v.add_child(_voce("Cassa", D.fmt_money(float(s.get("money", 0))), T.TXT, true))
+	if coppa is Dictionary and coppa.get("eliminato", false):
+		v.add_child(U.paragrafo("Champions: non sei tra le prime due del girone, niente finale.", 13.5, T.DIM))
 	var grown: Array = res.get("grown", [])
 	if not grown.is_empty():
 		v.add_child(U.spazio(8))

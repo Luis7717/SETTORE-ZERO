@@ -627,6 +627,75 @@
   `config/version` in `godot/project.godot` e `application/short_version` (+1 anche `application/version`) del preset
   iOS in `godot/export_presets.cfg` e `version/name` (+1 anche `version/code`) del preset Android, sempre uguali
   (`tests/test_versione.gd`); si legge in fondo alle Impostazioni.
+- **Pacchetti al posto del mercato** (Luis 2026-12-01, "metti il mercato da parte (tienilo tu ma non farlo
+  apparire)... coi crediti si aprono i pacchetti coi giocatori", "animazioni fighe e lunghe, più forte il giocatore
+  più animato. Un po' stile fut", "i giocatori poi si possono solo scartare per crediti, in base al livello"):
+  crediti = soldi della carriera (`s.money`, a schermo "1.250 crediti" con `MenuDati.fmt_money`; `Carriera.fmtMoney`
+  resta quella del web per i confronti). Logica `scripts/carriera/pacchetti.gd`: pacchetti Benvenuto (gratis, uno
+  solo, 5 giocatori), Bronzo 120, Argento 350, Oro 900, Campioni 2500, Weekend 4000 solo sabato e domenica (fasce di valutazione `F_*`); i giocatori
+  nascono come quelli della rosa nuova (`genPlayer` + `_nasce`) portati alla valutazione estratta, con seme
+  (`semeB` + numero del pacchetto). Rarità bronzo ≤64, argento ≤74, oro ≤84, fuoriclasse 85+. Scarto =
+  10 × 1,12^(valutazione − 50) crediti (molto meno del prezzo medio). Salvataggio: chiave nuova `s.pacchetti`
+  {aperti, benvenuto, attesa: {tipo, giocatori}} (il pacchetto aperto e non finito resta). Menu
+  `scripts/menu/pacchetti.gd` (casella Pacchetti nell'hub al posto del Mercato): negozio, poi carte con Tieni
+  (rosa al massimo 24) / Scarta (due tocchi), Tieni tutti / Scarta tutti; carta grande `carta_fut.gd`
+  (`MenuCartaFut`); animazione `apertura_pacchetto.gd` (pacchetto che si scuote col bagliore del migliore, poi un
+  giocatore alla volta: bronzo gira, argento raggi e riflesso, oro walkout con tre indizi — zona del cognome
+  `NomiCalciatori.zona`, ruolo, valutazione — e carta che cade, fuoriclasse più lungo viola e oro con fuochi e
+  scritta FUORICLASSE; un tocco salta alla carta, "Salta" alla fine). Nella Rosa "Scarta +N" al posto di "Cerca
+  acquirenti". Mercato con le squadre nascosto con `Pacchetti.MERCATO_VISIBILE` false (niente offerte dopo le
+  partite; codice e schermata `mercato` restano). Test `tests/test_pacchetti.gd`, controllo
+  `test_pacchetti_apri_tieni_scarta`, foto `tools/foto_pacchetto.gd -- --cartella=DIR --ovr=88`.
+  **Novità della notte del 2026-12-01** (Luis: "dopo il 10mo pack di ogni tipologia si trova un giocatore
+  assicurato forte", "all'accesso giornaliero dai dei crediti", "si può trovare lo stesso giocatore... si potenzia se
+  lo trovi doppio"): ogni `OGNI` 10 pacchetti dello stesso tipo uno è **assicurato** (bronzo 70+, argento 75+, oro 80+,
+  campioni 85+, weekend 90+; `mancano()`, scritta sotto il riquadro, segno `p.assicurato`). I giocatori vengono da un
+  **catalogo** fisso per seme (`giocatore(c, ovr, k)`, `cid` "ovr:k"): lo stesso può riuscire; il **doppione** non va
+  in rosa ma la **potenzia** (`DOPPI_LIVELLI`: 1 doppione +1, 3 +3, 6 +5 valutazione, `potenzia`, `stato_carta`), al
+  massimo si scarta. **Bonus giornaliero** (`accesso`): 60 crediti +15 per giorno di fila, al massimo 150, stato in
+  `s.pacchetti.accesso`, riga nell'hub. Equilibrio: `tools/bilancio_crediti.gd` (righe in DECISIONI.md).
+- **Ritratti 3D nei menu** (Luis 2026-12-02, "un'immagine a 45 gradi del modello in game al posto delle facce
+  semplici"): `scripts/menu/ritratti.gd` (nodo `Ritratti` sulla radice) fotografa il modello della partita (Figura)
+  fermo, girato di `ANGOLO` 45°, testa e spalle (`CAM`), con la maglia della squadra e lo stile della divisa, in una
+  SubViewport fuori schermo: una foto alla volta in coda, tenuta in memoria e su disco (`user://ritratti/<chiave>.png`,
+  chiave = aspetto + colori + stile + `VERSIONE`: alzarla se cambia l'inquadratura). `MenuFaccia.disegna_ritratto`
+  la disegna nel tondo col fondo della squadra (carte della Rosa `carta.ritratto`, pannelli, statistiche) o intera
+  (carte FUT dei pacchetti); finché non è pronta resta la faccina SVG. Headless (test) spento.
+- **Solo il campione cresce** (Luis 2026-12-01, "solo il protagonista da adesso in poi sale di livello dopo le
+  partite"): `Carriera.soloCampione` true = la metà stagione non cambia più né fa invecchiare la mia rosa (gli
+  avversari sì); il campione cresce dopo ogni partita come prima. Test in `tests/test_crescita_voti.gd`.
+- **Ricomincia da capo** (Luis 2026-12-01, "restartare da capo senza dover rifare personaggio e squadra"):
+  Impostazioni → "Ricomincia da capo" (doppia conferma) → `Carriera.ricomincia()`: carriera nuova con lo stesso club,
+  maglie, stemma, impostazioni e lo stesso campione (aspetto, ruolo, numero, esultanza), statistiche da capo.
+- **20 squadre per divisione** (Luis 2026-12-01): `Carriera.nSquadre` 20 (10 solo nei confronti col JS,
+  `test_carriera.gd`), 38 giornate (`giornate()`; `ROUNDS` 18 resta per il web), 3 promosse e 3 retrocesse
+  (`promossi(n)`), obiettivi della dirigenza in scala (`Dirigenza.tipo_per/posto_per`), premi in scala. I
+  salvataggi vecchi a 10 squadre finiscono la stagione così e a fine stagione si allargano (`_allarga_divisioni`,
+  città nuove `TOWN2`). Meteo previsto e calendario in scala. Test `tests/test_champions.gd`.
+- **Champions** (Luis 2026-12-01, `scripts/carriera/champions.gd`): chi chiude la Prima Divisione tra i primi 3
+  gioca la stagione dopo la Champions con le altre due delle prime 3 e 5 squadre inedite forti (84-90): girone di
+  sola andata (7 turni sparsi tra le giornate, `dopo()`) e finale tra le prime due (pareggio = rigori simulati).
+  `nextMatch` dà prima il turno di Champions, `finishMatch` lo registra senza far avanzare il campionato. Incasso
+  ×1,5, coppa 5000, finale persa 1500. Scheda Champions nella Classifica, riga nell'hub. Stato `s.champions`, storia
+  `s.coppe` (chiavi solo Godot, tolte nei confronti col JS). Numeri casuali propri (il campionato resta identico).
+- **1 contro 1 in Wi-Fi** (Luis 2026-12-01, "1v1 local", "tutto anche il multiplayer"; scelte sue: solo Wi-Fi, con la
+  propria rosa): casella "1 contro 1" nell'hub → `scripts/menu/uno_contro_uno.gd`: **Crea la sfida** (server ENet
+  porta 47271, annuncio UDP broadcast sulla 47272, indirizzi a schermo) o **Entra in una sfida** (elenco delle sfide
+  trovate o indirizzo scritto col tastierino del gioco). Collegamento `scripts/rete/rete_lan.gd` (nodo `ReteLan` sulla
+  radice, `di()`): accordo `ciao` (versione, squadra di chi entra, controllata con `squadra_valida`) → `via` (opzioni
+  della partita fatte da chi ospita, `App.opzioni_uno_contro_uno`: sua squadra in casa, sua durata, seme) → tutti e
+  due `App.gioca_uno_contro_uno(opz, me)` (0 chi ospita, 1 chi entra). La partita è in **lockstep**
+  (`scripts/rete/lockstep.gd`): stesse opzioni e stesso seme, turni fissi da 1/60 s, ogni comando del dito vale 6
+  turni dopo (`RITARDO`) su tutti e due i telefoni, si avanza solo con la "cornice" dell'altro, velocità = la più lenta
+  delle due (chi rallenta col dito rallenta anche l'altro), impronta della partita ogni 2 s (`desync`). In
+  `gioco.gd` (`ls`): `human` per tutte e due le squadre, portieri automatici, `gesti.out = ls.comandi()`,
+  calm/sprint/dribble/expire passano da `ls.comando`; niente pausa (solo "Esci dalla sfida": l'altro vince a
+  tavolino 3-0), intervallo da solo dopo 5 s, festa e replay del gol uguali per tutti (`ls.trattieni`), scritta "In
+  attesa dell'avversario...", avversario uscito = vittoria. A fine partita niente carriera. iOS:
+  `NSLocalNetworkUsageDescription` nel plist; Android: permessi di rete. Prove: `tests/test_lockstep.gd` (due partite
+  in memoria), `-s res://tools/prova_rete.gd` (ENet vero su 127.0.0.1, partita intera), `res://scenes/partita.tscn --
+  --rete-prova [--me=1] --bot --veloce --esci-a-fine` (partita vera con un "altro telefono" ombra). Mai provato su
+  due telefoni veri.
 - **APK Android** (Luis 2026-12-01, "prova a farlo"): preset `Android` in `godot/export_presets.cfg` (solo arm64,
   senza Gradle, pacchetto `it.tiroagiro.godot`), workflow `.github/workflows/tiro-a-giro-godot-apk.yml` (Linux,
   JDK 17, SDK 35, push su `tiro-a-giro` che tocca `godot/**` o `android/**`) → release **`tiro-a-giro-godot-apk`**,

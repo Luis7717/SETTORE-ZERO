@@ -42,6 +42,8 @@ const TUTTE := [
 	["10_rosa_statistiche", "rosa", {"sel": "titolare:9", "statistiche": true}, ""],
 	["10_rosa_statistiche_sotto", "rosa", {"sel": "titolare:9", "statistiche": true}, "trascina:195,700,195,150,500;aspetta:0.6"],
 	["10_rosa_statistiche_portiere", "rosa", {"sel": "titolare:0", "statistiche": true}, ""],
+	["13_pacchetti", "pacchetti", null, ""],
+	["13_pacchetti_scelta", "pacchetti", {"apri": "bronzo"}, ""],
 	["11_mercato", "mercato", null, ""],
 	["12_mercato_aperto", "mercato", {"aperto": 0, "filtro": "A"}, ""],
 	["12_mercato_statistiche", "mercato", {"aperto": 0, "filtro": "A", "statistiche": true}, ""],

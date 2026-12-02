@@ -1,5 +1,5 @@
 # Amichevole (friendly() di src/ui.js): tre avversari (facile 46, medio 58, forte 72) con i pallini del livello.
-# Non conta per il campionato e non cambia i soldi.
+# Non conta per il campionato e non cambia i crediti.
 extends MenuSchermata
 
 
@@ -11,7 +11,7 @@ func prepara() -> void:
 
 
 func costruisci() -> void:
-	corpo.add_child(U.paragrafo("Partita di prova: non conta per il campionato e non cambia i soldi.", 13.5))
+	corpo.add_child(U.paragrafo("Partita di prova: non conta per il campionato e non cambia i crediti.", 13.5))
 	for a: Array in AVVERSARI:
 		var b := U.bottone("", "", gioca.bind("amichevole", a[0]), 56)
 		var h := U.hbox(8)

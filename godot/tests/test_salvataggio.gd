@@ -17,12 +17,14 @@ func _nuova(nome_file: String, seme: int = 77) -> CarrieraScript:
 	for extra: String in [".rotto"]:
 		if FileAccess.file_exists(c.percorso + extra):
 			DirAccess.remove_absolute(c.percorso + extra)
+	c.nSquadre = 10 # calendario a 10 squadre come il web (18 giornate): i numeri sotto sono pensati per quello
 	c.create("Prova Salvataggio", 2, seme)
 	return c
 
 
 func _ricarica(percorso: String) -> CarrieraScript:
 	var c := CarrieraScript.new()
+	c.nSquadre = 10
 	c.percorso = percorso
 	c.load()
 	return c

@@ -143,7 +143,7 @@ func test_fine_stagione_premio_o_penalita_e_obiettivo_nuovo() -> bool:
 	var c := _nuova("stagione.json")
 	var tot_derby := 0
 	var res := {}
-	for i in CarrieraScript.ROUNDS:
+	for i in c.giornate():
 		var nm: Dictionary = c.nextMatch()
 		var derby := c.isDerby(nm.opp)
 		var soldi_prima: int = c.s.money
@@ -234,7 +234,7 @@ func test_infortuni_con_seme_e_durata_in_giornate() -> bool:
 func _stagione_infortuni(seme: int) -> Array:
 	var c := _nuova("inf_%d.json" % seme, seme)
 	var tutti: Array = []
-	for i in CarrieraScript.ROUNDS - 1:
+	for i in c.giornate() - 1:
 		var res := c.dopoPartita(c.finishMatch(1, 1, []), {"gol_a": 1, "gol_b": 1, "me": 0})
 		for x: Dictionary in res.infortuni:
 			tutti.append([i, x.id, x.giornate])

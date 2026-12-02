@@ -108,8 +108,15 @@ static func value(p: Dictionary) -> int:
 	return Car.value(p)
 
 
+## soldi della carriera = crediti (Luis 2026-12-01, pacchetti): "1.250 crediti" (Car.fmtMoney resta quella del web)
 static func fmt_money(k: float) -> String:
-	return Car.fmtMoney(k)
+	var n := roundi(absf(k))
+	var t := str(n)
+	var out := ""
+	while t.length() > 3:
+		out = "." + t.right(3) + out
+		t = t.left(t.length() - 3)
+	return ("-" if k < 0.0 and n > 0 else "") + t + out + " crediti"
 
 
 # Math.round del JS (le metà vanno verso +∞)

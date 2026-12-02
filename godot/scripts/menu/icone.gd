@@ -9,6 +9,7 @@ const NS := 'xmlns="http://www.w3.org/2000/svg"'
 # icone a tratto 24×24 (ICONS di ui.js)
 const ICONS := {
 	"squad": '<path d="M8 3l-5 3 2 4 3-1v11h8V9l3 1 2-4-5-3c-1 2-2 3-4 3S9 5 8 3z"/>',
+	"pack": '<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M12 7.5l3.5 2v4L12 15.5l-3.5-2v-4z"/>',
 	"market": '<path d="M4 8h14M14 4l4 4-4 4M20 16H6m4-4l-4 4 4 4"/>',
 	"table": '<path d="M5 20V10M12 20V4M19 20v-7"/>',
 	"calendar": '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',

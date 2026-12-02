@@ -44,6 +44,7 @@ const AudioPartita := preload("res://scripts/partita/audio_partita.gd")
 const Meteo := preload("res://scripts/partita/meteo.gd")
 const DiviseScript := preload("res://scripts/carriera/divise.gd")
 const NomiGiocatori := preload("res://scripts/partita/nomi_giocatori.gd")
+const ReteLan := preload("res://scripts/rete/rete_lan.gd")
 const Musiche := preload("res://scripts/menu/musiche.gd")
 const MUSICA_VOLUME := 0.35     # come Sfx.music del web (gain 0,35)
 const CLIC_HZ := 520.0          # tocco: come Sfx.click del web (triangolo 520 Hz, 0,05 s, volume 0,12)
@@ -138,10 +139,12 @@ func gioca_campionato() -> void:
 		return
 	var derby := carriera.isDerby(nm.opp)
 	var titolo := ("Derby · " if derby else "") + "Giornata %d · %s" % [nm.day, CarrieraScript.DIV_NAMES[nm.div]]
+	if nm.get("coppa", false): # Champions (champions.gd)
+		titolo = "Finale di Champions" if nm.get("finale", false) else "Champions · Turno %d" % int(nm.turno)
 	# stadio (taglio e manto dell'erba) della squadra di casa: in casa il mio, fuori quello dell'avversario
 	var stadio: Variant = carriera.s.get("seed") if nm.home else nm.opp.get("seed")
 	_partita("campionato", carriera.avversarioPartita(nm.opp), titolo, float(carriera.s.settings.half), stadio, derby,
-		Meteo.per_giornata(int(carriera.s.get("seed", 0)), int(carriera.s.get("season", 1)), int(nm.day)), {}, bool(nm.home))
+		Meteo.per_giornata(int(carriera.s.get("seed", 0)), int(carriera.s.get("season", 1)), int(ceil(float(nm.day) * Meteo.GIORNATE / carriera.giornate()))), {}, bool(nm.home))
 
 
 ## avversario: id di una squadra del campionato, oppure livello (numero), oppure null = livello della mia squadra
@@ -183,6 +186,38 @@ func _ha_carriera() -> bool:
 		vai(PRINCIPALE)
 		return false
 	return true
+
+
+## 1 contro 1 in Wi-Fi (chi ospita): opzioni della partita con la mia squadra (casa) e quella dell'amico (ospite),
+## maglie ben distinguibili. Le spedisce all'altro telefono (uno_contro_uno.gd) e le usa anche lui (me = 1)
+func opzioni_uno_contro_uno(ospite: Dictionary) -> Dictionary:
+	var s: Dictionary = carriera.s
+	var opz := {"squadra_a": carriera.squadraPartita(), "squadra_b": ospite, "tipo": "uno_contro_uno", "rete": true,
+		"durata_tempo": float(s.settings.half), "seme": randi() % 1000000000, "titolo": "1 contro 1",
+		"autoGk": true}
+	var ko := DiviseScript.indice_di(ospite.get("kit", {}))
+	if ko >= 0:
+		DiviseScript.assegna(opz.squadra_a, int(s.kit), ospite, ko, true)
+	return opz
+
+
+## parte la partita del 1 contro 1 (opz di opzioni_uno_contro_uno; me = 0 chi ospita, 1 chi entra)
+func gioca_uno_contro_uno(opz: Dictionary, me: int) -> void:
+	if schermata == "partita":
+		return
+	var o := opz.duplicate()
+	o["me"] = me
+	o["rete"] = true
+	o["tipo"] = "uno_contro_uno"
+	o["nomi"] = NomiGiocatori.modo_valido(carriera.s.settings.get("nomi")) if carriera.s != null else "tutti"
+	var scena: Node = (load(SCENA_PARTITA) as PackedScene).instantiate()
+	scena.avvia(o)
+	scena.finita.connect(_fine_partita.bind("1 contro 1"))
+	scena.continua.connect(_continua)
+	_metti(scena)
+	partita = scena
+	schermata = "partita"
+	schermata_cambiata.emit("partita")
 
 
 # stadio_seme: seme della squadra di casa (taglio e manto dell'erba); null = a caso col seme della partita
@@ -237,6 +272,12 @@ func _fine_partita(esito: Dictionary, titolo: String) -> void:
 		ultimo_esito = {}
 		vai(ALLENAMENTO_LIBERO)
 		return
+	if tipo == "uno_contro_uno": # 1 contro 1 in Wi-Fi: niente carriera; la rete si chiude poco dopo (l'ultimo messaggio parte)
+		get_tree().create_timer(1.0).timeout.connect(func() -> void: ReteLan.di(get_tree()).chiudi())
+		if esito.abbandonata:
+			ultimo_esito = {}
+			vai("uno_contro_uno")
+			return
 	if tipo == "amichevole" and esito.abbandonata:
 		if carriera.tieniCampione():
 			carriera.save()

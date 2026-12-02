@@ -2183,3 +2183,24 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
 - **Tempo da 1 minuto** (Luis: "facciamo 1 minuto per tempo"): scelta "1:00" (`half` 60) nelle Impostazioni, accanto
   a 1:30 / 2:30 / 4:00 / 6:00; predefinito sempre 2:30. Motore invariato (`halfLen` qualunque); il fischio che lascia
   finire l'azione (`FISCHIO_MAX` 25 s) resta uguale.
+
+## 2026-12-01 (notte) — build 0.1.3: pacchetti
+- Luis: mercato da parte, pacchetti coi crediti, animazioni stile FUT, solo scarto per crediti. Scelte sue
+  (domande): crediti = soldi della carriera; 1v1 solo Wi-Fi e con la propria rosa, ma dopo i pacchetti.
+- Scelte mie: prezzi Bronzo 100 / Argento 350 / Oro 900 / Campioni 2500 e il Benvenuto gratis (5 giocatori, uno
+  solo, anche nei salvataggi vecchi) pensati sugli incassi (Terza Divisione ~100 crediti a partita); scarto
+  10 × 1,12^(valutazione − 50): lo scarto medio di un pacchetto resta sotto l'80% del prezzo (test). Rosa massima
+  sempre 24 (stipendi = valore della rosa: più giocatori costano). Rarità come le carte vere (bronzo/argento/oro) più
+  fuoriclasse da 85. Walkout per ogni oro e fuoriclasse (lungo; un tocco lo salta).
+- Seconda parte della notte (Luis: "equilibra il gioco"). Bronzo da 100 a 120: con 100 lo scarto medio (~85)
+  quasi ripagava il pacchetto. Bonus giornaliero 60 +15 al giorno di fila fino a 150 (circa una partita di Terza
+  Divisione al giorno). Misura `tools/bilancio_crediti.gd` (una stagione da 38 giornate, risultati a caso):
+  Terza netto ~3.300 + bonus ~5.400 = ~25 argenti a stagione; Seconda ~6.600 (+bonus) = ~34 argenti; Prima ~14.800
+  (+bonus) = ~22 ori. Pacchetto Weekend 4000 (90+ ogni 10). Assicurato ogni 10 dello stesso tipo. Doppioni: catalogo
+  fisso per seme (pochi giocatori per valutazione alta, `quanti()`), così ai livelli alti i doppioni escono davvero.
+- Champions: 8 squadre (le 3 della Prima + 5 inedite 84-90), sola andata + finale, turni sparsi tra le giornate;
+  premi coppa 5000 / finale 1500, incasso ×1,5. 20 squadre: 3 promosse/retrocesse, obiettivi in scala.
+- 1 contro 1: lockstep (si scambiano solo i comandi, mai le posizioni): il motore è già ripetibile. Ritardo 6 turni
+  (0,1 s), intervallo automatico di 5 s, niente pausa (la partita è di due persone), uscita = 3-0 per l'altro. La
+  ricerca con l'annuncio UDP può non funzionare su iPhone (permesso della rete locale, multicast): c'è sempre
+  l'indirizzo da scrivere a mano. Da provare su due telefoni veri: non è mai stato fatto.

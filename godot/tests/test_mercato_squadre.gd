@@ -54,7 +54,7 @@ func test_prezzo_chiesto_migliore_e_altri() -> bool:
 	var sq := c.aiMatchTeam(t, c.formazioneDi(t))
 	eq(gs[3].p.name, sq.players[3].name, "stessi giocatori di aiMatchTeam")
 	var lista := Mercato.lista(c, c.div())
-	eq(lista.size(), 9 * 11, "nella mia divisione: 9 squadre × 11")
+	eq(lista.size(), (c.nSquadre - 1) * 11, "nella mia divisione: le altre squadre × 11")
 	check(lista.all(func(g: Dictionary) -> bool: return g.squadra.id != "me"), "nessuno della mia squadra")
 	c.reset()
 	return done()
@@ -176,7 +176,7 @@ func test_a_fine_stagione_le_squadre_si_riprendono_i_giocatori() -> bool:
 	Mercato.offri(c, t.id, g.i, g.prezzo)
 	check(not c.s.ceduti.is_empty(), "ceduto")
 	var res := {}
-	for i in CarrieraScript.ROUNDS:
+	for i in c.giornate():
 		res = c.dopoPartita(c.finishMatch(1, 0, []), {"gol_a": 1, "gol_b": 0, "me": 0})
 	check(res.get("season") is Dictionary, "stagione finita")
 	check(c.s.ceduti.is_empty(), "ceduti azzerati")
@@ -283,8 +283,10 @@ func test_cerca_acquirenti_offerta_sicura() -> bool:
 	var p: Dictionary = c.s.squad[8]
 	check(Mercato.cerca_acquirenti(c, p.id, true), "messo in vendita")
 	check(Mercato.in_vendita(c.s, p.id), "in lista")
-	var res := c.dopoPartita(c.finishMatch(1, 0, []), {"gol_a": 1, "gol_b": 0, "me": 0})
-	var per_lui: Array = res.offerte.filter(func(o: Dictionary) -> bool: return int(o.id) == int(p.id))
+	c.dopoPartita(c.finishMatch(1, 0, []), {"gol_a": 1, "gol_b": 0, "me": 0})
+	# mercato nascosto (Pacchetti.MERCATO_VISIBILE false): dopoPartita non chiama più ricevi, qui si chiama a mano
+	var offerte: Array = Mercato.ricevi(c, JS.rng32(77))
+	var per_lui: Array = offerte.filter(func(o: Dictionary) -> bool: return int(o.id) == int(p.id))
 	eq(per_lui.size(), 1, "alla giornata dopo arriva l'offerta")
 	check(not Mercato.in_vendita(c.s, p.id), "tolto dalla lista")
 	check(int(per_lui[0].soldi) >= JS.jround(CarrieraScript.value(p) * 0.7), "almeno 0,7 × valore")

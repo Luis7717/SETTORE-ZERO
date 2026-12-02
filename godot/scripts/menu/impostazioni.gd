@@ -4,6 +4,7 @@
 extends MenuSchermata
 
 var _conferma := false
+var _conferma_rc := false
 
 
 func prepara() -> void:
@@ -36,6 +37,19 @@ func costruisci() -> void:
 	corpo.add_child(g)
 
 	corpo.add_child(U.sezione("Carriera"))
+	# ricomincia da capo con la stessa squadra e lo stesso campione (Luis 2026-12-01)
+	var rc := U.bottone("Ricomincia da capo", "", Callable())
+	rc.pressed.connect(func() -> void:
+		if U.al_tocco.is_valid():
+			U.al_tocco.call()
+		if not _conferma_rc:
+			_conferma_rc = true
+			rc.text = "Sicuro? Si riparte dalla Terza Divisione"
+			return
+		carriera().ricomincia()
+		vai("hub"))
+	corpo.add_child(rc)
+	corpo.add_child(U.paragrafo("Stessa squadra e stesso campione (aspetto e ruolo), ma tutto il resto riparte da zero: rosa, crediti, divisione e pacchetti.", 12.5, T.DIM, T.PESO_MEDIO))
 	var w := U.bottone("Cancella la carriera salvata", "BtnFantasma", Callable())
 	w.pressed.connect(func() -> void:
 		if U.al_tocco.is_valid():

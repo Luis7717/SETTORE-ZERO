@@ -74,8 +74,8 @@ static func estrai(testo: String) -> Variant:
 	if not s.get("divs") is Array or s.divs.size() != 3:
 		return null
 	var con_me := 0
-	for d: Variant in s.divs:
-		if not d is Array or d.size() != 10:
+	for d: Variant in s.divs: # 10 squadre (web e salvataggi vecchi) o 20 (dal 2026-12-01), tutte uguali
+		if not d is Array or (d.size() != 10 and d.size() != 20) or d.size() != (s.divs[0] as Array).size():
 			return null
 		for id: Variant in d:
 			if not id is String:

@@ -53,7 +53,7 @@ func _disegna() -> void:
 	var s: Dictionary = c.s
 	var d := c.div()
 	_testo("%s · %s" % [s.club, CarrieraScript.DIV_NAMES[d]], 18)
-	_testo("Stagione %d · giornata %d di %d · soldi %s · forza %d" % [s.season, s.day, CarrieraScript.ROUNDS, CarrieraScript.fmtMoney(s.money), c.myRating()], 13, GRIGIO)
+	_testo("Stagione %d · giornata %d di %d · soldi %s · forza %d" % [s.season, s.day, c.giornate(), CarrieraScript.fmtMoney(s.money), c.myRating()], 13, GRIGIO)
 	var nm: Variant = c.nextMatch()
 	if nm != null:
 		_tasto("Gioca: giornata %d %s %s" % [nm.day, "in casa con" if nm.home else "fuori con", nm.opp.name], App.gioca_campionato)
