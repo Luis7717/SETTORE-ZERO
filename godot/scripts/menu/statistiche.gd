@@ -62,7 +62,7 @@ func _testata_risultato(teams: Array, score: Array) -> Control:
 	var v := U.vbox(4)
 	var a: Dictionary = arg if arg is Dictionary else {}
 	if str(a.get("title", "")) != "":
-		v.add_child(U.testo(str(a.title).to_upper(), 11.5, T.DIM, T.PESO_FORTE, HORIZONTAL_ALIGNMENT_CENTER))
+		v.add_child(U.testo(Lingua.t(str(a.title)).to_upper(), 11.5, T.DIM, T.PESO_FORTE, HORIZONTAL_ALIGNMENT_CENTER))
 	var h := U.hbox(12)
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_child(U.testo(str(D.campo(teams[0], "short", "")), 18, T.GOLD, T.PESO_NERO))
@@ -121,7 +121,7 @@ func _mappa(teams: Array, me: int) -> Control:
 	var carta := U.pannello("Carta")
 	var v := U.vbox(10)
 	carta.add_child(v)
-	var su := U.testo("↑ attacca %s" % str(D.campo(teams[me], "short", "")), 12, colore_squadra(me), T.PESO_FORTE, HORIZONTAL_ALIGNMENT_CENTER)
+	var su := U.testo(Lingua.t("↑ attacca %s") % str(D.campo(teams[me], "short", "")), 12, colore_squadra(me), T.PESO_FORTE, HORIZONTAL_ALIGNMENT_CENTER)
 	v.add_child(su)
 	var campo := Control.new()
 	campo.custom_minimum_size = Vector2(0, ALTEZZA_MAPPA)
@@ -129,7 +129,7 @@ func _mappa(teams: Array, me: int) -> Control:
 	campo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	campo.draw.connect(func() -> void: _disegna_campo(campo, tiri, me))
 	v.add_child(campo)
-	v.add_child(U.testo("↓ attacca %s" % str(D.campo(teams[1 - me], "short", "")), 12, colore_squadra(1 - me), T.PESO_FORTE, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(U.testo(Lingua.t("↓ attacca %s") % str(D.campo(teams[1 - me], "short", "")), 12, colore_squadra(1 - me), T.PESO_FORTE, HORIZONTAL_ALIGNMENT_CENTER))
 	var leg := U.hbox(14)
 	leg.alignment = BoxContainer.ALIGNMENT_CENTER
 	leg.add_child(_voce_legenda(true, "Gol"))
@@ -138,7 +138,7 @@ func _mappa(teams: Array, me: int) -> Control:
 	var righe := U.hbox(10)
 	for team in [0, 1]:
 		var c := Mappa.conta(tiri, team)
-		var t := U.testo("%s: %d %s, %d gol, %d %s" % [str(D.campo(teams[team], "short", "")), c.tiri,
+		var t := U.testo(Lingua.t("%s: %d %s, %d gol, %d %s") % [str(D.campo(teams[team], "short", "")), c.tiri,
 			"tiro" if c.tiri == 1 else "tiri", c.gol, c.parato, "parato" if c.parato == 1 else "parati"],
 			12.5, colore_squadra(team), T.PESO_MEDIO, HORIZONTAL_ALIGNMENT_CENTER)
 		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -71,7 +71,7 @@ func text(titolo: String, testo: String, prova: int, prove: int, bene: bool) -> 
 	_riquadro.add_theme_stylebox_override("panel", _stile(FONDO_BENE if bene else FONDO, 14, VERDE if bene else Color(GIALLO, 0.4)))
 	var bb := ""
 	if titolo != "":
-		bb = "[font_size=11][color=#ffe14a][b]%s · PROVA %d DI %d[/b][/color][/font_size]\n" % [titolo.to_upper(), mini(prova + 1, prove), prove]
+		bb = Lingua.t("[font_size=11][color=#ffe14a][b]%s · PROVA %d DI %d[/b][/color][/font_size]\n") % [titolo.to_upper(), mini(prova + 1, prove), prove]
 	_testo.text = bb + bbcode(testo)
 	_disponi()
 
@@ -89,7 +89,7 @@ func card(lezione: Variant, i: int, n: int) -> void:
 		c.queue_free()
 	_spazio(_sicura.size.y * 0.05)
 	var su := _etichetta(13, GIALLO)
-	su.text = "ALLENAMENTO · %d DI %d" % [i + 1, n]
+	su.text = Lingua.t("ALLENAMENTO · %d DI %d") % [i + 1, n]
 	_box.add_child(su)
 	var tit := _etichetta(30, Color.WHITE)
 	tit.text = lezione.title
@@ -147,7 +147,7 @@ func _chiudi_scheda() -> void:
 
 ## <b>...</b> del web → grassetto giallo
 static func bbcode(html: String) -> String:
-	return html.replace("[", "(").replace("]", ")").replace("<b>", "[color=#ffe14a][b]").replace("</b>", "[/b][/color]")
+	return Lingua.t(html).replace("[", "(").replace("]", ")").replace("<b>", "[color=#ffe14a][b]").replace("</b>", "[/b][/color]")
 
 
 # ---------------------------------------------------------------- costruzione

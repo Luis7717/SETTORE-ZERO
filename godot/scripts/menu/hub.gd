@@ -38,13 +38,13 @@ func costruisci() -> void:
 		_bonus_fatto = true
 		_bonus = Pacchetti.accesso(c)
 	for x: Dictionary in Obiettivi.controlla(c): # traguardi che non vengono dalle partite (pacchetti aperti)
-		corpo.add_child(U.bb("[color=#ffd93d][b]★ Traguardo: %s[/b][/color] +%s" % [U.esc(str(x.testo)), D.fmt_money(float(x.crediti))], 13.5, Color("#d7e1f3")))
+		corpo.add_child(U.bb(Lingua.t("[color=#ffd93d][b]★ Traguardo: %s[/b][/color] +%s") % [U.esc(str(x.testo)), D.fmt_money(float(x.crediti))], 13.5, Color("#d7e1f3")))
 	if _premio_video > 0:
-		corpo.add_child(U.bb("[color=#ffd93d][b]Video guardato: +%d crediti[/b][/color]" % _premio_video, 13.5, Color("#d7e1f3")))
+		corpo.add_child(U.bb(Lingua.t("[color=#ffd93d][b]Video guardato: +%d crediti[/b][/color]") % _premio_video, 13.5, Color("#d7e1f3")))
 	if not _bonus.is_empty():
 		var serie := int(_bonus.serie)
-		corpo.add_child(U.bb("[color=#ffd93d][b]Bonus del giorno: +%d crediti[/b][/color]%s" % [int(_bonus.crediti),
-			" · %d giorni di fila" % serie if serie > 1 else " · torna domani per averne di più"], 13.5, Color("#d7e1f3")))
+		corpo.add_child(U.bb(Lingua.t("[color=#ffd93d][b]Bonus del giorno: +%d crediti[/b][/color]%s") % [int(_bonus.crediti),
+			Lingua.t(" · %d giorni di fila") % serie if serie > 1 else Lingua.t(" · torna domani per averne di più")], 13.5, Color("#d7e1f3")))
 	var d: int = c.div()
 	var tab: Array = c.table(d)
 	var pos := 1
@@ -60,12 +60,12 @@ func costruisci() -> void:
 	var info := U.vbox(3)
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_child(U.corto(str(s.club), 23, T.TXT, T.PESO_NERO))
-	var riga := U.bb("%s · Stagione %d · [color=#ffd93d][b]%d°[/b][/color] posto" % [D.div_names()[d], int(s.season), pos], 13, T.DIM)
+	var riga := U.bb(Lingua.t("%s · Stagione %d · [color=#ffd93d][b]%d°[/b][/color] posto") % [D.div_names()[d], int(s.season), pos], 13, T.DIM)
 	info.add_child(riga)
 	var ob: Dictionary = c.obiettivo()
 	if not ob.is_empty():
 		var ok := pos <= int(ob.get("posto", 8))
-		info.add_child(U.bb("Obiettivo: [color=%s][b]%s[/b][/color]" % ["#4aeb9f" if ok else "#ffd93d", U.esc(Dirigenza.testo(ob))], 12.5, T.DIM))
+		info.add_child(U.bb(Lingua.t("Obiettivo: [color=%s][b]%s[/b][/color]") % ["#4aeb9f" if ok else "#ffd93d", U.esc(Dirigenza.testo(ob))], 12.5, T.DIM))
 	bar.add_child(info)
 	corpo.add_child(bar)
 
@@ -87,7 +87,7 @@ func costruisci() -> void:
 	var tiles := [
 		["squad", "Rosa", "Formazione e titolari", "rosa"],
 		["market", "Mercato", _sotto_mercato(s), "mercato"] if Pacchetti.MERCATO_VISIBILE else ["pack", "Pacchetti", _sotto_pacchetti(s), "pacchetti"],
-		["table", "Classifica", "%d° su 10" % pos, "classifica"],
+		["table", "Classifica", Lingua.t("%d° su 10") % pos, "classifica"],
 		["calendar", "Calendario", "Risultati e prossime", "calendario"],
 		["friendly", "Amichevole", "Allenati senza rischi", "amichevole"],
 		["vs", "1 contro 1", "Sfida un amico", "uno_contro_uno"],
@@ -111,7 +111,7 @@ static func _sotto_obiettivi(s: Dictionary) -> String:
 	var stelle := 0
 	for t: Dictionary in Obiettivi.traguardi(s):
 		stelle += int(t.fatti)
-	return "Oggi %d/%d fatti · ★ %d traguardi" % [fatti, gg.size(), stelle]
+	return Lingua.t("Oggi %d/%d fatti · ★ %d traguardi") % [fatti, gg.size(), stelle]
 
 
 ## sottotitolo della casella Pacchetti: un pacchetto da finire, il benvenuto gratis o i crediti
@@ -127,7 +127,7 @@ static func _sotto_pacchetti(s: Dictionary) -> String:
 static func _sotto_mercato(s: Dictionary) -> String:
 	var n: int = s.get("offerte").size() if s.get("offerte") is Array else 0
 	if n > 0:
-		return "● %d %s per i tuoi" % [n, "offerta" if n == 1 else "offerte"]
+		return Lingua.t("● %d %s per i tuoi") % [n, "offerta" if n == 1 else "offerte"]
 	return "Offerte alle squadre"
 
 
@@ -147,9 +147,9 @@ func _carta_prossima(nm: Dictionary, me: Dictionary, k1: Color) -> Control:
 	cs[1].add_child(v)
 	var top := U.hbox(8)
 	if nm.get("coppa", false): # Champions (champions.gd): turno o finale
-		top.add_child(U.testo("FINALE DI CHAMPIONS" if nm.get("finale", false) else "CHAMPIONS · TURNO %d DI 7" % int(nm.turno), 12, T.GOLD, T.PESO_NERO))
+		top.add_child(U.testo(Lingua.t("FINALE DI CHAMPIONS") if nm.get("finale", false) else Lingua.t("CHAMPIONS · TURNO %d DI 7") % int(nm.turno), 12, T.GOLD, T.PESO_NERO))
 	else:
-		top.add_child(U.testo("GIORNATA %d DI %d" % [int(nm.day), c.giornate()], 12, Color("#b7c7e3"), T.PESO_NERO))
+		top.add_child(U.testo(Lingua.t("GIORNATA %d DI %d") % [int(nm.day), c.giornate()], 12, Color("#b7c7e3"), T.PESO_NERO))
 	top.add_child(U.riempi())
 	if c.isDerby(nm.opp):
 		var derby := U.pannello_stile(T.stile(Color("#ff4d5e"), 999, Color(0, 0, 0, 0), 0, Vector4(10, 3, 10, 3)))
@@ -181,7 +181,7 @@ func _carta_prossima(nm: Dictionary, me: Dictionary, k1: Color) -> Control:
 	# stile di gioco dell'avversario (fase D): lo stesso che userà in partita (Carriera.avversarioPartita)
 	var sa: Dictionary = c.stileDi(opp)
 	v.add_child(U.spazio(8))
-	v.add_child(U.bb("[center]Loro: [color=#eef3fb][b]%s[/b][/color][/center]" % U.esc(Stili.testo(sa.att, sa.dif)), 12, T.DIM))
+	v.add_child(U.bb(Lingua.t("[center]Loro: [color=#eef3fb][b]%s[/b][/color][/center]") % U.esc(Stili.testo(sa.att, sa.dif)), 12, T.DIM))
 	v.add_child(U.spazio(18))
 	v.add_child(U.barra((float(nm.day) - 1.0) / c.giornate(), 5.0))
 	v.add_child(U.spazio(12))
@@ -218,7 +218,7 @@ func _lato_vs(t: Dictionary, nome: String, forza: int) -> Control:
 	n.max_lines_visible = 2
 	n.add_theme_constant_override("line_spacing", 1)
 	v.add_child(n)
-	v.add_child(U.bb("[center]forza [color=#eef3fb][b]%d[/b][/color][/center]" % forza, 12, T.DIM))
+	v.add_child(U.bb(Lingua.t("[center]forza [color=#eef3fb][b]%d[/b][/color][/center]") % forza, 12, T.DIM))
 	return v
 
 
@@ -232,7 +232,7 @@ func _ultima(last: Dictionary, club: String) -> Control:
 	box.custom_minimum_size = Vector2(26, 26)
 	box.add_child(U.testo({"w": "V", "d": "P", "l": "S"}[w], 12, Color("#06120c"), 900, HORIZONTAL_ALIGNMENT_CENTER))
 	h.add_child(box)
-	var t := U.bb("Ultima: %s [color=#eef3fb][b]%d – %d[/b][/color] %s" % [U.esc(club), my, op, U.esc(last.opp)], 13, Color("#a9bad6"))
+	var t := U.bb(Lingua.t("Ultima: %s [color=#eef3fb][b]%d – %d[/b][/color] %s") % [U.esc(club), my, op, U.esc(last.opp)], 13, Color("#a9bad6"))
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(t)
 	var m := MarginContainer.new()
@@ -311,7 +311,7 @@ func _tasto_video(s: Dictionary) -> Control:
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	if resto > 0:
 		v.add_child(U.testo("Guarda un video", 16, T.TXT, T.PESO_NERO))
-		v.add_child(U.testo("%d di %d disponibili oggi" % [resto, VideoPremioScript.MAX_GIORNO], 12.5, T.DIM, T.PESO_MEDIO))
+		v.add_child(U.testo(Lingua.t("%d di %d disponibili oggi") % [resto, VideoPremioScript.MAX_GIORNO], 12.5, T.DIM, T.PESO_MEDIO))
 	else:
 		v.add_child(U.testo("Video finiti", 16, T.DIM, T.PESO_NERO))
 		v.add_child(U.testo("Torna domani per altri crediti", 12.5, T.DIM, T.PESO_MEDIO))
@@ -339,7 +339,7 @@ func _guarda_video() -> void:
 	v.add_child(U.testo("PUBBLICITÀ DI PROVA", 13, T.DIM, T.PESO_NERO, HORIZONTAL_ALIGNMENT_CENTER))
 	var conta := U.testo(str(int(VideoPremioScript.DURATA_PROVA)), 64, T.TXT, T.PESO_NERO, HORIZONTAL_ALIGNMENT_CENTER)
 	v.add_child(conta)
-	v.add_child(U.testo("Al termine: +%s" % D.fmt_money(float(VideoPremioScript.CREDITI)), 15, T.GOLD, T.PESO_FORTE, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(U.testo(Lingua.t("Al termine: +%s") % D.fmt_money(float(VideoPremioScript.CREDITI)), 15, T.GOLD, T.PESO_FORTE, HORIZONTAL_ALIGNMENT_CENTER))
 	velo.add_child(v)
 	add_child(velo)
 	_video = velo

@@ -118,7 +118,7 @@ static func squadra_ospite() -> Dictionary:
 	var giocatori: Array = []
 	for i in F.size():
 		var pos: String = F[i][0]
-		var p := {"name": "Sparring %d" % (i + 1), "num": i + 1, "pos": pos}
+		var p := {"name": Lingua.t("Sparring %d") % (i + 1), "num": i + 1, "pos": pos}
 		for s: String in ["vel", "tir", "pas", "dri", "dif", "fis"]:
 			p[s] = int(C.round_(40.0 + (r.next() - 0.5) * 10.0))
 		p["por"] = int(C.round_(44.0 + (r.next() - 0.5) * 10.0)) if pos == "P" else 12

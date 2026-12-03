@@ -51,7 +51,7 @@ static func kit(i: Variant) -> Array:
 
 
 static func div_names() -> Array:
-	return DIV_NAMES
+	return DIV_NAMES.map(func(n: String) -> String: return Lingua.t(n))
 
 
 ## sigla a schermo di un gruppo (POR, DIF, CEN, ATT) o di un ruolo specifico (TS, DC, CDC, ...: è già la sigla)
@@ -78,14 +78,14 @@ static func gruppo(r: Variant) -> String:
 
 ## nome per esteso: "Terzino destro" (o "Difensore" per chi ha solo il gruppo)
 static func ruolo_nome(r: Variant) -> String:
-	return str(Ruoli.NOMI.get(str(r), POS_FULL.get(str(r), str(r))))
+	return Lingua.t(str(Ruoli.NOMI.get(str(r), POS_FULL.get(str(r), str(r)))))
 
 
 ## "DC · 2ª CDC" (sigla del ruolo e della seconda scelta)
 static func ruolo_testo(p: Dictionary) -> String:
-	var t := pos_name(ruolo_di(p))
+	var t := Lingua.t(pos_name(ruolo_di(p)))
 	var r2 := ruolo2_di(p)
-	return t if r2 == "" else "%s · 2ª %s" % [t, r2]
+	return t if r2 == "" else Lingua.t("%s · 2ª %s") % [t, Lingua.t(r2)]
 
 
 ## il giocatore nel posto `posto` è fuori ruolo? (no nel suo ruolo, nella seconda scelta e nei ruoli compatibili)
@@ -114,9 +114,9 @@ static func fmt_money(k: float) -> String:
 	var t := str(n)
 	var out := ""
 	while t.length() > 3:
-		out = "." + t.right(3) + out
+		out = Lingua.migliaia() + t.right(3) + out
 		t = t.left(t.length() - 3)
-	return ("-" if k < 0.0 and n > 0 else "") + t + out + " crediti"
+	return Lingua.t("%s crediti") % (("-" if k < 0.0 and n > 0 else "") + t + out)
 
 
 # Math.round del JS (le metà vanno verso +∞)

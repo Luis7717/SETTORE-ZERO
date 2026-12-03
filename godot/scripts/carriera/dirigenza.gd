@@ -66,9 +66,9 @@ static func testo(ob: Variant) -> String:
 		return String(TIPI[t][1])
 	match t:
 		"promozione":
-			return "Promozione (primi %d posti)" % p
+			return Lingua.t("Promozione (primi %d posti)") % p
 		"meta":
-			return "Metà classifica (primi %d)" % p
+			return Lingua.t("Metà classifica (primi %d)") % p
 		"salvezza":
 			return "Salvezza (non negli ultimi 3)"
 	return String(TIPI[t][1])
@@ -83,10 +83,10 @@ static func valuta(ob: Dictionary, pos: int, base: int, soldi: int) -> Dictionar
 	var msg: String
 	if riuscito:
 		delta = int(round(base * float(TIPI[t][2])))
-		msg = "La dirigenza è contenta, obiettivo raggiunto: %s." % testo(ob)
+		msg = Lingua.t("La dirigenza è contenta, obiettivo raggiunto: %s.") % testo(ob)
 	else:
 		delta = -mini(maxi(soldi, 0), int(round(base * PENALITA)))
-		msg = "La dirigenza è delusa, obiettivo mancato: %s." % testo(ob)
+		msg = Lingua.t("La dirigenza è delusa, obiettivo mancato: %s.") % testo(ob)
 	return {"tipo": t, "testo": testo(ob), "riuscito": riuscito, "soldi": delta, "messaggio": msg}
 
 

@@ -5,7 +5,8 @@
 #   $G --path godot res://tests/prova_menu.tscn -- --fps=hub        FPS mentre si scorre su e giù col dito finto
 # Carriera: quella vera (Carriera) caricata da tests/fixtures/carriera_menu.json, una carriera del web con
 # 3 giornate giocate (godot/tools/dati_menu_web.mjs); salva in user://prova_menu.json, mai sul salvataggio vero.
-# Opzioni: --senza-carriera, --tacca=47,34 (area sicura di un iPhone con la tacca).
+# Opzioni: --senza-carriera, --tacca=47,34 (area sicura di un iPhone con la tacca), --lingua=en (predefinita it):
+# con una lingua diversa dall'italiano --tutte scrive anche i testi a schermo rimasti in italiano (NON TRADOTTO).
 extends Node
 
 const JS := preload("res://scripts/carriera/js.gd")
@@ -43,6 +44,8 @@ const TUTTE := [
 	["10_rosa_statistiche_sotto", "rosa", {"sel": "titolare:9", "statistiche": true}, "trascina:195,700,195,150,500;aspetta:0.6"],
 	["10_rosa_statistiche_portiere", "rosa", {"sel": "titolare:0", "statistiche": true}, ""],
 	["13_pacchetti", "pacchetti", null, ""],
+	["13_pacchetti_probabilita", "pacchetti", {"probabilita": "benvenuto"}, ""],
+	["13_pacchetti_crediti", "pacchetti", {"crediti": true}, ""],
 	["13_pacchetti_scelta", "pacchetti", {"apri": "bronzo"}, ""],
 	["11_mercato", "mercato", null, ""],
 	["12_mercato_aperto", "mercato", {"aperto": 0, "filtro": "A"}, ""],
@@ -80,6 +83,8 @@ func _ready() -> void:
 	get_tree().create_timer(float(_args.get("limite", LIMITE))).timeout.connect(func() -> void:
 		push_error("prova_menu: tempo scaduto")
 		get_tree().quit(2))
+	Lingua.forzata = str(_args.get("lingua", "it"))
+	Lingua.applica("")
 	_carriera_nuova()
 	await get_tree().process_frame
 	if _args.has("controlli"):
@@ -324,6 +329,36 @@ func _tutte(cartella: String) -> void:
 		if voce[3] != "":
 			await azioni(voce[3])
 		await foto(cartella.path_join(voce[0] + ".png"))
+		if Lingua.forzata != "it":
+			for t: String in testi_italiani(schermo):
+				print("NON TRADOTTO  %s  %s" % [voce[0], t.replace(char(10), " / ")])
+
+
+const PAROLE_IT := [" di ", " il ", " la ", " le ", " per ", " con ", " che ", " del", " una ", " sono ", " non ",
+	"partit", "giocator", "squadr", "crediti", "tocca", "scegli", "Gioca", "Rosa", "Obiettivi", "Pacchetti",
+	"Indietro", "Classifica", "Impostazioni", "Amichevole", "Allenamento", "giornata", "stagione"]
+
+
+## testi visibili a schermo che sembrano ancora italiani (con la lingua attuale diversa dall'italiano)
+func testi_italiani(n: Node) -> PackedStringArray:
+	var out := PackedStringArray()
+	if n is CanvasItem and not (n as CanvasItem).is_visible_in_tree():
+		return out
+	var testo := ""
+	if n is Label or n is Button or n is RichTextLabel or n is LineEdit:
+		testo = str(n.get("text"))
+		if n is RichTextLabel:
+			testo = (n as RichTextLabel).get_parsed_text()
+		if n is Label or n is Button:
+			testo = (n as Control).atr(testo)
+	if testo != "":
+		for p: String in PAROLE_IT:
+			if (" " + testo + " ").contains(p):
+				out.append(testo)
+				break
+	for c in n.get_children():
+		out.append_array(testi_italiani(c))
+	return out
 
 
 # FPS mentre si scorre: 3 trascinamenti su e giù, poi la media dei fotogrammi

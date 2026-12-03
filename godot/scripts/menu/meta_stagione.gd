@@ -58,8 +58,8 @@ static func _num(x: float) -> String:
 static func riga_giocatore(g: Dictionary) -> String:
 	var d: int = int(g.dopo) - int(g.prima)
 	var col := VERDE if d > 0 else (ROSSO if d < 0 else "#aab6cc")
-	var media := "media %s" % _num(float(g.media)) if g.get("media") != null else "non ha giocato"
-	var testo := "[b]%s[/b] %s · %d anni · %s · %d → [color=%s][b]%d[/b] (%s%d)[/color]" % [U.esc(str(g.nome)),
+	var media := Lingua.t("media %s") % _num(float(g.media)) if g.get("media") != null else Lingua.t("non ha giocato")
+	var testo := Lingua.t("[b]%s[/b] %s · %d anni · %s · %d → [color=%s][b]%d[/b] (%s%d)[/color]") % [U.esc(str(g.nome)),
 		D.pos_name(str(g.pos)), int(g.eta), media, int(g.prima), col, int(g.dopo), "+" if d >= 0 else "−", absi(d)]
 	var pezzi: Array = []
 	var cambi: Dictionary = g.get("cambi", {}) if g.get("cambi") is Dictionary else {}
@@ -67,7 +67,7 @@ static func riga_giocatore(g: Dictionary) -> String:
 	chiavi.sort_custom(func(a: String, b: String) -> bool: return absi(int(cambi[a])) > absi(int(cambi[b])))
 	for k: String in chiavi.slice(0, 4):
 		var x := int(cambi[k])
-		pezzi.append("[color=%s]%s %s%d[/color]" % [VERDE if x > 0 else ROSSO, Sotto.NOMI.get(k, k), "+" if x > 0 else "−", absi(x)])
+		pezzi.append(Lingua.t("[color=%s]%s %s%d[/color]") % [VERDE if x > 0 else ROSSO, Sotto.NOMI.get(k, k), "+" if x > 0 else "−", absi(x)])
 	if not pezzi.is_empty():
 		testo += "\n   " + ", ".join(pezzi)
 	return testo
@@ -75,5 +75,5 @@ static func riga_giocatore(g: Dictionary) -> String:
 
 static func riga_squadra(t: Dictionary) -> String:
 	var m := float(t.media)
-	var stato := "[color=%s]in crescita[/color]" % VERDE if m > 6.2 else ("[color=%s]in calo[/color]" % ROSSO if m < 5.8 else "stabile")
-	return "[b]%s[/b] · %s" % [U.esc(str(t.name)), stato]
+	var stato := Lingua.t("[color=%s]in crescita[/color]") % VERDE if m > 6.2 else (Lingua.t("[color=%s]in calo[/color]") % ROSSO if m < 5.8 else "stabile")
+	return Lingua.t("[b]%s[/b] · %s") % [U.esc(str(t.name)), stato]

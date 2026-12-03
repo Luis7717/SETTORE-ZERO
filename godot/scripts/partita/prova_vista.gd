@@ -87,7 +87,7 @@ func _ready() -> void:
 	add_child(vista)
 	_hud = HUD.new()
 	add_child(_hud)
-	_hud.get_child(1).text = "Prova della vista: computer contro computer · scena " + _scena
+	_hud.get_child(1).text = Lingua.t("Prova della vista: computer contro computer · scena ") + _scena
 	var seme := int(_opz.get("seme", "7"))
 	var squadre := [squadra("Rossi", 74.0, seme * 3 + 1), squadra("Blu", 72.0, seme * 3 + 2)]
 	if _opz.has("divisa"):   # --divisa=COLLETTO,MAGLIA (0 girocollo, 1 a V, 2 polo; 0 aderente, 1 larga)

@@ -39,7 +39,7 @@ func costruisci() -> void:
 	var vd: Array = ["w", "VITTORIA"] if s0 > s1 else (["l", "SCONFITTA"] if s0 < s1 else ["d", "PAREGGIO"])
 
 	corpo.add_child(U.spazio(maxf(0.0, get_viewport_rect().size.y * 0.02 - 12.0)))
-	corpo.add_child(U.testo(str(r.get("title", "")).to_upper(), 12, T.DIM, T.PESO_FORTE, HORIZONTAL_ALIGNMENT_CENTER))
+	corpo.add_child(U.testo(Lingua.t(str(r.get("title", ""))).to_upper(), 12, T.DIM, T.PESO_FORTE, HORIZONTAL_ALIGNMENT_CENTER))
 	var k1: Color = colori_squadra()[0]
 	var cs := U.carta_sfumata(T.mix(k1, 38, Color("#16253f")), Color("#0f192c"), 160, 0.7, 22, Vector4(12, 18, 12, 16), T.LINE2, Color(0, 0, 0, 0.45))
 	var tab := U.vbox(10)
@@ -227,12 +227,12 @@ func _soldi(res: Dictionary) -> Control:
 	var grown: Array = res.get("grown", [])
 	if not grown.is_empty():
 		v.add_child(U.spazio(8))
-		v.add_child(U.paragrafo("Migliorati: " + ", ".join(grown.map(func(x: Variant) -> String: return str(x))), 13.5))
+		v.add_child(U.paragrafo(Lingua.t("Migliorati: ") + ", ".join(grown.map(func(x: Variant) -> String: return str(x))), 13.5))
 	var others: Array = res.get("others", [])
 	if not others.is_empty():
 		v.add_child(U.spazio(8))
 		var parti: Array = others.map(func(o: Array) -> String: return "%s %d–%d %s" % [o[0], int(o[1]), int(o[2]), o[3]])
-		v.add_child(U.paragrafo("Altri risultati: " + " · ".join(parti), 13.5))
+		v.add_child(U.paragrafo(Lingua.t("Altri risultati: ") + " · ".join(parti), 13.5))
 	return carta
 
 
@@ -271,17 +271,17 @@ func _novita(res: Dictionary) -> Control:
 			elif float(r.parte) >= 0.05:
 				su.append(U.esc(Crescita.testo(r)))
 		if not su.is_empty():
-			righe.append("[b]%s cresce:[/b] %s" % [U.esc(str(cr.nome)), " · ".join(su)])
+			righe.append(Lingua.t("[b]%s cresce:[/b] %s") % [U.esc(str(cr.nome)), " · ".join(su)])
 	righe.append_array(righe_voti(res))
 	if res.has("infortuni"): # giornata di campionato registrata (Forma.giornata): energia tra le partite
-		righe.append("[b]Energia:[/b] il campione riparte al 100%%; gli altri recuperano %d punti, %d chi ha riposato (vedi la barretta in Rosa)." % [Forma.RECUPERO, Forma.RECUPERO + Forma.RECUPERO_RIPOSO])
+		righe.append(Lingua.t("[b]Energia:[/b] il campione riparte al 100%%; gli altri recuperano %d punti, %d chi ha riposato (vedi la barretta in Rosa).") % [Forma.RECUPERO, Forma.RECUPERO + Forma.RECUPERO_RIPOSO])
 	if res.has("derby"):
 		righe.append("[color=#ffd93d][b]Derby vinto![/b][/color] Premio in più dalla società." if int(res.derby) > 0 else "Derby perso o pareggiato: niente premio in più.")
 	for inf: Dictionary in res.get("infortuni", []):
 		var g := int(inf.giornate)
-		righe.append("[color=#ff7079][b]Infortunio:[/b][/color] %s si è fatto male: fuori %d %s." % [U.esc(str(inf.name)), g, "giornata" if g == 1 else "giornate"])
+		righe.append(Lingua.t("[color=#ff7079][b]Infortunio:[/b][/color] %s si è fatto male: fuori %d %s.") % [U.esc(str(inf.name)), g, "giornata" if g == 1 else "giornate"])
 	for c: Dictionary in res.get("cambi", []):
-		righe.append("In formazione %s al posto di %s." % [U.esc(str(c.dentro)), U.esc(str(c.fuori))])
+		righe.append(Lingua.t("In formazione %s al posto di %s.") % [U.esc(str(c.dentro)), U.esc(str(c.fuori))])
 	if righe.is_empty():
 		return null
 	var carta := U.pannello("Carta")
@@ -304,7 +304,7 @@ static func carta_obiettivi(obi: Array) -> Control:
 			continue
 		var tipo := str(x.get("tipo", ""))
 		var segno := "★ Traguardo:" if tipo == "traguardo" else ("✓ Oggi:" if tipo == "giornaliero" else "✓")
-		v.add_child(U.bb("%s %s  [color=#4aeb9f][b]+%s[/b][/color]" % [segno, U.esc(str(x.get("testo", ""))),
+		v.add_child(U.bb(Lingua.t("%s %s  [color=#4aeb9f][b]+%s[/b][/color]") % [segno, U.esc(str(x.get("testo", ""))),
 			D.fmt_money(float(x.get("crediti", 0)))], 13.5, Color("#d7e1f3")))
 	return carta
 
@@ -321,7 +321,7 @@ func _offerte_mercato(res: Dictionary) -> Control:
 		var p: Variant = c.player(o.get("id"))
 		var t: Variant = s.teams.get(o.get("squadra"))
 		if p is Dictionary and t is Dictionary:
-			righe.append("[color=#4aeb9f][b]Offerta:[/b][/color] %s offre %s per %s." % [U.esc(str(t.name)), D.fmt_money(float(o.soldi)), U.esc(str(p.name))])
+			righe.append(Lingua.t("[color=#4aeb9f][b]Offerta:[/b][/color] %s offre %s per %s.") % [U.esc(str(t.name)), D.fmt_money(float(o.soldi)), U.esc(str(p.name))])
 	if righe.is_empty():
 		return null
 	var carta := U.pannello("Carta")

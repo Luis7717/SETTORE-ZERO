@@ -297,7 +297,7 @@ static func _traguardi_nuovi(s: Dictionary) -> Array:
 static func testo_traguardo(k: String, soglia: int) -> String:
 	if soglia == 1 and PRIMA_VOLTA.has(k):
 		return PRIMA_VOLTA[k]
-	return str(TRAGUARDI[k][0]) % soglia
+	return Lingua.t(str(TRAGUARDI[k][0])) % soglia
 
 
 static func _piu(d: Dictionary, k: String, n: int) -> void:

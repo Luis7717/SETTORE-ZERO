@@ -419,7 +419,7 @@ func _pannello() -> void:
 				_riga("Colore della barba", D.BEARD_COLORS[l.beardColor][0])
 				_tinte("look.beardColor", bc, l.beardColor)
 		"hair":
-			_riga("Taglio", "%d di %d" % [l.hair + 1, D.HAIR_STYLES.size()])
+			_riga("Taglio", Lingua.t("%d di %d") % [l.hair + 1, D.HAIR_STYLES.size()])
 			_chips("look.hair", D.HAIR_STYLES, l.hair)
 			_riga("Colore", D.HAIR_COLORS[l.hairColor][0])
 			_tinte("look.hairColor", D.HAIR_COLORS, l.hairColor)
@@ -446,7 +446,7 @@ func _pannello() -> void:
 
 func _pannello_stemma() -> void:
 	var k := D.kit(d.kit)
-	corpo.add_child(U.paragrafo("Colori presi dalla maglia (%s)." % k[0], 13.5))
+	corpo.add_child(U.paragrafo(Lingua.t("Colori presi dalla maglia (%s).") % k[0], 13.5))
 	var lista: Array = {"shape": D.CREST_SHAPES, "pattern": D.CREST_PATTERNS, "icon": D.CREST_ICONS}[tab]
 	var g := U.griglia(4, 8, 8)
 	for i in lista.size():
@@ -476,7 +476,7 @@ func _pannello_nome() -> void:
 	_riga("Nome", "")
 	# niente LineEdit né tastiera di iOS (Luis 2026-11-27: "se clicco Nome crasha l'app"): il nome è un tasto che
 	# apre la tastiera del gioco (tastiera_nome.gd)
-	var nome := U.bottone("%s  ·  cambia" % str(d.name), "Riga", _apri_tastiera, 52)
+	var nome := U.bottone(Lingua.t("%s  ·  cambia") % str(d.name), "Riga", _apri_tastiera, 52)
 	nome.name = "TastoNome"
 	nome.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -514,7 +514,7 @@ func _pannello_nome() -> void:
 		b.custom_minimum_size.x = 64
 		q.add_child(b)
 	corpo.add_child(q)
-	corpo.add_child(U.paragrafo("Il campione entra in rosa come un giovane forte della Terza Divisione (%s), con l'aspetto che hai scelto." % D.ruolo_nome(d.get("ruolo", d.pos)).to_lower(), 13.5))
+	corpo.add_child(U.paragrafo(Lingua.t("Il campione entra in rosa come un giovane forte della Terza Divisione (%s), con l'aspetto che hai scelto.") % D.ruolo_nome(d.get("ruolo", d.pos)).to_lower(), 13.5))
 
 
 ## tastiera del gioco per il nome; Fatto con un nome vuoto lascia quello di prima
@@ -545,7 +545,7 @@ func _pannello_fisico() -> void:
 	_chips("altezza", Fisico.ALTEZZE, f.altezza)
 	_riga("Corporatura", Fisico.CORPORATURE[f.corporatura])
 	_chips("corporatura", Fisico.CORPORATURE, f.corporatura)
-	corpo.add_child(U.paragrafo("In partita: %s. Alto = più forte di testa (e il portiere copre di più), meno agile; basso = più agile nel dribbling, meno forte di testa e nei contrasti; robusto = più forte nei contrasti, meno veloce; snello = più veloce e resistente, meno forte." % Fisico.testo_effetto(f), 13.5))
+	corpo.add_child(U.paragrafo(Lingua.t("In partita: %s. Alto = più forte di testa (e il portiere copre di più), meno agile; basso = più agile nel dribbling, meno forte di testa e nei contrasti; robusto = più forte nei contrasti, meno veloce; snello = più veloce e resistente, meno forte.") % Fisico.testo_effetto(f), 13.5))
 
 
 func _pannello_esultanza() -> void:

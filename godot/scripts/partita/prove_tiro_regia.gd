@@ -127,7 +127,7 @@ func riassunto() -> String:
 	if logica == null:
 		return "prove: niente"
 	var r := logica.riassunto()
-	return "prove %s: punti %d · gol %d su %d · %s · record %d%s" % [prova, r.punti, r.gol, r.tentativi,
+	return Lingua.t("prove %s: punti %d · gol %d su %d · %s · record %d%s") % [prova, r.punti, r.gol, r.tentativi,
 		"finita" if logica.finished else "in corso", hud.record, " (nuovo)" if nuovo_record else ""]
 
 

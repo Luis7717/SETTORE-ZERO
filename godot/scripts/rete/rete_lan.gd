@@ -72,7 +72,7 @@ func crea(nome_squadra: String) -> String:
 	var err := peer.create_server(PORTA, 1)
 	if err != OK:
 		peer = null
-		return "Non riesco ad aprire la partita (errore %d)" % err
+		return Lingua.t("Non riesco ad aprire la partita (errore %d)") % err
 	_collega_segnali()
 	ospita = true
 	_udp = PacketPeerUDP.new()
@@ -101,7 +101,7 @@ func entra(ip: String) -> String:
 	var err := peer.create_client(ip.strip_edges(), PORTA)
 	if err != OK:
 		peer = null
-		return "Collegamento non riuscito (errore %d)" % err
+		return Lingua.t("Collegamento non riuscito (errore %d)") % err
 	_collega_segnali()
 	ospita = false
 	return ""

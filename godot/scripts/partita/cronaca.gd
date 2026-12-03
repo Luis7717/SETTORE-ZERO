@@ -145,11 +145,11 @@ func _cambio(e: Dictionary, ora: float) -> String:
 	var p: Object = e.get("p")
 	if p == null:
 		return ""
-	var frase := "entra %s, esce %s" % [p.name, String(e.get("fuori", "?"))]
+	var frase := Lingua.t("entra %s, esce %s") % [p.name, String(e.get("fuori", "?"))]
 	if categoria == "cambio" and ora - _ultima < CAMBI_INSIEME and _ultimo_cambio != "":
 		_ultimo_cambio += " · " + frase
 	else:
-		_ultimo_cambio = "Cambio: " + frase
+		_ultimo_cambio = Lingua.t("Cambio: ") + frase
 	categoria = "cambio"
 	_ultima = ora
 	return _ultimo_cambio
@@ -203,7 +203,7 @@ func _di(cat: String, chiave: String, dati: Dictionary, ora: float) -> String:
 	_ultimo_indice[chiave] = i
 	_ultima = ora
 	categoria = cat
-	return String(frasi[i]).format(dati)
+	return Lingua.t(String(frasi[i])).format(dati)
 
 
 # chi ha tirato da poco (null se non c'è un tiro recente)

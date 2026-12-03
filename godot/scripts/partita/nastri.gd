@@ -1,6 +1,7 @@
 # Linee a terra della vista (porting di makeRibbon/fillRibbon di src/props.js e di setPath/showRuns/setPreview di
 # src/render.js): la linea che il dito sta disegnando (nastro bianco con la freccia; giallo col mirino nel tiro),
-# l'anello verde sul compagno che riceve, le linee di difesa/corsa già assegnate (azzurre, resta il tratto da fare),
+# l'anello verde sul compagno che riceve, le linee di difesa/corsa già assegnate (viola come la fine della scia del logo, Luis 2026-12-03: "le strisce del
+# pressing falle viola"; resta il tratto da fare),
 # i puntini dell'anteprima del volo con la loro ombra e la linea rossa del fuorigioco.
 # Coordinate del gioco in ingresso; flip = 1 o −1 (la squadra umana attacca sempre "in su" sullo schermo).
 extends Node3D
@@ -10,7 +11,8 @@ const Coord := preload("res://scripts/coord.gd")
 
 const PATH_MAX := 160          # punti al massimo della linea disegnata
 const RUN_PTS := 64            # punti al massimo di una linea di difesa
-const RUN_COLOR := Color("#7dd3ff")
+const RUN_COLOR := Color("#7dd3ff")    # puntini dell'anteprima del volo
+const DIF_COLOR := Color("#b84dff")    # linee di difesa (pressing): viola del logo
 const SHOT_COLOR := Color("#ffe14a")
 const RECV_COLOR := Color("#7dffb0")
 const OFFSIDE_COLOR := Color(1.0, 0.353, 0.353, 0.85)
@@ -37,7 +39,7 @@ func _ready() -> void:
 	_path_mat = TV.materiale_segno(tex, Color(1, 1, 1, 0.95), 15)
 	_path_mi = _mi("LineaDisegnata", _path_mesh, _path_mat)
 	_runs_mesh = ImmediateMesh.new()
-	_runs_mi = _mi("LineeDifesa", _runs_mesh, TV.materiale_segno(tex, Color(RUN_COLOR, 0.92), 13))
+	_runs_mi = _mi("LineeDifesa", _runs_mesh, TV.materiale_segno(tex, Color(DIF_COLOR, 0.92), 13))
 	_target = Sprite3D.new()
 	_target.name = "Mirino"
 	_target.texture = TV.mirino()
@@ -173,7 +175,7 @@ func mostra_linea(points: PackedVector2Array, kind: String, end_h: float, recv: 
 	_path_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	_nastro(_path_mesh, pts, n, func(i: int, nn: int) -> float: return (0.3 + 0.16 * (float(i) / nn)) * minf(1.0, 0.4 + i * 0.2), 0.0 if shot else 1.5)
 	_path_mesh.surface_end()
-	_path_mat.albedo_color = Color(SHOT_COLOR, 0.95) if shot else Color(1, 1, 1, 0.95)
+	_path_mat.albedo_color = Color(SHOT_COLOR, 0.95) if shot else (Color(DIF_COLOR, 0.95) if kind == "def" else Color(1, 1, 1, 0.95))
 	_path_mi.visible = true
 	_target.visible = shot
 	if shot:

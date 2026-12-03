@@ -40,7 +40,7 @@ func _disegna() -> void:
 		c.queue_free()
 	var arg: Variant = get_meta("arg") if has_meta("arg") else null
 	_testo("CURVE", 26, GIALLO)
-	_testo("menu provvisorio · schermata \"%s\"" % get_meta("schermata", "?"), 12, GRIGIO)
+	_testo(Lingua.t("menu provvisorio · schermata \"%s\"") % get_meta("schermata", "?"), 12, GRIGIO)
 	var c: CarrieraScript = App.carriera
 	if c.s == null:
 		_testo("Nessuna carriera salvata.", 16)
@@ -53,10 +53,10 @@ func _disegna() -> void:
 	var s: Dictionary = c.s
 	var d := c.div()
 	_testo("%s · %s" % [s.club, CarrieraScript.DIV_NAMES[d]], 18)
-	_testo("Stagione %d · giornata %d di %d · soldi %s · forza %d" % [s.season, s.day, c.giornate(), CarrieraScript.fmtMoney(s.money), c.myRating()], 13, GRIGIO)
+	_testo(Lingua.t("Stagione %d · giornata %d di %d · soldi %s · forza %d") % [s.season, s.day, c.giornate(), CarrieraScript.fmtMoney(s.money), c.myRating()], 13, GRIGIO)
 	var nm: Variant = c.nextMatch()
 	if nm != null:
-		_tasto("Gioca: giornata %d %s %s" % [nm.day, "in casa con" if nm.home else "fuori con", nm.opp.name], App.gioca_campionato)
+		_tasto(Lingua.t("Gioca: giornata %d %s %s") % [nm.day, Lingua.t("in casa con") if nm.home else Lingua.t("fuori con"), nm.opp.name], App.gioca_campionato)
 	_tasto("Amichevole", func() -> void: App.gioca_amichevole())
 	_tasto("Allenamento", App.allenamento)
 	_testo("Classifica", 16, GIALLO)
@@ -66,7 +66,7 @@ func _disegna() -> void:
 		var r: Dictionary = tab[i]
 		var t: Dictionary = c.team(r.id)
 		var nome: String = ("> " if r.id == "me" else "  ") + String(t.short)
-		righe.append("%2d %-6s %2d pt  %2d-%-2d  %dV %dN %dP" % [i + 1, nome, r.pts, r.gf, r.ga, r.w, r.d, r.l])
+		righe.append(Lingua.t("%2d %-6s %2d pt  %2d-%-2d  %dV %dN %dP") % [i + 1, nome, r.pts, r.gf, r.ga, r.w, r.d, r.l])
 	var l := _testo("\n".join(righe), 14)
 	l.add_theme_font_override("font", _mono())
 	var b := _tasto("Cancella carriera", Callable())
@@ -84,18 +84,18 @@ func _dopo_partita(u: Dictionary) -> void:
 	var e: Dictionary = u.esito
 	_testo(String(u.titolo), 13, GRIGIO)
 	var a: String = App.carriera.s.club
-	_testo("Fine partita: %d – %d" % [e.gol_a, e.gol_b], 22, GIALLO)
+	_testo(Lingua.t("Fine partita: %d – %d") % [e.gol_a, e.gol_b], 22, GIALLO)
 	var res: Variant = u.res
 	if res is Dictionary:
-		_testo("Incasso %s · stipendi %s" % [CarrieraScript.fmtMoney(res.income), CarrieraScript.fmtMoney(res.wages)], 13)
+		_testo(Lingua.t("Incasso %s · stipendi %s") % [CarrieraScript.fmtMoney(res.income), CarrieraScript.fmtMoney(res.wages)], 13)
 		var altre := PackedStringArray()
 		for o: Array in res.others:
 			altre.append("%s %d-%d %s" % o)
 		if not altre.is_empty():
-			_testo("Altre partite: " + " · ".join(altre), 12, GRIGIO)
+			_testo(Lingua.t("Altre partite: ") + " · ".join(altre), 12, GRIGIO)
 		if res.has("season"):
 			var st: Dictionary = res.season
-			_testo("Fine stagione: %d° posto · %s · premio %s" % [st.pos, ESITI.get(st.outcome, st.outcome), CarrieraScript.fmtMoney(st.prize + st.bonus)], 16, GIALLO)
+			_testo(Lingua.t("Fine stagione: %d° posto · %s · premio %s") % [st.pos, ESITI.get(st.outcome, st.outcome), CarrieraScript.fmtMoney(st.prize + st.bonus)], 16, GIALLO)
 	elif a != "":
 		_testo("Amichevole: nessun effetto sulla carriera", 13, GRIGIO)
 

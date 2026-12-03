@@ -304,7 +304,7 @@ func _segui_tiro() -> void:
 					var pg := punti_gol(dove.x, dove.y)
 					_esito(true, int(pg.punti), String(pg.nota))
 				else:
-					_esito(false, 0, "Fuori")
+					_esito(false, 0, "Fuori!")
 				return
 			"save":
 				_visti["parata"] = true
@@ -315,7 +315,7 @@ func _segui_tiro() -> void:
 	var b = m.ball
 	var preso: bool = b.owner != null and b.owner.team == 1
 	if t > TEMPO_ESITO or m.phase == "restart" or preso:
-		var nota := "Fuori"
+		var nota := "Fuori!"
 		if _visti.has("palo"):
 			nota = "Palo!"
 		elif _visti.has("parata") or (preso and b.owner.pos == "P"):

@@ -328,7 +328,7 @@ func _atterra(r: String) -> void:
 				_onde.append({"t": -0.12 * k, "c": ORO_FUOCHI if k % 2 == 0 else col})
 			_scossa = 1.0
 			_vibra(120)
-	_testo_sotto = _scritta("%s · %d / %d" % [str(Pk.NOMI_RARITA[r]).to_upper(), _i + 1, giocatori.size()], 14, col.lerp(Color.WHITE, 0.3), T.PESO_NERO)
+	_testo_sotto = _scritta("%s · %d / %d" % [Lingua.t(str(Pk.NOMI_RARITA[r])).to_upper(), _i + 1, giocatori.size()], 14, col.lerp(Color.WHITE, 0.3), T.PESO_NERO)
 	_testo_sotto.position.y = _centro().y + LARGHEZZA_CARTA * MenuCartaFut.H / MenuCartaFut.W / 2.0 + 14.0
 
 
@@ -493,13 +493,13 @@ static func disegna_pacchetto(ci: CanvasItem, r: Rect2, tipo_p: String, lucido :
 	var t1 := "CURVE"
 	var d1 := int(11 * k)
 	ci.draw_string(fs, Vector2(r.position.x + (r.size.x - fs.get_string_size(t1, HORIZONTAL_ALIGNMENT_LEFT, -1, d1).x) / 2.0, r.position.y + 28 * k), t1, HORIZONTAL_ALIGNMENT_LEFT, -1, d1, Color(col[2], 0.8))
-	var nome := str(Pk.TIPI.get(tipo_p, {}).get("nome", "")).to_upper()
+	var nome := Lingua.t(str(Pk.TIPI.get(tipo_p, {}).get("nome", ""))).to_upper()
 	var d2 := int(30 * k)
 	while d2 > 10 and f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, d2).x > r.size.x * 0.86:
 		d2 -= 1
 	ci.draw_string(f, Vector2(r.position.x + (r.size.x - f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, d2).x) / 2.0, r.get_center().y + d2 * 0.35), nome, HORIZONTAL_ALIGNMENT_LEFT, -1, d2, col[2])
 	var n := (Pk.TIPI.get(tipo_p, {}).get("giocatori", []) as Array).size()
-	var t3 := "%d GIOCATORI" % n
+	var t3 := Lingua.t("%d GIOCATORI") % n
 	var d3 := int(11 * k)
 	ci.draw_string(fs, Vector2(r.position.x + (r.size.x - fs.get_string_size(t3, HORIZONTAL_ALIGNMENT_LEFT, -1, d3).x) / 2.0, r.end.y - 18 * k), t3, HORIZONTAL_ALIGNMENT_LEFT, -1, d3, Color(col[2], 0.8))
 	if lucido >= -0.3 and lucido <= 1.3:

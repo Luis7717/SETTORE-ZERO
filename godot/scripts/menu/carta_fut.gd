@@ -112,9 +112,9 @@ func _draw() -> void:
 	var f_forte := T.font(T.PESO_FORTE)
 	var x0 := size.x * 0.13
 	draw_string(f_nero, Vector2(x0, size.y * 0.235), str(ovr), HORIZONTAL_ALIGNMENT_LEFT, -1, int(46 * k), tc)
-	draw_string(f_forte, Vector2(x0 + 2 * k, size.y * 0.305), D.ruolo_di(p), HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * k), tc)
+	draw_string(f_forte, Vector2(x0 + 2 * k, size.y * 0.305), Lingua.t(D.ruolo_di(p)), HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * k), tc)
 	draw_line(Vector2(x0, size.y * 0.33), Vector2(x0 + 44 * k, size.y * 0.33), Color(tc, 0.35), 1.2 * k)
-	draw_string(f_forte, Vector2(x0 + 2 * k, size.y * 0.385), str(Pk.NOMI_RARITA.get(rarita, "")).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, int(9.5 * k), Color(tc, 0.75))
+	draw_string(f_forte, Vector2(x0 + 2 * k, size.y * 0.385), Lingua.t(str(Pk.NOMI_RARITA.get(rarita, ""))).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, int(9.5 * k), Color(tc, 0.75))
 	# nome (rimpicciolito finché entra)
 	var nome := str(p.get("name", "")).to_upper()
 	var dim := int(19 * k)
@@ -130,7 +130,7 @@ func _draw() -> void:
 		var x := size.x * (0.2 if i < 3 else 0.56)
 		var y := size.y * (0.735 + (i % 3) * 0.068)
 		draw_string(f_nero, Vector2(x, y), str(D.stat_of(p, chiavi[i][0])), HORIZONTAL_ALIGNMENT_LEFT, -1, int(17 * k), tc)
-		draw_string(fl, Vector2(x + 26 * k, y), chiavi[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, int(14 * k), Color(tc, 0.8))
+		draw_string(fl, Vector2(x + 26 * k, y), Lingua.t(chiavi[i][1]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(14 * k), Color(tc, 0.8))
 	draw_line(Vector2(size.x * 0.5, size.y * 0.69), Vector2(size.x * 0.5, size.y * 0.88), Color(tc, 0.25), 1.0 * k)
 	# riflesso che attraversa la carta
 	if lucido >= -0.5 and lucido <= 1.5:

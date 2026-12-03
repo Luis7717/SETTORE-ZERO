@@ -7,11 +7,19 @@
 #   tutti". Rosa piena = Tieni spento. Doppione di uno che ho già (stesso giocatore del catalogo): Potenzia (+1, +3,
 #   +5 alla valutazione con 1, 3, 6 doppioni) o, al massimo, solo Scarta. Ogni 10° pacchetto di un tipo un giocatore
 #   assicurato (scritta sotto il riquadro: "assicurato fra N"); il pacchetto Weekend solo sabato e domenica.
-# arg (prove): {"apri": tipo} apre subito quel pacchetto senza animazione.
+# - Probabilità (Luis 2026-12-03, "metti le probabilità dei pacchetti"): tasto "Probabilità" in ogni riquadro, apre
+#   sotto la rarità di ogni carta (Pacchetti.probabilita), la probabilità di almeno un argento/oro/fuoriclasse e il
+#   giocatore assicurato.
+# - Compra crediti (Luis 2026-12-03, "metti anche l'acquisto di crediti con soldi veri, bilanciati"): tasto sotto i
+#   crediti, apre le confezioni di Acquisti.PRODOTTI; il primo tocco sul prezzo chiede conferma, il secondo compra.
+#   Per ora PROVA (nessun pagamento, scritto a schermo): il negozio vero si collega per l'uscita.
+# arg (prove): {"apri": tipo} apre subito quel pacchetto senza animazione; {"probabilita": tipo} apre le probabilità
+# di quel pacchetto; {"crediti": true} apre le confezioni di crediti.
 extends MenuSchermata
 
 const Pk := preload("res://scripts/carriera/pacchetti.gd")
 const Apertura := preload("res://scripts/menu/apertura_pacchetto.gd")
+const Acq := preload("res://scripts/carriera/acquisti.gd")
 
 const CARTA_W := 160.0
 const PACCHETTO_W := 92.0
@@ -20,6 +28,9 @@ var apertura: Control = null      # velo dell'animazione mentre è aperto
 var _conferma := -1               # indice della carta con lo scarto da confermare (-1 = nessuna)
 var _k1 := 1
 var _col: Array = []
+var _prob := {}                   # tipo → true: probabilità aperte sotto quel pacchetto
+var _crediti := false             # confezioni di crediti aperte
+var _compra := ""                 # confezione col pagamento da confermare ("" = nessuna)
 
 
 func prepara() -> void:
@@ -29,6 +40,10 @@ func prepara() -> void:
 		var k := D.kit(s.get("kit", 1))
 		_k1 = int(k[1])
 		_col = [D.hex(int(k[1])), D.hex(int(k[2]))]
+	if arg is Dictionary and arg.get("probabilita") is String:
+		_prob[str(arg.probabilita)] = true
+	if arg is Dictionary and bool(arg.get("crediti", false)):
+		_crediti = true
 	if arg is Dictionary and arg.get("apri") is String and not s.is_empty():
 		Pk.apri(carriera(), str(arg.apri))
 		arg = null
@@ -42,8 +57,9 @@ func costruisci() -> void:
 		_costruisci_scelta(s)
 		return
 	_conferma = -1
-	var info := U.bb("[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d/%d[/b]" % [D.fmt_money(float(s.money)), s.squad.size(), carriera().SQUAD_MAX], 14, T.DIM)
+	var info := U.bb(Lingua.t("[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d/%d[/b]") % [D.fmt_money(float(s.money)), s.squad.size(), carriera().SQUAD_MAX], 14, T.DIM)
 	corpo.add_child(info)
+	corpo.add_child(_negozio_crediti())
 	for tipo: String in Pk.in_vendita(s):
 		corpo.add_child(_riquadro(tipo))
 	corpo.add_child(U.paragrafo("Il mercato per ora è chiuso: i giocatori nuovi arrivano dai pacchetti. Quelli che non servono si scartano per crediti, di più per i più forti.", 12.5, T.DIM, T.PESO_MEDIO))
@@ -66,17 +82,126 @@ func _riquadro(tipo: String) -> Control:
 	if not (info.get("assicurato", []) as Array).is_empty():
 		var m := Pk.mancano(stato(), tipo)
 		var da := int(info.assicurato[0][0])
-		v.add_child(U.testo("Assicurato da %d+ al prossimo!" % da if m == 1 else "Assicurato da %d+ fra %d pacchetti" % [da, m], 11.5, T.GOLD if m == 1 else T.DIM, T.PESO_MEDIO))
+		v.add_child(U.testo(Lingua.t("Assicurato da %d+ al prossimo!") % da if m == 1 else Lingua.t("Assicurato da %d+ fra %d pacchetti") % [da, m], 11.5, T.GOLD if m == 1 else T.DIM, T.PESO_MEDIO))
 	var motivo := Pk.motivo(carriera(), tipo)
 	var prezzo := "Gratis" if int(info.prezzo) == 0 else D.fmt_money(float(info.prezzo))
-	var b := U.bottone("Apri · %s" % prezzo, "" if motivo == "" else "BtnFantasma", _apri.bind(tipo), 44)
+	var b := U.bottone(Lingua.t("Apri · %s") % prezzo, "" if motivo == "" else "BtnFantasma", _apri.bind(tipo), 44)
 	b.disabled = motivo != ""
 	v.add_child(b)
 	if motivo != "" and motivo != "Finisci prima il pacchetto aperto":
 		v.add_child(U.testo(motivo, 11.5, T.BAD, T.PESO_MEDIO))
+	var aperto := bool(_prob.get(tipo, false))
+	v.add_child(U.bottone("Probabilità ▴" if aperto else "Probabilità ▾", "BtnFantasma", _apri_prob.bind(tipo), 34))
 	riga.add_child(v)
-	carta.add_child(riga)
+	if not aperto:
+		carta.add_child(riga)
+		return carta
+	var col := U.vbox(10)
+	col.add_child(riga)
+	col.add_child(_probabilita(tipo))
+	carta.add_child(col)
 	return carta
+
+
+func _apri_prob(tipo: String) -> void:
+	_prob[tipo] = not bool(_prob.get(tipo, false))
+	ridisegna()
+
+
+## percentuale leggibile: sotto il 10% con un decimale (0,4%), sopra intera; virgola o punto secondo la lingua
+static func _pct(x: float) -> String:
+	var t := ("%.1f%%" % (x * 100.0)) if x < 0.1 else ("%d%%" % roundi(x * 100.0))
+	return t if Lingua.migliaia() == "," else t.replace(".", ",")
+
+
+const COLORI_RARITA := {"bronzo": "#d79a5a", "argento": "#c9d3e0", "oro": "#ffd23f", "fuoriclasse": "#c77dff"}
+
+
+## riga "Bronzo 96% · Argento 4%" di una carta (solo le rarità possibili)
+static func _riga_rarita(pr: Dictionary) -> String:
+	var pezzi: Array = []
+	for k: String in ["bronzo", "argento", "oro", "fuoriclasse"]:
+		if float(pr.get(k, 0.0)) > 0.0:
+			pezzi.append("[color=%s][b]%s[/b][/color] %s" % [COLORI_RARITA[k], U.esc(Lingua.t(str(Pk.NOMI_RARITA[k]))), _pct(float(pr[k]))])
+	return " · ".join(pezzi)
+
+
+## riquadro delle probabilità del pacchetto: rarità di ogni carta (quelle uguali insieme), almeno una carta di ogni
+## rarità, giocatore assicurato
+func _probabilita(tipo: String) -> Control:
+	var pr := Pk.probabilita(tipo)
+	var v := U.vbox(6)
+	v.add_child(U.testo("PROBABILITÀ", 11.5, T.DIM, T.PESO_NERO))
+	var carte: Array = pr.carte
+	var i := 0
+	while i < carte.size():
+		var j := i
+		while j + 1 < carte.size() and carte[j + 1] == carte[i]:
+			j += 1
+		var chi := Lingua.t("Ogni carta") if i == 0 and j == carte.size() - 1 else (Lingua.t("Carta %d") % (i + 1) if i == j else Lingua.t("Carte %d-%d") % [i + 1, j + 1])
+		var testa := Lingua.t("%s (valutazione %d-%d):") % [chi, int(carte[i].min), int(carte[i].max)]
+		v.add_child(U.bb("[b]%s[/b] %s" % [U.esc(testa), _riga_rarita(carte[i])], 12.5, T.TXT))
+		i = j + 1
+	var almeno: Array = []
+	for k: String in ["argento", "oro", "fuoriclasse"]:
+		var x := float(pr.almeno[k])
+		if x > 0.0:
+			almeno.append(Lingua.t("almeno un %s: %s") % [Lingua.t(str(Pk.NOMI_RARITA[k])).to_lower(), _pct(x)])
+	if not almeno.is_empty():
+		v.add_child(U.paragrafo(Lingua.t("In un pacchetto: %s") % ", ".join(almeno), 12, T.DIM, T.PESO_MEDIO))
+	var ass: Array = pr.assicurato
+	if not ass.is_empty():
+		v.add_child(U.paragrafo(Lingua.t("Ogni %d pacchetti di questo tipo uno ha un giocatore assicurato da %d a %d.") % [Pk.OGNI, int(ass[0][0]), int(ass[0][1])], 12, T.DIM, T.PESO_MEDIO))
+	return v
+
+
+# ---------------------------------------------------------------- crediti con soldi veri (Acquisti)
+func _negozio_crediti() -> Control:
+	var carta := U.pannello("Carta")
+	var v := U.vbox(8)
+	v.add_child(U.bottone("Compra crediti ▴" if _crediti else "Compra crediti ▾", "" if not _crediti else "BtnFantasma", _apri_crediti, 42))
+	if _crediti:
+		if Acq.PROVA:
+			v.add_child(U.paragrafo("Versione di prova: nessun pagamento, i crediti arrivano subito. Nel gioco sull'App Store qui si pagherà davvero.", 12, T.GOLD, T.PESO_MEDIO))
+		for p: Dictionary in Acq.PRODOTTI:
+			v.add_child(_confezione(p))
+	carta.add_child(v)
+	return carta
+
+
+func _confezione(p: Dictionary) -> Control:
+	var riga := U.hbox(10)
+	var testi := U.vbox(2)
+	testi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	testi.add_child(U.testo(D.fmt_money(float(p.crediti)), 16, T.TXT, T.PESO_NERO))
+	if int(p.bonus) > 0:
+		testi.add_child(U.testo(Lingua.t("+%d%% di crediti in più") % int(p.bonus), 11.5, Color("#4aeb9f"), T.PESO_MEDIO))
+	riga.add_child(testi)
+	var prezzo := Acq.prezzo_prova(p)
+	var conferma := _compra == str(p.id)
+	var b := U.bottone(Lingua.t("Conferma %s") % prezzo if conferma else prezzo, "" if conferma else "BtnFantasma", _compra_tocco.bind(str(p.id)), 40)
+	b.custom_minimum_size.x = 132
+	riga.add_child(b)
+	return riga
+
+
+func _apri_crediti() -> void:
+	_crediti = not _crediti
+	_compra = ""
+	ridisegna()
+
+
+## primo tocco: chiede conferma; secondo: compra (in prova accredita subito)
+func _compra_tocco(id: String) -> void:
+	if _compra != id:
+		_compra = id
+		ridisegna()
+		return
+	_compra = ""
+	var cr := Acq.accredita(carriera(), id)
+	if cr > 0:
+		toast(Lingua.t("+%s: grazie!") % D.fmt_money(float(cr)))
+	ridisegna()
 
 
 ## compra e apre il pacchetto con l'animazione; finita l'animazione si sceglie Tieni / Scarta
@@ -101,7 +226,7 @@ func _costruisci_scelta(s: Dictionary) -> void:
 	var lista := Pk.in_attesa(s)
 	var piena: bool = s.squad.size() >= c.SQUAD_MAX
 	var tipo := Pk.tipo_in_attesa(s)
-	corpo.add_child(U.bb("Pacchetto [b]%s[/b] · rosa [b]%d/%d[/b]%s" % [str(Pk.TIPI.get(tipo, {}).get("nome", "")), s.squad.size(), c.SQUAD_MAX,
+	corpo.add_child(U.bb(Lingua.t("Pacchetto [b]%s[/b] · rosa [b]%d/%d[/b]%s") % [str(Pk.TIPI.get(tipo, {}).get("nome", "")), s.squad.size(), c.SQUAD_MAX,
 		" · [color=#ff7079]piena: scarta qualcuno[/color]" if piena else ""], 14, T.DIM))
 	var tutti := U.hbox(8)
 	var tt := U.bottone("Tieni tutti", "", _tieni_tutti, 42)
@@ -111,7 +236,7 @@ func _costruisci_scelta(s: Dictionary) -> void:
 	var tot := 0
 	for p: Dictionary in lista:
 		tot += Pk.scarto(c, p)
-	var st := U.bottone("Conferma: scarta tutti +%d" % tot if _conferma == 999 else "Scarta tutti +%d" % tot, "BtnFantasma", _scarta_tutti, 42)
+	var st := U.bottone(Lingua.t("Conferma: scarta tutti +%d") % tot if _conferma == 999 else Lingua.t("Scarta tutti +%d") % tot, "BtnFantasma", _scarta_tutti, 42)
 	st.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tutti.add_child(tt)
 	tutti.add_child(st)
@@ -130,7 +255,7 @@ func _carta_scelta(p: Dictionary, i: int, piena: bool) -> Control:
 	var carta := MenuCartaFut.nuova(p, o, Pk.rarita(o), _col, _k1, CARTA_W)
 	carta.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(carta)
-	v.add_child(U.testo("%s · %d anni" % [D.ruolo_testo(p), int(p.age)], 11.5, T.DIM, T.PESO_MEDIO, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(U.testo(Lingua.t("%s · %d anni") % [D.ruolo_testo(p), int(p.age)], 11.5, T.DIM, T.PESO_MEDIO, HORIZONTAL_ALIGNMENT_CENTER))
 	if p.get("assicurato", false):
 		v.add_child(U.testo("★ ASSICURATO", 11.5, T.GOLD, T.PESO_NERO, HORIZONTAL_ALIGNMENT_CENTER))
 	var st := Pk.stato_carta(c, p)
@@ -144,12 +269,12 @@ func _carta_scelta(p: Dictionary, i: int, piena: bool) -> Control:
 		if st == "potenzia":
 			var manca := Pk.doppi_al_prossimo(d)
 			var dopo := Pk.bonus_doppi(d + 1) - Pk.bonus_doppi(d)
-			v.add_child(U.testo("Doppione: %s" % ("+%d valutazione" % dopo if manca == 1 else "ancora %d per salire" % manca), 11.5, Color("#4aeb9f"), T.PESO_MEDIO, HORIZONTAL_ALIGNMENT_CENTER))
+			v.add_child(U.testo(Lingua.t("Doppione: %s") % (Lingua.t("+%d valutazione") % dopo if manca == 1 else Lingua.t("ancora %d per salire") % manca), 11.5, Color("#4aeb9f"), T.PESO_MEDIO, HORIZONTAL_ALIGNMENT_CENTER))
 			v.add_child(U.bottone("Potenzia", "", _potenzia.bind(i), 40))
 		else:
 			v.add_child(U.testo("Doppione al massimo (+5)", 11.5, T.DIM, T.PESO_MEDIO, HORIZONTAL_ALIGNMENT_CENTER))
 	var cr := Pk.scarto(c, p)
-	v.add_child(U.bottone("Conferma +%d" % cr if _conferma == i else "Scarta +%d" % cr, "BtnFantasma", _scarta.bind(i), 40))
+	v.add_child(U.bottone(Lingua.t("Conferma +%d") % cr if _conferma == i else Lingua.t("Scarta +%d") % cr, "BtnFantasma", _scarta.bind(i), 40))
 	v.custom_minimum_size.x = CARTA_W
 	return v
 
@@ -173,7 +298,7 @@ func _potenzia(i: int) -> void:
 		toast(err)
 		return
 	var dopo := int(carriera().overall(g))
-	toast("%s potenziato: %d → %d" % [str(g.name), prima, dopo] if dopo > prima else "%s: doppione segnato" % str(g.name))
+	toast(Lingua.t("%s potenziato: %d → %d") % [str(g.name), prima, dopo] if dopo > prima else Lingua.t("%s: doppione segnato") % str(g.name))
 
 
 func _scarta(i: int) -> void:
@@ -183,7 +308,7 @@ func _scarta(i: int) -> void:
 		return
 	_conferma = -1
 	var cr := Pk.scarta_nuovo(carriera(), i)
-	toast("Scartato: +%d crediti" % cr)
+	toast(Lingua.t("Scartato: +%d crediti") % cr)
 
 
 func _tieni_tutti() -> void:
@@ -220,4 +345,4 @@ func _scarta_tutti() -> void:
 	var tot := 0
 	while not Pk.in_attesa(stato()).is_empty():
 		tot += Pk.scarta_nuovo(carriera(), 0)
-	toast("Scartati: +%d crediti" % tot)
+	toast(Lingua.t("Scartati: +%d crediti") % tot)

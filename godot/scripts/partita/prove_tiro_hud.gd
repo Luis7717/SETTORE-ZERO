@@ -39,13 +39,13 @@ func azzera() -> void:
 
 func _scrivi(nota: String, p: int, gol: bool, con_esito: bool) -> void:
 	var prova_: String = _stato[0]
-	var bb := "[font_size=11][color=#ffe14a][b]%s · TENTATIVO %d DI %d[/b][/color][/font_size]\n" % [
-		String(ProveTiro.NOMI.get(prova_, "")).to_upper(), mini(int(_stato[1]) + 1, int(_stato[2])), int(_stato[2])]
-	bb += "Punti [color=#ffe14a][b]%d[/b][/color]" % int(_stato[3])
-	bb += "  ·  Record %d" % record if record > 0 else "  ·  Nessun record"
+	var bb := Lingua.t("[font_size=11][color=#ffe14a][b]%s · TENTATIVO %d DI %d[/b][/color][/font_size]\n") % [
+		Lingua.t(String(ProveTiro.NOMI.get(prova_, ""))).to_upper(), mini(int(_stato[1]) + 1, int(_stato[2])), int(_stato[2])]
+	bb += Lingua.t("Punti [color=#ffe14a][b]%d[/b][/color]") % int(_stato[3])
+	bb += Lingua.t("  ·  Record %d") % record if record > 0 else Lingua.t("  ·  Nessun record")
 	bb += "\n" + pallini(_esiti, int(_stato[2]))
 	if con_esito:
-		var testo := ("GOL! +%d · %s" % [p, nota]) if gol else nota
+		var testo := (Lingua.t("GOL! +%d · %s") % [p, nota]) if gol else nota
 		bb += "\n[font_size=18][color=%s][b]%s[/b][/color][/font_size]" % ["#5ee08f" if gol else "#ff6b6b", testo]
 	else:
 		bb += "\n[font_size=12][color=#c3d0e8]%s[/color][/font_size]" % AIUTI.get(prova_, "")
@@ -98,11 +98,11 @@ func mostra_fine(r: Dictionary, nuovo_record: bool) -> void:
 	sotto.text = "punti"
 	v.add_child(sotto)
 	var rec := _etichetta(20 if nuovo_record else 16, VERDE if nuovo_record else Color.WHITE)
-	rec.text = "Nuovo record!" if nuovo_record else ("Record: %d" % record if record > 0 else "Nessun record")
+	rec.text = Lingua.t("Nuovo record!") if nuovo_record else (Lingua.t("Record: %d") % record if record > 0 else Lingua.t("Nessun record"))
 	v.add_child(rec)
 	var angolini := (r.esiti as Array).filter(func(e: Dictionary) -> bool: return e.nota == "Angolino!").size()
 	var gol := _etichetta(16, Color.WHITE)
-	gol.text = "Gol %d su %d · Angolini %d" % [int(r.gol), int(r.tentativi), angolini]
+	gol.text = Lingua.t("Gol %d su %d · Angolini %d") % [int(r.gol), int(r.tentativi), angolini]
 	v.add_child(gol)
 	var dots := _rich(15)
 	dots.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

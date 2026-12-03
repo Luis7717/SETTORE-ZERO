@@ -1,4 +1,4 @@
-# Impostazioni (settings() di src/ui.js): durata di un tempo, difficoltà, portiere, nomi sopra i giocatori, audio; in più musica e
+# Impostazioni (settings() di src/ui.js): lingua (settings.lingua, Lingua), durata di un tempo, difficoltà, portiere, nomi sopra i giocatori, audio; in più musica e
 # vibrazione (campi nuovi del salvataggio, accesi se mancano); stile della divisa e stemma; cancella la carriera
 # (secondo tocco = conferma). Ogni scelta si salva subito e avvisa App (App.impostazioni(), come api.settings).
 extends MenuSchermata
@@ -16,6 +16,11 @@ func costruisci() -> void:
 	if s.is_empty():
 		return
 	var st: Dictionary = s.get("settings", {})
+	# lingua (Luis 2026-12-03, "fallo multilingua"): automatica = quella del telefono; i nomi nella loro lingua
+	var lingue: Array = [["", "Automatica (telefono)"]]
+	for l: Array in Lingua.LINGUE:
+		lingue.append(l)
+	_opzioni(st, "Lingua", "lingua", lingue, "")
 	_opzioni(st, "Durata di un tempo", "half", [[60, "1:00"], [90, "1:30"], [150, "2:30"], [240, "4:00"], [360, "6:00"]], 60)
 	_opzioni(st, "Difficoltà avversari", "diff", [[0, "Facile"], [1, "Normale"], [2, "Difficile"]], 1)
 	_opzioni(st, "Portiere", "gkManuale", [[false, "Automatico"], [true, "Manuale (prova)"]], false)
@@ -62,7 +67,7 @@ func costruisci() -> void:
 		vai("nuova_carriera"))
 	corpo.add_child(w)
 	# numero della versione (Luis 2026-12-01: "così almeno riesco a capire" se l'app si è aggiornata)
-	corpo.add_child(U.testo("Versione %s" % versione(), 13.0, T.TXT, T.PESO_MEDIO, HORIZONTAL_ALIGNMENT_CENTER))
+	corpo.add_child(U.testo(Lingua.t("Versione %s") % versione(), 13.0, T.TXT, T.PESO_MEDIO, HORIZONTAL_ALIGNMENT_CENTER))
 
 
 ## numero della versione dell'app (application/config/version di project.godot, uguale a short_version dell'IPA)

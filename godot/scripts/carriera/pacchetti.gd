@@ -149,6 +149,50 @@ static func scarto(c: RefCounted, p: Dictionary) -> int:
 	return scarto_ovr(int(c.overall(p)))
 
 
+# ---------------------------------------------------------------- probabilità
+## probabilità di ogni rarità per una carta che esce da queste fasce ([minimo, massimo, peso], valutazione uguale
+## per tutti i numeri della fascia, come _pesca): {bronzo, argento, oro, fuoriclasse} da 0 a 1
+static func probabilita_fasce(fasce: Array) -> Dictionary:
+	var out := {"bronzo": 0.0, "argento": 0.0, "oro": 0.0, "fuoriclasse": 0.0}
+	var tot := 0.0
+	for f: Array in fasce:
+		tot += float(f[2])
+	if tot <= 0.0:
+		return out
+	for f: Array in fasce:
+		var n := int(f[1]) - int(f[0]) + 1
+		for ovr in range(int(f[0]), int(f[1]) + 1):
+			out[rarita(ovr)] += float(f[2]) / tot / n
+	return out
+
+
+## probabilità del pacchetto (Luis 2026-12-03, "metti le probabilità dei pacchetti"): per ogni carta la rarità
+## (carte: [{bronzo, argento, oro, fuoriclasse, min, max}]) e la probabilità di trovare almeno una carta di quella
+## rarità o migliore (almeno: {argento, oro, fuoriclasse}); assicurato = fascia del giocatore assicurato ogni OGNI
+## pacchetti ([] = nessuno). Il pacchetto assicurato non è contato nelle probabilità normali.
+static func probabilita(tipo: String) -> Dictionary:
+	var info: Dictionary = TIPI.get(tipo, {})
+	var carte: Array = []
+	var nessuno := {"argento": 1.0, "oro": 1.0, "fuoriclasse": 1.0}
+	for fasce: Array in info.get("giocatori", []):
+		var pr := probabilita_fasce(fasce)
+		var lo := 99
+		var hi := 0
+		for f: Array in fasce:
+			lo = mini(lo, int(f[0]))
+			hi = maxi(hi, int(f[1]))
+		pr["min"] = lo
+		pr["max"] = hi
+		carte.append(pr)
+		nessuno.argento *= 1.0 - (pr.argento + pr.oro + pr.fuoriclasse)
+		nessuno.oro *= 1.0 - (pr.oro + pr.fuoriclasse)
+		nessuno.fuoriclasse *= 1.0 - pr.fuoriclasse
+	var almeno := {}
+	for k: String in nessuno:
+		almeno[k] = 1.0 - float(nessuno[k])
+	return {"carte": carte, "almeno": almeno, "assicurato": info.get("assicurato", [])}
+
+
 # ---------------------------------------------------------------- accesso giornaliero
 ## bonus del primo accesso del giorno (oggi = "AAAA-MM-GG"; vuoto = data del telefono): ritorna {crediti, serie}
 ## o {} se oggi è già stato dato. Giorni di fila: se l'ultimo accesso era ieri la serie continua, sennò riparte
@@ -301,7 +345,7 @@ static func tieni(c: RefCounted, k: int) -> String:
 	if gemello(c, l[k]) != null:
 		return "Ce l'hai già: il doppione lo potenzia"
 	if c.s.squad.size() >= c.SQUAD_MAX:
-		return "Rosa piena (massimo %d): scarta qualcuno" % c.SQUAD_MAX
+		return Lingua.t("Rosa piena (massimo %d): scarta qualcuno") % c.SQUAD_MAX
 	var p: Dictionary = l[k]
 	p.erase("assicurato")
 	p.id = int(c.s.nextId)

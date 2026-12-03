@@ -672,6 +672,33 @@
   del web. Test `test_tempo_fisso_a_un_minuto` in `tests/test_carriera_b.gd`.
 - **Nome del gioco: CURVE** (Luis 2026-12-03, "CURVE: One-Finger Football", prima "Tiro a Giro 3D"): nome dell'app sotto l'icona "CURVE" (`config/name` in `godot/project.godot`, `product_name` Windows, `package/name` Android), logo del menu "CUR" + "VE" gialla con "ONE-FINGER FOOTBALL" sotto (`principale.gd` `logo()`, anche nella nuova carriera), cartellone e maxischermo dello stadio, pacchetti. Bundle id, ramo, release e nome del file IPA restano quelli di prima; la squadra predefinita resta "FC Tiro a Giro" (confronti col JS). **Icona** disegnata a 1024 in `godot/tools/icona.svg` (scia del tiro a giro che forma una C dal tocco del dito al pallone all'incrocio, notte allo stadio; pallone vero a pentagoni ed esagoni proiettati sulla sfera, Luis 2026-12-03 "migliora solo la palla"; porta in prospettiva con rete su fondo, tetto e lati e pali con ombra, "anche la porta disegnala meglio"; dalla 0.1.10 C spessa e luminosa, "da piccola si vede meno bene"; dalla 0.1.11 porta vista di fronte che riempie l'icona, "i pali fossero i bordi e la parte superiore la traversa", pallone all'incrocio alto a destra visto da davanti, scia che cambia colore lungo il giro: giallo dal dito, verde chiaro, azzurro, viola al pallone), PNG con `--script res://tools/genera_icona.gd`.
 - **Video a premio per i crediti** (Luis 2026-12-03, "non voglio il banner fisso, voglio solo le pubblicità per fare crediti", "magari 2" al giorno, "mettilo sotto Gioca, sopra gli obiettivi"; il banner fisso provato prima è stato tolto): logica `scripts/carriera/video_premio.gd` (`VideoPremio`: `MAX_GIORNO` 2 al giorno con la data del telefono, `CREDITI` 100 l'uno, `rimasti`, `guardato`), chiave nuova del salvataggio `s.videoPremio` {giorno, visti}. Nell'hub il tasto "Guarda un video" sta sotto la carta della partita (GIOCA) e sopra Obiettivi (`_tasto_video` in `hub.gd`; finiti = spento, "Torna domani"); il video è una **prova** (velo nero, conto alla rovescia di `DURATA_PROVA` 5 s, non si salta) e poi la riga gialla "Video guardato: +100 crediti". La rete vera (AdMob "rewarded", consenso GDPR, richiesta di tracciamento di Apple) va collegata solo per l'App Store e chiamerà `guardato()` a video finito. Test `tests/test_video_premio.gd`.
+- **Crediti con soldi veri** (Luis 2026-12-03, "metti anche l'acquisto di crediti con soldi veri, bilanciati";
+  logica `scripts/carriera/acquisti.gd`, `Acquisti`): sei confezioni `PRODOTTI` (id `crediti_1..6`, 0,99-49,99 €,
+  500 crediti per euro + bonus fino a +50%), tasto "Compra crediti" in Pacchetti sotto i crediti (primo tocco sul
+  prezzo = conferma, secondo = compra). Per ora **PROVA** (`PROVA` true, scritta a schermo, nessun pagamento,
+  crediti subito); il negozio vero (StoreKit / Google Play Billing, consumabili) chiamerà `accredita(c, id, tid)` a
+  pagamento confermato (la stessa transazione non accredita due volte). Chiave nuova `s.acquisti` {fatti, crediti}.
+  **Probabilità dei pacchetti** ("metti le probabilità dei pacchetti"): `Pacchetti.probabilita(tipo)` (dalle fasce
+  dell'estrazione: rarità di ogni carta, almeno un argento/oro/fuoriclasse, assicurato), tasto "Probabilità" in
+  ogni riquadro del negozio. Test `tests/test_acquisti.gd`; foto `prova_menu.tscn -- --schermata=pacchetti`
+  con arg `{"probabilita": "oro"}` / `{"crediti": true}`.
+- **Linee di pressing viola** (Luis 2026-12-03, "le strisce del pressing falle viola così riprendiamo i colori del
+  logo"): linee di difesa disegnate e assegnate `DIF_COLOR` #b84dff in `scripts/partita/nastri.gd` (prima azzurre
+  come i puntini dell'anteprima, che restano `RUN_COLOR`).
+- **Lingue** (Luis 2026-12-03, "fallo multilingua non solo inglese e italiano"): italiano, inglese, spagnolo,
+  francese, tedesco, portoghese (Brasile), giapponese, coreano, cinese semplificato. I testi nel codice restano in
+  italiano e fanno da chiave (gettext): traduzioni in `godot/lingue/<codice>.po`, registrate in `project.godot`
+  (`internationalization/locale/translations`, riserva `it`). Label e Button traducono da soli il loro testo; i testi
+  composti passano da `Lingua.t()` sul modello prima di riempirlo (`Lingua.t("%s venduto!") % nome`, mai
+  `Lingua.t(a + b)`), così anche `draw_string`, `U.ricco`/`U.bb`/`U.sezione` e `hud.big` (tradotti dentro).
+  Mai `Lingua.t` su chiavi, nomi di nodi, id o testi salvati. `scripts/lingua/lingua.gd` (`Lingua`): lingua del
+  telefono (sconosciuta = inglese) o Impostazioni → Lingua (chiave nuova `settings.lingua`, "" = telefono),
+  `--lingua=CODICE` per le prove, separatore delle migliaia (`Lingua.migliaia`, usato da `MenuDati.fmt_money`).
+  Testo nuovo: `$G --headless --path godot --script res://tools/estrai_testi.gd` rigenera `lingue/testi.pot`
+  (`scripts/lingua/estrai.gd` sceglie le stringhe visibili), poi la traduzione in tutti i `.po`;
+  `tests/test_lingue.gd` fallisce se un testo manca in una lingua o ha segnaposto diversi. I test girano sempre in
+  italiano (`Lingua.forzata`). Controllo a schermo: `prova_menu.tscn -- --tutte=DIR --lingua=en` scrive le righe
+  NON TRADOTTO. Cognomi che erano anche parole del menu (Ricci, Testa, Stella...) tolti dai nomi generati.
 - **Numero della versione** (Luis 2026-12-01): ogni nuova build alza la versione di uno (0.1.0 → 0.1.1 → 0.1.2 ...):
   `config/version` in `godot/project.godot` e `application/short_version` (+1 anche `application/version`) del preset
   iOS in `godot/export_presets.cfg` e `version/name` (+1 anche `version/code`) del preset Android, sempre uguali

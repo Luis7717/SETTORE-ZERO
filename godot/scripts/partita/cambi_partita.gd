@@ -146,18 +146,18 @@ func espulso(id: Variant) -> bool:
 func errore_scambio(lineup: Array, a: Variant, b: Variant, nome: Callable) -> String:
 	for id: Variant in [a, b]:
 		if espulso(id):
-			return "%s è espulso: non si può cambiare" % nome.call(id)
+			return Lingua.t("%s è espulso: non si può cambiare") % nome.call(id)
 	var ta := _dentro(lineup, a)
 	var tb := _dentro(lineup, b)
 	if ta == tb:
 		return "" # due titolari: libero (panchina ⇄ panchina non arriva qui)
 	var entra: Variant = b if ta else a
 	if uscito(entra):
-		return "%s è già uscito: non può rientrare" % nome.call(entra)
+		return Lingua.t("%s è già uscito: non può rientrare") % nome.call(entra)
 	_base_in_campo(lineup)
 	var dopo := entrati_in_attesa(_scambiata(lineup, a, b)).size()
 	if dopo > entrati_in_attesa(lineup).size() and confermati + dopo > MAX_CAMBI:
-		return "Hai già fatto %d cambi" % MAX_CAMBI
+		return Lingua.t("Hai già fatto %d cambi") % MAX_CAMBI
 	return ""
 
 

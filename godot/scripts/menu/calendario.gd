@@ -49,7 +49,7 @@ func _riga(i: int, home: bool, opp: Dictionary, r: Variant, adesso: bool) -> Con
 	testi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	testi.alignment = BoxContainer.ALIGNMENT_CENTER
 	testi.add_child(U.corto(str(opp.name), 15.5, T.TXT, T.PESO_FORTE))
-	testi.add_child(U.corto(("Casa" if home else "Fuori") + " · forza %d" % int(opp.rating), 12.5, T.DIM, T.PESO_MEDIO))
+	testi.add_child(U.corto(Lingua.t("Casa" if home else Lingua.t("Fuori")) + Lingua.t(" · forza %d") % int(opp.rating), 12.5, T.DIM, T.PESO_MEDIO))
 	h.add_child(testi)
 	if r is Array and r.size() >= 2:
 		var cls := "o3" if r[0] > r[1] else ("bad" if r[0] < r[1] else "o2")

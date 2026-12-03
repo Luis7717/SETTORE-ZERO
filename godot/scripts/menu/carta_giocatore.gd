@@ -93,7 +93,7 @@ func fisico(forma_: int, infortunio_: int) -> void:
 	forma = forma_
 	infortunio = infortunio_
 	if infortunio > 0:
-		tooltip_text += " · infortunato (%d)" % infortunio
+		tooltip_text += Lingua.t(" · infortunato (%d)") % infortunio
 	queue_redraw()
 
 
@@ -188,7 +188,7 @@ func _draw() -> void:
 	# riga in alto: valutazione e ruolo
 	var f_nero := T.font(900)
 	draw_string(f_nero, Vector2(5, 16), str(ovr), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, T.TXT)
-	var nr := D.pos_name(ruolo)
+	var nr := Lingua.t(D.pos_name(ruolo))
 	var f_pos := T.font(850)
 	var lw := f_pos.get_string_size(nr, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x + 8.0
 	var rp := Rect2(W - 5.0 - lw, 4, lw, 14)
@@ -208,7 +208,7 @@ func _draw() -> void:
 		draw_string(f_nero, Vector2(43.6, 49.4), "C", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#2a1600"))
 	# fuori ruolo (a sinistra) e variazione della squadra (a destra)
 	if ruolo_vero != "":
-		var t := D.pos_name(ruolo_vero)
+		var t := Lingua.t(D.pos_name(ruolo_vero))
 		var w := f_pos.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 6.0
 		_rett(Rect2(2, 32, w, 12), ARANCIO, 4)
 		draw_string(f_pos, Vector2(5, 41), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("#2a1600"))
@@ -235,7 +235,7 @@ func _disegna_partita() -> void:
 		return
 	_rett(Rect2(0, 0, W, H), Color(0.02, 0.03, 0.06, 0.62), 12)
 	var espulso := stato_partita == "espulso"
-	var testo := "ESPULSO" if espulso else "USCITO"
+	var testo := Lingua.t("ESPULSO" if espulso else Lingua.t("USCITO"))
 	var f := T.font(900)
 	_rett(Rect2(3, 27, W - 6, 15), T.BAD if espulso else Color(0.42, 0.46, 0.55), 4)
 	var tw := f.get_string_size(testo, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x

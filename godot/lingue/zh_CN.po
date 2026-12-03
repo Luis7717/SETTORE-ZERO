@@ -1,0 +1,4015 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+
+msgid "  (C)"
+msgstr "  (C)"
+
+msgid "  ·  Nessun record"
+msgstr "  ·  暂无纪录"
+
+msgid "  ·  Record %d"
+msgstr "  ·  纪录 %d"
+
+msgid "  · capitano"
+msgstr "  · 队长"
+
+msgid " (fuori ruolo)"
+msgstr " (位置不符)"
+
+msgid " (nuovo)"
+msgstr " (新)"
+
+msgid " (prende il posto di quella salvata)"
+msgstr " (将替换已保存的阵容)"
+
+msgid " + Meteo.testo(meteo))"
+msgstr " + Meteo.testo(meteo))"
+
+msgid " M€"
+msgstr " M€"
+
+msgid " k€"
+msgstr " k€"
+
+msgid " · %d anni"
+msgstr " · %d岁"
+
+msgid " · %d giorni di fila"
+msgstr " · 连续%d天"
+
+msgid " · %d pres. %d gol"
+msgstr " · %d场 %d球"
+
+msgid " · 2ª scelta %s"
+msgstr " · 次选 %s"
+
+msgid " · INFORTUNATO (%d)"
+msgstr " · 受伤 (%d)"
+
+msgid " · [color=#ff7079]piena: scarta qualcuno[/color]"
+msgstr " · [color=#ff7079]已满：请分解球员[/color]"
+
+msgid " · abbandonata"
+msgstr " · 已放弃"
+
+msgid " · energia %d%%"
+msgstr " · 体能 %d%%"
+
+msgid " · forza %d"
+msgstr " · 实力 %d"
+
+msgid " · in campo %s%s"
+msgstr " · 场上 %s%s"
+
+msgid " · infortunato (%d)"
+msgstr " · 受伤 (%d)"
+
+msgid " · media %s"
+msgstr " · 平均 %s"
+
+msgid " · n. %d"
+msgstr " · %d号"
+
+msgid " · torna domani per averne di più"
+msgstr " · 明天再来领更多"
+
+msgid "%2d %-6s %2d pt  %2d-%-2d  %dV %dN %dP"
+msgstr "%2d %-6s %2d分  %2d-%-2d  %d胜 %d平 %d负"
+
+msgid "%d GIOCATORI"
+msgstr "%d名球员"
+
+msgid "%d anni · valore %s"
+msgstr "%d岁 · 身价 %s"
+
+msgid "%d di %d"
+msgstr "%d/%d"
+
+msgid "%d di %d disponibili oggi"
+msgstr "今日剩余 %d/%d"
+
+msgid "%d° su 10"
+msgstr "第%d名/10队"
+
+msgid "%s  ·  cambia"
+msgstr "%s  ·  修改"
+
+msgid "%s  ·  tocca per saltare"
+msgstr "%s  ·  点击跳过"
+
+msgid "%s %s  [color=#4aeb9f][b]+%s[/b][/color]"
+msgstr "%s %s  [color=#4aeb9f][b]+%s[/b][/color]"
+
+msgid "%s (non è in campo: per ora automatico)"
+msgstr "%s（未上场：暂为自动）"
+
+msgid "%s arriva in rosa!"
+msgstr "%s 加入阵容！"
+
+msgid "%s potenziato: %d → %d"
+msgstr "%s 已升级：%d → %d"
+
+msgid "%s venduto!"
+msgstr "%s 已出售！"
+
+msgid "%s · %d anni"
+msgstr "%s · %d岁"
+
+msgid "%s · %s · %d anni · valore %s"
+msgstr "%s · %s · %d岁 · 身价 %s"
+
+msgid "%s · Stagione %d · [color=#ffd93d][b]%d°[/b][/color] posto"
+msgstr "%s · 第%d赛季 · 第[color=#ffd93d][b]%d[/b][/color]名"
+
+msgid "%s è espulso: non si può cambiare"
+msgstr "%s 已被罚下：无法换人"
+
+msgid "%s è già uscito: non può rientrare"
+msgstr "%s 已被换下：不能再上场"
+
+msgid "%s è il tuo campione: resta sempre in campo"
+msgstr "%s 是你的球星：始终在场"
+
+msgid "%s è infortunato: non può giocare (ancora %d)"
+msgstr "%s 受伤了：无法出场（还需%d场）"
+
+msgid "%s%s %s [color=#%s][b]%d[/b][/color]%s"
+msgstr "%s%s %s [color=#%s][b]%d[/b][/color]%s"
+
+msgid "%s%s · %d anni"
+msgstr "%s%s · %d岁"
+
+msgid "%s.%s: manca nel primo"
+msgstr "%s.%s: manca nel primo"
+
+msgid "%s.%s: manca nel secondo"
+msgstr "%s.%s: manca nel secondo"
+
+msgid "%s: %d %s, %d gol, %d %s"
+msgstr "%s：%d %s，%d球，%d %s"
+
+msgid "%s: %s contro %s"
+msgstr "%s: %s contro %s"
+
+msgid "%s: doppione segnato"
+msgstr "%s：已记录重复卡"
+
+msgid "%s: lunghezza %d contro %d"
+msgstr "%s: lunghezza %d contro %d"
+
+msgid "%s: tipo %s contro %s (%s / %s)"
+msgstr "%s: tipo %s contro %s (%s / %s)"
+
+msgid "+%d valutazione"
+msgstr "+%d 总评"
+
+msgid ", con titolari, istruzioni e calci piazzati."
+msgstr "，包含首发、指令和定位球。"
+
+msgid ".AppleSystemUIFont"
+msgstr ".AppleSystemUIFont"
+
+msgid ".bak"
+msgstr ".bak"
+
+msgid ".remap"
+msgstr ".remap"
+
+msgid ".rotto"
+msgstr ".rotto"
+
+msgid ".tmp"
+msgstr ".tmp"
+
+msgid "1 contro 1"
+msgstr "1对1"
+
+msgid "1 di 2"
+msgstr "1/2"
+
+msgid "10 tiri da posti diversi, dentro e fuori area"
+msgstr "10次射门，位置各异，禁区内外都有"
+
+msgid "2 di 2"
+msgstr "2/2"
+
+msgid "2ª scelta %s"
+msgstr "次选 %s"
+
+msgid "3 giocatori d'argento, a volte un oro"
+msgstr "3名白银球员，有时出黄金"
+
+msgid "3 giocatori d'oro, raramente un fuoriclasse"
+msgstr "3名黄金球员，偶尔出巨星"
+
+msgid "3 giocatori, quasi tutti di bronzo"
+msgstr "3名球员，基本都是青铜"
+
+msgid "4 ori, uno sicuro da 80 in su"
+msgstr "4名黄金，必出一名80+"
+
+msgid "4-1-2-1-2 largo"
+msgstr "4-1-2-1-2 宽"
+
+msgid "4-3-3 difensivo"
+msgstr "4-3-3 防守"
+
+msgid "4-3-3 offensivo"
+msgstr "4-3-3 进攻"
+
+msgid "5 rigori, poi a oltranza fino al primo errore"
+msgstr "5个点球，之后突然死亡直到罚失"
+
+msgid "8 punizioni con la barriera, da posti diversi"
+msgstr "8个任意球，有人墙，位置各异"
+
+msgid ":menu"
+msgstr ":menu"
+
+msgid ":partita"
+msgstr ":partita"
+
+msgid "A UN DITO"
+msgstr "单指操作"
+
+msgid "A V"
+msgstr "V领"
+
+msgid "A mandorla"
+msgstr "杏仁眼"
+
+msgid "A punte"
+msgstr "刺猬头"
+
+msgid "A uomo"
+msgstr "人盯人"
+
+msgid "A. Pedretti"
+msgstr "A. Pedretti"
+
+msgid "AA"
+msgstr "AA"
+
+msgid "AC"
+msgstr "AC"
+
+msgid "AD"
+msgstr "RW"
+
+msgid "ALL"
+msgstr "训练"
+
+msgid "ALLENAMENTO LIBERO"
+msgstr "自由训练"
+
+msgid "ALLENAMENTO · %d DI %d"
+msgstr "训练 · %d/%d"
+
+msgid "AMI"
+msgstr "友谊"
+
+msgid "ARRIVA DA"
+msgstr "来自"
+
+msgid "AS"
+msgstr "LW"
+
+msgid "ASDFGHJKL'"
+msgstr "ASDFGHJKL'"
+
+msgid "ATT"
+msgstr "ST"
+
+msgid "AUR"
+msgstr "AUR"
+
+msgid "AVANTI"
+msgstr "下一步"
+
+msgid "AVANTI: STEMMA E CAMPIONE"
+msgstr "下一步：队徽与球星"
+
+msgid "Aa"
+msgstr "Aa"
+
+msgid "Abbandona (sconfitta 0–3)"
+msgstr "放弃（0–3告负）"
+
+msgid "Abracadabra"
+msgstr "魔术过人"
+
+msgid "Accentramento al tiro"
+msgstr "内切射门"
+
+msgid "Accesa"
+msgstr "开"
+
+msgid "Acceso"
+msgstr "开"
+
+msgid "Accetta"
+msgstr "接受"
+
+msgid "Accetta per %s"
+msgstr "以 %s 接受"
+
+msgid "Accompagna la manovra"
+msgstr "跟进组织"
+
+msgid "Aderente"
+msgstr "紧身"
+
+msgid "Aeroplano"
+msgstr "飞机"
+
+msgid "Africa"
+msgstr "非洲"
+
+msgid "Afro"
+msgstr "爆炸头"
+
+msgid "Al termine: +%s"
+msgstr "完成后：+%s"
+
+msgid "Al volo!"
+msgstr "凌空！"
+
+msgid "Albero di Natale: due mezze punte strette dietro al centravanti."
+msgstr "圣诞树：两名影锋紧贴在中锋身后。"
+
+msgid "Ali larghe vicino alla linea laterale, corsa sulla fascia e cross."
+msgstr "边锋拉开贴近边线，沿边路突破传中。"
+
+msgid "All'indietro"
+msgstr "背头"
+
+msgid "Allenamento"
+msgstr "训练"
+
+msgid "Allenamento finito!"
+msgstr "训练完成！"
+
+msgid "Allenamento guidato"
+msgstr "指导训练"
+
+msgid "Allenamento libero"
+msgstr "自由训练"
+
+msgid "Allenati senza rischi"
+msgstr "无风险训练"
+
+msgid "Allungati"
+msgstr "细长"
+
+msgid "Alone"
+msgstr "Alone"
+
+msgid "Altezza"
+msgstr "身高"
+
+msgid "Alti"
+msgstr "高筒"
+
+msgid "Alto"
+msgstr "高"
+
+msgid "Altre partite: "
+msgstr "其他比赛： "
+
+msgid "Altri risultati: "
+msgstr "其他结果： "
+
+msgid "Ambiente"
+msgstr "Ambiente"
+
+msgid "Ambra"
+msgstr "琥珀色"
+
+msgid "Ambrata"
+msgstr "琥珀色"
+
+msgid "Amichevole"
+msgstr "友谊赛"
+
+msgid "Amichevole: nessun effetto sulla carriera"
+msgstr "友谊赛：不影响生涯"
+
+msgid "Ammonito"
+msgstr "黄牌警告"
+
+msgid "Ammonito {n} per il fallo su {o}."
+msgstr "{n} 因对 {o} 犯规吃到黄牌。"
+
+msgid "Ammonizioni"
+msgstr "黄牌"
+
+msgid "Ampiezza"
+msgstr "拉开宽度"
+
+msgid "Anche loro cambiano adesso, secondo come è andato il girone d'andata."
+msgstr "他们现在也会变化，取决于上半程的表现。"
+
+msgid "Ancora"
+msgstr "锚"
+
+msgid "Anello"
+msgstr "Anello"
+
+msgid "Angoli"
+msgstr "角球"
+
+msgid "Angolino!"
+msgstr "死角！"
+
+msgid "Angolo destro"
+msgstr "右侧角球"
+
+msgid "Angolo per {s}."
+msgstr "{s} 获得角球。"
+
+msgid "Angolo sinistro"
+msgstr "左侧角球"
+
+msgid "Animazioni"
+msgstr "Animazioni"
+
+msgid "Annulla"
+msgstr "取消"
+
+msgid "Anteprima"
+msgstr "Anteprima"
+
+msgid "Anticipa cross e lanci, anche rischiando."
+msgstr "冒险预判传中和长传。"
+
+msgid "Appoggio corto"
+msgstr "短传接应"
+
+msgid "Apri %d pacchetti"
+msgstr "开启%d个卡包"
+
+msgid "Apri il primo pacchetto"
+msgstr "开启第一个卡包"
+
+msgid "Apri · %s"
+msgstr "开启 · %s"
+
+msgid "Aquila"
+msgstr "鹰"
+
+msgid "Arancio"
+msgstr "橙色"
+
+msgid "Arcuate"
+msgstr "弯眉"
+
+msgid "Area di tiro"
+msgstr "射门区"
+
+msgid "Argento"
+msgstr "白银"
+
+msgid "Arial"
+msgstr "Arial"
+
+msgid "Asia, Oceania e America"
+msgstr "亚洲、大洋洲和美洲"
+
+msgid "Aspetto"
+msgstr "外观"
+
+msgid "Aspetto salvato"
+msgstr "外观已保存"
+
+msgid "Assicurato da %d+ al prossimo!"
+msgstr "下个卡包必出%d+！"
+
+msgid "Assicurato da %d+ fra %d pacchetti"
+msgstr "必出%d+：还差%d个卡包"
+
+msgid "Assist di {a}, gol di {n}!"
+msgstr "{a} 助攻，{n} 进球！"
+
+msgid "Assonnati"
+msgstr "惺忪眼"
+
+msgid "Atletico"
+msgstr "Atletico"
+
+msgid "Attacca il mezzo spazio"
+msgstr "插入肋部"
+
+msgid "Attacca il secondo palo"
+msgstr "包抄后点"
+
+msgid "Attaccante"
+msgstr "前锋"
+
+msgid "Attacco"
+msgstr "进攻"
+
+msgid "Attacco della profondità"
+msgstr "前插身后"
+
+msgid "Attacco: il portatore corre da solo; ogni linea dal pallone è un calcio: in porta = tiro, altrimenti passaggio. Dritta = rasoterra, curva = alta a effetto.\nDifesa: disegna linee dai tuoi giocatori, oppure tieni premuto per muovere il difensore.\nPortiere: tira una linea dal portiere al punto della porta."
+msgstr "进攻：持球人自动带球；从球出发的每条线都是一次出球：画到球门 = 射门，否则 = 传球。直线 = 地面球，弧线 = 弧线高球。\n防守：从你的球员画线，或按住来移动防守球员。\n门将：从门将画一条线到球门的某个位置。"
+
+msgid "Attende al limite"
+msgstr "禁区外等待"
+
+msgid "Audace"
+msgstr "Audace"
+
+msgid "Audio"
+msgstr "音频"
+
+msgid "Aurora"
+msgstr "Aurora"
+
+msgid "Aurora Portosole"
+msgstr "Aurora Portosole"
+
+msgid "Autogol"
+msgstr "乌龙球"
+
+msgid "Autogol! Sfortuna per {z}."
+msgstr "乌龙球！{z} 太不走运了。"
+
+msgid "Automatico"
+msgstr "自动"
+
+msgid "Automatico: batte il migliore in campo."
+msgstr "自动：由场上最佳球员主罚。"
+
+msgid "Automatico: batte il più vicino al pallone."
+msgstr "自动：由离球最近的球员主罚。"
+
+msgid "Autorete: regalo per {s}!"
+msgstr "乌龙球：送给 {s} 的大礼！"
+
+msgid "Avanti"
+msgstr "下一步"
+
+msgid "Avanza dove c'è spazio."
+msgstr "哪里有空间就往哪带。"
+
+msgid "Avversari della tua divisione"
+msgstr "你所在联赛的对手"
+
+msgid "Avversario facile"
+msgstr "简单对手"
+
+msgid "Avversario forte"
+msgstr "强大对手"
+
+msgid "Avversario medio"
+msgstr "中等对手"
+
+msgid "Avvicinati al difensore e tocca Dribbling."
+msgstr "靠近防守球员，然后点击盘带。"
+
+msgid "Azzurre"
+msgstr "天蓝色"
+
+msgid "Azzurro"
+msgstr "天蓝色"
+
+msgid "Baffi"
+msgstr "八字胡"
+
+msgid "Baffi e pizzetto"
+msgstr "八字胡加山羊胡"
+
+msgid "Balletto"
+msgstr "跳舞"
+
+msgid "Banda centrale"
+msgstr "中间横条"
+
+msgid "Banda diagonale"
+msgstr "斜条"
+
+msgid "Bandierina"
+msgstr "Bandierina"
+
+msgid "Barba"
+msgstr "胡子"
+
+msgid "Barba corta"
+msgstr "短胡子"
+
+msgid "Barba piena"
+msgstr "络腮胡"
+
+msgid "Barra"
+msgstr "Barra"
+
+msgid "Bassi"
+msgstr "低筒"
+
+msgid "Basso"
+msgstr "矮"
+
+msgid "Batte il migliore in campo, come sempre."
+msgstr "照常由场上最佳球员主罚。"
+
+msgid "Batte il più vicino al pallone, come sempre."
+msgstr "照常由离球最近的球员主罚。"
+
+msgid "Bel contrasto di {n}."
+msgstr "{n} 漂亮的抢断。"
+
+msgid "Benvenuto"
+msgstr "新手"
+
+msgid "Bianca"
+msgstr "白色"
+
+msgid "Bianche"
+msgstr "白色"
+
+msgid "Bianco"
+msgstr "白色"
+
+msgid "Bicicletta"
+msgstr "彩虹过人"
+
+msgid "Bionda"
+msgstr "金色"
+
+msgid "Biondo"
+msgstr "金色"
+
+msgid "Biondo cenere"
+msgstr "灰金色"
+
+msgid "Biondo con punte rosa"
+msgstr "金发粉色挑染"
+
+msgid "Biondo platino"
+msgstr "铂金色"
+
+msgid "Biondo scuro"
+msgstr "深金色"
+
+msgid "Blocco basso e stretto davanti all'area; si pressa solo vicino."
+msgstr "禁区前低位紧凑防守；只在近处逼抢。"
+
+msgid "Blu"
+msgstr "蓝色"
+
+msgid "Box to box"
+msgstr "全能中场"
+
+msgid "Braccia conserte"
+msgstr "双臂抱胸"
+
+msgid "Bravo!"
+msgstr "好样的！"
+
+msgid "Bronzo"
+msgstr "青铜"
+
+msgid "Bruna"
+msgstr "棕色"
+
+msgid "Button"
+msgstr "Button"
+
+msgid "C. Fumagalli"
+msgstr "C. Fumagalli"
+
+msgid "CA"
+msgstr "CA"
+
+msgid "CAMBI"
+msgstr "换人"
+
+msgid "CAMBIO"
+msgstr "换人"
+
+msgid "CAMPIONATO"
+msgstr "联赛"
+
+msgid "CAMPIONI!"
+msgstr "冠军！"
+
+msgid "CASA"
+msgstr "主队"
+
+msgid "CC"
+msgstr "CM"
+
+msgid "CD"
+msgstr "CD"
+
+msgid "CEN"
+msgstr "MID"
+
+msgid "CHAMPIONS · TURNO %d DI 7"
+msgstr "CHAMPIONS · 第%d/7轮"
+
+msgid "COC"
+msgstr "CAM"
+
+msgid "COLORI"
+msgstr "颜色"
+
+msgid "CONTINUA"
+msgstr "继续"
+
+msgid "CONTINUA CARRIERA"
+msgstr "继续生涯"
+
+msgid "CUR"
+msgstr "CUR"
+
+msgid "CURVE"
+msgstr "CURVE"
+
+msgid "Calci piazzati"
+msgstr "定位球"
+
+msgid "Calci piazzati  ▾"
+msgstr "定位球  ▾"
+
+msgid "Calcio alla bandierina"
+msgstr "踢角旗"
+
+msgid "Calcio d'angolo"
+msgstr "角球"
+
+msgid "Calcio d'angolo per {s}."
+msgstr "{s} 获得角球。"
+
+msgid "Calcio di rigore! {n} atterra {o}."
+msgstr "点球！{n} 放倒了 {o}。"
+
+msgid "Calendario"
+msgstr "赛程"
+
+msgid "Calvo"
+msgstr "光头"
+
+msgid "Calzettoni"
+msgstr "球袜"
+
+msgid "Cambi %d/%d"
+msgstr "换人 %d/%d"
+
+msgid "Cambi: %d/%d"
+msgstr "换人：%d/%d"
+
+msgid "Cambio pronto"
+msgstr "换人就绪"
+
+msgid "Cambio: "
+msgstr "换人： "
+
+msgid "Campionato"
+msgstr "联赛"
+
+msgid "Campioni"
+msgstr "冠军"
+
+msgid "Campioni!"
+msgstr "夺冠！"
+
+msgid "Campo"
+msgstr "Campo"
+
+msgid "Cancella"
+msgstr "删除"
+
+msgid "Cancella carriera"
+msgstr "删除生涯"
+
+msgid "Cancella la carriera salvata"
+msgstr "删除已保存的生涯"
+
+msgid "Capelli"
+msgstr "头发"
+
+msgid "Capitano"
+msgstr "Capitano"
+
+msgid "Capriola"
+msgstr "空翻"
+
+msgid "Carriera"
+msgstr "生涯"
+
+msgid "Carta"
+msgstr "Carta"
+
+msgid "Cartellino giallo per {n}."
+msgstr "{n} 吃到黄牌。"
+
+msgid "Cartellino rosso: {n} lascia il campo."
+msgstr "红牌：{n} 被罚下场。"
+
+msgid "Cartelloni"
+msgstr "Cartelloni"
+
+msgid "Casa"
+msgstr "主场"
+
+msgid "Caschetto"
+msgstr "波波头"
+
+msgid "Cassa"
+msgstr "余额"
+
+msgid "Castana"
+msgstr "棕色"
+
+msgid "Castano"
+msgstr "棕色"
+
+msgid "Castano chiaro"
+msgstr "浅棕色"
+
+msgid "Castano con punte bionde"
+msgstr "棕发金色挑染"
+
+msgid "Castano scuro"
+msgstr "深棕色"
+
+msgid "Casuale"
+msgstr "随机"
+
+msgid "Catenaccio"
+msgstr "链式防守"
+
+msgid "Cavallo"
+msgstr "马"
+
+msgid "Ce l'hai già: il doppione lo potenzia"
+msgstr "已拥有：重复卡将用于升级"
+
+msgid "Centrocampista"
+msgstr "中场"
+
+msgid "Cerca acquirenti"
+msgstr "寻找买家"
+
+msgid "Cerca il fondo"
+msgstr "下底传中"
+
+msgid "Cerco... (se non compare, scrivi sotto l'indirizzo che vede il tuo amico)"
+msgstr "搜索中……（如果没出现，在下方输入好友看到的地址）"
+
+msgid "Champions"
+msgstr "Champions"
+
+msgid "Champions vinta da %s!"
+msgstr "%s 赢得 Champions！"
+
+msgid "Champions vinta!"
+msgstr "赢得 Champions！"
+
+msgid "Champions · Turno %d"
+msgstr "Champions · 第%d轮"
+
+msgid "Champions: non sei tra le prime due del girone, niente finale."
+msgstr "Champions：你没有进入小组前二，无缘决赛。"
+
+msgid "Che gol di {n}!"
+msgstr "{n} 打进精彩进球！"
+
+msgid "Che numero di {n} su {o}!"
+msgstr "{n} 对 {o} 秀了一手绝活！"
+
+msgid "Che occasione per {n}! Chiude {o}."
+msgstr "{n} 的好机会！{o} 封堵。"
+
+msgid "Che sfortuna per {n}: palo!"
+msgstr "{n} 太不走运：击中门柱！"
+
+msgid "Che sfortuna: autogol, punto per {s}."
+msgstr "太不走运：乌龙球，{s} 得分。"
+
+msgid "Chevron"
+msgstr "人字纹"
+
+msgid "Chi crea la sfida gioca in casa e sceglie la durata (quella delle sue Impostazioni). Su iPhone, la prima volta, permetti l'accesso alla rete locale."
+msgstr "创建对战的一方坐镇主场并决定比赛时长（使用其设置中的时长）。在 iPhone 上首次使用时，请允许访问本地网络。"
+
+msgid "Chiara"
+msgstr "白皙"
+
+msgid "Chiarissima"
+msgstr "极白"
+
+msgid "Chiave"
+msgstr "钥匙"
+
+msgid "Chignon"
+msgstr "发髻"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Chiudi"
+msgstr "关闭"
+
+msgid "Chiudi %d partite senza subire gol"
+msgstr "%d场比赛零封对手"
+
+msgid "Chiudi una partita senza subire gol"
+msgstr "一场比赛零封对手"
+
+msgid "Cinque a centrocampo e una punta sola: compatta, si chiude bene."
+msgstr "五名中场一名前锋：阵型紧凑，防守稳固。"
+
+msgid "Cinque dietro con gli esterni che spingono, due punte in avanti."
+msgstr "五后卫，边翼卫积极前插，前场双前锋。"
+
+msgid "Città di"
+msgstr "Città di"
+
+msgid "Ciuffo"
+msgstr "飞机头"
+
+msgid "Claim"
+msgstr "Claim"
+
+msgid "Classica: due punte e quattro a centrocampo, coperta in ogni zona."
+msgstr "经典：双前锋加四中场，各区域都有覆盖。"
+
+msgid "Classifica"
+msgstr "积分榜"
+
+msgid "Clic"
+msgstr "Clic"
+
+msgid "Coda"
+msgstr "马尾"
+
+msgid "Col pallone corre lungo la fascia fino in fondo per il cross."
+msgstr "持球时沿边路一路下底传中。"
+
+msgid "Col pallone rientra verso il centro e cerca la porta."
+msgstr "持球时内切向中路寻找射门。"
+
+msgid "Col pallone stringe verso il centro e cerca il passaggio dentro."
+msgstr "持球时向中路收缩，寻找直塞。"
+
+msgid "Col pallone sull'altra fascia entra in area sul palo lontano."
+msgstr "球在另一侧边路时插入禁区包抄远门柱。"
+
+msgid "Col pallone sull'altra fascia resta fuori area per la respinta."
+msgstr "球在另一侧边路时留在禁区外等待二点球。"
+
+msgid "Col pallone va dritto verso la porta."
+msgstr "持球时直奔球门。"
+
+msgid "Col pallone va sul fondo per il cross."
+msgstr "持球时下底传中。"
+
+msgid "Collegamento in corso..."
+msgstr "连接中……"
+
+msgid "Collegamento non riuscito (errore %d)"
+msgstr "连接失败（错误 %d）"
+
+msgid "Colletto"
+msgstr "领口"
+
+msgid "Colore"
+msgstr "颜色"
+
+msgid "Colore degli occhi"
+msgstr "眼睛颜色"
+
+msgid "Colore della barba"
+msgstr "胡子颜色"
+
+msgid "Colori presi dalla maglia (%s)."
+msgstr "颜色取自球衣（%s）。"
+
+msgid "Colpetto e giro"
+msgstr "挑拨转身"
+
+msgid "Colpito il legno!"
+msgstr "击中门框！"
+
+msgid "Colpo di tacco"
+msgstr "脚后跟"
+
+msgid "Colpo di testa!"
+msgstr "头球！"
+
+msgid "Come i capelli"
+msgstr "同发色"
+
+msgid "Come il 4-3-3, ma con un mediano basso davanti alla difesa."
+msgstr "类似4-3-3，但在防线前多一名后腰。"
+
+msgid "Come il 4-3-3, ma con un trequartista dietro ai tre davanti."
+msgstr "类似4-3-3，但在三前锋身后多一名前腰。"
+
+msgid "Come si gioca"
+msgstr "玩法说明"
+
+msgid "Come una nuova carriera, senza rifare squadra e campione: restano nome, maglie, stemma e l'aspetto e il ruolo del campione (le sue statistiche ripartono). Tutto il resto da zero: rosa, crediti, divisione, pacchetti e obiettivi. Il tutorial si salta."
+msgstr "如同新生涯，但无需重建球队和球星：保留队名、球衣、队徽以及球星的外观和位置（能力值重置）。其余全部清零：阵容、金币、联赛级别、卡包和目标。跳过教程。"
+
+msgid "Compra"
+msgstr "购买"
+
+msgid "Con la palla"
+msgstr "持球"
+
+msgid "Conduzione in avanti"
+msgstr "向前带球"
+
+msgid "Conduzione interna"
+msgstr "内收带球"
+
+msgid "Conduzione palla"
+msgstr "带球推进"
+
+msgid "Conferma +%d"
+msgstr "确认 +%d"
+
+msgid "Conferma e allenati"
+msgstr "确认并训练"
+
+msgid "Conferma: scarta tutti +%d"
+msgstr "确认：全部分解 +%d"
+
+msgid "Consolas"
+msgstr "Consolas"
+
+msgid "Continua"
+msgstr "继续"
+
+msgid "Contrasto vinto da {n} su {o}."
+msgstr "{n} 从 {o} 脚下抢断成功。"
+
+msgid "Controfferta: vogliono %s"
+msgstr "还价：对方要 %s"
+
+msgid "Controfferta: vogliono %s."
+msgstr "还价：对方要 %s。"
+
+msgid "Contropiede"
+msgstr "防守反击"
+
+msgid "Copertura della profondità"
+msgstr "保护身后"
+
+msgid "Coriandoli"
+msgstr "Coriandoli"
+
+msgid "Corona"
+msgstr "王冠"
+
+msgid "Corpo"
+msgstr "Corpo"
+
+msgid "Corporatura"
+msgstr "体型"
+
+msgid "Corre da un'area all'altra e si inserisce in area quando attacchiamo."
+msgstr "从一个禁区跑到另一个禁区，进攻时插入禁区。"
+
+msgid "Corre sulla fascia oltre il compagno e arriva fino al fondo."
+msgstr "沿边路套边超过队友，一直跑到底线。"
+
+msgid "Corte"
+msgstr "短袖"
+
+msgid "Corti"
+msgstr "短"
+
+msgid "Corto o lungo secondo chi è libero."
+msgstr "视队友空位短传或长传。"
+
+msgid "Costruzione dal basso"
+msgstr "后场组织"
+
+msgid "Courier New"
+msgstr "Courier New"
+
+msgid "Crea il tuo campione"
+msgstr "创建你的球星"
+
+msgid "Crea la sfida"
+msgstr "创建对战"
+
+msgid "Crea la tua squadra e parti dalla Terza Divisione."
+msgstr "创建你的球队，从丙级联赛起步。"
+
+msgid "Crediti insufficienti"
+msgstr "金币不足"
+
+msgid "Cresta"
+msgstr "莫西干"
+
+msgid "Croce"
+msgstr "十字"
+
+msgid "Croqueta"
+msgstr "克罗克塔"
+
+msgid "Cuore con le mani"
+msgstr "比心"
+
+msgid "D. Sartori"
+msgstr "D. Sartori"
+
+msgid "DA"
+msgstr "DA"
+
+msgid "DC"
+msgstr "CB"
+
+msgid "DD"
+msgstr "DD"
+
+msgid "DERBY"
+msgstr "德比"
+
+msgid "DERBY!"
+msgstr "德比！"
+
+msgid "DIF"
+msgstr "DEF"
+
+msgid "DIVERSE"
+msgstr "DIVERSE"
+
+msgid "DR"
+msgstr "净胜"
+
+msgid "DRI"
+msgstr "DRI"
+
+msgid "Decise"
+msgstr "剑眉"
+
+msgid "Derby perso o pareggiato: niente premio in più."
+msgstr "德比输了或打平：没有额外奖金。"
+
+msgid "Derby · "
+msgstr "德比 · "
+
+msgid "Di testa!"
+msgstr "头球！"
+
+msgid "Diagonale"
+msgstr "斜纹"
+
+msgid "Difende la sua zona."
+msgstr "防守自己的区域。"
+
+msgid "Difensore"
+msgstr "后卫"
+
+msgid "Difensori in linea, alti, che salgono insieme: fuorigioco."
+msgstr "后卫保持一条线，压上并同步上抢：越位陷阱。"
+
+msgid "Difesa"
+msgstr "防守"
+
+msgid "Difesa alta"
+msgstr "高位防线"
+
+msgid "Difficile"
+msgstr "困难"
+
+msgid "Difficoltà avversari"
+msgstr "对手难度"
+
+msgid "Dinamo"
+msgstr "Dinamo"
+
+msgid "Disco"
+msgstr "Disco"
+
+msgid "Disegna la giocata. Vinci il campionato."
+msgstr "画出你的妙招，赢下联赛。"
+
+msgid "Disegna una linea che finisce in porta. Angolini = più punti."
+msgstr "画一条线到球门里。打死角得分更多。"
+
+msgid "Disegna una linea dal tuo giocatore fino all'avversario."
+msgstr "从你的球员画一条线到对手。"
+
+msgid "Dito sulla bocca"
+msgstr "嘘声手势"
+
+msgid "Divisa"
+msgstr "队服"
+
+msgid "Divisa salvata"
+msgstr "队服已保存"
+
+msgid "Dopo ogni suo gol il campione esulta così, con la telecamera su di lui. Tocca una scelta per vederla; in partita un tocco la salta."
+msgstr "每次进球后球星都会这样庆祝，镜头对准他。点击选项预览；比赛中点击一下可跳过。"
+
+msgid "Doppio passo"
+msgstr "双踩单车"
+
+msgid "Doppio passo inverso"
+msgstr "反向双踩单车"
+
+msgid "Doppione al massimo (+5)"
+msgstr "重复卡已满级（+5）"
+
+msgid "Doppione: %s"
+msgstr "重复卡：%s"
+
+msgid "Dribbling"
+msgstr "盘带"
+
+msgid "Dribbling di {n}, {o} resta lì."
+msgstr "{n} 盘带过人，{o} 原地愣住。"
+
+msgid "Dribbling fallito"
+msgstr "盘带失败"
+
+msgid "Dritte"
+msgstr "直眉"
+
+msgid "Due ali e due punte: quattro davanti, solo due in mezzo a coprire."
+msgstr "双边锋加双前锋：前场四人，中路只有两人保护。"
+
+msgid "Due mediani, due esterni e un trequartista dietro all'unica punta."
+msgstr "双后腰、双边前卫和一名前腰支援单前锋。"
+
+msgid "Due mediani, due trequartisti e due punte: tutto per vie centrali."
+msgstr "双后腰、双前腰加双前锋：全走中路。"
+
+msgid "Duello e passaggio"
+msgstr "对抗与传球"
+
+msgid "Durata di un tempo"
+msgstr "半场时长"
+
+msgid "Durata, difficoltà"
+msgstr "时长、难度"
+
+msgid "E. Mazzoleni"
+msgstr "E. Mazzoleni"
+
+msgid "E. Ronchi"
+msgstr "E. Ronchi"
+
+msgid "ED"
+msgstr "RM"
+
+msgid "ENTRA"
+msgstr "上场"
+
+msgid "ES"
+msgstr "LM"
+
+msgid "ESCE"
+msgstr "下场"
+
+msgid "ESPULSO"
+msgstr "罚下"
+
+msgid "Effetti"
+msgstr "Effetti"
+
+msgid "Elastico"
+msgstr "牛尾巴"
+
+msgid "Elastico inverso"
+msgstr "反向牛尾巴"
+
+msgid "Entra"
+msgstr "加入"
+
+msgid "Entra in area quando serve."
+msgstr "需要时插入禁区。"
+
+msgid "Entra in una sfida"
+msgstr "加入对战"
+
+msgid "Equilibrata"
+msgstr "均衡"
+
+msgid "Equilibrato"
+msgstr "均衡"
+
+msgid "Erba"
+msgstr "Erba"
+
+msgid "Esagono"
+msgstr "六边形"
+
+msgid "Esce forte su chi ha il pallone nella sua zona."
+msgstr "强力上抢本区域的持球人。"
+
+msgid "Esce quando arriva prima degli attaccanti."
+msgstr "比进攻球员先到时出击。"
+
+msgid "Esce solo sui palloni sicuri."
+msgstr "只在有把握时出击。"
+
+msgid "Esce un po' quando la squadra sale."
+msgstr "球队压上时稍微前出。"
+
+msgid "Esci"
+msgstr "退出"
+
+msgid "Esci dall'allenamento"
+msgstr "退出训练"
+
+msgid "Esci dall'amichevole"
+msgstr "退出友谊赛"
+
+msgid "Esci dalla sfida"
+msgstr "退出对战"
+
+msgid "Espulsioni"
+msgstr "红牌"
+
+msgid "Espulso {n}! {s} in dieci."
+msgstr "{n} 被罚下！{s} 少一人。"
+
+msgid "Espulso!"
+msgstr "罚下！"
+
+msgid "Espulso: non si può cambiare"
+msgstr "已罚下：无法换人"
+
+msgid "Esultanza"
+msgstr "庆祝动作"
+
+msgid "Eterocromia azzurro e marrone"
+msgstr "异色瞳 蓝棕"
+
+msgid "Eterocromia verde e nocciola"
+msgstr "异色瞳 绿褐"
+
+msgid "Europa centrale"
+msgstr "中欧"
+
+msgid "Europa dell'Est"
+msgstr "东欧"
+
+msgid "F. Zanella"
+msgstr "F. Zanella"
+
+msgid "FC Tiro a Giro"
+msgstr "FC Tiro a Giro"
+
+msgid "FINALE DI CHAMPIONS"
+msgstr "CHAMPIONS 决赛"
+
+msgid "FIS"
+msgstr "PHY"
+
+msgid "FPS %d · %.1f ms"
+msgstr "FPS %d · %.1f ms"
+
+msgid "FPS %d · peggiore %.1f ms\n%s\ndisegni %d · 3D %d×%d"
+msgstr "FPS %d · peggiore %.1f ms\n%s\ndisegni %d · 3D %d×%d"
+
+msgid "FPS medi %.1f · %s\n"
+msgstr "FPS medi %.1f · %s\n"
+
+msgid "FUORICLASSE"
+msgstr "巨星"
+
+msgid "Facile"
+msgstr "简单"
+
+msgid "Fai %d assist"
+msgstr "完成%d次助攻"
+
+msgid "Fai %d assist coi giocatori di fascia (terzini, esterni, ali)"
+msgstr "用边路球员（边后卫、边前卫、边锋）完成%d次助攻"
+
+msgid "Fai %d assist coi tuoi trequartisti (COC)"
+msgstr "用你的前腰（CAM）完成%d次助攻"
+
+msgid "Fai %d dribbling riusciti"
+msgstr "完成%d次成功盘带"
+
+msgid "Fai 2 assist"
+msgstr "完成2次助攻"
+
+msgid "Fai 3 dribbling riusciti"
+msgstr "完成3次成功盘带"
+
+msgid "Fai 40 passaggi riusciti"
+msgstr "完成40次成功传球"
+
+msgid "Fai 6 tiri in porta"
+msgstr "完成6次射正"
+
+msgid "Fai il primo assist"
+msgstr "完成首次助攻"
+
+msgid "Fai l'offerta: %s"
+msgstr "出价：%s"
+
+msgid "Fai segnare il tuo campione"
+msgstr "让你的球星进球"
+
+msgid "Falli"
+msgstr "犯规"
+
+msgid "Fallo"
+msgstr "犯规"
+
+msgid "Fallo di {n} su {o}: punizione."
+msgstr "{n} 对 {o} 犯规：任意球。"
+
+msgid "Faro"
+msgstr "Faro"
+
+msgid "Fasce"
+msgstr "边路"
+
+msgid "Fase difensiva"
+msgstr "防守阶段"
+
+msgid "Fase offensiva"
+msgstr "进攻阶段"
+
+msgid "Fatto"
+msgstr "完成"
+
+msgid "Fiamma"
+msgstr "火焰"
+
+msgid "Figura"
+msgstr "Figura"
+
+msgid "Finale di Champions"
+msgstr "Champions 决赛"
+
+msgid "Finale: %s contro %s."
+msgstr "决赛：%s 对阵 %s。"
+
+msgid "Fine partita"
+msgstr "比赛结束"
+
+msgid "Fine partita: %d – %d"
+msgstr "比赛结束：%d – %d"
+
+msgid "Fine stagione: %d° posto · %s · premio %s"
+msgstr "赛季结束：第%d名 · %s · 奖金 %s"
+
+msgid "Finisci prima il pacchetto aperto"
+msgstr "请先开完已打开的卡包"
+
+msgid "Finta avanti e giro"
+msgstr "前假转身"
+
+msgid "Finta col cucchiaio"
+msgstr "勺子假动作"
+
+msgid "Finta di corpo"
+msgstr "身体假动作"
+
+msgid "Finta di tiro"
+msgstr "假射"
+
+msgid "Finta e giro"
+msgstr "克鲁伊夫转身"
+
+msgid "Fisico"
+msgstr "身体"
+
+msgid "Fix"
+msgstr "Fix"
+
+msgid "Flash"
+msgstr "Flash"
+
+msgid "Folte"
+msgstr "浓密"
+
+msgid "Fondo o dentro secondo lo spazio."
+msgstr "视空间下底或内传。"
+
+msgid "Forma"
+msgstr "形状"
+
+msgid "Formazione"
+msgstr "阵型"
+
+msgid "Formazione %d"
+msgstr "阵型 %d"
+
+msgid "Formazione %d: %s"
+msgstr "阵型 %d：%s"
+
+msgid "Formazione e titolari"
+msgstr "阵型与首发"
+
+msgid "Formazioni salvate"
+msgstr "已保存阵型"
+
+msgid "Formazioni salvate  ▾"
+msgstr "已保存阵型  ▾"
+
+msgid "Fortitudo"
+msgstr "Fortitudo"
+
+msgid "Forza %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
+msgstr "实力 %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
+
+msgid "Francia e Belgio"
+msgstr "法国和比利时"
+
+msgid "Frangia"
+msgstr "刘海"
+
+msgid "Fulmine"
+msgstr "闪电"
+
+msgid "Fuori"
+msgstr "客场"
+
+msgid "Fuoriclasse"
+msgstr "巨星"
+
+msgid "Fuorigioco"
+msgstr "越位"
+
+msgid "G. Bonfanti"
+msgstr "G. Bonfanti"
+
+msgid "GIOCA"
+msgstr "开始"
+
+msgid "GIORNATA %d DI %d"
+msgstr "第%d/%d轮"
+
+msgid "GOL di {n} al {m}'!"
+msgstr "{n} 第{m}分钟进球！"
+
+msgid "GOL!"
+msgstr "球进了！"
+
+msgid "GOL! +%d · %s"
+msgstr "进球！+%d · %s"
+
+msgid "Gialle"
+msgstr "黄色"
+
+msgid "Giallo a {n}: entrata in ritardo."
+msgstr "{n} 黄牌：铲球过晚。"
+
+msgid "Giglio"
+msgstr "百合"
+
+msgid "Gioca %d partite"
+msgstr "进行%d场比赛"
+
+msgid "Gioca 3 partite"
+msgstr "进行3场比赛"
+
+msgid "Gioca corto: i centrali si aprono ai lati dell'area e il mediano viene a prendere palla."
+msgstr "短传组织：中卫拉开到禁区两侧，后腰回撤接球。"
+
+msgid "Gioca la prima partita"
+msgstr "进行首场比赛"
+
+msgid "Gioca tra le linee"
+msgstr "线间游走"
+
+msgid "Gioca una partita"
+msgstr "进行一场比赛"
+
+msgid "Gioca: giornata %d %s %s"
+msgstr "开始：第%d轮 %s %s"
+
+msgid "Giocatore"
+msgstr "球员"
+
+msgid "Giocatore non più disponibile"
+msgstr "球员已不可用"
+
+msgid "Giocatore non trovato"
+msgstr "未找到球员"
+
+msgid "Gioco a due tocchi"
+msgstr "两脚出球"
+
+msgid "Gioco di sponda"
+msgstr "背身做球"
+
+msgid "Giornata %d · %s"
+msgstr "第%d轮 · %s"
+
+msgid "Giravolta"
+msgstr "转圈"
+
+msgid "Giro e tocco"
+msgstr "转身拨球"
+
+msgid "Girocollo"
+msgstr "圆领"
+
+msgid "Girone di sola andata: le prime due giocano la finale. Turni giocati: %d di %d."
+msgstr "单循环小组赛：前二名进入决赛。已赛轮次：%d/%d。"
+
+msgid "Già al massimo: si può solo scartare"
+msgstr "已满级：只能分解"
+
+msgid "Già uscito: non rientra"
+msgstr "已换下：不能再上场"
+
+msgid "Gol"
+msgstr "进球"
+
+msgid "Gol %d su %d · Angolini %d"
+msgstr "进球 %d/%d · 死角 %d"
+
+msgid "Gol subito"
+msgstr "失球"
+
+msgid "Gol! {n} fa esplodere lo stadio."
+msgstr "进球！{n} 引爆全场。"
+
+msgid "Grande intervento di {o} su {n}!"
+msgstr "{o} 精彩扑救，拒绝了 {n}！"
+
+msgid "Grande intervento di {o}!"
+msgstr "{o} 精彩扑救！"
+
+msgid "Grandi"
+msgstr "大眼"
+
+msgid "Gratis"
+msgstr "免费"
+
+msgid "Gratis, uno solo: 5 giocatori per partire"
+msgstr "免费，仅一次：5名起步球员"
+
+msgid "Grigia"
+msgstr "灰色"
+
+msgid "Grigio"
+msgstr "灰色"
+
+msgid "Guarda un video"
+msgstr "观看视频"
+
+msgid "HScrollBar"
+msgstr "HScrollBar"
+
+msgid "Hai già fatto %d cambi"
+msgstr "你已换了%d人"
+
+msgid "Hai già fatto un'offerta oggi: riprova alla prossima giornata"
+msgstr "今天已出过价：下一轮再试"
+
+msgid "Hai un avversario alle spalle: tocca Scatto."
+msgstr "对手在你身后：点击冲刺。"
+
+msgid "Head"
+msgstr "Head"
+
+msgid "Helvetica Neue"
+msgstr "Helvetica Neue"
+
+msgid "Ho capito, vai al menu"
+msgstr "明白了，去主菜单"
+
+msgid "I comandi"
+msgstr "操作"
+
+msgid "I. Duarte"
+msgstr "I. Duarte"
+
+msgid "II"
+msgstr "II"
+
+msgid "IN CASA"
+msgstr "主场"
+
+msgid "IN TRASFERTA"
+msgstr "客场"
+
+msgid "Il campione entra in rosa come un giovane forte della Terza Divisione (%s), con l'aspetto che hai scelto."
+msgstr "球星作为丙级联赛的强力新秀加入阵容（%s），外观由你选定。"
+
+msgid "Il mercato per ora è chiuso: i giocatori nuovi arrivano dai pacchetti. Quelli che non servono si scartano per crediti, di più per i più forti."
+msgstr "转会市场暂时关闭：新球员来自卡包。用不上的球员可分解为金币，越强得越多。"
+
+msgid "Il pacchetto Weekend c'è solo sabato e domenica"
+msgstr "周末卡包仅在周六和周日开放"
+
+msgid "Il pacchetto di benvenuto si apre una volta sola"
+msgstr "新手卡包只能开启一次"
+
+msgid "Il pallone sbatte sul palo!"
+msgstr "球击中门柱！"
+
+msgid "Il tuo amico tocca \"Entra in una sfida\": ti vede nell'elenco, oppure scrive questo indirizzo:"
+msgstr "你的好友点击“加入对战”：会在列表中看到你，或者输入这个地址："
+
+msgid "Il tuo campione fa %d triplette"
+msgstr "你的球星完成%d次帽子戏法"
+
+msgid "Il tuo campione fa una tripletta"
+msgstr "你的球星完成帽子戏法"
+
+msgid "Il tuo campione non si vende"
+msgstr "你的球星不能出售"
+
+msgid "Il tuo campione segna %d gol"
+msgstr "你的球星打进%d球"
+
+msgid "Il tuo campione segna il primo gol"
+msgstr "你的球星打进首球"
+
+msgid "Il tuo portiere fa %d parate"
+msgstr "你的门将完成%d次扑救"
+
+msgid "Impostazioni"
+msgstr "设置"
+
+msgid "In attesa dell'amico..."
+msgstr "等待好友……"
+
+msgid "In attesa dell'avversario..."
+msgstr "等待对手……"
+
+msgid "In due sul portatore già nella sua metà campo, linea alta."
+msgstr "两人在本方半场就夹击持球人，防线压高。"
+
+msgid "In formazione %s al posto di %s."
+msgstr "首发中 %s 顶替 %s。"
+
+msgid "In ginocchio"
+msgstr "跪地"
+
+msgid "In partita: %s. Alto = più forte di testa (e il portiere copre di più), meno agile; basso = più agile nel dribbling, meno forte di testa e nei contrasti; robusto = più forte nei contrasti, meno veloce; snello = più veloce e resistente, meno forte."
+msgstr "比赛中：%s。高 = 头球更强（门将覆盖范围更大），但不够灵活；矮 = 盘带更灵活，头球和对抗较弱；壮 = 对抗更强，速度较慢；瘦 = 更快更耐跑，力量较弱。"
+
+msgid "In porta"
+msgstr "射正"
+
+msgid "In vendita · togli"
+msgstr "出售中 · 撤回"
+
+msgid "In vendita: dopo la prossima partita arriva un'offerta"
+msgstr "出售中：下场比赛后会收到报价"
+
+msgid "Incasso %s · stipendi %s"
+msgstr "收入 %s · 工资 %s"
+
+msgid "Incasso partita"
+msgstr "比赛收入"
+
+msgid "Inchino"
+msgstr "鞠躬"
+
+msgid "Indici al cielo"
+msgstr "双指指天"
+
+msgid "Indietro"
+msgstr "返回"
+
+msgid "Indirizzo"
+msgstr "地址"
+
+msgid "Indirizzo non valido"
+msgstr "地址无效"
+
+msgid "Inserimento in area"
+msgstr "插入禁区"
+
+msgid "Intervallo"
+msgstr "中场休息"
+
+msgid "Isole britanniche"
+msgstr "不列颠群岛"
+
+msgid "Istruzioni"
+msgstr "指令"
+
+msgid "Istruzioni del posto · %s"
+msgstr "位置指令 · %s"
+
+msgid "Italia"
+msgstr "意大利"
+
+msgid "J. Novak"
+msgstr "J. Novak"
+
+msgid "K. Mensah"
+msgstr "K. Mensah"
+
+msgid "Kit"
+msgstr "Kit"
+
+msgid "Km percorsi"
+msgstr "跑动距离(km)"
+
+msgid "L'amico ha un'altra versione del gioco"
+msgstr "好友的游戏版本不同"
+
+msgid "L'amico si è scollegato"
+msgstr "好友已断开连接"
+
+msgid "L'arbitro indica il dischetto: rigore per {z}!"
+msgstr "裁判指向点球点：{z} 获得点球！"
+
+msgid "L'avversario ha lasciato la sfida"
+msgstr "对手已离开对战"
+
+msgid "L. Ferrante"
+msgstr "L. Ferrante"
+
+msgid "La dirigenza è contenta, obiettivo raggiunto: %s."
+msgstr "管理层很满意，目标达成：%s。"
+
+msgid "La dirigenza è delusa, obiettivo mancato: %s."
+msgstr "管理层很失望，目标未达成：%s。"
+
+msgid "La prima vince il titolo, le prime tre giocano la Champions la stagione dopo. "
+msgstr "第一名夺得冠军，前三名下赛季参加 Champions。 "
+
+msgid "La tua rosa"
+msgstr "你的阵容"
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Lanci lunghi"
+msgstr "长传冲吊"
+
+msgid "Larga"
+msgstr "宽松"
+
+msgid "Le offerte durano 2 giornate. Accetta = il giocatore lascia la squadra per quella cifra."
+msgstr "报价有效期为2轮。接受 = 球员以该价格离队。"
+
+msgid "Le prime %s salgono di divisione. "
+msgstr "前%s名升级。 "
+
+msgid "Le ultime %s retrocedono."
+msgstr "后%s名降级。"
+
+msgid "Legno! {n} sfiora il gol."
+msgstr "击中门框！{n} 差点进球。"
+
+msgid "Leone"
+msgstr "狮子"
+
+msgid "Libertas"
+msgstr "Libertas"
+
+msgid "Linea dal pallone all'angolo che vuoi. Il portiere si tuffa."
+msgstr "从球画线到你想要的角落。门将会扑救。"
+
+msgid "Linea dal pallone in porta, curvala per scavalcare la barriera."
+msgstr "从球画线到球门，画弧线绕过人墙。"
+
+msgid "Lo stemma"
+msgstr "队徽"
+
+msgid "Lo stile vale per tutta la squadra; i colori sono quelli scelti per la maglia."
+msgstr "风格适用于全队；颜色为球衣所选颜色。"
+
+msgid "Lunghe"
+msgstr "长袖"
+
+msgid "Lunghi"
+msgstr "长"
+
+msgid "Lupo"
+msgstr "狼"
+
+msgid "M. Bellucci"
+msgstr "M. Bellucci"
+
+msgid "M. Okoye"
+msgstr "M. Okoye"
+
+msgid "MERCATO"
+msgstr "转会市场"
+
+msgid "MIA"
+msgstr "我队"
+
+msgid "Maglia"
+msgstr "球衣"
+
+msgid "Mani alle orecchie"
+msgstr "侧耳倾听"
+
+msgid "Maniche"
+msgstr "袖子"
+
+msgid "Mantiene la posizione"
+msgstr "保持位置"
+
+msgid "Manuale (prova)"
+msgstr "手动（测试）"
+
+msgid "Mappa dei tiri"
+msgstr "射门分布"
+
+msgid "Marcatura stretta"
+msgstr "紧逼盯人"
+
+msgid "Marrone"
+msgstr "棕色"
+
+msgid "Marrone scuro"
+msgstr "深棕色"
+
+msgid "Master"
+msgstr "Master"
+
+msgid "Maxischermo"
+msgstr "Maxischermo"
+
+msgid "Medio"
+msgstr "中等"
+
+msgid "Mediterraneo e Medio Oriente"
+msgstr "地中海和中东"
+
+msgid "Menlo"
+msgstr "Menlo"
+
+msgid "Mercato"
+msgstr "转会市场"
+
+msgid "Meteo"
+msgstr "天气"
+
+msgid "Metà classifica (primi %d)"
+msgstr "中游（前%d名）"
+
+msgid "Metà classifica (primi 5)"
+msgstr "中游（前5名）"
+
+msgid "Metà e metà"
+msgstr "对半"
+
+msgid "Metà stagione"
+msgstr "赛季中期"
+
+msgid "Mezzala di copertura"
+msgstr "掩护型中场"
+
+msgid "Migliorati: "
+msgstr "进步： "
+
+msgid "Mirino"
+msgstr "Mirino"
+
+msgid "Modello"
+msgstr "Modello"
+
+msgid "Molto scura"
+msgstr "黝黑"
+
+msgid "Montagna"
+msgstr "山峰"
+
+msgid "Motivo"
+msgstr "图案"
+
+msgid "Musica"
+msgstr "音乐"
+
+msgid "N. Corradi"
+msgstr "N. Corradi"
+
+msgid "NOME DEL CAMPIONE"
+msgstr "球星名字"
+
+msgid "NOME DELLA TUA SQUADRA"
+msgstr "你的球队名称"
+
+msgid "Naturali"
+msgstr "自然"
+
+msgid "Nella tua squadra cresce solo il tuo [b]campione[/b], giocando. Gli altri si migliorano coi [b]doppioni[/b] dei pacchetti."
+msgstr "你的球队中只有你的[b]球星[/b]会通过比赛成长。其他人通过卡包中的[b]重复卡[/b]来提升。"
+
+msgid "Nera"
+msgstr "黑色"
+
+msgid "Nere"
+msgstr "黑色"
+
+msgid "Nero"
+msgstr "黑色"
+
+msgid "Nero con punte blu"
+msgstr "黑发蓝色挑染"
+
+msgid "Nero corvino"
+msgstr "乌黑"
+
+msgid "Nessun dato sui giocatori per questa partita."
+msgstr "本场没有球员数据。"
+
+msgid "Nessun record"
+msgstr "暂无纪录"
+
+msgid "Nessuna"
+msgstr "无"
+
+msgid "Nessuna carriera salvata."
+msgstr "没有已保存的生涯。"
+
+msgid "Nessuna controfferta da accettare"
+msgstr "没有可接受的还价"
+
+msgid "Nessuna risposta da %s: siete sulla stessa rete Wi-Fi?"
+msgstr "%s 没有回应：你们在同一个 Wi-Fi 网络吗？"
+
+msgid "Nessuno"
+msgstr "无"
+
+msgid "Neve"
+msgstr "雪"
+
+msgid "Niente da fare per {n}: il tiro esce."
+msgstr "{n} 无能为力：射门偏出。"
+
+msgid "Niente tiro"
+msgstr "未射门"
+
+msgid "Nocciola"
+msgstr "榛色"
+
+msgid "Nome"
+msgstr "名字"
+
+msgid "Nomi"
+msgstr "Nomi"
+
+msgid "Nomi sopra i giocatori"
+msgstr "球员头顶名字"
+
+msgid "Non riesco ad aprire la partita (errore %d)"
+msgstr "无法开启比赛（错误 %d）"
+
+msgid "Non trovo la rete Wi-Fi: collegati al Wi-Fi e riprova."
+msgstr "找不到 Wi-Fi 网络：请连接 Wi-Fi 后重试。"
+
+msgid "Non è un doppione"
+msgstr "不是重复卡"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Nord Europa"
+msgstr "北欧"
+
+msgid "Normale"
+msgstr "普通"
+
+msgid "Notte"
+msgstr "夜晚"
+
+msgid "Numeri della partita"
+msgstr "比赛数据"
+
+msgid "Numero di maglia"
+msgstr "球衣号码"
+
+msgid "Nuova %d"
+msgstr "新城%d"
+
+msgid "Nuova carriera"
+msgstr "新生涯"
+
+msgid "Nuova partita"
+msgstr "新比赛"
+
+msgid "Nuovo record!"
+msgstr "新纪录！"
+
+msgid "Nuvoloso"
+msgstr "多云"
+
+msgid "O. Lindqvist"
+msgstr "O. Lindqvist"
+
+msgid "ONE-FINGER FOOTBALL"
+msgstr "ONE-FINGER FOOTBALL"
+
+msgid "OSPITI"
+msgstr "客队"
+
+msgid "Obiettivi"
+msgstr "目标"
+
+msgid "Obiettivo"
+msgstr "目标"
+
+msgid "Obiettivo della dirigenza: %s."
+msgstr "管理层目标：%s。"
+
+msgid "Obiettivo: [color=%s][b]%s[/b][/color]"
+msgstr "目标：[color=%s][b]%s[/b][/color]"
+
+msgid "Occasione per {n}, respinta da {o}!"
+msgstr "{n} 的机会，被 {o} 挡出！"
+
+msgid "Occhi"
+msgstr "眼睛"
+
+msgid "Offerta accettata: %s arriva in rosa!"
+msgstr "报价已接受：%s 加入阵容！"
+
+msgid "Offerta non più valida"
+msgstr "报价已失效"
+
+msgid "Offerta rifiutata"
+msgstr "报价被拒"
+
+msgid "Offerta rifiutata. Riprova alla prossima giornata."
+msgstr "报价被拒。下一轮再试。"
+
+msgid "Offerte alle squadre"
+msgstr "向球队报价"
+
+msgid "Offerte per i tuoi"
+msgstr "求购你的球员"
+
+msgid "Offerte per i tuoi (%d)"
+msgstr "求购你的球员（%d）"
+
+msgid "Oggi"
+msgstr "今日"
+
+msgid "Oggi %d/%d fatti · ★ %d traguardi"
+msgstr "今日完成 %d/%d · ★ %d个里程碑"
+
+msgid "Ognuno segue da vicino il suo avversario per tutto il campo."
+msgstr "每人全场紧跟自己的对手。"
+
+msgid "Olanda"
+msgstr "荷兰"
+
+msgid "Olimpia"
+msgstr "Olimpia"
+
+msgid "Olivastra"
+msgstr "橄榄色"
+
+msgid "Ombra"
+msgstr "胡茬"
+
+msgid "Onda"
+msgstr "波浪"
+
+msgid "Opzione"
+msgstr "Opzione"
+
+msgid "Ora sei pronto per il campionato"
+msgstr "现在你已准备好参加联赛了"
+
+msgid "Oro"
+msgstr "黄金"
+
+msgid "Ospiti"
+msgstr "客队"
+
+msgid "Ottieni %d promozioni"
+msgstr "获得%d次升级"
+
+msgid "Ottieni la promozione"
+msgstr "获得升级"
+
+msgid "Ovale"
+msgstr "椭圆"
+
+msgid "P. Valsecchi"
+msgstr "P. Valsecchi"
+
+msgid "PADC"
+msgstr "PADC"
+
+msgid "PANCHINA"
+msgstr "替补"
+
+msgid "PAREGGIO"
+msgstr "平局"
+
+msgid "PAS"
+msgstr "PAS"
+
+msgid "PDCA"
+msgstr "PDCA"
+
+msgid "POR"
+msgstr "GK"
+
+msgid "PP"
+msgstr "PP"
+
+msgid "PROMOSSI!"
+msgstr "升级！"
+
+msgid "PROVA IN CAMPO"
+msgstr "上场试试"
+
+msgid "PT"
+msgstr "积分"
+
+msgid "PUBBLICITÀ DI PROVA"
+msgstr "测试广告"
+
+msgid "Pacchetti"
+msgstr "卡包"
+
+msgid "Pacchetto [b]%s[/b] · rosa [b]%d/%d[/b]%s"
+msgstr "[b]%s[/b] 卡包 · 阵容 [b]%d/%d[/b]%s"
+
+msgid "Pacchetto sconosciuto"
+msgstr "未知卡包"
+
+msgid "Pagella"
+msgstr "评分表"
+
+msgid "Palla lunga e alta verso le punte, anche saltando il centrocampo."
+msgstr "高空长传找前锋，可越过中场。"
+
+msgid "Pallone"
+msgstr "足球"
+
+msgid "Palo di {n}!"
+msgstr "{n} 击中门柱！"
+
+msgid "Palo!"
+msgstr "门柱！"
+
+msgid "Panchina"
+msgstr "替补席"
+
+msgid "Pannello"
+msgstr "Pannello"
+
+msgid "Pantaloncini"
+msgstr "短裤"
+
+msgid "Para!"
+msgstr "扑救！"
+
+msgid "Parata"
+msgstr "扑救"
+
+msgid "Parata di {o} sul tiro di {n}!"
+msgstr "{o} 扑出 {n} 的射门！"
+
+msgid "Parata di {o}!"
+msgstr "{o} 扑救！"
+
+msgid "Parata!"
+msgstr "扑救！"
+
+msgid "Parate"
+msgstr "扑救"
+
+msgid "Parato, respinto o fuori"
+msgstr "被扑、被挡或偏出"
+
+msgid "Pareggio"
+msgstr "平局"
+
+msgid "Partita di prova: non conta per il campionato e non cambia i crediti."
+msgstr "测试赛：不计入联赛，也不改变金币。"
+
+msgid "Partita non valida"
+msgstr "比赛无效"
+
+msgid "Passa o avanza secondo lo spazio."
+msgstr "视空间传球或推进。"
+
+msgid "Passa subito al compagno più vicino."
+msgstr "立即传给最近的队友。"
+
+msgid "Passaggi"
+msgstr "传球"
+
+msgid "Passaggi riusciti"
+msgstr "成功传球"
+
+msgid "Passaggio a effetto"
+msgstr "弧线传球"
+
+msgid "Passaggio rasoterra"
+msgstr "地面传球"
+
+msgid "Passare e tirare"
+msgstr "传球与射门"
+
+msgid "Pausa"
+msgstr "暂停"
+
+msgid "Pedalata"
+msgstr "踩单车"
+
+msgid "Pelle"
+msgstr "肤色"
+
+msgid "Pericolo! Il tiro di {n} è murato da {o}."
+msgstr "危险！{n} 的射门被 {o} 封堵。"
+
+msgid "Pillola"
+msgstr "Pillola"
+
+msgid "Pioggia"
+msgstr "雨"
+
+msgid "Pizzetto"
+msgstr "山羊胡"
+
+msgid "Polisportiva"
+msgstr "Polisportiva"
+
+msgid "Polo"
+msgstr "Polo领"
+
+msgid "Pomeriggio"
+msgstr "下午"
+
+msgid "Porta%s"
+msgstr "Porta%s"
+
+msgid "Portiere"
+msgstr "门将"
+
+msgid "Portiere classico"
+msgstr "传统门将"
+
+msgid "Portiere libero"
+msgstr "清道夫门将"
+
+msgid "Portogallo e Brasile"
+msgstr "葡萄牙和巴西"
+
+msgid "Possesso"
+msgstr "控球"
+
+msgid "Potenzia"
+msgstr "升级"
+
+msgid "Precipitazione"
+msgstr "Precipitazione"
+
+msgid "Premio del derby"
+msgstr "德比奖金"
+
+msgid "Pressa quando il pallone è vicino."
+msgstr "球靠近时逼抢。"
+
+msgid "Pressa solo quando il pallone è vicino."
+msgstr "只在球靠近时逼抢。"
+
+msgid "Pressing"
+msgstr "高位逼抢"
+
+msgid "Pressione sui difensori"
+msgstr "逼抢后卫"
+
+msgid "Pressione sul portatore"
+msgstr "逼抢持球人"
+
+msgid "Prezzo chiesto"
+msgstr "要价"
+
+msgid "Prima"
+msgstr "甲级"
+
+msgid "Prima Divisione"
+msgstr "甲级联赛"
+
+msgid "Prima crea la tua squadra."
+msgstr "请先创建你的球队。"
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "Promossi!"
+msgstr "升级！"
+
+msgid "Promozione"
+msgstr "升级"
+
+msgid "Promozione (primi %d posti)"
+msgstr "升级（前%d名）"
+
+msgid "Promozione (primi 2 posti)"
+msgstr "升级（前2名）"
+
+msgid "Protegge palla spalle alla porta e scarica sui compagni."
+msgstr "背身护球并分给队友。"
+
+msgid "Prova"
+msgstr "Prova"
+
+msgid "Prova della vista: computer contro computer · scena "
+msgstr "Prova della vista: computer contro computer · scena "
+
+msgid "Pugno al cielo"
+msgstr "举拳向天"
+
+msgid "Punizione per {z}: fallo di {n}."
+msgstr "{z} 获得任意球：{n} 犯规。"
+
+msgid "Punizioni lontane"
+msgstr "远距离任意球"
+
+msgid "Punizioni vicine"
+msgstr "近距离任意球"
+
+msgid "Punta l'uomo e avanza col pallone."
+msgstr "单挑对手带球推进。"
+
+msgid "Punta la porta"
+msgstr "直插球门"
+
+msgid "Punti [color=#ffe14a][b]%d[/b][/color]"
+msgstr "得分 [color=#ffe14a][b]%d[/b][/color]"
+
+msgid "QWERTYUIOP"
+msgstr "QWERTYUIOP"
+
+msgid "Quadrato"
+msgstr "方形"
+
+msgid "Quando abbiamo palla scende tra i due centrali e fa partire l'azione."
+msgstr "我方控球时回撤到两名中卫之间发起进攻。"
+
+msgid "Quando attacchiamo resta basso, vicino alla sua porta."
+msgstr "进攻时留在后方，靠近本方球门。"
+
+msgid "Quando attacchiamo sale fuori area e copre lo spazio dietro la difesa."
+msgstr "进攻时出禁区，保护防线身后空间。"
+
+msgid "Quando attacchiamo si alza fino a metà campo."
+msgstr "进攻时压到中线。"
+
+msgid "Quando la palla è loro resta su, pronto a ripartire."
+msgstr "对方控球时留在前场，准备反击。"
+
+msgid "Quando la palla è loro resta su, pronto al contropiede."
+msgstr "对方控球时留在前场，准备打反击。"
+
+msgid "Quando la palla è loro torna ad aiutare i centrocampisti."
+msgstr "对方控球时回防协助中场。"
+
+msgid "Quando perdiamo palla resta su, pronto al contropiede."
+msgstr "丢球后留在前场，准备反击。"
+
+msgid "Quando perdiamo palla rincorre e aiuta il terzino del suo lato."
+msgstr "丢球后回追并协助同侧边后卫。"
+
+msgid "Quando tira, il tempo si ferma: linea dal portiere al bersaglio."
+msgstr "对方射门时时间停止：从门将画线到目标。"
+
+msgid "Quarti"
+msgstr "四分格"
+
+msgid "Quercia"
+msgstr "橡树"
+
+msgid "R. Tessari"
+msgstr "R. Tessari"
+
+msgid "RAM libera %.0f MB"
+msgstr "RAM libera %.0f MB"
+
+msgid "RECORD"
+msgstr "纪录"
+
+msgid "RES"
+msgstr "STA"
+
+msgid "RIGORE!"
+msgstr "点球！"
+
+msgid "RIV"
+msgstr "宿敌"
+
+msgid "Raccattapalle"
+msgstr "Raccattapalle"
+
+msgid "Raccattapalle%d"
+msgstr "Raccattapalle%d"
+
+msgid "Rallenty e portatore"
+msgstr "慢动作和持球人"
+
+msgid "Rasato"
+msgstr "寸头"
+
+msgid "Real"
+msgstr "Real"
+
+msgid "Record: %d"
+msgstr "纪录：%d"
+
+msgid "Recupera %d palloni"
+msgstr "抢回%d次球权"
+
+msgid "Recupera 6 palloni (contrasti e intercetti)"
+msgstr "抢回6次球权（抢断和拦截）"
+
+msgid "Recupera palla"
+msgstr "抢回球权"
+
+msgid "Recupero di {n} su {o}."
+msgstr "{n} 从 {o} 脚下抢回球权。"
+
+msgid "Regista basso"
+msgstr "拖后组织核心"
+
+msgid "Respingi!"
+msgstr "解围！"
+
+msgid "Respinta"
+msgstr "扑出"
+
+msgid "Respinta!"
+msgstr "挡出！"
+
+msgid "Resta alto in transizione"
+msgstr "转换时留在前场"
+
+msgid "Resta davanti alla difesa e sale un po' con la manovra."
+msgstr "留在防线前，随进攻稍微前压。"
+
+msgid "Resta dietro a coprire lo spazio alle spalle, non esce mai."
+msgstr "留在后方保护身后空间，从不出击。"
+
+msgid "Resta dietro coi centrali anche quando attacchiamo."
+msgstr "进攻时也与中卫一起留在后方。"
+
+msgid "Resta dietro la palla a proteggere la difesa."
+msgstr "留在球后保护防线。"
+
+msgid "Resta dietro le punte ad aspettare il pallone, non entra in area."
+msgstr "留在前锋身后等球，不进禁区。"
+
+msgid "Resta in linea"
+msgstr "保持防线"
+
+msgid "Resta in porta anche quando attacchiamo."
+msgstr "进攻时也留在门内。"
+
+msgid "Resta nella sua zona e chiude le linee di passaggio."
+msgstr "留在本区域封堵传球线路。"
+
+msgid "Resta sulla linea"
+msgstr "门线待命"
+
+msgid "Resta sulla linea laterale e allarga il gioco."
+msgstr "贴近边线拉开宽度。"
+
+msgid "Rete"
+msgstr "Rete"
+
+msgid "Rete! {n} non perdona."
+msgstr "球进了！{n} 毫不留情。"
+
+msgid "Retrocessi"
+msgstr "降级"
+
+msgid "Retrocessione"
+msgstr "降级"
+
+msgid "Retropassaggio: solo coi piedi"
+msgstr "回传球：只能用脚"
+
+msgid "Ricci"
+msgstr "卷发"
+
+msgid "Ricevitore"
+msgstr "Ricevitore"
+
+msgid "Ricomincia da capo"
+msgstr "从头开始"
+
+msgid "Rifiuta"
+msgstr "拒绝"
+
+msgid "Riga"
+msgstr "Riga"
+
+msgid "Riga di lato"
+msgstr "侧分"
+
+msgid "Righe"
+msgstr "Righe"
+
+msgid "Righe orizzontali"
+msgstr "横条纹"
+
+msgid "Righe verticali"
+msgstr "竖条纹"
+
+msgid "Rigore per {z}! Fallo di {n} su {o}."
+msgstr "{z} 获得点球！{n} 对 {o} 犯规。"
+
+msgid "Rigorista"
+msgstr "点球手"
+
+msgid "Rinvia lontano verso le punte; la squadra sale per la seconda palla."
+msgstr "大脚开向前锋；全队压上争二点。"
+
+msgid "Rinvio lungo"
+msgstr "大脚开球"
+
+msgid "Ripiega a centrocampo"
+msgstr "回撤中场"
+
+msgid "Ripiegamento difensivo"
+msgstr "回防"
+
+msgid "Ripiegati"
+msgstr "翻边"
+
+msgid "Riprendi"
+msgstr "继续"
+
+msgid "Riprova"
+msgstr "重试"
+
+msgid "Riquadro"
+msgstr "Riquadro"
+
+msgid "Risultati e prossime"
+msgstr "结果与赛程"
+
+msgid "Ritratti"
+msgstr "Ritratti"
+
+msgid "Roboto"
+msgstr "Roboto"
+
+msgid "Robur"
+msgstr "Robur"
+
+msgid "Robusto"
+msgstr "壮实"
+
+msgid "Rombo"
+msgstr "菱形"
+
+msgid "Rombo largo: mediano, due esterni, trequartista e due punte."
+msgstr "宽菱形：后腰、两名边前卫、前腰和双前锋。"
+
+msgid "Rosa"
+msgstr "阵容"
+
+msgid "Rosa %d/24"
+msgstr "阵容 %d/24"
+
+msgid "Rosa al completo (massimo 24)"
+msgstr "阵容已满（最多24人）"
+
+msgid "Rosa e tattica"
+msgstr "阵容与战术"
+
+msgid "Rosa piena (massimo %d): scarta qualcuno"
+msgstr "阵容已满（最多%d人）：请分解球员"
+
+msgid "Rosata"
+msgstr "红润"
+
+msgid "Rossa"
+msgstr "红色"
+
+msgid "Rosse"
+msgstr "红色"
+
+msgid "Rossi"
+msgstr "Rossi"
+
+msgid "Rosso"
+msgstr "红色"
+
+msgid "Rosso acceso"
+msgstr "鲜红色"
+
+msgid "Rosso per {n}!"
+msgstr "{n} 吃到红牌！"
+
+msgid "Rosso ramato"
+msgstr "铜红色"
+
+msgid "Ruolo"
+msgstr "位置"
+
+msgid "Ruota"
+msgstr "车轮"
+
+msgid "S. Galvani"
+msgstr "S. Galvani"
+
+msgid "SCONFITTA"
+msgstr "失利"
+
+msgid "SF Pro Display"
+msgstr "SF Pro Display"
+
+msgid "SF Pro Text"
+msgstr "SF Pro Text"
+
+msgid "SQUADRA"
+msgstr "球队"
+
+msgid "STATISTICHE E PAGELLE"
+msgstr "数据与评分"
+
+msgid "Sale con la squadra fino a centrocampo e oltre."
+msgstr "随球队推进到中场及以上。"
+
+msgid "Sale e torna secondo l'azione."
+msgstr "视进攻情况前插或回防。"
+
+msgid "Sale un po' con la squadra."
+msgstr "随球队稍微压上。"
+
+msgid "Sale vicino alle punte ed entra in area sui cross e sui tiri."
+msgstr "靠近前锋，传中和射门时插入禁区。"
+
+msgid "Salta"
+msgstr "跳过"
+
+msgid "Salta l'allenamento"
+msgstr "跳过训练"
+
+msgid "Salto col pugno"
+msgstr "跳起挥拳"
+
+msgid "Saluto militare"
+msgstr "军礼"
+
+msgid "Salva"
+msgstr "保存"
+
+msgid "Salva qui la squadra di adesso"
+msgstr "在此保存当前阵容"
+
+msgid "Salvata nella formazione %d"
+msgstr "已保存为阵型 %d"
+
+msgid "Salvezza (non negli ultimi 2)"
+msgstr "保级（不排在最后2名）"
+
+msgid "Salvezza (non negli ultimi 3)"
+msgstr "保级（不排在最后3名）"
+
+msgid "Salvi"
+msgstr "保级成功"
+
+msgid "Sbuffo"
+msgstr "Sbuffo"
+
+msgid "Scacchi"
+msgstr "棋盘格"
+
+msgid "Scambia"
+msgstr "交换"
+
+msgid "Scarpe"
+msgstr "球鞋"
+
+msgid "Scarpe del campione"
+msgstr "球星球鞋"
+
+msgid "Scarta +%d"
+msgstr "分解 +%d"
+
+msgid "Scarta tutti +%d"
+msgstr "全部分解 +%d"
+
+msgid "Scartati: +%d crediti"
+msgstr "已分解：+%d 金币"
+
+msgid "Scartato: +%d crediti"
+msgstr "已分解：+%d 金币"
+
+msgid "Scatto"
+msgstr "冲刺"
+
+msgid "Scatto!"
+msgstr "冲刺！"
+
+msgid "Scheda"
+msgstr "Scheda"
+
+msgid "Schiene"
+msgstr "Schiene"
+
+msgid "Scia"
+msgstr "Scia"
+
+msgid "Sconfitta"
+msgstr "失利"
+
+msgid "Scudo a coda"
+msgstr "燕尾盾"
+
+msgid "Scudo a punta"
+msgstr "尖底盾"
+
+msgid "Scudo arcuato"
+msgstr "拱形盾"
+
+msgid "Scudo classico"
+msgstr "经典盾"
+
+msgid "Scura"
+msgstr "深色"
+
+msgid "Se ha spazio sale col pallone fino a centrocampo."
+msgstr "有空间时带球推进到中场。"
+
+msgid "Seconda"
+msgstr "乙级"
+
+msgid "Seconda Divisione"
+msgstr "乙级联赛"
+
+msgid "Secondo tempo"
+msgstr "下半场"
+
+msgid "Segna %d gol"
+msgstr "打进%d球"
+
+msgid "Segna %d gol coi tuoi attaccanti (ATT)"
+msgstr "用你的前锋（ST）打进%d球"
+
+msgid "Segna %d gol coi tuoi difensori"
+msgstr "用你的后卫打进%d球"
+
+msgid "Segna %d gol di testa"
+msgstr "打进%d个头球"
+
+msgid "Segna 3 gol"
+msgstr "打进3球"
+
+msgid "Segna 6 gol"
+msgstr "打进6球"
+
+msgid "Segna di testa"
+msgstr "头球破门"
+
+msgid "Segna il primo gol"
+msgstr "打进首球"
+
+msgid "Segna il primo gol di testa"
+msgstr "打进首个头球"
+
+msgid "Segna un gol con un difensore"
+msgstr "用后卫打进一球"
+
+msgid "Segnalino"
+msgstr "Segnalino"
+
+msgid "Segoe UI"
+msgstr "Segoe UI"
+
+msgid "Sempre pallone e controllato"
+msgstr "始终显示持球人和受控球员"
+
+msgid "Sempre sul filo del fuorigioco, scatta alle spalle dei difensori."
+msgstr "始终游走在越位线上，冲向后卫身后。"
+
+msgid "Senza maniche"
+msgstr "无袖"
+
+msgid "Sereno"
+msgstr "晴天"
+
+msgid "Serve almeno un portiere"
+msgstr "至少需要一名门将"
+
+msgid "Servono almeno 14 giocatori in rosa"
+msgstr "阵容至少需要14名球员"
+
+msgid "Sfida aperta"
+msgstr "对战已开启"
+
+msgid "Sfida rifiutata"
+msgstr "对战被拒绝"
+
+msgid "Sfida un amico"
+msgstr "挑战好友"
+
+msgid "Sfida un amico vicino: tutti e due sulla stessa rete Wi-Fi, ognuno con la sua squadra."
+msgstr "挑战附近的好友：双方连接同一 Wi-Fi，各用自己的球队。"
+
+msgid "Sfide vicine"
+msgstr "附近的对战"
+
+msgid "Sfondo"
+msgstr "Sfondo"
+
+msgid "Si abbassa verso il pallone e fa da appoggio, niente tagli alle spalle."
+msgstr "回撤接应做支点，不做身后插上。"
+
+msgid "Si tira coi gesti della partita: linea che finisce in porta, curvala per l'effetto. Gol = %d punti, vicino al palo +%d, sotto la traversa +%d."
+msgstr "用比赛中的手势射门：画到球门里的线，画成弧线带旋转。进球 = %d分，靠近门柱 +%d，贴着横梁 +%d。"
+
+msgid "Si torna alla punizione"
+msgstr "回到任意球"
+
+msgid "Sicuro? Si riparte dalla Terza Divisione"
+msgstr "确定吗？将从丙级联赛重新开始"
+
+msgid "Sicuro? Tocca di nuovo per cancellare tutto"
+msgstr "确定吗？再次点击将删除全部"
+
+msgid "Simbolo"
+msgstr "图标"
+
+msgid "Snello"
+msgstr "瘦削"
+
+msgid "Soldi"
+msgstr "Soldi"
+
+msgid "Soldi insufficienti"
+msgstr "金币不足"
+
+msgid "Sole"
+msgstr "太阳"
+
+msgid "Solo sabato e domenica: 4 giocatori dall'80 in su"
+msgstr "仅限周六和周日：4名80+球员"
+
+msgid "Sombrero"
+msgstr "挑球过人"
+
+msgid "Sopracciglia"
+msgstr "眉毛"
+
+msgid "Sottili"
+msgstr "细"
+
+msgid "Sotto la traversa"
+msgstr "贴着横梁"
+
+msgid "Sovrapposizione"
+msgstr "套边插上"
+
+msgid "Spagna"
+msgstr "西班牙"
+
+msgid "Sparring %d"
+msgstr "陪练%d"
+
+msgid "Spazzola"
+msgstr "板寸"
+
+msgid "Spenta"
+msgstr "关"
+
+msgid "Spento"
+msgstr "关"
+
+msgid "Spiga"
+msgstr "麦穗"
+
+msgid "Sponda!"
+msgstr "做球！"
+
+msgid "Sporting"
+msgstr "Sporting"
+
+msgid "Squadra"
+msgstr "球队"
+
+msgid "Squadra "
+msgstr "球队 "
+
+msgid "Squadra bassa; appena si ruba palla, passaggi rapidi in avanti."
+msgstr "低位防守；一抢到球就快速向前传。"
+
+msgid "Squadra non valida"
+msgstr "球队无效"
+
+msgid "Sta attaccato all'avversario vicino e prova ad anticiparlo."
+msgstr "紧贴附近的对手并尝试抢断。"
+
+msgid "Stadio"
+msgstr "Stadio"
+
+msgid "Stagione %d · giornata %d di %d · soldi %s · forza %d"
+msgstr "第%d赛季 · 第%d/%d轮 · 资金 %s · 实力 %d"
+
+msgid "Stagione finita"
+msgstr "赛季结束"
+
+msgid "Stat"
+msgstr "Stat"
+
+msgid "Statistiche"
+msgstr "数据"
+
+msgid "Stella"
+msgstr "星星"
+
+msgid "Stemma"
+msgstr "队徽"
+
+msgid "Stemma salvato"
+msgstr "队徽已保存"
+
+msgid "Stendardo"
+msgstr "旗帜"
+
+msgid "Stile della divisa"
+msgstr "队服风格"
+
+msgid "Stile difensivo"
+msgstr "防守风格"
+
+msgid "Stile offensivo"
+msgstr "进攻风格"
+
+msgid "Stipendi"
+msgstr "工资"
+
+msgid "Stop e passaggio: cerca subito il compagno libero."
+msgstr "停球传球：立即寻找空位队友。"
+
+msgid "Stop e via"
+msgstr "停球突破"
+
+msgid "Stringe tra il terzino e il centrale avversario."
+msgstr "插向对方边后卫与中卫之间。"
+
+msgid "Sud"
+msgstr "Sud"
+
+msgid "Sudamerica"
+msgstr "南美"
+
+msgid "Suola"
+msgstr "踩球"
+
+msgid "Suola e giro"
+msgstr "踩球转身"
+
+msgid "Suola indietro e via"
+msgstr "拉球突破"
+
+msgid "T. Carrara"
+msgstr "T. Carrara"
+
+msgid "T. Silva"
+msgstr "T. Silva"
+
+msgid "TAG"
+msgstr "TAG"
+
+msgid "TAG|%d|%s"
+msgstr "TAG|%d|%s"
+
+msgid "TD"
+msgstr "RB"
+
+msgid "TES"
+msgstr "HEA"
+
+msgid "TIR"
+msgstr "SHO"
+
+msgid "TORNA AL RISULTATO"
+msgstr "返回比分"
+
+msgid "TS"
+msgstr "LB"
+
+msgid "Taglio"
+msgstr "发型"
+
+msgid "Taglio secco"
+msgstr "急停变向"
+
+msgid "Tanti passaggi corti e pazienza, pochi lanci; appoggi sempre vicini."
+msgstr "大量短传，耐心组织，少长传；接应永远在身边。"
+
+msgid "Telecamera"
+msgstr "Telecamera"
+
+msgid "Telo"
+msgstr "Telo"
+
+msgid "Terza"
+msgstr "丙级"
+
+msgid "Terza Divisione"
+msgstr "丙级联赛"
+
+msgid "Terzino bloccato"
+msgstr "防守型边后卫"
+
+msgid "Testa"
+msgstr "Testa"
+
+msgid "Tettoia"
+msgstr "Tettoia"
+
+msgid "Tiene il suo posto a centrocampo."
+msgstr "坚守中场位置。"
+
+msgid "Tiene il suo posto dietro le punte."
+msgstr "坚守前锋身后的位置。"
+
+msgid "Tieni"
+msgstr "保留"
+
+msgid "Tieni tutti"
+msgstr "全部保留"
+
+msgid "Tile"
+msgstr "Tile"
+
+msgid "Tinta unita"
+msgstr "纯色"
+
+msgid "Tira il tuo campione: [color=#ffd93d][b]%s[/b][/color] · Tiro %d"
+msgstr "由你的球星射门：[color=#ffd93d][b]%s[/b][/color] · 射门 %d"
+
+msgid "Tiri"
+msgstr "射门"
+
+msgid "Tiri in porta"
+msgstr "射正"
+
+msgid "Tiri, punizioni, rigori: batti il record"
+msgstr "射门、任意球、点球：打破纪录"
+
+msgid "Tiro"
+msgstr "射门"
+
+msgid "Tiro a giro"
+msgstr "弧线射门"
+
+msgid "Tiro di {n}: fuori di poco."
+msgstr "{n} 射门：稍稍偏出。"
+
+msgid "Tiro rasoterra"
+msgstr "低射"
+
+msgid "Titolo"
+msgstr "冠军"
+
+msgid "Tocca di nuovo per confermare"
+msgstr "再次点击确认"
+
+msgid "Tocca per aprire"
+msgstr "点击开启"
+
+msgid "Tocca per continuare"
+msgstr "点击继续"
+
+msgid "Tocca per finire"
+msgstr "点击完成"
+
+msgid "Tocca per saltare"
+msgstr "点击跳过"
+
+msgid "Tocca un giocatore per sceglierlo · tocca il campo per mandarlo lì\nTrascina per spostare la visuale"
+msgstr "点击球员选中 · 点击场地让他跑过去\n拖动以移动视角"
+
+msgid "Tocca un giocatore per vederlo, trascinalo su un altro per scambiarli."
+msgstr "点击球员查看，拖到另一名球员上交换位置。"
+
+msgid "Tolto dalla vendita"
+msgstr "已取消出售"
+
+msgid "Tondi"
+msgstr "圆眼"
+
+msgid "Tondo"
+msgstr "圆形"
+
+msgid "Torna alla partita"
+msgstr "返回比赛"
+
+msgid "Torna domani per altri crediti"
+msgstr "明天再来领金币"
+
+msgid "Torna secondo l'azione."
+msgstr "视进攻情况回防。"
+
+msgid "Tornado"
+msgstr "龙卷风"
+
+msgid "Toro"
+msgstr "公牛"
+
+msgid "Torre"
+msgstr "塔楼"
+
+msgid "Traguardi"
+msgstr "里程碑"
+
+msgid "Tramonto"
+msgstr "黄昏"
+
+msgid "Trascina uno della panchina su un titolare per il cambio: restano %d cambi su %d."
+msgstr "把替补拖到首发球员上换人：剩余 %d/%d 次换人。"
+
+msgid "Trascinalo su un altro per scambiarli"
+msgstr "拖到另一名球员上交换"
+
+msgid "Trascinalo su un giocatore in campo"
+msgstr "拖到场上球员身上"
+
+msgid "Tre attaccanti larghi, ali che puntano il fondo e crossano."
+msgstr "三名前锋拉开，边锋冲击底线传中。"
+
+msgid "Tre dietro, due mediani, due esterni e un trequartista per le due punte."
+msgstr "三后卫、双后腰、双边前卫和一名前腰支援双前锋。"
+
+msgid "Tre difensori e tre attaccanti: tanta gente in avanti, rischiosa."
+msgstr "三后卫三前锋：前场人多，风险高。"
+
+msgid "Treccine"
+msgstr "脏辫"
+
+msgid "Triplo elastico"
+msgstr "三重牛尾巴"
+
+msgid "Trottola"
+msgstr "陀螺转身"
+
+msgid "Tunnel"
+msgstr "穿裆"
+
+msgid "Tutti"
+msgstr "全部"
+
+msgid "Tutti e tre: +%s in più · %d/%d fatti · cambiano a mezzanotte. Contano le partite della carriera (campionato, Champions, amichevoli)."
+msgstr "三个全部完成：额外 +%s · 已完成 %d/%d · 午夜刷新。计入生涯比赛（联赛、Champions、友谊赛）。"
+
+msgid "Tutti gli obiettivi di oggi"
+msgstr "今日所有目标"
+
+msgid "Tutti presi"
+msgstr "全部收入阵容"
+
+msgid "USCITO"
+msgstr "已换下"
+
+msgid "Ultima: %s [color=#eef3fb][b]%d – %d[/b][/color] %s"
+msgstr "上一场：%s [color=#eef3fb][b]%d – %d[/b][/color] %s"
+
+msgid "Un anno in più per tutti (il campione no). Le statistiche cambiano adesso, una volta a metà stagione: con la [b]media dei voti[/b] e l'[b]età[/b] (i giovani crescono, i più vecchi calano)."
+msgstr "所有人年龄+1（球星除外）。能力值在赛季中期变化一次：取决于[b]平均评分[/b]和[b]年龄[/b]（年轻球员成长，老球员下滑）。"
+
+msgid "Un mediano davanti alla difesa, quattro in mezzo, una punta."
+msgstr "一名后腰保护防线，四人在中场，一名前锋。"
+
+msgid "Un po' di tutto: passaggi, corse e tiri quando c'è l'occasione."
+msgstr "样样都来：有机会就传球、跑动和射门。"
+
+msgid "Un po' in profondità e un po' incontro."
+msgstr "时而前插身后，时而回撤接应。"
+
+msgid "Un po' largo e un po' dentro, secondo l'azione."
+msgstr "时而拉边时而内收，视进攻情况而定。"
+
+msgid "Una nuova carriera sostituisce quella salvata."
+msgstr "新生涯将覆盖已保存的生涯。"
+
+msgid "Unione"
+msgstr "Unione"
+
+msgid "Uno va sul portatore, gli altri tengono la posizione."
+msgstr "一人上抢持球人，其他人保持位置。"
+
+msgid "Usa questa formazione"
+msgstr "使用此阵型"
+
+msgid "Uscite alte"
+msgstr "积极出击"
+
+msgid "V. Benali"
+msgstr "V. Benali"
+
+msgid "VE"
+msgstr "VE"
+
+msgid "VEL"
+msgstr "PAC"
+
+msgid "VIR"
+msgstr "VIR"
+
+msgid "VITTORIA"
+msgstr "胜利"
+
+msgid "VS"
+msgstr "VS"
+
+msgid "VScrollBar"
+msgstr "VScrollBar"
+
+msgid "Va addosso ai difensori quando impostano."
+msgstr "在对方后卫组织时上前逼抢。"
+
+msgid "Valore"
+msgstr "身价"
+
+msgid "Vantaggio!"
+msgstr "有利！"
+
+msgid "Vedi le offerte"
+msgstr "查看报价"
+
+msgid "Velocità"
+msgstr "速度"
+
+msgid "Verde"
+msgstr "绿色"
+
+msgid "Veronica"
+msgstr "马赛回旋"
+
+msgid "Veronica di classe"
+msgstr "优雅马赛回旋"
+
+msgid "Versione %s"
+msgstr "版本 %s"
+
+msgid "Versioni diverse del gioco: aggiornate tutti e due"
+msgstr "游戏版本不同：请双方都更新"
+
+msgid "Vibrazione"
+msgstr "震动"
+
+msgid "Vicino al palo"
+msgstr "贴近门柱"
+
+msgid "Video finiti"
+msgstr "视频已看完"
+
+msgid "Viene incontro"
+msgstr "回撤接应"
+
+msgid "Vincere il titolo"
+msgstr "赢得冠军"
+
+msgid "Vinci %d partite"
+msgstr "赢得%d场比赛"
+
+msgid "Vinci %d partite con 3 o più gol di scarto"
+msgstr "赢得%d场净胜3球以上的比赛"
+
+msgid "Vinci %d volte la Champions"
+msgstr "赢得%d次 Champions"
+
+msgid "Vinci %d volte la Prima Divisione"
+msgstr "赢得%d次甲级联赛冠军"
+
+msgid "Vinci 2 partite"
+msgstr "赢得2场比赛"
+
+msgid "Vinci con 3 o più gol di scarto"
+msgstr "净胜3球以上取胜"
+
+msgid "Vinci con almeno 2 gol di scarto"
+msgstr "净胜至少2球取胜"
+
+msgid "Vinci la Champions"
+msgstr "赢得 Champions"
+
+msgid "Vinci la Prima Divisione"
+msgstr "赢得甲级联赛冠军"
+
+msgid "Vinci la prima partita"
+msgstr "赢得首场比赛"
+
+msgid "Vinci una partita"
+msgstr "赢得一场比赛"
+
+msgid "Viola"
+msgstr "紫色"
+
+msgid "Virtus"
+msgstr "Virtus"
+
+msgid "Virtus Borgoalto"
+msgstr "Virtus Borgoalto"
+
+msgid "Viso"
+msgstr "脸型"
+
+msgid "Vittoria!"
+msgstr "胜利！"
+
+msgid "Voto da 4 a 10: base 6, più per gol, assist, dribbling, contrasti e parate, meno per gol subiti e palle perse; il risultato conta un po'."
+msgstr "评分4到10分：基础6分，进球、助攻、盘带、抢断和扑救加分，失球和丢失球权减分；比赛结果也有些影响。"
+
+msgid "Vuota: tocca per salvarci la squadra di adesso."
+msgstr "空：点击保存当前阵容。"
+
+msgid "Vuoto"
+msgstr "Vuoto"
+
+msgid "Weekend"
+msgstr "周末"
+
+msgid "Y. Moreau"
+msgstr "Y. Moreau"
+
+msgid "ZXCVBNM.-"
+msgstr "ZXCVBNM.-"
+
+msgid "[^A-Za-z]"
+msgstr "[^A-Za-z]"
+
+msgid "[^A-Za-zÀ-ú]"
+msgstr "[^A-Za-zÀ-ú]"
+
+msgid "[b]"
+msgstr "[b]"
+
+msgid "[b]%s cresce:[/b] %s"
+msgstr "[b]%s 成长：[/b] %s"
+
+msgid "[b]%s[/b] %s · %d anni · %s · %d → [color=%s][b]%d[/b] (%s%d)[/color]"
+msgstr "[b]%s[/b] %s · %d岁 · %s · %d → [color=%s][b]%d[/b] (%s%d)[/color]"
+
+msgid "[b]%s[/b] (%s) chiede [color=#ffd93d][b]%s[/b][/color]"
+msgstr "[b]%s[/b]（%s）要价 [color=#ffd93d][b]%s[/b][/color]"
+
+msgid "[b]%s[/b] offre [color=#4aeb9f][b]%s[/b][/color] · %s"
+msgstr "[b]%s[/b] 出价 [color=#4aeb9f][b]%s[/b][/color] · %s"
+
+msgid "[b]%s[/b] · %s"
+msgstr "[b]%s[/b] · %s"
+
+msgid "[b]Energia:[/b] il campione riparte al 100%%; gli altri recuperano %d punti, %d chi ha riposato (vedi la barretta in Rosa)."
+msgstr "[b]体能：[/b]球星恢复到100%%；其他人恢复%d点，休息者恢复%d点（见阵容中的体能条）。"
+
+msgid "[center]%s [color=%s][b]%s[/b][/color][/center]"
+msgstr "[center]%s [color=%s][b]%s[/b][/color][/center]"
+
+msgid "[center]Loro: [color=#eef3fb][b]%s[/b][/color][/center]"
+msgstr "[center]对手：[color=#eef3fb][b]%s[/b][/color][/center]"
+
+msgid "[center]Obiettivo della nuova stagione: [b]%s[/b][/center]"
+msgstr "[center]新赛季目标：[b]%s[/b][/center]"
+
+msgid "[center]forza [color=#eef3fb][b]%d[/b][/color][/center]"
+msgstr "[center]实力 [color=#eef3fb][b]%d[/b][/color][/center]"
+
+msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d/%d[/b]"
+msgstr "[color=#4aeb9f][b]%s[/b][/color] · 阵容 [b]%d/%d[/b]"
+
+msgid "[color=#4aeb9f][b]Offerta:[/b][/color] %s offre %s per %s."
+msgstr "[color=#4aeb9f][b]报价：[/b][/color]%s 出价 %s 求购 %s。"
+
+msgid "[color=#ff7079][b]Infortunio:[/b][/color] %s si è fatto male: fuori %d %s."
+msgstr "[color=#ff7079][b]伤病：[/b][/color]%s 受伤了：缺阵%d%s。"
+
+msgid "[color=#ffd93d][b]"
+msgstr "[color=#ffd93d][b]"
+
+msgid "[color=#ffd93d][b]Bonus del giorno: +%d crediti[/b][/color]%s"
+msgstr "[color=#ffd93d][b]每日奖励：+%d 金币[/b][/color]%s"
+
+msgid "[color=#ffd93d][b]Derby vinto![/b][/color] Premio in più dalla società."
+msgstr "[color=#ffd93d][b]德比获胜！[/b][/color]俱乐部额外奖励。"
+
+msgid "[color=#ffd93d][b]MIGLIORE IN CAMPO[/b][/color]"
+msgstr "[color=#ffd93d][b]全场最佳[/b][/color]"
+
+msgid "[color=#ffd93d][b]Metà stagione![/b][/color] Un anno in più per tutti (il campione no) e statistiche aggiornate con la media dei voti: tocca CONTINUA per il riepilogo."
+msgstr "[color=#ffd93d][b]赛季中期！[/b][/color]所有人年龄+1（球星除外），能力值按平均评分更新：点击“继续”查看总结。"
+
+msgid "[color=#ffd93d][b]Obiettivi completati[/b][/color]"
+msgstr "[color=#ffd93d][b]已完成目标[/b][/color]"
+
+msgid "[color=#ffd93d][b]Video guardato: +%d crediti[/b][/color]"
+msgstr "[color=#ffd93d][b]已观看视频：+%d 金币[/b][/color]"
+
+msgid "[color=#ffd93d][b]★ Traguardo: %s[/b][/color] +%s"
+msgstr "[color=#ffd93d][b]★ 里程碑：%s[/b][/color] +%s"
+
+msgid "[color=#ffe14a][b]"
+msgstr "[color=#ffe14a][b]"
+
+msgid "[color=#ffe45e][b]★ CAMPIONE[/b][/color]"
+msgstr "[color=#ffe45e][b]★ 球星[/b][/color]"
+
+msgid "[color=%s]%s %s%d[/color]"
+msgstr "[color=%s]%s %s%d[/color]"
+
+msgid "[color=%s]in calo[/color]"
+msgstr "[color=%s]下滑[/color]"
+
+msgid "[color=%s]in crescita[/color]"
+msgstr "[color=%s]成长[/color]"
+
+msgid "[font_size=11][color=#ffe14a][b]%s · PROVA %d DI %d[/b][/color][/font_size]\n"
+msgstr "[font_size=11][color=#ffe14a][b]%s · 第%d/%d项[/b][/color][/font_size]\n"
+
+msgid "[font_size=11][color=#ffe14a][b]%s · TENTATIVO %d DI %d[/b][/color][/font_size]\n"
+msgstr "[font_size=11][color=#ffe14a][b]%s · 第%d/%d次[/b][/color][/font_size]\n"
+
+msgid "[font_size=13]Forza squadra [/font_size][font_size=20][color=#ffd93d][b]%d[/b][/color][/font_size]"
+msgstr "[font_size=13]球队实力 [/font_size][font_size=20][color=#ffd93d][b]%d[/b][/color][/font_size]"
+
+msgid "[lb]"
+msgstr "[lb]"
+
+msgid "[right]"
+msgstr "[right]"
+
+msgid "^.*\\.\\s*"
+msgstr "^.*\\.\\s*"
+
+msgid "allenamento: %s · lezione %d di %d · prove riuscite %d · per lezione %s"
+msgstr "allenamento: %s · lezione %d di %d · prove riuscite %d · per lezione %s"
+
+msgid "ancora %d giornate"
+msgstr "剩余%d轮"
+
+msgid "ancora %d per salire"
+msgstr "还差%d张升级"
+
+msgid "bot: "
+msgstr "bot: "
+
+msgid "ch%d"
+msgstr "ch%d"
+
+msgid "color:a"
+msgstr "color:a"
+
+msgid "crest."
+msgstr "crest."
+
+msgid "entra %s, esce %s"
+msgstr "%s 上场，%s 下场"
+
+msgid "es. Atletico Sole"
+msgstr "例如：Atletico Sole"
+
+msgid "esulta%d"
+msgstr "esulta%d"
+
+msgid "fatto ✓"
+msgstr "已完成 ✓"
+
+msgid "fine partita %s %d - %d %s · tempo di gioco %.0f s · %s"
+msgstr "fine partita %s %d - %d %s · tempo di gioco %.0f s · %s"
+
+msgid "fuori con"
+msgstr "客场对阵"
+
+msgid "gioca:"
+msgstr "gioca:"
+
+msgid "gioca:prove"
+msgstr "gioca:prove"
+
+msgid "gioco fermo"
+msgstr "gioco fermo"
+
+msgid "gol subiti"
+msgstr "失球"
+
+msgid "gol subito"
+msgstr "失球"
+
+msgid "il migliore della squadra"
+msgstr "队内最佳球员"
+
+msgid "in casa con"
+msgstr "主场对阵"
+
+msgid "in corso"
+msgstr "in corso"
+
+msgid "istr:"
+msgstr "istr:"
+
+msgid "istr:%d"
+msgstr "istr:%d"
+
+msgid "l'avversario"
+msgstr "对手"
+
+msgid "media %s"
+msgstr "平均 %s"
+
+msgid "menu provvisorio · schermata \"%s\""
+msgstr "menu provvisorio · schermata \"%s\""
+
+msgid "modulate:a"
+msgstr "modulate:a"
+
+msgid "motore %.0f MB"
+msgstr "motore %.0f MB"
+
+msgid "nessun effetto"
+msgstr "无效果"
+
+msgid "nomi sopra i giocatori (%s): %.3f ms a fotogramma\n"
+msgstr "nomi sopra i giocatori (%s): %.3f ms a fotogramma\n"
+
+msgid "non ha giocato"
+msgstr "未出场"
+
+msgid "palla persa"
+msgstr "丢失球权"
+
+msgid "palle perse"
+msgstr "丢失球权"
+
+msgid "piazzati:"
+msgstr "piazzati:"
+
+msgid "position:y"
+msgstr "position:y"
+
+msgid "primi\\u00a0"
+msgstr "primi\\u00a0"
+
+msgid "prove %s: punti %d · gol %d su %d · %s · record %d%s"
+msgstr "prove %s: punti %d · gol %d su %d · %s · record %d%s"
+
+msgid "prove: niente"
+msgstr "prove: niente"
+
+msgid "rete-prova: turni %d/%d, risultato %s / %s, %s, desync %s"
+msgstr "rete-prova: turni %d/%d, risultato %s / %s, %s, desync %s"
+
+msgid "slot:"
+msgstr "slot:"
+
+msgid "squadra %d"
+msgstr "squadra %d"
+
+msgid "style."
+msgstr "style."
+
+msgid "t%d"
+msgstr "t%d"
+
+msgid "ultima giornata"
+msgstr "最后一轮"
+
+msgid "video %.0f MB"
+msgstr "video %.0f MB"
+
+msgid "{a} serve {n}: è gol!"
+msgstr "{a} 传给 {n}：进球了！"
+
+msgid "{n} calcia, ma la porta è lontana."
+msgstr "{n} 射门，但离球门太远。"
+
+msgid "{n} calcia, {o} c'è!"
+msgstr "{n} 射门，{o} 稳稳扑住！"
+
+msgid "{n} calcia, {o} si oppone!"
+msgstr "{n} 射门，{o} 挡出！"
+
+msgid "{n} ci prova, palla a lato."
+msgstr "{n} 尝试射门，球偏出。"
+
+msgid "{n} colpisce il palo!"
+msgstr "{n} 击中门柱！"
+
+msgid "{n} insacca: palla in fondo al sacco!"
+msgstr "{n} 破门：球应声入网！"
+
+msgid "{n} la mette dentro! {s} esulta."
+msgstr "{n} 打进了！{s} 欢呼庆祝。"
+
+msgid "{n} ruba palla a {o}."
+msgstr "{n} 从 {o} 脚下断球。"
+
+msgid "{n} salta {o} con un dribbling."
+msgstr "{n} 盘带晃过 {o}。"
+
+msgid "{n} se ne va: {o} è saltato."
+msgstr "{n} 突破了：{o} 被晃过。"
+
+msgid "{n} segna su assist di {a}!"
+msgstr "{n} 接 {a} 助攻破门！"
+
+msgid "{n} stende {o}, punizione per {z}."
+msgstr "{n} 放倒 {o}，{z} 获得任意球。"
+
+msgid "{o} dice di no a {n}!"
+msgstr "{o} 拒绝了 {n}！"
+
+msgid "{o} salva la porta!"
+msgstr "{o} 救险！"
+
+msgid "{s} guadagna un calcio d'angolo."
+msgstr "{s} 赢得角球。"
+
+msgid "ÀÈÉÌÒÙ"
+msgstr "ÀÈÉÌÒÙ"
+
+msgid "‹ › Trascina il campo per girare la visuale"
+msgstr "‹ › 拖动场地旋转视角"
+
+msgid "↑ attacca %s"
+msgstr "↑ 进攻方向 %s"
+
+msgid "↓ attacca %s"
+msgstr "↓ 进攻方向 %s"
+
+msgid "● %d %s per i tuoi"
+msgstr "● %d %s（求购你的球员）"
+
+msgid "● Giocatori da scegliere"
+msgstr "● 有球员待选"
+
+msgid "● Pacchetto gratis!"
+msgstr "● 免费卡包！"
+
+msgid "● REPLAY"
+msgstr "● 回放"
+
+msgid "★ ASSICURATO"
+msgstr "★ 保底"
+
+msgid "★ Traguardo:"
+msgstr "★ 里程碑："
+
+msgid "✓ Oggi:"
+msgstr "✓ 今日："
+
+msgid "%s crediti"
+msgstr "%s 金币"
+
+msgid "ACD"
+msgstr "ACD"
+
+msgid "Automatica (telefono)"
+msgstr "自动（跟随手机）"
+
+msgid "CDC"
+msgstr "CDM"
+
+msgid "Fuori!"
+msgstr "偏出！"
+
+msgid "Lingua"
+msgstr "语言"
+
+msgid "P"
+msgstr "GK"
+
+msgid "Rosa confetto"
+msgstr "粉色"
+
+msgid "<b>"
+msgstr "<b>"
+
+msgid "<b>%s</b>: prima chi ha questo ruolo, poi chi lo ha come seconda scelta, poi i ruoli compatibili."
+msgstr "<b>%s</b>：先列出主位置为此的球员，然后是次选位置为此的球员，最后是相近位置。"
+
+msgid "<b>Curva la linea</b> che finisce in porta: il pallone gira attorno al portiere e <b>si alza</b>, ed entra all'altezza dove finisce la linea. Più curvi, più gira."
+msgstr "<b>画弧线</b>到球门里：球会绕过门将并<b>升高</b>，在线条结束的高度入网。弧度越大，旋转越强。"
+
+msgid "<br>"
+msgstr "<br>"
+
+msgid "Accelerazione"
+msgstr "加速"
+
+msgid "Aggressività"
+msgstr "侵略性"
+
+msgid "Agilità"
+msgstr "敏捷"
+
+msgid "Al volo e in girata"
+msgstr "凌空与转身射门"
+
+msgid "Ala destra"
+msgstr "右边锋"
+
+msgid "Ala sinistra"
+msgstr "左边锋"
+
+msgid "Col pallone il tuo giocatore <b>corre da solo</b>: tu <b>disegni dal pallone</b> e ogni linea è un calcio. Se la linea <b>finisce dentro la porta</b> è un tiro, altrimenti è un <b>passaggio</b> (a un compagno o nello spazio). Linea dritta = rasoterra; linea <b>curva</b> = palla alta a effetto, che gira dal lato della curva."
+msgstr "持球时你的球员会<b>自动带球</b>：你只需<b>从球出发画线</b>，每条线都是一次出球。线<b>画到球门里</b>就是射门，否则就是<b>传球</b>（传给队友或传向空当）。直线 = 地面球；<b>弧线</b> = 弧线高球，向弧线弯曲的一侧旋转。"
+
+msgid "Col pallone il tuo giocatore corre da solo: tu <b>disegni dalla palla</b>. Una linea <b>dritta</b> fino a un compagno è un passaggio <b>rasoterra</b>, forte quanto basta per arrivare dove finisce la linea. Funziona in ogni zona del campo. Segui la linea tratteggiata."
+msgstr "持球时你的球员会自动带球：你只需<b>从球出发画线</b>。一条<b>直线</b>画到队友就是<b>地面</b>传球，力度刚好让球停在线条结束处。在球场任何区域都适用。沿着虚线画。"
+
+msgid "Colpo di testa"
+msgstr "头球"
+
+msgid "Contrasto"
+msgstr "抢断"
+
+msgid "Controllo palla"
+msgstr "控球"
+
+msgid "Cross"
+msgstr "传中"
+
+msgid "Difensore centrale"
+msgstr "中后卫"
+
+msgid "Effetto"
+msgstr "弧线"
+
+msgid "Elevazione"
+msgstr "弹跳"
+
+msgid "Equilibrio"
+msgstr "平衡"
+
+msgid "Esterno destro"
+msgstr "右边前卫"
+
+msgid "Esterno sinistro"
+msgstr "左边前卫"
+
+msgid "Finalizzazione"
+msgstr "射术"
+
+msgid "Forza"
+msgstr "强壮"
+
+msgid "Gioco sulle fasce"
+msgstr "边路进攻"
+
+msgid "Hai chiuso al <b>%d° posto</b> in %s."
+msgstr "你以<b>第%d名</b>结束了%s。"
+
+msgid "Il portiere para da solo, secondo la sua bravura e quella di chi tira. Nelle Impostazioni puoi provare il portiere <b>Manuale</b>: quando tirano il tempo si ferma per 3 secondi, un <b>bersaglio rosso</b> sulla porta mostra dove arriva la palla e <b>tiri una linea dal portiere al punto</b> dove tuffarti. Un tiro forte nell'angolo lontano può restare imprendibile."
+msgstr "门将会自动扑救，取决于他和射门者的能力。在设置中可以试试<b>手动</b>门将：对方射门时时间停止3秒，球门上的<b>红色目标</b>显示球的落点，<b>从门将画一条线到你要扑的位置</b>。打向远角的大力射门可能依然无法扑到。"
+
+msgid "In difesa <b>disegna una linea dai tuoi giocatori</b> (tutti tranne il portiere): corrono lungo la strada che tracci, per chiudere l’avversario o tagliare la linea del passaggio. Ogni difensore intercetta in un piccolo raggio: più largo se è bravo in difesa, più stretto se chi passa è bravo nei passaggi. Tocca un compagno per comandarlo."
+msgstr "防守时<b>从你的球员画线</b>（门将除外）：他们会沿着你画的路线跑，去封堵对手或切断传球线路。每名防守球员都能在小范围内拦截：防守越好范围越大，传球者传球越好范围越小。点击队友可操控他。"
+
+msgid "In difesa <b>disegna una linea dai tuoi giocatori</b> (tutti tranne il portiere): corrono lungo la strada che tracci. Mandali addosso all'avversario o sulla linea del passaggio per intercettarlo: ogni difensore prende la palla dentro un piccolo raggio, più largo se è bravo in difesa e più stretto se chi passa è bravo nei passaggi."
+msgstr "防守时<b>从你的球员画线</b>（门将除外）：他们会沿着你画的路线跑。让他们冲向对手或站到传球线路上去拦截：每名防守球员能在小范围内断球，防守越好范围越大，传球者传球越好范围越小。"
+
+msgid "Intercetti"
+msgstr "拦截"
+
+msgid "La prossima stagione giochi in <b>%s</b>. Controlla la rosa e apri qualche pacchetto."
+msgstr "下赛季你将征战<b>%s</b>。检查一下阵容，再开几个卡包吧。"
+
+msgid "Linea <b>curva</b> che finisce in porta: tiro a giro."
+msgstr "<b>弧线</b>画到球门里：弧线射门。"
+
+msgid "Linea <b>curva</b> dalla palla al compagno: la palla si alza e scavalca il difensore."
+msgstr "<b>弧线</b>从球画到队友：球会升高越过防守球员。"
+
+msgid "Linea <b>dritta</b> che finisce dentro la porta: tiro rasoterra."
+msgstr "<b>直线</b>画到球门里：低射。"
+
+msgid "Linea <b>dritta</b> dalla palla al compagno: rasoterra."
+msgstr "<b>直线</b>从球画到队友：地面球。"
+
+msgid "Mediano"
+msgstr "后腰"
+
+msgid "Negli <b>ultimi 20 metri</b> il tempo rallenta: linea in porta per <b>tirare</b>, ogni altra linea è un <b>passaggio</b> (anche sulle rimesse il passaggio si disegna)."
+msgstr "在<b>最后20米</b>时间会变慢：画到球门里就是<b>射门</b>，其他线都是<b>传球</b>（界外球也可以画线传球）。"
+
+msgid "Nessuna offerta per ora. Le squadre fanno offerte dopo le partite, soprattutto per chi ha una buona media voti. Per vendere un giocatore: <b>Rosa</b> → <b>Cerca acquirenti</b>, e alla giornata dopo arriva un'offerta."
+msgstr "暂时没有报价。各队会在比赛后报价，尤其是平均评分高的球员。想出售球员：<b>阵容</b> → <b>寻找买家</b>，下一轮就会收到报价。"
+
+msgid "Passaggio corto"
+msgstr "短传"
+
+msgid "Passaggio lungo"
+msgstr "长传"
+
+msgid "Piazzamento"
+msgstr "站位"
+
+msgid "Possesso palla"
+msgstr "控球"
+
+msgid "Potenza di tiro"
+msgstr "射门力量"
+
+msgid "Premio di fine stagione: <b>%s</b>"
+msgstr "赛季末奖金：<b>%s</b>"
+
+msgid "Presa"
+msgstr "手形"
+
+msgid "Pressing alto"
+msgstr "高位逼抢"
+
+msgid "Punizioni"
+msgstr "任意球"
+
+msgid "Quando arrivi addosso a un difensore la visuale si abbassa e il tempo rallenta: puoi <b>passare</b> a un compagno libero oppure toccare <b>Dribbling</b> in basso: il tuo giocatore punta il difensore e lo salta quando gli arriva vicino."
+msgstr "当你贴近防守球员时，视角会降低、时间会变慢：你可以<b>传球</b>给空位队友，或点击下方的<b>盘带</b>：你的球员会冲向防守球员，靠近时将其晃过。"
+
+msgid "Quando l'avversario tira la visuale va dietro la tua porta e il tempo <b>si ferma per 3 secondi</b>: il <b>bersaglio rosso</b> sulla porta mostra dove arriva la palla, più o meno. <b>Tira una linea dal portiere al punto della porta</b> dove vuoi tuffarti: alzato il dito il tempo riparte e il portiere va lì. Un tiro forte nell'angolo lontano può restare imprendibile; senza linea il portiere fa da solo, ma in ritardo."
+msgstr "对方射门时，视角会移到你的球门后方，时间<b>停止3秒</b>：球门上的<b>红色目标</b>大致显示球的落点。<b>从门将画一条线到球门上</b>你想扑的位置：松开手指后时间继续，门将扑向那里。打向远角的大力射门可能依然无法扑到；不画线门将会自动扑救，但会慢一拍。"
+
+msgid "Quando ti avvicini a un difensore la visuale si abbassa e il tempo rallenta: <b>disegna fino a un compagno</b> (uno qualunque) per passare, oppure tocca <b>Dribbling</b> per saltarlo. Se invece un avversario ti arriva <b>alla pari o alle spalle</b> il tempo rallenta e compare <b>Scatto</b>: il tuo giocatore si stacca e prosegue dritto (oppure passi disegnando fino a un compagno). Trascinando il dito di lato sul campo giri la visuale."
+msgstr "当你靠近防守球员时，视角会降低、时间会变慢：<b>画线到队友</b>（任意一名）即可传球，或点击<b>盘带</b>晃过他。如果对手<b>与你平行或在你身后</b>，时间会变慢并出现<b>冲刺</b>：你的球员会甩开对手直线前进（也可以画线传给队友）。在场上横向拖动手指可旋转视角。"
+
+msgid "Resistenza"
+msgstr "耐力"
+
+msgid "Riflessi"
+msgstr "反应"
+
+msgid "Rigori"
+msgstr "点球"
+
+msgid "Rosa: %d/24. Tocca un giocatore per fare un'offerta alla sua squadra. Per vendere vai in <b>Rosa</b> e tocca <b>Cerca acquirenti</b>."
+msgstr "阵容：%d/24。点击球员向其球队报价。想出售球员，请进入<b>阵容</b>并点击<b>寻找买家</b>。"
+
+msgid "Se in mezzo c'è un avversario <b>curva la linea</b>: la palla gira dal lato della curva e <b>si alza</b>, scavalcando chi sta in mezzo. Più curvi, più va alta. Una linea appena storta resta un passaggio rasoterra."
+msgstr "如果中间有对手，<b>画弧线</b>：球会向弧线弯曲的一侧旋转并<b>升高</b>，越过中间的人。弧度越大，球越高。只是稍微歪一点的线仍然是地面传球。"
+
+msgid "Se un avversario ti arriva <b>alla pari o alle spalle</b> il tempo rallenta e in basso compare <b>Scatto</b>: toccalo e il tuo giocatore si stacca e prosegue dritto. Puoi anche <b>passare</b> disegnando fino a un compagno. Con l'avversario davanti, invece, si dribbla o si passa."
+msgstr "如果对手<b>与你平行或在你身后</b>，时间会变慢，下方出现<b>冲刺</b>：点击后你的球员会甩开对手直线前进。你也可以画线到队友来<b>传球</b>。如果对手在你前面，则要盘带或传球。"
+
+msgid "Terzino destro"
+msgstr "右后卫"
+
+msgid "Terzino sinistro"
+msgstr "左后卫"
+
+msgid "Tiri da lontano"
+msgstr "远射"
+
+msgid "Trequartista"
+msgstr "前腰"
+
+msgid "Tuffo"
+msgstr "鱼跃"
+
+msgid "Una linea che <b>finisce dentro la porta</b> è un tiro. Se è <b>dritta</b> il tiro è <b>rasoterra</b>, forte e teso verso il punto dove l'hai finita."
+msgstr "一条<b>画到球门里</b>的线就是射门。如果是<b>直线</b>，就是有力的<b>低射</b>，直奔你画线结束的位置。"
+
+msgid "Velocità massima"
+msgstr "最高速度"
+
+msgid "%s (valutazione %d-%d):"
+msgstr "%s（评分 %d-%d）："
+
+msgid "+%d%% di crediti in più"
+msgstr "多送 +%d%% 金币"
+
+msgid "+%s: grazie!"
+msgstr "+%s：谢谢！"
+
+msgid "Carta %d"
+msgstr "卡牌 %d"
+
+msgid "Carte %d-%d"
+msgstr "卡牌 %d-%d"
+
+msgid "Compra crediti ▴"
+msgstr "购买金币 ▴"
+
+msgid "Compra crediti ▾"
+msgstr "购买金币 ▾"
+
+msgid "Conferma %s"
+msgstr "确认 %s"
+
+msgid "In un pacchetto: %s"
+msgstr "每个卡包：%s"
+
+msgid "Ogni %d pacchetti di questo tipo uno ha un giocatore assicurato da %d a %d."
+msgstr "此类卡包每 %d 个中有一个保底球员，评分 %d 到 %d。"
+
+msgid "Ogni carta"
+msgstr "每张卡牌"
+
+msgid "PROBABILITÀ"
+msgstr "概率"
+
+msgid "Probabilità ▴"
+msgstr "概率 ▴"
+
+msgid "Probabilità ▾"
+msgstr "概率 ▾"
+
+msgid "Versione di prova: nessun pagamento, i crediti arrivano subito. Nel gioco sull'App Store qui si pagherà davvero."
+msgstr "测试版：不需要付款，金币立即到账。在 App Store 版游戏中这里会真实付款。"
+
+msgid "almeno un %s: %s"
+msgstr "至少一张%s：%s"

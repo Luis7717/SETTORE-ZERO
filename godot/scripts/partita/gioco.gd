@@ -1100,7 +1100,7 @@ func prova_rete_esito() -> String:
 	if _ombra == null:
 		return ""
 	var uguali: bool = Lockstep.impronta(m) == Lockstep.impronta(_ombra)
-	return "rete-prova: turni %d/%d, risultato %s / %s, %s, desync %s" % [ls.tick, _ls_ombra.tick, str(m.score), str(_ombra.score),
+	return Lingua.t("rete-prova: turni %d/%d, risultato %s / %s, %s, desync %s") % [ls.tick, _ls_ombra.tick, str(m.score), str(_ombra.score),
 		"uguali" if uguali else "DIVERSE", ls.desync or _ls_ombra.desync]
 
 
@@ -1140,11 +1140,11 @@ static func _righe_cartellini(st: Dictionary) -> Array:
 
 func riassunto() -> String:
 	var secondi := maxf(0.001, (Time.get_ticks_msec() - _inizio_ms) / 1000.0)
-	var testo := "FPS medi %.1f · %s\n" % [_fotogrammi / secondi, HudFase1.testo_memoria()]
+	var testo := Lingua.t("FPS medi %.1f · %s\n") % [_fotogrammi / secondi, HudFase1.testo_memoria()]
 	if nomi != null and nomi.fotogrammi > 0:
-		testo += "nomi sopra i giocatori (%s): %.3f ms a fotogramma\n" % [nomi.modo, nomi.us_tot / 1000.0 / nomi.fotogrammi]
-	testo += "fine partita %s %d - %d %s · tempo di gioco %.0f s · %s" % [
-		m.teams[0].short, m.score[0], m.score[1], m.teams[1].short, m.time, "abbandonata" if abbandonata else ("finita" if stato == "fine" else "in corso")]
+		testo += Lingua.t("nomi sopra i giocatori (%s): %.3f ms a fotogramma\n") % [nomi.modo, nomi.us_tot / 1000.0 / nomi.fotogrammi]
+	testo += Lingua.t("fine partita %s %d - %d %s · tempo di gioco %.0f s · %s") % [
+		m.teams[0].short, m.score[0], m.score[1], m.teams[1].short, m.time, "abbandonata" if abbandonata else ("finita" if stato == "fine" else Lingua.t("in corso"))]
 	if bot != null:
 		testo += "\n" + bot.riassunto()
 	if allenamento != null:
@@ -1889,7 +1889,7 @@ func _riassunto_allenamento() -> String:
 	var tot := 0
 	for v: int in allenamento.riuscite.values():
 		tot += v
-	return "allenamento: %s · lezione %d di %d · prove riuscite %d · per lezione %s" % [
+	return Lingua.t("allenamento: %s · lezione %d di %d · prove riuscite %d · per lezione %s") % [
 		"finito" if allenamento.finished else "in corso", mini(allenamento.li + 1, allenamento.lessons.size()),
 		allenamento.lessons.size(), tot, allenamento.riuscite]
 

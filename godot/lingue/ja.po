@@ -1,0 +1,4015 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+
+msgid "  (C)"
+msgstr "  (C)"
+
+msgid "  ·  Nessun record"
+msgstr "  ·  記録なし"
+
+msgid "  ·  Record %d"
+msgstr "  ·  記録 %d"
+
+msgid "  · capitano"
+msgstr "  · キャプテン"
+
+msgid " (fuori ruolo)"
+msgstr " (適性外)"
+
+msgid " (nuovo)"
+msgstr " (新記録)"
+
+msgid " (prende il posto di quella salvata)"
+msgstr " (保存済みのものと置き換え)"
+
+msgid " + Meteo.testo(meteo))"
+msgstr " + Meteo.testo(meteo))"
+
+msgid " M€"
+msgstr " M€"
+
+msgid " k€"
+msgstr " k€"
+
+msgid " · %d anni"
+msgstr " · %d歳"
+
+msgid " · %d giorni di fila"
+msgstr " · %d日連続"
+
+msgid " · %d pres. %d gol"
+msgstr " · %d試合 %dゴール"
+
+msgid " · 2ª scelta %s"
+msgstr " · サブ適性 %s"
+
+msgid " · INFORTUNATO (%d)"
+msgstr " · 負傷中 (%d)"
+
+msgid " · [color=#ff7079]piena: scarta qualcuno[/color]"
+msgstr " · [color=#ff7079]満員: 誰かを放出しよう[/color]"
+
+msgid " · abbandonata"
+msgstr " · 棄権"
+
+msgid " · energia %d%%"
+msgstr " · 体力 %d%%"
+
+msgid " · forza %d"
+msgstr " · 戦力 %d"
+
+msgid " · in campo %s%s"
+msgstr " · 配置 %s%s"
+
+msgid " · infortunato (%d)"
+msgstr " · 負傷 (%d)"
+
+msgid " · media %s"
+msgstr " · 平均 %s"
+
+msgid " · n. %d"
+msgstr " · No.%d"
+
+msgid " · torna domani per averne di più"
+msgstr " · 明日また来ればもっともらえます"
+
+msgid "%2d %-6s %2d pt  %2d-%-2d  %dV %dN %dP"
+msgstr "%2d %-6s %2d点  %2d-%-2d  %d勝 %d分 %d敗"
+
+msgid "%d GIOCATORI"
+msgstr "%d人の選手"
+
+msgid "%d anni · valore %s"
+msgstr "%d歳 · 価値 %s"
+
+msgid "%d di %d"
+msgstr "%d / %d"
+
+msgid "%d di %d disponibili oggi"
+msgstr "本日 残り %d / %d 回"
+
+msgid "%d° su 10"
+msgstr "%d位 / 10"
+
+msgid "%s  ·  cambia"
+msgstr "%s  ·  変更"
+
+msgid "%s  ·  tocca per saltare"
+msgstr "%s  ·  タップでスキップ"
+
+msgid "%s %s  [color=#4aeb9f][b]+%s[/b][/color]"
+msgstr "%s %s  [color=#4aeb9f][b]+%s[/b][/color]"
+
+msgid "%s (non è in campo: per ora automatico)"
+msgstr "%s (出場していないため、今は自動)"
+
+msgid "%s arriva in rosa!"
+msgstr "%sがスカッドに加入!"
+
+msgid "%s potenziato: %d → %d"
+msgstr "%sを強化: %d → %d"
+
+msgid "%s venduto!"
+msgstr "%sを売却!"
+
+msgid "%s · %d anni"
+msgstr "%s · %d歳"
+
+msgid "%s · %s · %d anni · valore %s"
+msgstr "%s · %s · %d歳 · 価値 %s"
+
+msgid "%s · Stagione %d · [color=#ffd93d][b]%d°[/b][/color] posto"
+msgstr "%s · シーズン%d · [color=#ffd93d][b]%d位[/b][/color]"
+
+msgid "%s è espulso: non si può cambiare"
+msgstr "%sは退場中: 交代できません"
+
+msgid "%s è già uscito: non può rientrare"
+msgstr "%sは交代済み: 再出場できません"
+
+msgid "%s è il tuo campione: resta sempre in campo"
+msgstr "%sはあなたのエース: 常にピッチに立ちます"
+
+msgid "%s è infortunato: non può giocare (ancora %d)"
+msgstr "%sは負傷中: 出場できません (残り%d)"
+
+msgid "%s%s %s [color=#%s][b]%d[/b][/color]%s"
+msgstr "%s%s %s [color=#%s][b]%d[/b][/color]%s"
+
+msgid "%s%s · %d anni"
+msgstr "%s%s · %d歳"
+
+msgid "%s.%s: manca nel primo"
+msgstr "%s.%s: manca nel primo"
+
+msgid "%s.%s: manca nel secondo"
+msgstr "%s.%s: manca nel secondo"
+
+msgid "%s: %d %s, %d gol, %d %s"
+msgstr "%s: %d %s、%dゴール、%d %s"
+
+msgid "%s: %s contro %s"
+msgstr "%s: %s contro %s"
+
+msgid "%s: doppione segnato"
+msgstr "%s: 重複を記録"
+
+msgid "%s: lunghezza %d contro %d"
+msgstr "%s: lunghezza %d contro %d"
+
+msgid "%s: tipo %s contro %s (%s / %s)"
+msgstr "%s: tipo %s contro %s (%s / %s)"
+
+msgid "+%d valutazione"
+msgstr "評価 +%d"
+
+msgid ", con titolari, istruzioni e calci piazzati."
+msgstr "、スタメン・指示・セットプレーも含めて。"
+
+msgid ".AppleSystemUIFont"
+msgstr ".AppleSystemUIFont"
+
+msgid ".bak"
+msgstr ".bak"
+
+msgid ".remap"
+msgstr ".remap"
+
+msgid ".rotto"
+msgstr ".rotto"
+
+msgid ".tmp"
+msgstr ".tmp"
+
+msgid "1 contro 1"
+msgstr "1対1"
+
+msgid "1 di 2"
+msgstr "1 / 2"
+
+msgid "10 tiri da posti diversi, dentro e fuori area"
+msgstr "エリア内外、様々な位置から10本のシュート"
+
+msgid "2 di 2"
+msgstr "2 / 2"
+
+msgid "2ª scelta %s"
+msgstr "サブ適性 %s"
+
+msgid "3 giocatori d'argento, a volte un oro"
+msgstr "シルバー選手3人、ときどきゴールド"
+
+msgid "3 giocatori d'oro, raramente un fuoriclasse"
+msgstr "ゴールド選手3人、まれにスーパースター"
+
+msgid "3 giocatori, quasi tutti di bronzo"
+msgstr "選手3人、ほぼブロンズ"
+
+msgid "4 ori, uno sicuro da 80 in su"
+msgstr "ゴールド4人、うち1人は80以上確定"
+
+msgid "4-1-2-1-2 largo"
+msgstr "4-1-2-1-2 ワイド"
+
+msgid "4-3-3 difensivo"
+msgstr "4-3-3 守備的"
+
+msgid "4-3-3 offensivo"
+msgstr "4-3-3 攻撃的"
+
+msgid "5 rigori, poi a oltranza fino al primo errore"
+msgstr "PK5本、その後は外すまでサドンデス"
+
+msgid "8 punizioni con la barriera, da posti diversi"
+msgstr "壁ありのFK8本、様々な位置から"
+
+msgid ":menu"
+msgstr ":menu"
+
+msgid ":partita"
+msgstr ":partita"
+
+msgid "A UN DITO"
+msgstr "指一本で"
+
+msgid "A V"
+msgstr "Vネック"
+
+msgid "A mandorla"
+msgstr "アーモンド"
+
+msgid "A punte"
+msgstr "ツンツン"
+
+msgid "A uomo"
+msgstr "マンマーク"
+
+msgid "A. Pedretti"
+msgstr "A. Pedretti"
+
+msgid "AA"
+msgstr "AA"
+
+msgid "AC"
+msgstr "AC"
+
+msgid "AD"
+msgstr "RW"
+
+msgid "ALL"
+msgstr "練習"
+
+msgid "ALLENAMENTO LIBERO"
+msgstr "フリートレーニング"
+
+msgid "ALLENAMENTO · %d DI %d"
+msgstr "トレーニング · %d / %d"
+
+msgid "AMI"
+msgstr "親善"
+
+msgid "ARRIVA DA"
+msgstr "出身地"
+
+msgid "AS"
+msgstr "LW"
+
+msgid "ASDFGHJKL'"
+msgstr "ASDFGHJKL'"
+
+msgid "ATT"
+msgstr "FW"
+
+msgid "AUR"
+msgstr "AUR"
+
+msgid "AVANTI"
+msgstr "次へ"
+
+msgid "AVANTI: STEMMA E CAMPIONE"
+msgstr "次へ: エンブレムとエース"
+
+msgid "Aa"
+msgstr "Aa"
+
+msgid "Abbandona (sconfitta 0–3)"
+msgstr "棄権する (0–3で敗戦)"
+
+msgid "Abracadabra"
+msgstr "アブラカダブラ"
+
+msgid "Accentramento al tiro"
+msgstr "カットインしてシュート"
+
+msgid "Accesa"
+msgstr "オン"
+
+msgid "Acceso"
+msgstr "オン"
+
+msgid "Accetta"
+msgstr "承諾"
+
+msgid "Accetta per %s"
+msgstr "%sで承諾"
+
+msgid "Accompagna la manovra"
+msgstr "攻撃をサポート"
+
+msgid "Aderente"
+msgstr "タイト"
+
+msgid "Aeroplano"
+msgstr "飛行機"
+
+msgid "Africa"
+msgstr "アフリカ"
+
+msgid "Afro"
+msgstr "アフロ"
+
+msgid "Al termine: +%s"
+msgstr "完了時: +%s"
+
+msgid "Al volo!"
+msgstr "ボレー!"
+
+msgid "Albero di Natale: due mezze punte strette dietro al centravanti."
+msgstr "クリスマスツリー: CFの後ろに2人のシャドーが中央寄りに並ぶ。"
+
+msgid "Ali larghe vicino alla linea laterale, corsa sulla fascia e cross."
+msgstr "ウイングはタッチライン際に張り、サイドを駆け上がってクロス。"
+
+msgid "All'indietro"
+msgstr "オールバック"
+
+msgid "Allenamento"
+msgstr "トレーニング"
+
+msgid "Allenamento finito!"
+msgstr "トレーニング終了!"
+
+msgid "Allenamento guidato"
+msgstr "ガイド付きトレーニング"
+
+msgid "Allenamento libero"
+msgstr "フリートレーニング"
+
+msgid "Allenati senza rischi"
+msgstr "リスクなしで練習"
+
+msgid "Allungati"
+msgstr "切れ長"
+
+msgid "Alone"
+msgstr "Alone"
+
+msgid "Altezza"
+msgstr "身長"
+
+msgid "Alti"
+msgstr "ハイ"
+
+msgid "Alto"
+msgstr "高い"
+
+msgid "Altre partite: "
+msgstr "他の試合: "
+
+msgid "Altri risultati: "
+msgstr "他の結果: "
+
+msgid "Ambiente"
+msgstr "Ambiente"
+
+msgid "Ambra"
+msgstr "アンバー"
+
+msgid "Ambrata"
+msgstr "褐色"
+
+msgid "Amichevole"
+msgstr "親善試合"
+
+msgid "Amichevole: nessun effetto sulla carriera"
+msgstr "親善試合: キャリアには影響しません"
+
+msgid "Ammonito"
+msgstr "警告"
+
+msgid "Ammonito {n} per il fallo su {o}."
+msgstr "{o}へのファウルで{n}に警告。"
+
+msgid "Ammonizioni"
+msgstr "警告"
+
+msgid "Ampiezza"
+msgstr "幅を取る"
+
+msgid "Anche loro cambiano adesso, secondo come è andato il girone d'andata."
+msgstr "相手チームも前半戦の成績に応じて今変化します。"
+
+msgid "Ancora"
+msgstr "錨"
+
+msgid "Anello"
+msgstr "Anello"
+
+msgid "Angoli"
+msgstr "CK"
+
+msgid "Angolino!"
+msgstr "隅を射抜いた!"
+
+msgid "Angolo destro"
+msgstr "右CK"
+
+msgid "Angolo per {s}."
+msgstr "{s}のコーナーキック。"
+
+msgid "Angolo sinistro"
+msgstr "左CK"
+
+msgid "Animazioni"
+msgstr "Animazioni"
+
+msgid "Annulla"
+msgstr "キャンセル"
+
+msgid "Anteprima"
+msgstr "Anteprima"
+
+msgid "Anticipa cross e lanci, anche rischiando."
+msgstr "リスクを冒してもクロスやロングボールに飛び出す。"
+
+msgid "Appoggio corto"
+msgstr "ショートパス"
+
+msgid "Apri %d pacchetti"
+msgstr "パックを%d個開ける"
+
+msgid "Apri il primo pacchetto"
+msgstr "初めてパックを開ける"
+
+msgid "Apri · %s"
+msgstr "開封 · %s"
+
+msgid "Aquila"
+msgstr "鷲"
+
+msgid "Arancio"
+msgstr "オレンジ"
+
+msgid "Arcuate"
+msgstr "アーチ"
+
+msgid "Area di tiro"
+msgstr "シュートエリア"
+
+msgid "Argento"
+msgstr "シルバー"
+
+msgid "Arial"
+msgstr "Arial"
+
+msgid "Asia, Oceania e America"
+msgstr "アジア・オセアニア・アメリカ"
+
+msgid "Aspetto"
+msgstr "外見"
+
+msgid "Aspetto salvato"
+msgstr "外見を保存しました"
+
+msgid "Assicurato da %d+ al prossimo!"
+msgstr "次は%d+確定!"
+
+msgid "Assicurato da %d+ fra %d pacchetti"
+msgstr "%d+確定まであと%dパック"
+
+msgid "Assist di {a}, gol di {n}!"
+msgstr "{a}のアシストから{n}のゴール!"
+
+msgid "Assonnati"
+msgstr "眠たげ"
+
+msgid "Atletico"
+msgstr "Atletico"
+
+msgid "Attacca il mezzo spazio"
+msgstr "ハーフスペースを突く"
+
+msgid "Attacca il secondo palo"
+msgstr "ファーに飛び込む"
+
+msgid "Attaccante"
+msgstr "フォワード"
+
+msgid "Attacco"
+msgstr "攻撃"
+
+msgid "Attacco della profondità"
+msgstr "裏への抜け出し"
+
+msgid "Attacco: il portatore corre da solo; ogni linea dal pallone è un calcio: in porta = tiro, altrimenti passaggio. Dritta = rasoterra, curva = alta a effetto.\nDifesa: disegna linee dai tuoi giocatori, oppure tieni premuto per muovere il difensore.\nPortiere: tira una linea dal portiere al punto della porta."
+msgstr "攻撃: ボール保持者は自動で走る。ボールから引いた線はすべてキック: ゴールへ = シュート、それ以外 = パス。まっすぐ = グラウンダー、カーブ = 回転のかかった浮き球。\n守備: 味方選手から線を引くか、長押しでディフェンダーを動かす。\nGK: GKからゴールの狙う位置へ線を引く。"
+
+msgid "Attende al limite"
+msgstr "エリア手前で待つ"
+
+msgid "Audace"
+msgstr "Audace"
+
+msgid "Audio"
+msgstr "サウンド"
+
+msgid "Aurora"
+msgstr "Aurora"
+
+msgid "Aurora Portosole"
+msgstr "Aurora Portosole"
+
+msgid "Autogol"
+msgstr "オウンゴール"
+
+msgid "Autogol! Sfortuna per {z}."
+msgstr "オウンゴール! {z}には不運。"
+
+msgid "Automatico"
+msgstr "自動"
+
+msgid "Automatico: batte il migliore in campo."
+msgstr "自動: ピッチ上の最も上手い選手が蹴る。"
+
+msgid "Automatico: batte il più vicino al pallone."
+msgstr "自動: ボールに最も近い選手が蹴る。"
+
+msgid "Autorete: regalo per {s}!"
+msgstr "オウンゴール: {s}へのプレゼント!"
+
+msgid "Avanti"
+msgstr "次へ"
+
+msgid "Avanza dove c'è spazio."
+msgstr "スペースがあれば前進する。"
+
+msgid "Avversari della tua divisione"
+msgstr "同じリーグの相手"
+
+msgid "Avversario facile"
+msgstr "弱い相手"
+
+msgid "Avversario forte"
+msgstr "強い相手"
+
+msgid "Avversario medio"
+msgstr "普通の相手"
+
+msgid "Avvicinati al difensore e tocca Dribbling."
+msgstr "DFに近づいてドリブルをタップ。"
+
+msgid "Azzurre"
+msgstr "水色"
+
+msgid "Azzurro"
+msgstr "水色"
+
+msgid "Baffi"
+msgstr "口ひげ"
+
+msgid "Baffi e pizzetto"
+msgstr "口ひげとあごひげ"
+
+msgid "Balletto"
+msgstr "ダンス"
+
+msgid "Banda centrale"
+msgstr "センターライン"
+
+msgid "Banda diagonale"
+msgstr "斜めライン"
+
+msgid "Bandierina"
+msgstr "Bandierina"
+
+msgid "Barba"
+msgstr "ひげ"
+
+msgid "Barba corta"
+msgstr "短いひげ"
+
+msgid "Barba piena"
+msgstr "濃いひげ"
+
+msgid "Barra"
+msgstr "Barra"
+
+msgid "Bassi"
+msgstr "ロー"
+
+msgid "Basso"
+msgstr "低い"
+
+msgid "Batte il migliore in campo, come sempre."
+msgstr "いつも通り、ピッチ上の最も上手い選手が蹴る。"
+
+msgid "Batte il più vicino al pallone, come sempre."
+msgstr "いつも通り、ボールに最も近い選手が蹴る。"
+
+msgid "Bel contrasto di {n}."
+msgstr "{n}の見事なタックル。"
+
+msgid "Benvenuto"
+msgstr "ウェルカム"
+
+msgid "Bianca"
+msgstr "白"
+
+msgid "Bianche"
+msgstr "白"
+
+msgid "Bianco"
+msgstr "白"
+
+msgid "Bicicletta"
+msgstr "ヒールリフト"
+
+msgid "Bionda"
+msgstr "金髪"
+
+msgid "Biondo"
+msgstr "金髪"
+
+msgid "Biondo cenere"
+msgstr "アッシュブロンド"
+
+msgid "Biondo con punte rosa"
+msgstr "金髪・毛先ピンク"
+
+msgid "Biondo platino"
+msgstr "プラチナブロンド"
+
+msgid "Biondo scuro"
+msgstr "ダークブロンド"
+
+msgid "Blocco basso e stretto davanti all'area; si pressa solo vicino."
+msgstr "エリア前に低くコンパクトなブロック。近くでのみプレス。"
+
+msgid "Blu"
+msgstr "青"
+
+msgid "Box to box"
+msgstr "ボックス・トゥ・ボックス"
+
+msgid "Braccia conserte"
+msgstr "腕組み"
+
+msgid "Bravo!"
+msgstr "ナイス!"
+
+msgid "Bronzo"
+msgstr "ブロンズ"
+
+msgid "Bruna"
+msgstr "浅黒い"
+
+msgid "Button"
+msgstr "Button"
+
+msgid "C. Fumagalli"
+msgstr "C. Fumagalli"
+
+msgid "CA"
+msgstr "CA"
+
+msgid "CAMBI"
+msgstr "交代"
+
+msgid "CAMBIO"
+msgstr "交代"
+
+msgid "CAMPIONATO"
+msgstr "リーグ"
+
+msgid "CAMPIONI!"
+msgstr "優勝!"
+
+msgid "CASA"
+msgstr "ホーム"
+
+msgid "CC"
+msgstr "CM"
+
+msgid "CD"
+msgstr "CD"
+
+msgid "CEN"
+msgstr "MF"
+
+msgid "CHAMPIONS · TURNO %d DI 7"
+msgstr "CHAMPIONS · 第%d節 / 7"
+
+msgid "COC"
+msgstr "CAM"
+
+msgid "COLORI"
+msgstr "カラー"
+
+msgid "CONTINUA"
+msgstr "続ける"
+
+msgid "CONTINUA CARRIERA"
+msgstr "キャリアを続ける"
+
+msgid "CUR"
+msgstr "CUR"
+
+msgid "CURVE"
+msgstr "CURVE"
+
+msgid "Calci piazzati"
+msgstr "セットプレー"
+
+msgid "Calci piazzati  ▾"
+msgstr "セットプレー  ▾"
+
+msgid "Calcio alla bandierina"
+msgstr "コーナーフラッグキック"
+
+msgid "Calcio d'angolo"
+msgstr "コーナーキック"
+
+msgid "Calcio d'angolo per {s}."
+msgstr "{s}のコーナーキック。"
+
+msgid "Calcio di rigore! {n} atterra {o}."
+msgstr "PK! {n}が{o}を倒した。"
+
+msgid "Calendario"
+msgstr "日程"
+
+msgid "Calvo"
+msgstr "スキンヘッド"
+
+msgid "Calzettoni"
+msgstr "ソックス"
+
+msgid "Cambi %d/%d"
+msgstr "交代 %d/%d"
+
+msgid "Cambi: %d/%d"
+msgstr "交代: %d/%d"
+
+msgid "Cambio pronto"
+msgstr "交代準備完了"
+
+msgid "Cambio: "
+msgstr "交代: "
+
+msgid "Campionato"
+msgstr "リーグ"
+
+msgid "Campioni"
+msgstr "チャンピオンズ"
+
+msgid "Campioni!"
+msgstr "優勝!"
+
+msgid "Campo"
+msgstr "Campo"
+
+msgid "Cancella"
+msgstr "削除"
+
+msgid "Cancella carriera"
+msgstr "キャリアを削除"
+
+msgid "Cancella la carriera salvata"
+msgstr "保存したキャリアを削除"
+
+msgid "Capelli"
+msgstr "髪"
+
+msgid "Capitano"
+msgstr "Capitano"
+
+msgid "Capriola"
+msgstr "宙返り"
+
+msgid "Carriera"
+msgstr "キャリア"
+
+msgid "Carta"
+msgstr "Carta"
+
+msgid "Cartellino giallo per {n}."
+msgstr "{n}にイエローカード。"
+
+msgid "Cartellino rosso: {n} lascia il campo."
+msgstr "レッドカード: {n}が退場。"
+
+msgid "Cartelloni"
+msgstr "Cartelloni"
+
+msgid "Casa"
+msgstr "ホーム"
+
+msgid "Caschetto"
+msgstr "ボブ"
+
+msgid "Cassa"
+msgstr "所持金"
+
+msgid "Castana"
+msgstr "茶色"
+
+msgid "Castano"
+msgstr "茶髪"
+
+msgid "Castano chiaro"
+msgstr "明るい茶髪"
+
+msgid "Castano con punte bionde"
+msgstr "茶髪・毛先金色"
+
+msgid "Castano scuro"
+msgstr "ダークブラウン"
+
+msgid "Casuale"
+msgstr "ランダム"
+
+msgid "Catenaccio"
+msgstr "カテナチオ"
+
+msgid "Cavallo"
+msgstr "馬"
+
+msgid "Ce l'hai già: il doppione lo potenzia"
+msgstr "所持済み: 重複で強化されます"
+
+msgid "Centrocampista"
+msgstr "ミッドフィルダー"
+
+msgid "Cerca acquirenti"
+msgstr "買い手を探す"
+
+msgid "Cerca il fondo"
+msgstr "深くえぐる"
+
+msgid "Cerco... (se non compare, scrivi sotto l'indirizzo che vede il tuo amico)"
+msgstr "検索中... (表示されない場合は、友達の画面に出ているアドレスを下に入力)"
+
+msgid "Champions"
+msgstr "Champions"
+
+msgid "Champions vinta da %s!"
+msgstr "%sがChampions優勝!"
+
+msgid "Champions vinta!"
+msgstr "Champions優勝!"
+
+msgid "Champions · Turno %d"
+msgstr "Champions · 第%d節"
+
+msgid "Champions: non sei tra le prime due del girone, niente finale."
+msgstr "Champions: グループ2位以内に入れず、決勝進出ならず。"
+
+msgid "Che gol di {n}!"
+msgstr "{n}のスーパーゴール!"
+
+msgid "Che numero di {n} su {o}!"
+msgstr "{n}が{o}相手に見事なプレー!"
+
+msgid "Che occasione per {n}! Chiude {o}."
+msgstr "{n}の決定機! {o}が防ぐ。"
+
+msgid "Che sfortuna per {n}: palo!"
+msgstr "{n}は不運: ポストに嫌われた!"
+
+msgid "Che sfortuna: autogol, punto per {s}."
+msgstr "不運なオウンゴールで{s}に1点。"
+
+msgid "Chevron"
+msgstr "山形"
+
+msgid "Chi crea la sfida gioca in casa e sceglie la durata (quella delle sue Impostazioni). Su iPhone, la prima volta, permetti l'accesso alla rete locale."
+msgstr "ホストはホームでプレーし、試合時間を決めます(自分の設定の時間)。iPhoneでは初回、ローカルネットワークへのアクセスを許可してください。"
+
+msgid "Chiara"
+msgstr "色白"
+
+msgid "Chiarissima"
+msgstr "とても色白"
+
+msgid "Chiave"
+msgstr "鍵"
+
+msgid "Chignon"
+msgstr "お団子"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Chiudi"
+msgstr "閉じる"
+
+msgid "Chiudi %d partite senza subire gol"
+msgstr "%d試合で無失点"
+
+msgid "Chiudi una partita senza subire gol"
+msgstr "無失点で試合を終える"
+
+msgid "Cinque a centrocampo e una punta sola: compatta, si chiude bene."
+msgstr "中盤5人で1トップ: コンパクトで守りが堅い。"
+
+msgid "Cinque dietro con gli esterni che spingono, due punte in avanti."
+msgstr "サイドが攻め上がる5バック、前線は2トップ。"
+
+msgid "Città di"
+msgstr "Città di"
+
+msgid "Ciuffo"
+msgstr "前髪立ち"
+
+msgid "Claim"
+msgstr "Claim"
+
+msgid "Classica: due punte e quattro a centrocampo, coperta in ogni zona."
+msgstr "クラシック: 2トップと中盤4人、全エリアをカバー。"
+
+msgid "Classifica"
+msgstr "順位表"
+
+msgid "Clic"
+msgstr "Clic"
+
+msgid "Coda"
+msgstr "ポニーテール"
+
+msgid "Col pallone corre lungo la fascia fino in fondo per il cross."
+msgstr "ボールを持つとサイドを深くまで駆け上がりクロス。"
+
+msgid "Col pallone rientra verso il centro e cerca la porta."
+msgstr "ボールを持つと中央に切れ込みゴールを狙う。"
+
+msgid "Col pallone stringe verso il centro e cerca il passaggio dentro."
+msgstr "ボールを持つと中央に絞り、中へのパスを狙う。"
+
+msgid "Col pallone sull'altra fascia entra in area sul palo lontano."
+msgstr "逆サイドにボールがあるとき、エリアに入りファーで待つ。"
+
+msgid "Col pallone sull'altra fascia resta fuori area per la respinta."
+msgstr "逆サイドにボールがあるとき、こぼれ球に備えエリア外に残る。"
+
+msgid "Col pallone va dritto verso la porta."
+msgstr "ボールを持つとまっすぐゴールへ向かう。"
+
+msgid "Col pallone va sul fondo per il cross."
+msgstr "ボールを持つと深くえぐってクロス。"
+
+msgid "Collegamento in corso..."
+msgstr "接続中..."
+
+msgid "Collegamento non riuscito (errore %d)"
+msgstr "接続に失敗しました (エラー %d)"
+
+msgid "Colletto"
+msgstr "襟"
+
+msgid "Colore"
+msgstr "色"
+
+msgid "Colore degli occhi"
+msgstr "目の色"
+
+msgid "Colore della barba"
+msgstr "ひげの色"
+
+msgid "Colori presi dalla maglia (%s)."
+msgstr "ユニフォームの色を使用 (%s)。"
+
+msgid "Colpetto e giro"
+msgstr "チップ&ターン"
+
+msgid "Colpito il legno!"
+msgstr "ポストを直撃!"
+
+msgid "Colpo di tacco"
+msgstr "ヒールキック"
+
+msgid "Colpo di testa!"
+msgstr "ヘディング!"
+
+msgid "Come i capelli"
+msgstr "髪と同じ"
+
+msgid "Come il 4-3-3, ma con un mediano basso davanti alla difesa."
+msgstr "4-3-3と同じだが、DFの前にアンカーを1人置く。"
+
+msgid "Come il 4-3-3, ma con un trequartista dietro ai tre davanti."
+msgstr "4-3-3と同じだが、前線3人の後ろにトップ下を置く。"
+
+msgid "Come si gioca"
+msgstr "遊び方"
+
+msgid "Come una nuova carriera, senza rifare squadra e campione: restano nome, maglie, stemma e l'aspetto e il ruolo del campione (le sue statistiche ripartono). Tutto il resto da zero: rosa, crediti, divisione, pacchetti e obiettivi. Il tutorial si salta."
+msgstr "新しいキャリアと同じですが、チームとエースは作り直しません: チーム名、ユニフォーム、エンブレム、エースの外見とポジションは残ります(能力値はリセット)。他はすべてゼロから: スカッド、クレジット、リーグ、パック、ミッション。チュートリアルはスキップ。"
+
+msgid "Compra"
+msgstr "購入"
+
+msgid "Con la palla"
+msgstr "ボール保持時"
+
+msgid "Conduzione in avanti"
+msgstr "前へ持ち運ぶ"
+
+msgid "Conduzione interna"
+msgstr "中へ持ち運ぶ"
+
+msgid "Conduzione palla"
+msgstr "ドリブルで運ぶ"
+
+msgid "Conferma +%d"
+msgstr "確定 +%d"
+
+msgid "Conferma e allenati"
+msgstr "確定して練習へ"
+
+msgid "Conferma: scarta tutti +%d"
+msgstr "確定: 全員放出 +%d"
+
+msgid "Consolas"
+msgstr "Consolas"
+
+msgid "Continua"
+msgstr "続ける"
+
+msgid "Contrasto vinto da {n} su {o}."
+msgstr "{n}が{o}とのデュエルに勝利。"
+
+msgid "Controfferta: vogliono %s"
+msgstr "逆提案: %sを要求"
+
+msgid "Controfferta: vogliono %s."
+msgstr "逆提案: %sを要求。"
+
+msgid "Contropiede"
+msgstr "カウンター"
+
+msgid "Copertura della profondità"
+msgstr "裏のスペースをカバー"
+
+msgid "Coriandoli"
+msgstr "Coriandoli"
+
+msgid "Corona"
+msgstr "王冠"
+
+msgid "Corpo"
+msgstr "Corpo"
+
+msgid "Corporatura"
+msgstr "体格"
+
+msgid "Corre da un'area all'altra e si inserisce in area quando attacchiamo."
+msgstr "ボックス間を走り回り、攻撃時はエリアに飛び込む。"
+
+msgid "Corre sulla fascia oltre il compagno e arriva fino al fondo."
+msgstr "味方を追い越してサイドを駆け上がり、深くまで進む。"
+
+msgid "Corte"
+msgstr "半袖"
+
+msgid "Corti"
+msgstr "短い"
+
+msgid "Corto o lungo secondo chi è libero."
+msgstr "空いている味方に応じてショートかロング。"
+
+msgid "Costruzione dal basso"
+msgstr "後方からのビルドアップ"
+
+msgid "Courier New"
+msgstr "Courier New"
+
+msgid "Crea il tuo campione"
+msgstr "エースを作ろう"
+
+msgid "Crea la sfida"
+msgstr "対戦を作成"
+
+msgid "Crea la tua squadra e parti dalla Terza Divisione."
+msgstr "チームを作って3部リーグからスタート。"
+
+msgid "Crediti insufficienti"
+msgstr "クレジットが足りません"
+
+msgid "Cresta"
+msgstr "モヒカン"
+
+msgid "Croce"
+msgstr "十字"
+
+msgid "Croqueta"
+msgstr "クロケッタ"
+
+msgid "Cuore con le mani"
+msgstr "ハートポーズ"
+
+msgid "D. Sartori"
+msgstr "D. Sartori"
+
+msgid "DA"
+msgstr "DA"
+
+msgid "DC"
+msgstr "CB"
+
+msgid "DD"
+msgstr "DD"
+
+msgid "DERBY"
+msgstr "ダービー"
+
+msgid "DERBY!"
+msgstr "ダービー!"
+
+msgid "DIF"
+msgstr "DF"
+
+msgid "DIVERSE"
+msgstr "DIVERSE"
+
+msgid "DR"
+msgstr "得失"
+
+msgid "DRI"
+msgstr "DRI"
+
+msgid "Decise"
+msgstr "キリッと"
+
+msgid "Derby perso o pareggiato: niente premio in più."
+msgstr "ダービーで引き分けか敗戦: 追加ボーナスなし。"
+
+msgid "Derby · "
+msgstr "ダービー · "
+
+msgid "Di testa!"
+msgstr "ヘディング!"
+
+msgid "Diagonale"
+msgstr "斜め"
+
+msgid "Difende la sua zona."
+msgstr "自分のゾーンを守る。"
+
+msgid "Difensore"
+msgstr "ディフェンダー"
+
+msgid "Difensori in linea, alti, che salgono insieme: fuorigioco."
+msgstr "DFラインを高く保ち、一斉に押し上げる: オフサイドトラップ。"
+
+msgid "Difesa"
+msgstr "守備"
+
+msgid "Difesa alta"
+msgstr "ハイライン"
+
+msgid "Difficile"
+msgstr "難しい"
+
+msgid "Difficoltà avversari"
+msgstr "相手の強さ"
+
+msgid "Dinamo"
+msgstr "Dinamo"
+
+msgid "Disco"
+msgstr "Disco"
+
+msgid "Disegna la giocata. Vinci il campionato."
+msgstr "プレーを描け。リーグを制せ。"
+
+msgid "Disegna una linea che finisce in porta. Angolini = più punti."
+msgstr "ゴールで終わる線を引こう。隅ほど高得点。"
+
+msgid "Disegna una linea dal tuo giocatore fino all'avversario."
+msgstr "自分の選手から相手まで線を引こう。"
+
+msgid "Dito sulla bocca"
+msgstr "口に指を当てる"
+
+msgid "Divisa"
+msgstr "ユニフォーム"
+
+msgid "Divisa salvata"
+msgstr "ユニフォームを保存しました"
+
+msgid "Dopo ogni suo gol il campione esulta così, con la telecamera su di lui. Tocca una scelta per vederla; in partita un tocco la salta."
+msgstr "ゴールを決めるたびにエースはカメラの前でこう喜びます。選ぶとプレビュー、試合中はタップでスキップ。"
+
+msgid "Doppio passo"
+msgstr "シザース"
+
+msgid "Doppio passo inverso"
+msgstr "逆シザース"
+
+msgid "Doppione al massimo (+5)"
+msgstr "重複は最大 (+5)"
+
+msgid "Doppione: %s"
+msgstr "重複: %s"
+
+msgid "Dribbling"
+msgstr "ドリブル"
+
+msgid "Dribbling di {n}, {o} resta lì."
+msgstr "{n}のドリブル、{o}は置き去り。"
+
+msgid "Dribbling fallito"
+msgstr "ドリブル失敗"
+
+msgid "Dritte"
+msgstr "ストレート"
+
+msgid "Due ali e due punte: quattro davanti, solo due in mezzo a coprire."
+msgstr "2ウイングと2トップ: 前線4人、中盤は2人だけ。"
+
+msgid "Due mediani, due esterni e un trequartista dietro all'unica punta."
+msgstr "ボランチ2人、サイド2人、1トップの後ろにトップ下。"
+
+msgid "Due mediani, due trequartisti e due punte: tutto per vie centrali."
+msgstr "ボランチ2人、トップ下2人、2トップ: すべて中央から。"
+
+msgid "Duello e passaggio"
+msgstr "デュエルとパス"
+
+msgid "Durata di un tempo"
+msgstr "ハーフの長さ"
+
+msgid "Durata, difficoltà"
+msgstr "試合時間、難易度"
+
+msgid "E. Mazzoleni"
+msgstr "E. Mazzoleni"
+
+msgid "E. Ronchi"
+msgstr "E. Ronchi"
+
+msgid "ED"
+msgstr "RM"
+
+msgid "ENTRA"
+msgstr "IN"
+
+msgid "ES"
+msgstr "LM"
+
+msgid "ESCE"
+msgstr "OUT"
+
+msgid "ESPULSO"
+msgstr "退場"
+
+msgid "Effetti"
+msgstr "Effetti"
+
+msgid "Elastico"
+msgstr "エラシコ"
+
+msgid "Elastico inverso"
+msgstr "逆エラシコ"
+
+msgid "Entra"
+msgstr "参加"
+
+msgid "Entra in area quando serve."
+msgstr "必要なときエリアに入る。"
+
+msgid "Entra in una sfida"
+msgstr "対戦に参加"
+
+msgid "Equilibrata"
+msgstr "バランス"
+
+msgid "Equilibrato"
+msgstr "バランス"
+
+msgid "Erba"
+msgstr "Erba"
+
+msgid "Esagono"
+msgstr "六角形"
+
+msgid "Esce forte su chi ha il pallone nella sua zona."
+msgstr "自分のゾーンでボール保持者に激しく寄せる。"
+
+msgid "Esce quando arriva prima degli attaccanti."
+msgstr "FWより先に届くときに飛び出す。"
+
+msgid "Esce solo sui palloni sicuri."
+msgstr "確実なボールにだけ飛び出す。"
+
+msgid "Esce un po' quando la squadra sale."
+msgstr "チームが押し上げると少し前に出る。"
+
+msgid "Esci"
+msgstr "終了"
+
+msgid "Esci dall'allenamento"
+msgstr "トレーニングを終了"
+
+msgid "Esci dall'amichevole"
+msgstr "親善試合を終了"
+
+msgid "Esci dalla sfida"
+msgstr "対戦を終了"
+
+msgid "Espulsioni"
+msgstr "退場"
+
+msgid "Espulso {n}! {s} in dieci."
+msgstr "{n}が退場! {s}は10人に。"
+
+msgid "Espulso!"
+msgstr "退場!"
+
+msgid "Espulso: non si può cambiare"
+msgstr "退場: 交代できません"
+
+msgid "Esultanza"
+msgstr "セレブレーション"
+
+msgid "Eterocromia azzurro e marrone"
+msgstr "オッドアイ 水色と茶"
+
+msgid "Eterocromia verde e nocciola"
+msgstr "オッドアイ 緑とヘーゼル"
+
+msgid "Europa centrale"
+msgstr "中央ヨーロッパ"
+
+msgid "Europa dell'Est"
+msgstr "東ヨーロッパ"
+
+msgid "F. Zanella"
+msgstr "F. Zanella"
+
+msgid "FC Tiro a Giro"
+msgstr "FC Tiro a Giro"
+
+msgid "FINALE DI CHAMPIONS"
+msgstr "CHAMPIONS 決勝"
+
+msgid "FIS"
+msgstr "PHY"
+
+msgid "FPS %d · %.1f ms"
+msgstr "FPS %d · %.1f ms"
+
+msgid "FPS %d · peggiore %.1f ms\n%s\ndisegni %d · 3D %d×%d"
+msgstr "FPS %d · peggiore %.1f ms\n%s\ndisegni %d · 3D %d×%d"
+
+msgid "FPS medi %.1f · %s\n"
+msgstr "FPS medi %.1f · %s\n"
+
+msgid "FUORICLASSE"
+msgstr "スーパースター"
+
+msgid "Facile"
+msgstr "易しい"
+
+msgid "Fai %d assist"
+msgstr "%dアシストする"
+
+msgid "Fai %d assist coi giocatori di fascia (terzini, esterni, ali)"
+msgstr "サイドの選手(SB、SH、WG)で%dアシスト"
+
+msgid "Fai %d assist coi tuoi trequartisti (COC)"
+msgstr "トップ下(CAM)で%dアシスト"
+
+msgid "Fai %d dribbling riusciti"
+msgstr "ドリブルを%d回成功させる"
+
+msgid "Fai 2 assist"
+msgstr "2アシストする"
+
+msgid "Fai 3 dribbling riusciti"
+msgstr "ドリブルを3回成功させる"
+
+msgid "Fai 40 passaggi riusciti"
+msgstr "パスを40本成功させる"
+
+msgid "Fai 6 tiri in porta"
+msgstr "枠内シュートを6本打つ"
+
+msgid "Fai il primo assist"
+msgstr "初アシストを決める"
+
+msgid "Fai l'offerta: %s"
+msgstr "オファーする: %s"
+
+msgid "Fai segnare il tuo campione"
+msgstr "エースにゴールを決めさせる"
+
+msgid "Falli"
+msgstr "ファウル"
+
+msgid "Fallo"
+msgstr "ファウル"
+
+msgid "Fallo di {n} su {o}: punizione."
+msgstr "{n}の{o}へのファウル: FK。"
+
+msgid "Faro"
+msgstr "Faro"
+
+msgid "Fasce"
+msgstr "サイド攻撃"
+
+msgid "Fase difensiva"
+msgstr "守備時"
+
+msgid "Fase offensiva"
+msgstr "攻撃時"
+
+msgid "Fatto"
+msgstr "完了"
+
+msgid "Fiamma"
+msgstr "炎"
+
+msgid "Figura"
+msgstr "Figura"
+
+msgid "Finale di Champions"
+msgstr "Champions決勝"
+
+msgid "Finale: %s contro %s."
+msgstr "決勝: %s 対 %s。"
+
+msgid "Fine partita"
+msgstr "試合終了"
+
+msgid "Fine partita: %d – %d"
+msgstr "試合終了: %d – %d"
+
+msgid "Fine stagione: %d° posto · %s · premio %s"
+msgstr "シーズン終了: %d位 · %s · 賞金 %s"
+
+msgid "Finisci prima il pacchetto aperto"
+msgstr "開封中のパックを先に終えてください"
+
+msgid "Finta avanti e giro"
+msgstr "前フェイントからターン"
+
+msgid "Finta col cucchiaio"
+msgstr "チップフェイント"
+
+msgid "Finta di corpo"
+msgstr "ボディフェイント"
+
+msgid "Finta di tiro"
+msgstr "シュートフェイント"
+
+msgid "Finta e giro"
+msgstr "フェイントからターン"
+
+msgid "Fisico"
+msgstr "フィジカル"
+
+msgid "Fix"
+msgstr "Fix"
+
+msgid "Flash"
+msgstr "Flash"
+
+msgid "Folte"
+msgstr "太い"
+
+msgid "Fondo o dentro secondo lo spazio."
+msgstr "スペースに応じて縦か中へ。"
+
+msgid "Forma"
+msgstr "形"
+
+msgid "Formazione"
+msgstr "フォーメーション"
+
+msgid "Formazione %d"
+msgstr "フォーメーション %d"
+
+msgid "Formazione %d: %s"
+msgstr "フォーメーション %d: %s"
+
+msgid "Formazione e titolari"
+msgstr "フォーメーションとスタメン"
+
+msgid "Formazioni salvate"
+msgstr "保存したフォーメーション"
+
+msgid "Formazioni salvate  ▾"
+msgstr "保存したフォーメーション  ▾"
+
+msgid "Fortitudo"
+msgstr "Fortitudo"
+
+msgid "Forza %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
+msgstr "戦力 %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
+
+msgid "Francia e Belgio"
+msgstr "フランス・ベルギー"
+
+msgid "Frangia"
+msgstr "前髪"
+
+msgid "Fulmine"
+msgstr "稲妻"
+
+msgid "Fuori"
+msgstr "アウェイ"
+
+msgid "Fuoriclasse"
+msgstr "スーパースター"
+
+msgid "Fuorigioco"
+msgstr "オフサイド"
+
+msgid "G. Bonfanti"
+msgstr "G. Bonfanti"
+
+msgid "GIOCA"
+msgstr "プレー"
+
+msgid "GIORNATA %d DI %d"
+msgstr "第%d節 / %d"
+
+msgid "GOL di {n} al {m}'!"
+msgstr "{n}のゴール、{m}分!"
+
+msgid "GOL!"
+msgstr "ゴール!"
+
+msgid "GOL! +%d · %s"
+msgstr "ゴール! +%d · %s"
+
+msgid "Gialle"
+msgstr "黄"
+
+msgid "Giallo a {n}: entrata in ritardo."
+msgstr "{n}にイエロー: 遅れたタックル。"
+
+msgid "Giglio"
+msgstr "ユリ"
+
+msgid "Gioca %d partite"
+msgstr "%d試合プレーする"
+
+msgid "Gioca 3 partite"
+msgstr "3試合プレーする"
+
+msgid "Gioca corto: i centrali si aprono ai lati dell'area e il mediano viene a prendere palla."
+msgstr "ショートでつなぐ: CBがエリアの両脇に開き、ボランチがボールを受けに下りる。"
+
+msgid "Gioca la prima partita"
+msgstr "初めての試合をプレーする"
+
+msgid "Gioca tra le linee"
+msgstr "ライン間でプレー"
+
+msgid "Gioca una partita"
+msgstr "1試合プレーする"
+
+msgid "Gioca: giornata %d %s %s"
+msgstr "プレー: 第%d節 %s %s"
+
+msgid "Giocatore"
+msgstr "選手"
+
+msgid "Giocatore non più disponibile"
+msgstr "この選手はもういません"
+
+msgid "Giocatore non trovato"
+msgstr "選手が見つかりません"
+
+msgid "Gioco a due tocchi"
+msgstr "ツータッチでつなぐ"
+
+msgid "Gioco di sponda"
+msgstr "ポストプレー"
+
+msgid "Giornata %d · %s"
+msgstr "第%d節 · %s"
+
+msgid "Giravolta"
+msgstr "スピン"
+
+msgid "Giro e tocco"
+msgstr "ターン&タッチ"
+
+msgid "Girocollo"
+msgstr "丸首"
+
+msgid "Girone di sola andata: le prime due giocano la finale. Turni giocati: %d di %d."
+msgstr "1回戦総当たり: 上位2チームが決勝へ。消化試合: %d / %d。"
+
+msgid "Già al massimo: si può solo scartare"
+msgstr "すでに最大: 放出のみ可能"
+
+msgid "Già uscito: non rientra"
+msgstr "交代済み: 再出場不可"
+
+msgid "Gol"
+msgstr "ゴール"
+
+msgid "Gol %d su %d · Angolini %d"
+msgstr "ゴール %d / %d · 隅 %d"
+
+msgid "Gol subito"
+msgstr "失点"
+
+msgid "Gol! {n} fa esplodere lo stadio."
+msgstr "ゴール! {n}がスタジアムを沸かせる。"
+
+msgid "Grande intervento di {o} su {n}!"
+msgstr "{o}が{n}に対してビッグセーブ!"
+
+msgid "Grande intervento di {o}!"
+msgstr "{o}のビッグセーブ!"
+
+msgid "Grandi"
+msgstr "大きい"
+
+msgid "Gratis"
+msgstr "無料"
+
+msgid "Gratis, uno solo: 5 giocatori per partire"
+msgstr "無料、1回限り: スタート用の5選手"
+
+msgid "Grigia"
+msgstr "グレー"
+
+msgid "Grigio"
+msgstr "グレー"
+
+msgid "Guarda un video"
+msgstr "動画を見る"
+
+msgid "HScrollBar"
+msgstr "HScrollBar"
+
+msgid "Hai già fatto %d cambi"
+msgstr "すでに%d人交代しています"
+
+msgid "Hai già fatto un'offerta oggi: riprova alla prossima giornata"
+msgstr "今日はすでにオファー済み: 次の節で再挑戦してください"
+
+msgid "Hai un avversario alle spalle: tocca Scatto."
+msgstr "背後に相手がいる: ダッシュをタップ。"
+
+msgid "Head"
+msgstr "Head"
+
+msgid "Helvetica Neue"
+msgstr "Helvetica Neue"
+
+msgid "Ho capito, vai al menu"
+msgstr "わかった、メニューへ"
+
+msgid "I comandi"
+msgstr "操作方法"
+
+msgid "I. Duarte"
+msgstr "I. Duarte"
+
+msgid "II"
+msgstr "II"
+
+msgid "IN CASA"
+msgstr "ホーム"
+
+msgid "IN TRASFERTA"
+msgstr "アウェイ"
+
+msgid "Il campione entra in rosa come un giovane forte della Terza Divisione (%s), con l'aspetto che hai scelto."
+msgstr "エースは外見はそのままに、3部リーグの有望な若手(%s)としてスカッドに加わります。"
+
+msgid "Il mercato per ora è chiuso: i giocatori nuovi arrivano dai pacchetti. Quelli che non servono si scartano per crediti, di più per i più forti."
+msgstr "移籍市場は現在休止中: 新しい選手はパックから加入します。不要な選手は放出してクレジットに。強い選手ほど高く売れます。"
+
+msgid "Il pacchetto Weekend c'è solo sabato e domenica"
+msgstr "ウィークエンドパックは土日限定です"
+
+msgid "Il pacchetto di benvenuto si apre una volta sola"
+msgstr "ウェルカムパックは1回だけ開けられます"
+
+msgid "Il pallone sbatte sul palo!"
+msgstr "ボールがポストに当たる!"
+
+msgid "Il tuo amico tocca \"Entra in una sfida\": ti vede nell'elenco, oppure scrive questo indirizzo:"
+msgstr "友達が「対戦に参加」をタップ: リストに表示されるか、このアドレスを入力します:"
+
+msgid "Il tuo campione fa %d triplette"
+msgstr "エースが%d回ハットトリック"
+
+msgid "Il tuo campione fa una tripletta"
+msgstr "エースがハットトリック"
+
+msgid "Il tuo campione non si vende"
+msgstr "エースは売却できません"
+
+msgid "Il tuo campione segna %d gol"
+msgstr "エースが%dゴール"
+
+msgid "Il tuo campione segna il primo gol"
+msgstr "エースが初ゴール"
+
+msgid "Il tuo portiere fa %d parate"
+msgstr "GKが%d回セーブ"
+
+msgid "Impostazioni"
+msgstr "設定"
+
+msgid "In attesa dell'amico..."
+msgstr "友達を待っています..."
+
+msgid "In attesa dell'avversario..."
+msgstr "相手を待っています..."
+
+msgid "In due sul portatore già nella sua metà campo, linea alta."
+msgstr "相手陣内から2人で保持者に寄せ、ラインは高く。"
+
+msgid "In formazione %s al posto di %s."
+msgstr "フォーメーションでは%sが%sの代わりに。"
+
+msgid "In ginocchio"
+msgstr "ひざまずき"
+
+msgid "In partita: %s. Alto = più forte di testa (e il portiere copre di più), meno agile; basso = più agile nel dribbling, meno forte di testa e nei contrasti; robusto = più forte nei contrasti, meno veloce; snello = più veloce e resistente, meno forte."
+msgstr "試合での効果: %s。高い = ヘディングが強く(GKは守備範囲が広く)、俊敏さは低い; 低い = ドリブルが俊敏、ヘディングと競り合いが弱い; がっしり = 競り合いに強く、スピードは落ちる; 細身 = 速くスタミナがあり、パワーは弱い。"
+
+msgid "In porta"
+msgstr "枠内"
+
+msgid "In vendita · togli"
+msgstr "売却中 · 取り消す"
+
+msgid "In vendita: dopo la prossima partita arriva un'offerta"
+msgstr "売却中: 次の試合後にオファーが届きます"
+
+msgid "Incasso %s · stipendi %s"
+msgstr "収入 %s · 給料 %s"
+
+msgid "Incasso partita"
+msgstr "試合の収入"
+
+msgid "Inchino"
+msgstr "お辞儀"
+
+msgid "Indici al cielo"
+msgstr "両手で天を指す"
+
+msgid "Indietro"
+msgstr "戻る"
+
+msgid "Indirizzo"
+msgstr "アドレス"
+
+msgid "Indirizzo non valido"
+msgstr "無効なアドレス"
+
+msgid "Inserimento in area"
+msgstr "エリアへの侵入"
+
+msgid "Intervallo"
+msgstr "ハーフタイム"
+
+msgid "Isole britanniche"
+msgstr "イギリス諸島"
+
+msgid "Istruzioni"
+msgstr "指示"
+
+msgid "Istruzioni del posto · %s"
+msgstr "ポジションの指示 · %s"
+
+msgid "Italia"
+msgstr "イタリア"
+
+msgid "J. Novak"
+msgstr "J. Novak"
+
+msgid "K. Mensah"
+msgstr "K. Mensah"
+
+msgid "Kit"
+msgstr "Kit"
+
+msgid "Km percorsi"
+msgstr "走行距離(km)"
+
+msgid "L'amico ha un'altra versione del gioco"
+msgstr "友達のゲームのバージョンが異なります"
+
+msgid "L'amico si è scollegato"
+msgstr "友達の接続が切れました"
+
+msgid "L'arbitro indica il dischetto: rigore per {z}!"
+msgstr "主審がペナルティスポットを指す: {z}にPK!"
+
+msgid "L'avversario ha lasciato la sfida"
+msgstr "相手が対戦から退出しました"
+
+msgid "L. Ferrante"
+msgstr "L. Ferrante"
+
+msgid "La dirigenza è contenta, obiettivo raggiunto: %s."
+msgstr "フロントは満足、目標達成: %s。"
+
+msgid "La dirigenza è delusa, obiettivo mancato: %s."
+msgstr "フロントは失望、目標未達: %s。"
+
+msgid "La prima vince il titolo, le prime tre giocano la Champions la stagione dopo. "
+msgstr "1位が優勝、上位3チームは翌シーズンChampionsに出場。 "
+
+msgid "La tua rosa"
+msgstr "あなたのスカッド"
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Lanci lunghi"
+msgstr "ロングボール"
+
+msgid "Larga"
+msgstr "ルーズ"
+
+msgid "Le offerte durano 2 giornate. Accetta = il giocatore lascia la squadra per quella cifra."
+msgstr "オファーの期限は2節。承諾 = 選手はその金額でチームを去ります。"
+
+msgid "Le prime %s salgono di divisione. "
+msgstr "上位%sチームが昇格。 "
+
+msgid "Le ultime %s retrocedono."
+msgstr "下位%sチームが降格。"
+
+msgid "Legno! {n} sfiora il gol."
+msgstr "ポスト! {n}、惜しくもゴールならず。"
+
+msgid "Leone"
+msgstr "ライオン"
+
+msgid "Libertas"
+msgstr "Libertas"
+
+msgid "Linea dal pallone all'angolo che vuoi. Il portiere si tuffa."
+msgstr "ボールから狙う隅へ線を引こう。GKが飛びつきます。"
+
+msgid "Linea dal pallone in porta, curvala per scavalcare la barriera."
+msgstr "ボールからゴールへ線を、カーブさせて壁を越えよう。"
+
+msgid "Lo stemma"
+msgstr "エンブレム"
+
+msgid "Lo stile vale per tutta la squadra; i colori sono quelli scelti per la maglia."
+msgstr "スタイルはチーム全体に適用。色はユニフォームで選んだものです。"
+
+msgid "Lunghe"
+msgstr "長袖"
+
+msgid "Lunghi"
+msgstr "長い"
+
+msgid "Lupo"
+msgstr "狼"
+
+msgid "M. Bellucci"
+msgstr "M. Bellucci"
+
+msgid "M. Okoye"
+msgstr "M. Okoye"
+
+msgid "MERCATO"
+msgstr "移籍市場"
+
+msgid "MIA"
+msgstr "MIA"
+
+msgid "Maglia"
+msgstr "シャツ"
+
+msgid "Mani alle orecchie"
+msgstr "耳に手を当てる"
+
+msgid "Maniche"
+msgstr "袖"
+
+msgid "Mantiene la posizione"
+msgstr "ポジションを保つ"
+
+msgid "Manuale (prova)"
+msgstr "手動 (試験版)"
+
+msgid "Mappa dei tiri"
+msgstr "シュートマップ"
+
+msgid "Marcatura stretta"
+msgstr "タイトなマーク"
+
+msgid "Marrone"
+msgstr "茶"
+
+msgid "Marrone scuro"
+msgstr "こげ茶"
+
+msgid "Master"
+msgstr "Master"
+
+msgid "Maxischermo"
+msgstr "Maxischermo"
+
+msgid "Medio"
+msgstr "普通"
+
+msgid "Mediterraneo e Medio Oriente"
+msgstr "地中海・中東"
+
+msgid "Menlo"
+msgstr "Menlo"
+
+msgid "Mercato"
+msgstr "移籍市場"
+
+msgid "Meteo"
+msgstr "Meteo"
+
+msgid "Metà classifica (primi %d)"
+msgstr "中位 (上位%d以内)"
+
+msgid "Metà classifica (primi 5)"
+msgstr "中位 (上位5以内)"
+
+msgid "Metà e metà"
+msgstr "ハーフ&ハーフ"
+
+msgid "Metà stagione"
+msgstr "シーズン折り返し"
+
+msgid "Mezzala di copertura"
+msgstr "守備的インサイドハーフ"
+
+msgid "Migliorati: "
+msgstr "成長: "
+
+msgid "Mirino"
+msgstr "Mirino"
+
+msgid "Modello"
+msgstr "Modello"
+
+msgid "Molto scura"
+msgstr "とても濃い"
+
+msgid "Montagna"
+msgstr "山"
+
+msgid "Motivo"
+msgstr "模様"
+
+msgid "Musica"
+msgstr "音楽"
+
+msgid "N. Corradi"
+msgstr "N. Corradi"
+
+msgid "NOME DEL CAMPIONE"
+msgstr "エースの名前"
+
+msgid "NOME DELLA TUA SQUADRA"
+msgstr "チーム名"
+
+msgid "Naturali"
+msgstr "ナチュラル"
+
+msgid "Nella tua squadra cresce solo il tuo [b]campione[/b], giocando. Gli altri si migliorano coi [b]doppioni[/b] dei pacchetti."
+msgstr "チームで成長するのは試合に出る[b]エース[/b]だけ。他の選手はパックの[b]重複[/b]で強化しよう。"
+
+msgid "Nera"
+msgstr "黒"
+
+msgid "Nere"
+msgstr "黒"
+
+msgid "Nero"
+msgstr "黒"
+
+msgid "Nero con punte blu"
+msgstr "黒髪・毛先青"
+
+msgid "Nero corvino"
+msgstr "漆黒"
+
+msgid "Nessun dato sui giocatori per questa partita."
+msgstr "この試合の選手データはありません。"
+
+msgid "Nessun record"
+msgstr "記録なし"
+
+msgid "Nessuna"
+msgstr "なし"
+
+msgid "Nessuna carriera salvata."
+msgstr "保存されたキャリアはありません。"
+
+msgid "Nessuna controfferta da accettare"
+msgstr "承諾できる逆提案はありません"
+
+msgid "Nessuna risposta da %s: siete sulla stessa rete Wi-Fi?"
+msgstr "%sから応答なし: 同じWi-Fiに接続していますか?"
+
+msgid "Nessuno"
+msgstr "なし"
+
+msgid "Neve"
+msgstr "雪"
+
+msgid "Niente da fare per {n}: il tiro esce."
+msgstr "{n}、どうにもならず: シュートは枠外。"
+
+msgid "Niente tiro"
+msgstr "シュートなし"
+
+msgid "Nocciola"
+msgstr "ヘーゼル"
+
+msgid "Nome"
+msgstr "名前"
+
+msgid "Nomi"
+msgstr "Nomi"
+
+msgid "Nomi sopra i giocatori"
+msgstr "選手名の表示"
+
+msgid "Non riesco ad aprire la partita (errore %d)"
+msgstr "試合を開始できません (エラー %d)"
+
+msgid "Non trovo la rete Wi-Fi: collegati al Wi-Fi e riprova."
+msgstr "Wi-Fiが見つかりません: Wi-Fiに接続して再試行してください。"
+
+msgid "Non è un doppione"
+msgstr "重複ではありません"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Nord Europa"
+msgstr "北ヨーロッパ"
+
+msgid "Normale"
+msgstr "普通"
+
+msgid "Notte"
+msgstr "夜"
+
+msgid "Numeri della partita"
+msgstr "試合スタッツ"
+
+msgid "Numero di maglia"
+msgstr "背番号"
+
+msgid "Nuova %d"
+msgstr "Nuova %d"
+
+msgid "Nuova carriera"
+msgstr "新しいキャリア"
+
+msgid "Nuova partita"
+msgstr "新しい試合"
+
+msgid "Nuovo record!"
+msgstr "新記録!"
+
+msgid "Nuvoloso"
+msgstr "曇り"
+
+msgid "O. Lindqvist"
+msgstr "O. Lindqvist"
+
+msgid "ONE-FINGER FOOTBALL"
+msgstr "ONE-FINGER FOOTBALL"
+
+msgid "OSPITI"
+msgstr "アウェイ"
+
+msgid "Obiettivi"
+msgstr "ミッション"
+
+msgid "Obiettivo"
+msgstr "目標"
+
+msgid "Obiettivo della dirigenza: %s."
+msgstr "フロントの目標: %s。"
+
+msgid "Obiettivo: [color=%s][b]%s[/b][/color]"
+msgstr "目標: [color=%s][b]%s[/b][/color]"
+
+msgid "Occasione per {n}, respinta da {o}!"
+msgstr "{n}の決定機、{o}が弾く!"
+
+msgid "Occhi"
+msgstr "目"
+
+msgid "Offerta accettata: %s arriva in rosa!"
+msgstr "オファー成立: %sがスカッドに加入!"
+
+msgid "Offerta non più valida"
+msgstr "オファーは無効になりました"
+
+msgid "Offerta rifiutata"
+msgstr "オファー拒否"
+
+msgid "Offerta rifiutata. Riprova alla prossima giornata."
+msgstr "オファー拒否。次の節で再挑戦してください。"
+
+msgid "Offerte alle squadre"
+msgstr "クラブへのオファー"
+
+msgid "Offerte per i tuoi"
+msgstr "自軍選手へのオファー"
+
+msgid "Offerte per i tuoi (%d)"
+msgstr "自軍選手へのオファー (%d)"
+
+msgid "Oggi"
+msgstr "今日"
+
+msgid "Oggi %d/%d fatti · ★ %d traguardi"
+msgstr "今日 %d/%d 達成 · ★ 実績 %d"
+
+msgid "Ognuno segue da vicino il suo avversario per tutto il campo."
+msgstr "各選手が担当の相手をピッチ全体でぴったりマーク。"
+
+msgid "Olanda"
+msgstr "オランダ"
+
+msgid "Olimpia"
+msgstr "Olimpia"
+
+msgid "Olivastra"
+msgstr "オリーブ"
+
+msgid "Ombra"
+msgstr "無精ひげ"
+
+msgid "Onda"
+msgstr "波"
+
+msgid "Opzione"
+msgstr "Opzione"
+
+msgid "Ora sei pronto per il campionato"
+msgstr "これでリーグ戦の準備完了"
+
+msgid "Oro"
+msgstr "ゴールド"
+
+msgid "Ospiti"
+msgstr "アウェイ"
+
+msgid "Ottieni %d promozioni"
+msgstr "%d回昇格する"
+
+msgid "Ottieni la promozione"
+msgstr "昇格する"
+
+msgid "Ovale"
+msgstr "楕円"
+
+msgid "P. Valsecchi"
+msgstr "P. Valsecchi"
+
+msgid "PADC"
+msgstr "PADC"
+
+msgid "PANCHINA"
+msgstr "ベンチ"
+
+msgid "PAREGGIO"
+msgstr "引き分け"
+
+msgid "PAS"
+msgstr "PAS"
+
+msgid "PDCA"
+msgstr "PDCA"
+
+msgid "POR"
+msgstr "GK"
+
+msgid "PP"
+msgstr "PP"
+
+msgid "PROMOSSI!"
+msgstr "昇格!"
+
+msgid "PROVA IN CAMPO"
+msgstr "ピッチで試す"
+
+msgid "PT"
+msgstr "勝点"
+
+msgid "PUBBLICITÀ DI PROVA"
+msgstr "テスト広告"
+
+msgid "Pacchetti"
+msgstr "パック"
+
+msgid "Pacchetto [b]%s[/b] · rosa [b]%d/%d[/b]%s"
+msgstr "パック [b]%s[/b] · スカッド [b]%d/%d[/b]%s"
+
+msgid "Pacchetto sconosciuto"
+msgstr "不明なパック"
+
+msgid "Pagella"
+msgstr "採点"
+
+msgid "Palla lunga e alta verso le punte, anche saltando il centrocampo."
+msgstr "中盤を飛ばしてでも前線へ高いロングボール。"
+
+msgid "Pallone"
+msgstr "ボール"
+
+msgid "Palo di {n}!"
+msgstr "{n}のシュートはポスト!"
+
+msgid "Palo!"
+msgstr "ポスト!"
+
+msgid "Panchina"
+msgstr "ベンチ"
+
+msgid "Pannello"
+msgstr "Pannello"
+
+msgid "Pantaloncini"
+msgstr "ショーツ"
+
+msgid "Para!"
+msgstr "セーブ!"
+
+msgid "Parata"
+msgstr "セーブ"
+
+msgid "Parata di {o} sul tiro di {n}!"
+msgstr "{n}のシュートを{o}がセーブ!"
+
+msgid "Parata di {o}!"
+msgstr "{o}のセーブ!"
+
+msgid "Parata!"
+msgstr "セーブ!"
+
+msgid "Parate"
+msgstr "セーブ"
+
+msgid "Parato, respinto o fuori"
+msgstr "セーブ、弾かれた、または枠外"
+
+msgid "Pareggio"
+msgstr "引き分け"
+
+msgid "Partita di prova: non conta per il campionato e non cambia i crediti."
+msgstr "テストマッチ: リーグには数えられず、クレジットも変わりません。"
+
+msgid "Partita non valida"
+msgstr "無効な試合"
+
+msgid "Passa o avanza secondo lo spazio."
+msgstr "スペースに応じてパスか前進。"
+
+msgid "Passa subito al compagno più vicino."
+msgstr "すぐ最も近い味方にパス。"
+
+msgid "Passaggi"
+msgstr "パス"
+
+msgid "Passaggi riusciti"
+msgstr "パス成功"
+
+msgid "Passaggio a effetto"
+msgstr "カーブパス"
+
+msgid "Passaggio rasoterra"
+msgstr "グラウンダーパス"
+
+msgid "Passare e tirare"
+msgstr "パスとシュート"
+
+msgid "Pausa"
+msgstr "ポーズ"
+
+msgid "Pedalata"
+msgstr "ペダラーダ"
+
+msgid "Pelle"
+msgstr "肌"
+
+msgid "Pericolo! Il tiro di {n} è murato da {o}."
+msgstr "ピンチ! {n}のシュートを{o}がブロック。"
+
+msgid "Pillola"
+msgstr "Pillola"
+
+msgid "Pioggia"
+msgstr "雨"
+
+msgid "Pizzetto"
+msgstr "あごひげ"
+
+msgid "Polisportiva"
+msgstr "Polisportiva"
+
+msgid "Polo"
+msgstr "ポロ"
+
+msgid "Pomeriggio"
+msgstr "午後"
+
+msgid "Porta%s"
+msgstr "Porta%s"
+
+msgid "Portiere"
+msgstr "GK"
+
+msgid "Portiere classico"
+msgstr "クラシックGK"
+
+msgid "Portiere libero"
+msgstr "スイーパーGK"
+
+msgid "Portogallo e Brasile"
+msgstr "ポルトガル・ブラジル"
+
+msgid "Possesso"
+msgstr "ポゼッション"
+
+msgid "Potenzia"
+msgstr "強化"
+
+msgid "Precipitazione"
+msgstr "Precipitazione"
+
+msgid "Premio del derby"
+msgstr "ダービーボーナス"
+
+msgid "Pressa quando il pallone è vicino."
+msgstr "ボールが近いときにプレス。"
+
+msgid "Pressa solo quando il pallone è vicino."
+msgstr "ボールが近いときだけプレス。"
+
+msgid "Pressing"
+msgstr "プレス"
+
+msgid "Pressione sui difensori"
+msgstr "DFへのプレス"
+
+msgid "Pressione sul portatore"
+msgstr "保持者へのプレス"
+
+msgid "Prezzo chiesto"
+msgstr "希望価格"
+
+msgid "Prima"
+msgstr "1部"
+
+msgid "Prima Divisione"
+msgstr "1部リーグ"
+
+msgid "Prima crea la tua squadra."
+msgstr "まずチームを作ってください。"
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "Promossi!"
+msgstr "昇格!"
+
+msgid "Promozione"
+msgstr "昇格"
+
+msgid "Promozione (primi %d posti)"
+msgstr "昇格 (上位%d位以内)"
+
+msgid "Promozione (primi 2 posti)"
+msgstr "昇格 (上位2位以内)"
+
+msgid "Protegge palla spalle alla porta e scarica sui compagni."
+msgstr "ゴールに背を向けてボールをキープし、味方に落とす。"
+
+msgid "Prova"
+msgstr "Prova"
+
+msgid "Prova della vista: computer contro computer · scena "
+msgstr "Prova della vista: computer contro computer · scena "
+
+msgid "Pugno al cielo"
+msgstr "拳を突き上げる"
+
+msgid "Punizione per {z}: fallo di {n}."
+msgstr "{z}のFK: {n}のファウル。"
+
+msgid "Punizioni lontane"
+msgstr "遠めのFK"
+
+msgid "Punizioni vicine"
+msgstr "近めのFK"
+
+msgid "Punta l'uomo e avanza col pallone."
+msgstr "相手に仕掛けてドリブルで前進。"
+
+msgid "Punta la porta"
+msgstr "ゴールへ一直線"
+
+msgid "Punti [color=#ffe14a][b]%d[/b][/color]"
+msgstr "得点 [color=#ffe14a][b]%d[/b][/color]"
+
+msgid "QWERTYUIOP"
+msgstr "QWERTYUIOP"
+
+msgid "Quadrato"
+msgstr "四角"
+
+msgid "Quando abbiamo palla scende tra i due centrali e fa partire l'azione."
+msgstr "ボール保持時はCBの間に下りて攻撃の起点に。"
+
+msgid "Quando attacchiamo resta basso, vicino alla sua porta."
+msgstr "攻撃時も低い位置、自陣ゴール近くに残る。"
+
+msgid "Quando attacchiamo sale fuori area e copre lo spazio dietro la difesa."
+msgstr "攻撃時はエリアを出てDFラインの裏のスペースをカバー。"
+
+msgid "Quando attacchiamo si alza fino a metà campo."
+msgstr "攻撃時はハーフウェイラインまで上がる。"
+
+msgid "Quando la palla è loro resta su, pronto a ripartire."
+msgstr "相手ボール時は前に残り、カウンターに備える。"
+
+msgid "Quando la palla è loro resta su, pronto al contropiede."
+msgstr "相手ボール時は前に残り、カウンターに備える。"
+
+msgid "Quando la palla è loro torna ad aiutare i centrocampisti."
+msgstr "相手ボール時は戻って中盤を助ける。"
+
+msgid "Quando perdiamo palla resta su, pronto al contropiede."
+msgstr "ボールを失っても前に残り、カウンターに備える。"
+
+msgid "Quando perdiamo palla rincorre e aiuta il terzino del suo lato."
+msgstr "ボールを失うと追いかけて同サイドのSBを助ける。"
+
+msgid "Quando tira, il tempo si ferma: linea dal portiere al bersaglio."
+msgstr "シュートの瞬間、時間が止まる: GKから狙う位置へ線を引こう。"
+
+msgid "Quarti"
+msgstr "四分割"
+
+msgid "Quercia"
+msgstr "オーク"
+
+msgid "R. Tessari"
+msgstr "R. Tessari"
+
+msgid "RAM libera %.0f MB"
+msgstr "RAM libera %.0f MB"
+
+msgid "RECORD"
+msgstr "記録"
+
+msgid "RES"
+msgstr "STA"
+
+msgid "RIGORE!"
+msgstr "PK!"
+
+msgid "RIV"
+msgstr "宿敵"
+
+msgid "Raccattapalle"
+msgstr "ボールボーイ"
+
+msgid "Raccattapalle%d"
+msgstr "Raccattapalle%d"
+
+msgid "Rallenty e portatore"
+msgstr "スロー時と保持者"
+
+msgid "Rasato"
+msgstr "坊主"
+
+msgid "Real"
+msgstr "Real"
+
+msgid "Record: %d"
+msgstr "記録: %d"
+
+msgid "Recupera %d palloni"
+msgstr "ボールを%d回奪う"
+
+msgid "Recupera 6 palloni (contrasti e intercetti)"
+msgstr "ボールを6回奪う (タックルとインターセプト)"
+
+msgid "Recupera palla"
+msgstr "ボール奪取"
+
+msgid "Recupero di {n} su {o}."
+msgstr "{n}が{o}からボール奪取。"
+
+msgid "Regista basso"
+msgstr "レジスタ"
+
+msgid "Respingi!"
+msgstr "クリア!"
+
+msgid "Respinta"
+msgstr "弾いた"
+
+msgid "Respinta!"
+msgstr "こぼれ球!"
+
+msgid "Resta alto in transizione"
+msgstr "トランジション時も前に残る"
+
+msgid "Resta davanti alla difesa e sale un po' con la manovra."
+msgstr "DFの前に位置し、攻撃に合わせて少し上がる。"
+
+msgid "Resta dietro a coprire lo spazio alle spalle, non esce mai."
+msgstr "後方に残って背後のスペースをカバー、決して前に出ない。"
+
+msgid "Resta dietro coi centrali anche quando attacchiamo."
+msgstr "攻撃時もCBと一緒に後方に残る。"
+
+msgid "Resta dietro la palla a proteggere la difesa."
+msgstr "ボールの後ろに残りDFを守る。"
+
+msgid "Resta dietro le punte ad aspettare il pallone, non entra in area."
+msgstr "FWの後ろでボールを待ち、エリアには入らない。"
+
+msgid "Resta in linea"
+msgstr "ラインを保つ"
+
+msgid "Resta in porta anche quando attacchiamo."
+msgstr "攻撃時もゴールに残る。"
+
+msgid "Resta nella sua zona e chiude le linee di passaggio."
+msgstr "自分のゾーンに残りパスコースを消す。"
+
+msgid "Resta sulla linea"
+msgstr "ゴールライン上に残る"
+
+msgid "Resta sulla linea laterale e allarga il gioco."
+msgstr "タッチライン際に張り、プレーを広げる。"
+
+msgid "Rete"
+msgstr "Rete"
+
+msgid "Rete! {n} non perdona."
+msgstr "ゴール! {n}は見逃さない。"
+
+msgid "Retrocessi"
+msgstr "降格"
+
+msgid "Retrocessione"
+msgstr "降格"
+
+msgid "Retropassaggio: solo coi piedi"
+msgstr "バックパス: 足でのみプレー"
+
+msgid "Ricci"
+msgstr "カーリー"
+
+msgid "Ricevitore"
+msgstr "Ricevitore"
+
+msgid "Ricomincia da capo"
+msgstr "最初からやり直す"
+
+msgid "Rifiuta"
+msgstr "拒否"
+
+msgid "Riga"
+msgstr "Riga"
+
+msgid "Riga di lato"
+msgstr "サイド分け"
+
+msgid "Righe"
+msgstr "Righe"
+
+msgid "Righe orizzontali"
+msgstr "ボーダー"
+
+msgid "Righe verticali"
+msgstr "ストライプ"
+
+msgid "Rigore per {z}! Fallo di {n} su {o}."
+msgstr "{z}にPK! {n}の{o}へのファウル。"
+
+msgid "Rigorista"
+msgstr "PKキッカー"
+
+msgid "Rinvia lontano verso le punte; la squadra sale per la seconda palla."
+msgstr "FWへ大きく蹴り出し、チームはセカンドボールのため押し上げる。"
+
+msgid "Rinvio lungo"
+msgstr "ロングキック"
+
+msgid "Ripiega a centrocampo"
+msgstr "中盤まで戻る"
+
+msgid "Ripiegamento difensivo"
+msgstr "守備に戻る"
+
+msgid "Ripiegati"
+msgstr "折り返し"
+
+msgid "Riprendi"
+msgstr "再開"
+
+msgid "Riprova"
+msgstr "再挑戦"
+
+msgid "Riquadro"
+msgstr "Riquadro"
+
+msgid "Risultati e prossime"
+msgstr "結果と今後の試合"
+
+msgid "Ritratti"
+msgstr "Ritratti"
+
+msgid "Roboto"
+msgstr "Roboto"
+
+msgid "Robur"
+msgstr "Robur"
+
+msgid "Robusto"
+msgstr "がっしり"
+
+msgid "Rombo"
+msgstr "ひし形"
+
+msgid "Rombo largo: mediano, due esterni, trequartista e due punte."
+msgstr "ワイドなダイヤモンド: アンカー、両サイド、トップ下、2トップ。"
+
+msgid "Rosa"
+msgstr "スカッド"
+
+msgid "Rosa %d/24"
+msgstr "スカッド %d/24"
+
+msgid "Rosa al completo (massimo 24)"
+msgstr "スカッドが満員 (最大24人)"
+
+msgid "Rosa e tattica"
+msgstr "スカッドと戦術"
+
+msgid "Rosa piena (massimo %d): scarta qualcuno"
+msgstr "スカッドが満員 (最大%d人): 誰かを放出しよう"
+
+msgid "Rosata"
+msgstr "ピンクがかった"
+
+msgid "Rossa"
+msgstr "赤"
+
+msgid "Rosse"
+msgstr "赤"
+
+msgid "Rossi"
+msgstr "Rossi"
+
+msgid "Rosso"
+msgstr "赤"
+
+msgid "Rosso acceso"
+msgstr "鮮やかな赤"
+
+msgid "Rosso per {n}!"
+msgstr "{n}にレッド!"
+
+msgid "Rosso ramato"
+msgstr "赤銅色"
+
+msgid "Ruolo"
+msgstr "ポジション"
+
+msgid "Ruota"
+msgstr "車輪"
+
+msgid "S. Galvani"
+msgstr "S. Galvani"
+
+msgid "SCONFITTA"
+msgstr "敗戦"
+
+msgid "SF Pro Display"
+msgstr "SF Pro Display"
+
+msgid "SF Pro Text"
+msgstr "SF Pro Text"
+
+msgid "SQUADRA"
+msgstr "チーム"
+
+msgid "STATISTICHE E PAGELLE"
+msgstr "スタッツと採点"
+
+msgid "Sale con la squadra fino a centrocampo e oltre."
+msgstr "チームと一緒に中盤やその先まで上がる。"
+
+msgid "Sale e torna secondo l'azione."
+msgstr "展開に応じて上がり下がりする。"
+
+msgid "Sale un po' con la squadra."
+msgstr "チームと一緒に少し上がる。"
+
+msgid "Sale vicino alle punte ed entra in area sui cross e sui tiri."
+msgstr "FWの近くまで上がり、クロスやシュートでエリアに入る。"
+
+msgid "Salta"
+msgstr "スキップ"
+
+msgid "Salta l'allenamento"
+msgstr "トレーニングをスキップ"
+
+msgid "Salto col pugno"
+msgstr "ジャンプして拳"
+
+msgid "Saluto militare"
+msgstr "敬礼"
+
+msgid "Salva"
+msgstr "保存"
+
+msgid "Salva qui la squadra di adesso"
+msgstr "今のチームをここに保存"
+
+msgid "Salvata nella formazione %d"
+msgstr "フォーメーション%dに保存しました"
+
+msgid "Salvezza (non negli ultimi 2)"
+msgstr "残留 (下位2チーム以外)"
+
+msgid "Salvezza (non negli ultimi 3)"
+msgstr "残留 (下位3チーム以外)"
+
+msgid "Salvi"
+msgstr "Salvi"
+
+msgid "Sbuffo"
+msgstr "Sbuffo"
+
+msgid "Scacchi"
+msgstr "チェック"
+
+msgid "Scambia"
+msgstr "入れ替え"
+
+msgid "Scarpe"
+msgstr "スパイク"
+
+msgid "Scarpe del campione"
+msgstr "エースのスパイク"
+
+msgid "Scarta +%d"
+msgstr "放出 +%d"
+
+msgid "Scarta tutti +%d"
+msgstr "全員放出 +%d"
+
+msgid "Scartati: +%d crediti"
+msgstr "放出: +%dクレジット"
+
+msgid "Scartato: +%d crediti"
+msgstr "放出: +%dクレジット"
+
+msgid "Scatto"
+msgstr "ダッシュ"
+
+msgid "Scatto!"
+msgstr "ダッシュ!"
+
+msgid "Scheda"
+msgstr "Scheda"
+
+msgid "Schiene"
+msgstr "Schiene"
+
+msgid "Scia"
+msgstr "Scia"
+
+msgid "Sconfitta"
+msgstr "敗戦"
+
+msgid "Scudo a coda"
+msgstr "燕尾の盾"
+
+msgid "Scudo a punta"
+msgstr "尖った盾"
+
+msgid "Scudo arcuato"
+msgstr "アーチの盾"
+
+msgid "Scudo classico"
+msgstr "クラシックな盾"
+
+msgid "Scura"
+msgstr "濃い"
+
+msgid "Se ha spazio sale col pallone fino a centrocampo."
+msgstr "スペースがあればボールを持って中盤まで上がる。"
+
+msgid "Seconda"
+msgstr "2部"
+
+msgid "Seconda Divisione"
+msgstr "2部リーグ"
+
+msgid "Secondo tempo"
+msgstr "後半"
+
+msgid "Segna %d gol"
+msgstr "%dゴール決める"
+
+msgid "Segna %d gol coi tuoi attaccanti (ATT)"
+msgstr "FWで%dゴール決める"
+
+msgid "Segna %d gol coi tuoi difensori"
+msgstr "DFで%dゴール決める"
+
+msgid "Segna %d gol di testa"
+msgstr "ヘディングで%dゴール決める"
+
+msgid "Segna 3 gol"
+msgstr "3ゴール決める"
+
+msgid "Segna 6 gol"
+msgstr "6ゴール決める"
+
+msgid "Segna di testa"
+msgstr "ヘディングでゴール"
+
+msgid "Segna il primo gol"
+msgstr "初ゴールを決める"
+
+msgid "Segna il primo gol di testa"
+msgstr "初のヘディングゴールを決める"
+
+msgid "Segna un gol con un difensore"
+msgstr "DFでゴールを決める"
+
+msgid "Segnalino"
+msgstr "Segnalino"
+
+msgid "Segoe UI"
+msgstr "Segoe UI"
+
+msgid "Sempre pallone e controllato"
+msgstr "常にボールと操作選手"
+
+msgid "Sempre sul filo del fuorigioco, scatta alle spalle dei difensori."
+msgstr "常にオフサイドラインぎりぎりで、DFの背後へ抜け出す。"
+
+msgid "Senza maniche"
+msgstr "ノースリーブ"
+
+msgid "Sereno"
+msgstr "晴れ"
+
+msgid "Serve almeno un portiere"
+msgstr "GKが最低1人必要です"
+
+msgid "Servono almeno 14 giocatori in rosa"
+msgstr "スカッドに最低14人必要です"
+
+msgid "Sfida aperta"
+msgstr "対戦を作成しました"
+
+msgid "Sfida rifiutata"
+msgstr "対戦が拒否されました"
+
+msgid "Sfida un amico"
+msgstr "友達と対戦"
+
+msgid "Sfida un amico vicino: tutti e due sulla stessa rete Wi-Fi, ognuno con la sua squadra."
+msgstr "近くの友達と対戦: 2人とも同じWi-Fiに接続し、それぞれ自分のチームで。"
+
+msgid "Sfide vicine"
+msgstr "近くの対戦"
+
+msgid "Sfondo"
+msgstr "Sfondo"
+
+msgid "Si abbassa verso il pallone e fa da appoggio, niente tagli alle spalle."
+msgstr "ボールに寄って受け手になり、裏には抜けない。"
+
+msgid "Si tira coi gesti della partita: linea che finisce in porta, curvala per l'effetto. Gol = %d punti, vicino al palo +%d, sotto la traversa +%d."
+msgstr "試合と同じ操作でシュート: ゴールで終わる線、カーブで回転。ゴール = %d点、ポスト際 +%d、バー下 +%d。"
+
+msgid "Si torna alla punizione"
+msgstr "FKのやり直し"
+
+msgid "Sicuro? Si riparte dalla Terza Divisione"
+msgstr "本当に? 3部リーグからやり直します"
+
+msgid "Sicuro? Tocca di nuovo per cancellare tutto"
+msgstr "本当に? もう一度タップですべて削除"
+
+msgid "Simbolo"
+msgstr "シンボル"
+
+msgid "Snello"
+msgstr "細身"
+
+msgid "Soldi"
+msgstr "Soldi"
+
+msgid "Soldi insufficienti"
+msgstr "資金が足りません"
+
+msgid "Sole"
+msgstr "太陽"
+
+msgid "Solo sabato e domenica: 4 giocatori dall'80 in su"
+msgstr "土日限定: 80以上の選手4人"
+
+msgid "Sombrero"
+msgstr "ソンブレロ"
+
+msgid "Sopracciglia"
+msgstr "眉"
+
+msgid "Sottili"
+msgstr "細い"
+
+msgid "Sotto la traversa"
+msgstr "バーの下"
+
+msgid "Sovrapposizione"
+msgstr "オーバーラップ"
+
+msgid "Spagna"
+msgstr "スペイン"
+
+msgid "Sparring %d"
+msgstr "スパーリング %d"
+
+msgid "Spazzola"
+msgstr "スポーツ刈り"
+
+msgid "Spenta"
+msgstr "オフ"
+
+msgid "Spento"
+msgstr "オフ"
+
+msgid "Spiga"
+msgstr "麦の穂"
+
+msgid "Sponda!"
+msgstr "落とし!"
+
+msgid "Sporting"
+msgstr "Sporting"
+
+msgid "Squadra"
+msgstr "チーム"
+
+msgid "Squadra "
+msgstr "チーム "
+
+msgid "Squadra bassa; appena si ruba palla, passaggi rapidi in avanti."
+msgstr "低く構え、ボールを奪ったら素早く前へパス。"
+
+msgid "Squadra non valida"
+msgstr "無効なチーム"
+
+msgid "Sta attaccato all'avversario vicino e prova ad anticiparlo."
+msgstr "近くの相手に密着し、先に触ろうとする。"
+
+msgid "Stadio"
+msgstr "Stadio"
+
+msgid "Stagione %d · giornata %d di %d · soldi %s · forza %d"
+msgstr "シーズン%d · 第%d節 / %d · 資金 %s · 戦力 %d"
+
+msgid "Stagione finita"
+msgstr "シーズン終了"
+
+msgid "Stat"
+msgstr "Stat"
+
+msgid "Statistiche"
+msgstr "能力値"
+
+msgid "Stella"
+msgstr "星"
+
+msgid "Stemma"
+msgstr "エンブレム"
+
+msgid "Stemma salvato"
+msgstr "エンブレムを保存しました"
+
+msgid "Stendardo"
+msgstr "旗"
+
+msgid "Stile della divisa"
+msgstr "ユニフォームのスタイル"
+
+msgid "Stile difensivo"
+msgstr "守備スタイル"
+
+msgid "Stile offensivo"
+msgstr "攻撃スタイル"
+
+msgid "Stipendi"
+msgstr "給料"
+
+msgid "Stop e passaggio: cerca subito il compagno libero."
+msgstr "トラップしてパス: すぐ空いている味方を探す。"
+
+msgid "Stop e via"
+msgstr "ストップ&ゴー"
+
+msgid "Stringe tra il terzino e il centrale avversario."
+msgstr "相手のSBとCBの間に絞る。"
+
+msgid "Sud"
+msgstr "Sud"
+
+msgid "Sudamerica"
+msgstr "南米"
+
+msgid "Suola"
+msgstr "足裏"
+
+msgid "Suola e giro"
+msgstr "足裏ターン"
+
+msgid "Suola indietro e via"
+msgstr "足裏で引いてゴー"
+
+msgid "T. Carrara"
+msgstr "T. Carrara"
+
+msgid "T. Silva"
+msgstr "T. Silva"
+
+msgid "TAG"
+msgstr "TAG"
+
+msgid "TAG|%d|%s"
+msgstr "TAG|%d|%s"
+
+msgid "TD"
+msgstr "RB"
+
+msgid "TES"
+msgstr "HEA"
+
+msgid "TIR"
+msgstr "SHO"
+
+msgid "TORNA AL RISULTATO"
+msgstr "結果に戻る"
+
+msgid "TS"
+msgstr "LB"
+
+msgid "Taglio"
+msgstr "髪型"
+
+msgid "Taglio secco"
+msgstr "チョップ"
+
+msgid "Tanti passaggi corti e pazienza, pochi lanci; appoggi sempre vicini."
+msgstr "ショートパスを多用し辛抱強く、ロングは少なめ。常に近くでサポート。"
+
+msgid "Telecamera"
+msgstr "Telecamera"
+
+msgid "Telo"
+msgstr "Telo"
+
+msgid "Terza"
+msgstr "3部"
+
+msgid "Terza Divisione"
+msgstr "3部リーグ"
+
+msgid "Terzino bloccato"
+msgstr "守備的SB"
+
+msgid "Testa"
+msgstr "Testa"
+
+msgid "Tettoia"
+msgstr "Tettoia"
+
+msgid "Tiene il suo posto a centrocampo."
+msgstr "中盤のポジションを保つ。"
+
+msgid "Tiene il suo posto dietro le punte."
+msgstr "FWの後ろのポジションを保つ。"
+
+msgid "Tieni"
+msgstr "キープ"
+
+msgid "Tieni tutti"
+msgstr "全員キープ"
+
+msgid "Tile"
+msgstr "Tile"
+
+msgid "Tinta unita"
+msgstr "無地"
+
+msgid "Tira il tuo campione: [color=#ffd93d][b]%s[/b][/color] · Tiro %d"
+msgstr "エースが蹴る: [color=#ffd93d][b]%s[/b][/color] · シュート %d"
+
+msgid "Tiri"
+msgstr "シュート"
+
+msgid "Tiri in porta"
+msgstr "枠内シュート"
+
+msgid "Tiri, punizioni, rigori: batti il record"
+msgstr "シュート、FK、PK: 記録を破ろう"
+
+msgid "Tiro"
+msgstr "シュート"
+
+msgid "Tiro a giro"
+msgstr "カーブシュート"
+
+msgid "Tiro di {n}: fuori di poco."
+msgstr "{n}のシュート: わずかに外れる。"
+
+msgid "Tiro rasoterra"
+msgstr "グラウンダーシュート"
+
+msgid "Titolo"
+msgstr "優勝"
+
+msgid "Tocca di nuovo per confermare"
+msgstr "もう一度タップで確定"
+
+msgid "Tocca per aprire"
+msgstr "タップして開封"
+
+msgid "Tocca per continuare"
+msgstr "タップして続ける"
+
+msgid "Tocca per finire"
+msgstr "タップして終了"
+
+msgid "Tocca per saltare"
+msgstr "タップでスキップ"
+
+msgid "Tocca un giocatore per sceglierlo · tocca il campo per mandarlo lì\nTrascina per spostare la visuale"
+msgstr "選手をタップして選択 · ピッチをタップでそこへ移動\nドラッグで視点を移動"
+
+msgid "Tocca un giocatore per vederlo, trascinalo su un altro per scambiarli."
+msgstr "選手をタップで詳細、別の選手へドラッグで入れ替え。"
+
+msgid "Tolto dalla vendita"
+msgstr "売却を取り消しました"
+
+msgid "Tondi"
+msgstr "丸い"
+
+msgid "Tondo"
+msgstr "円"
+
+msgid "Torna alla partita"
+msgstr "試合に戻る"
+
+msgid "Torna domani per altri crediti"
+msgstr "明日また来てクレジットをもらおう"
+
+msgid "Torna secondo l'azione."
+msgstr "展開に応じて戻る。"
+
+msgid "Tornado"
+msgstr "トルネード"
+
+msgid "Toro"
+msgstr "牛"
+
+msgid "Torre"
+msgstr "塔"
+
+msgid "Traguardi"
+msgstr "実績"
+
+msgid "Tramonto"
+msgstr "夕暮れ"
+
+msgid "Trascina uno della panchina su un titolare per il cambio: restano %d cambi su %d."
+msgstr "ベンチの選手をスタメンへドラッグして交代: 残り%d / %d回。"
+
+msgid "Trascinalo su un altro per scambiarli"
+msgstr "別の選手へドラッグで入れ替え"
+
+msgid "Trascinalo su un giocatore in campo"
+msgstr "ピッチ上の選手へドラッグ"
+
+msgid "Tre attaccanti larghi, ali che puntano il fondo e crossano."
+msgstr "ワイドな3トップ、ウイングは縦に仕掛けてクロス。"
+
+msgid "Tre dietro, due mediani, due esterni e un trequartista per le due punte."
+msgstr "3バック、ボランチ2人、サイド2人、2トップを支えるトップ下。"
+
+msgid "Tre difensori e tre attaccanti: tanta gente in avanti, rischiosa."
+msgstr "DF3人とFW3人: 前線に人数をかけるがリスクも大きい。"
+
+msgid "Treccine"
+msgstr "ブレイズ"
+
+msgid "Triplo elastico"
+msgstr "トリプルエラシコ"
+
+msgid "Trottola"
+msgstr "コマ回り"
+
+msgid "Tunnel"
+msgstr "股抜き"
+
+msgid "Tutti"
+msgstr "すべて"
+
+msgid "Tutti e tre: +%s in più · %d/%d fatti · cambiano a mezzanotte. Contano le partite della carriera (campionato, Champions, amichevoli)."
+msgstr "3つ全部で: さらに+%s · %d/%d 達成 · 午前0時に更新。キャリアの試合(リーグ、Champions、親善試合)が対象。"
+
+msgid "Tutti gli obiettivi di oggi"
+msgstr "今日のミッションをすべて達成"
+
+msgid "Tutti presi"
+msgstr "すべて獲得"
+
+msgid "USCITO"
+msgstr "交代済み"
+
+msgid "Ultima: %s [color=#eef3fb][b]%d – %d[/b][/color] %s"
+msgstr "前回: %s [color=#eef3fb][b]%d – %d[/b][/color] %s"
+
+msgid "Un anno in più per tutti (il campione no). Le statistiche cambiano adesso, una volta a metà stagione: con la [b]media dei voti[/b] e l'[b]età[/b] (i giovani crescono, i più vecchi calano)."
+msgstr "全員1歳年を取る(エースは除く)。能力値はシーズン折り返しの今、一度だけ変化: [b]平均評価点[/b]と[b]年齢[/b]次第(若手は成長、ベテランは衰える)。"
+
+msgid "Un mediano davanti alla difesa, quattro in mezzo, una punta."
+msgstr "DFの前にアンカー1人、中盤4人、1トップ。"
+
+msgid "Un po' di tutto: passaggi, corse e tiri quando c'è l'occasione."
+msgstr "バランス型: チャンスがあればパス、走り込み、シュート。"
+
+msgid "Un po' in profondità e un po' incontro."
+msgstr "裏への抜け出しと引いて受けるを使い分ける。"
+
+msgid "Un po' largo e un po' dentro, secondo l'azione."
+msgstr "展開に応じて外と中を使い分ける。"
+
+msgid "Una nuova carriera sostituisce quella salvata."
+msgstr "新しいキャリアは保存済みのものを上書きします。"
+
+msgid "Unione"
+msgstr "Unione"
+
+msgid "Uno va sul portatore, gli altri tengono la posizione."
+msgstr "1人が保持者に寄せ、他はポジションを保つ。"
+
+msgid "Usa questa formazione"
+msgstr "このフォーメーションを使う"
+
+msgid "Uscite alte"
+msgstr "積極的に飛び出す"
+
+msgid "V. Benali"
+msgstr "V. Benali"
+
+msgid "VE"
+msgstr "VE"
+
+msgid "VEL"
+msgstr "PAC"
+
+msgid "VIR"
+msgstr "VIR"
+
+msgid "VITTORIA"
+msgstr "勝利"
+
+msgid "VS"
+msgstr "VS"
+
+msgid "VScrollBar"
+msgstr "VScrollBar"
+
+msgid "Va addosso ai difensori quando impostano."
+msgstr "DFのビルドアップ時に激しく寄せる。"
+
+msgid "Valore"
+msgstr "Valore"
+
+msgid "Vantaggio!"
+msgstr "アドバンテージ!"
+
+msgid "Vedi le offerte"
+msgstr "オファーを見る"
+
+msgid "Velocità"
+msgstr "スピード"
+
+msgid "Verde"
+msgstr "緑"
+
+msgid "Veronica"
+msgstr "マルセイユルーレット"
+
+msgid "Veronica di classe"
+msgstr "華麗なルーレット"
+
+msgid "Versione %s"
+msgstr "バージョン %s"
+
+msgid "Versioni diverse del gioco: aggiornate tutti e due"
+msgstr "ゲームのバージョンが違います: 2人ともアップデートしてください"
+
+msgid "Vibrazione"
+msgstr "振動"
+
+msgid "Vicino al palo"
+msgstr "ポスト際"
+
+msgid "Video finiti"
+msgstr "動画は終了"
+
+msgid "Viene incontro"
+msgstr "引いて受ける"
+
+msgid "Vincere il titolo"
+msgstr "優勝する"
+
+msgid "Vinci %d partite"
+msgstr "%d試合勝つ"
+
+msgid "Vinci %d partite con 3 o più gol di scarto"
+msgstr "3点差以上で%d試合勝つ"
+
+msgid "Vinci %d volte la Champions"
+msgstr "Championsで%d回優勝"
+
+msgid "Vinci %d volte la Prima Divisione"
+msgstr "1部リーグで%d回優勝"
+
+msgid "Vinci 2 partite"
+msgstr "2試合勝つ"
+
+msgid "Vinci con 3 o più gol di scarto"
+msgstr "3点差以上で勝つ"
+
+msgid "Vinci con almeno 2 gol di scarto"
+msgstr "2点差以上で勝つ"
+
+msgid "Vinci la Champions"
+msgstr "Championsで優勝"
+
+msgid "Vinci la Prima Divisione"
+msgstr "1部リーグで優勝"
+
+msgid "Vinci la prima partita"
+msgstr "初勝利を挙げる"
+
+msgid "Vinci una partita"
+msgstr "1試合勝つ"
+
+msgid "Viola"
+msgstr "紫"
+
+msgid "Virtus"
+msgstr "Virtus"
+
+msgid "Virtus Borgoalto"
+msgstr "Virtus Borgoalto"
+
+msgid "Viso"
+msgstr "顔"
+
+msgid "Vittoria!"
+msgstr "勝利!"
+
+msgid "Voto da 4 a 10: base 6, più per gol, assist, dribbling, contrasti e parate, meno per gol subiti e palle perse; il risultato conta un po'."
+msgstr "評価点は4〜10: 基本6、ゴール・アシスト・ドリブル・タックル・セーブで加点、失点とボールロストで減点。結果も少し影響します。"
+
+msgid "Vuota: tocca per salvarci la squadra di adesso."
+msgstr "空き: タップで今のチームを保存。"
+
+msgid "Vuoto"
+msgstr "Vuoto"
+
+msgid "Weekend"
+msgstr "ウィークエンド"
+
+msgid "Y. Moreau"
+msgstr "Y. Moreau"
+
+msgid "ZXCVBNM.-"
+msgstr "ZXCVBNM.-"
+
+msgid "[^A-Za-z]"
+msgstr "[^A-Za-z]"
+
+msgid "[^A-Za-zÀ-ú]"
+msgstr "[^A-Za-zÀ-ú]"
+
+msgid "[b]"
+msgstr "[b]"
+
+msgid "[b]%s cresce:[/b] %s"
+msgstr "[b]%sが成長:[/b] %s"
+
+msgid "[b]%s[/b] %s · %d anni · %s · %d → [color=%s][b]%d[/b] (%s%d)[/color]"
+msgstr "[b]%s[/b] %s · %d歳 · %s · %d → [color=%s][b]%d[/b] (%s%d)[/color]"
+
+msgid "[b]%s[/b] (%s) chiede [color=#ffd93d][b]%s[/b][/color]"
+msgstr "[b]%s[/b] (%s) の希望額は [color=#ffd93d][b]%s[/b][/color]"
+
+msgid "[b]%s[/b] offre [color=#4aeb9f][b]%s[/b][/color] · %s"
+msgstr "[b]%s[/b]が[color=#4aeb9f][b]%s[/b][/color]を提示 · %s"
+
+msgid "[b]%s[/b] · %s"
+msgstr "[b]%s[/b] · %s"
+
+msgid "[b]Energia:[/b] il campione riparte al 100%%; gli altri recuperano %d punti, %d chi ha riposato (vedi la barretta in Rosa)."
+msgstr "[b]体力:[/b] エースは100%%で再スタート。他の選手は%d回復、休んだ選手は%d回復(スカッドのバーを確認)。"
+
+msgid "[center]%s [color=%s][b]%s[/b][/color][/center]"
+msgstr "[center]%s [color=%s][b]%s[/b][/color][/center]"
+
+msgid "[center]Loro: [color=#eef3fb][b]%s[/b][/color][/center]"
+msgstr "[center]相手: [color=#eef3fb][b]%s[/b][/color][/center]"
+
+msgid "[center]Obiettivo della nuova stagione: [b]%s[/b][/center]"
+msgstr "[center]新シーズンの目標: [b]%s[/b][/center]"
+
+msgid "[center]forza [color=#eef3fb][b]%d[/b][/color][/center]"
+msgstr "[center]戦力 [color=#eef3fb][b]%d[/b][/color][/center]"
+
+msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d/%d[/b]"
+msgstr "[color=#4aeb9f][b]%s[/b][/color] · スカッド [b]%d/%d[/b]"
+
+msgid "[color=#4aeb9f][b]Offerta:[/b][/color] %s offre %s per %s."
+msgstr "[color=#4aeb9f][b]オファー:[/b][/color] %sが%sを提示、対象は%s。"
+
+msgid "[color=#ff7079][b]Infortunio:[/b][/color] %s si è fatto male: fuori %d %s."
+msgstr "[color=#ff7079][b]負傷:[/b][/color] %sが負傷: %d %s離脱。"
+
+msgid "[color=#ffd93d][b]"
+msgstr "[color=#ffd93d][b]"
+
+msgid "[color=#ffd93d][b]Bonus del giorno: +%d crediti[/b][/color]%s"
+msgstr "[color=#ffd93d][b]今日のボーナス: +%dクレジット[/b][/color]%s"
+
+msgid "[color=#ffd93d][b]Derby vinto![/b][/color] Premio in più dalla società."
+msgstr "[color=#ffd93d][b]ダービー勝利![/b][/color] クラブから追加ボーナス。"
+
+msgid "[color=#ffd93d][b]MIGLIORE IN CAMPO[/b][/color]"
+msgstr "[color=#ffd93d][b]マン・オブ・ザ・マッチ[/b][/color]"
+
+msgid "[color=#ffd93d][b]Metà stagione![/b][/color] Un anno in più per tutti (il campione no) e statistiche aggiornate con la media dei voti: tocca CONTINUA per il riepilogo."
+msgstr "[color=#ffd93d][b]シーズン折り返し![/b][/color] 全員1歳年を取り(エースは除く)、平均評価点で能力値を更新: 続けるをタップで概要へ。"
+
+msgid "[color=#ffd93d][b]Obiettivi completati[/b][/color]"
+msgstr "[color=#ffd93d][b]ミッション達成[/b][/color]"
+
+msgid "[color=#ffd93d][b]Video guardato: +%d crediti[/b][/color]"
+msgstr "[color=#ffd93d][b]動画視聴: +%dクレジット[/b][/color]"
+
+msgid "[color=#ffd93d][b]★ Traguardo: %s[/b][/color] +%s"
+msgstr "[color=#ffd93d][b]★ 実績: %s[/b][/color] +%s"
+
+msgid "[color=#ffe14a][b]"
+msgstr "[color=#ffe14a][b]"
+
+msgid "[color=#ffe45e][b]★ CAMPIONE[/b][/color]"
+msgstr "[color=#ffe45e][b]★ エース[/b][/color]"
+
+msgid "[color=%s]%s %s%d[/color]"
+msgstr "[color=%s]%s %s%d[/color]"
+
+msgid "[color=%s]in calo[/color]"
+msgstr "[color=%s]下降中[/color]"
+
+msgid "[color=%s]in crescita[/color]"
+msgstr "[color=%s]上昇中[/color]"
+
+msgid "[font_size=11][color=#ffe14a][b]%s · PROVA %d DI %d[/b][/color][/font_size]\n"
+msgstr "[font_size=11][color=#ffe14a][b]%s · ステップ %d / %d[/b][/color][/font_size]\n"
+
+msgid "[font_size=11][color=#ffe14a][b]%s · TENTATIVO %d DI %d[/b][/color][/font_size]\n"
+msgstr "[font_size=11][color=#ffe14a][b]%s · %d / %d 本目[/b][/color][/font_size]\n"
+
+msgid "[font_size=13]Forza squadra [/font_size][font_size=20][color=#ffd93d][b]%d[/b][/color][/font_size]"
+msgstr "[font_size=13]チーム戦力 [/font_size][font_size=20][color=#ffd93d][b]%d[/b][/color][/font_size]"
+
+msgid "[lb]"
+msgstr "[lb]"
+
+msgid "[right]"
+msgstr "[right]"
+
+msgid "^.*\\.\\s*"
+msgstr "^.*\\.\\s*"
+
+msgid "allenamento: %s · lezione %d di %d · prove riuscite %d · per lezione %s"
+msgstr "allenamento: %s · lezione %d di %d · prove riuscite %d · per lezione %s"
+
+msgid "ancora %d giornate"
+msgstr "あと%d節"
+
+msgid "ancora %d per salire"
+msgstr "あと%dでレベルアップ"
+
+msgid "bot: "
+msgstr "bot: "
+
+msgid "ch%d"
+msgstr "ch%d"
+
+msgid "color:a"
+msgstr "color:a"
+
+msgid "crest."
+msgstr "crest."
+
+msgid "entra %s, esce %s"
+msgstr "IN %s、OUT %s"
+
+msgid "es. Atletico Sole"
+msgstr "例: Atletico Sole"
+
+msgid "esulta%d"
+msgstr "esulta%d"
+
+msgid "fatto ✓"
+msgstr "達成 ✓"
+
+msgid "fine partita %s %d - %d %s · tempo di gioco %.0f s · %s"
+msgstr "fine partita %s %d - %d %s · tempo di gioco %.0f s · %s"
+
+msgid "fuori con"
+msgstr "アウェイ vs"
+
+msgid "gioca:"
+msgstr "gioca:"
+
+msgid "gioca:prove"
+msgstr "gioca:prove"
+
+msgid "gioco fermo"
+msgstr "gioco fermo"
+
+msgid "gol subiti"
+msgstr "失点"
+
+msgid "gol subito"
+msgstr "失点"
+
+msgid "il migliore della squadra"
+msgstr "チームで一番の選手"
+
+msgid "in casa con"
+msgstr "ホーム vs"
+
+msgid "in corso"
+msgstr "in corso"
+
+msgid "istr:"
+msgstr "istr:"
+
+msgid "istr:%d"
+msgstr "istr:%d"
+
+msgid "l'avversario"
+msgstr "相手"
+
+msgid "media %s"
+msgstr "平均 %s"
+
+msgid "menu provvisorio · schermata \"%s\""
+msgstr "menu provvisorio · schermata \"%s\""
+
+msgid "modulate:a"
+msgstr "modulate:a"
+
+msgid "motore %.0f MB"
+msgstr "motore %.0f MB"
+
+msgid "nessun effetto"
+msgstr "効果なし"
+
+msgid "nomi sopra i giocatori (%s): %.3f ms a fotogramma\n"
+msgstr "nomi sopra i giocatori (%s): %.3f ms a fotogramma\n"
+
+msgid "non ha giocato"
+msgstr "出場なし"
+
+msgid "palla persa"
+msgstr "ボールロスト"
+
+msgid "palle perse"
+msgstr "ボールロスト"
+
+msgid "piazzati:"
+msgstr "piazzati:"
+
+msgid "position:y"
+msgstr "position:y"
+
+msgid "primi\\u00a0"
+msgstr "primi\\u00a0"
+
+msgid "prove %s: punti %d · gol %d su %d · %s · record %d%s"
+msgstr "prove %s: punti %d · gol %d su %d · %s · record %d%s"
+
+msgid "prove: niente"
+msgstr "prove: niente"
+
+msgid "rete-prova: turni %d/%d, risultato %s / %s, %s, desync %s"
+msgstr "rete-prova: turni %d/%d, risultato %s / %s, %s, desync %s"
+
+msgid "slot:"
+msgstr "slot:"
+
+msgid "squadra %d"
+msgstr "チーム %d"
+
+msgid "style."
+msgstr "style."
+
+msgid "t%d"
+msgstr "t%d"
+
+msgid "ultima giornata"
+msgstr "最終節"
+
+msgid "video %.0f MB"
+msgstr "video %.0f MB"
+
+msgid "{a} serve {n}: è gol!"
+msgstr "{a}から{n}へ: ゴール!"
+
+msgid "{n} calcia, ma la porta è lontana."
+msgstr "{n}がシュート、しかしゴールは遠い。"
+
+msgid "{n} calcia, {o} c'è!"
+msgstr "{n}がシュート、{o}が止める!"
+
+msgid "{n} calcia, {o} si oppone!"
+msgstr "{n}がシュート、{o}が立ちはだかる!"
+
+msgid "{n} ci prova, palla a lato."
+msgstr "{n}が狙うも、ボールは横へ。"
+
+msgid "{n} colpisce il palo!"
+msgstr "{n}がポストに当てる!"
+
+msgid "{n} insacca: palla in fondo al sacco!"
+msgstr "{n}が決めた: ネットを揺らす!"
+
+msgid "{n} la mette dentro! {s} esulta."
+msgstr "{n}が押し込んだ! {s}が歓喜。"
+
+msgid "{n} ruba palla a {o}."
+msgstr "{n}が{o}からボールを奪う。"
+
+msgid "{n} salta {o} con un dribbling."
+msgstr "{n}がドリブルで{o}をかわす。"
+
+msgid "{n} se ne va: {o} è saltato."
+msgstr "{n}が抜け出す: {o}は置き去り。"
+
+msgid "{n} segna su assist di {a}!"
+msgstr "{a}のアシストから{n}がゴール!"
+
+msgid "{n} stende {o}, punizione per {z}."
+msgstr "{n}が{o}を倒し、{z}のFK。"
+
+msgid "{o} dice di no a {n}!"
+msgstr "{o}が{n}を阻む!"
+
+msgid "{o} salva la porta!"
+msgstr "{o}がゴールを守る!"
+
+msgid "{s} guadagna un calcio d'angolo."
+msgstr "{s}がコーナーキックを獲得。"
+
+msgid "ÀÈÉÌÒÙ"
+msgstr "ÀÈÉÌÒÙ"
+
+msgid "‹ › Trascina il campo per girare la visuale"
+msgstr "‹ › ピッチをドラッグで視点を回転"
+
+msgid "↑ attacca %s"
+msgstr "↑ %sの攻撃方向"
+
+msgid "↓ attacca %s"
+msgstr "↓ %sの攻撃方向"
+
+msgid "● %d %s per i tuoi"
+msgstr "● %d %s (自軍選手へ)"
+
+msgid "● Giocatori da scegliere"
+msgstr "● 選べる選手がいます"
+
+msgid "● Pacchetto gratis!"
+msgstr "● 無料パック!"
+
+msgid "● REPLAY"
+msgstr "● リプレイ"
+
+msgid "★ ASSICURATO"
+msgstr "★ 確定"
+
+msgid "★ Traguardo:"
+msgstr "★ 実績:"
+
+msgid "✓ Oggi:"
+msgstr "✓ 今日:"
+
+msgid "%s crediti"
+msgstr "%s クレジット"
+
+msgid "ACD"
+msgstr "ACD"
+
+msgid "Automatica (telefono)"
+msgstr "自動（端末の設定）"
+
+msgid "CDC"
+msgstr "CDM"
+
+msgid "Fuori!"
+msgstr "枠外！"
+
+msgid "Lingua"
+msgstr "言語"
+
+msgid "P"
+msgstr "GK"
+
+msgid "Rosa confetto"
+msgstr "ピンク"
+
+msgid "<b>"
+msgstr "<b>"
+
+msgid "<b>%s</b>: prima chi ha questo ruolo, poi chi lo ha come seconda scelta, poi i ruoli compatibili."
+msgstr "<b>%s</b>: まずこのポジションの選手、次にサブ適性の選手、最後に適性の近い選手。"
+
+msgid "<b>Curva la linea</b> che finisce in porta: il pallone gira attorno al portiere e <b>si alza</b>, ed entra all'altezza dove finisce la linea. Più curvi, più gira."
+msgstr "ゴールで終わる線を<b>カーブさせよう</b>: ボールはGKを巻くように曲がって<b>浮き上がり</b>、線の終わりの高さでゴールに入ります。カーブが強いほどよく曲がります。"
+
+msgid "<br>"
+msgstr "<br>"
+
+msgid "Accelerazione"
+msgstr "加速"
+
+msgid "Aggressività"
+msgstr "積極性"
+
+msgid "Agilità"
+msgstr "敏捷性"
+
+msgid "Al volo e in girata"
+msgstr "ボレー・反転シュート"
+
+msgid "Ala destra"
+msgstr "右ウイング"
+
+msgid "Ala sinistra"
+msgstr "左ウイング"
+
+msgid "Col pallone il tuo giocatore <b>corre da solo</b>: tu <b>disegni dal pallone</b> e ogni linea è un calcio. Se la linea <b>finisce dentro la porta</b> è un tiro, altrimenti è un <b>passaggio</b> (a un compagno o nello spazio). Linea dritta = rasoterra; linea <b>curva</b> = palla alta a effetto, che gira dal lato della curva."
+msgstr "ボールを持つと選手は<b>自動で走ります</b>: あなたは<b>ボールから線を引き</b>、どの線もキックになります。線が<b>ゴールの中で終われば</b>シュート、それ以外は<b>パス</b>(味方へ、またはスペースへ)。まっすぐな線 = グラウンダー、<b>カーブ</b>した線 = 回転のかかった浮き球で、カーブの側に曲がります。"
+
+msgid "Col pallone il tuo giocatore corre da solo: tu <b>disegni dalla palla</b>. Una linea <b>dritta</b> fino a un compagno è un passaggio <b>rasoterra</b>, forte quanto basta per arrivare dove finisce la linea. Funziona in ogni zona del campo. Segui la linea tratteggiata."
+msgstr "ボールを持つと選手は自動で走ります: あなたは<b>ボールから線を引きます</b>。味方まで<b>まっすぐ</b>な線は<b>グラウンダー</b>のパスで、線の終わりに届くちょうどの強さです。ピッチのどこでも使えます。点線をなぞってみよう。"
+
+msgid "Colpo di testa"
+msgstr "ヘディング"
+
+msgid "Contrasto"
+msgstr "タックル"
+
+msgid "Controllo palla"
+msgstr "ボールコントロール"
+
+msgid "Cross"
+msgstr "クロス"
+
+msgid "Difensore centrale"
+msgstr "センターバック"
+
+msgid "Effetto"
+msgstr "カーブ"
+
+msgid "Elevazione"
+msgstr "ジャンプ"
+
+msgid "Equilibrio"
+msgstr "バランス"
+
+msgid "Esterno destro"
+msgstr "右サイドハーフ"
+
+msgid "Esterno sinistro"
+msgstr "左サイドハーフ"
+
+msgid "Finalizzazione"
+msgstr "決定力"
+
+msgid "Forza"
+msgstr "パワー"
+
+msgid "Gioco sulle fasce"
+msgstr "サイド攻撃"
+
+msgid "Hai chiuso al <b>%d° posto</b> in %s."
+msgstr "<b>%d位</b>でシーズン終了 (%s)。"
+
+msgid "Il portiere para da solo, secondo la sua bravura e quella di chi tira. Nelle Impostazioni puoi provare il portiere <b>Manuale</b>: quando tirano il tempo si ferma per 3 secondi, un <b>bersaglio rosso</b> sulla porta mostra dove arriva la palla e <b>tiri una linea dal portiere al punto</b> dove tuffarti. Un tiro forte nell'angolo lontano può restare imprendibile."
+msgstr "GKは自分と相手キッカーの能力に応じて自動でセーブします。設定で<b>手動</b>GKを試せます: シュートの瞬間に時間が3秒止まり、ゴール上の<b>赤い的</b>がボールの行き先を示すので、<b>GKから飛びつく位置へ線を引きます</b>。遠い隅への強いシュートは止められないこともあります。"
+
+msgid "In difesa <b>disegna una linea dai tuoi giocatori</b> (tutti tranne il portiere): corrono lungo la strada che tracci, per chiudere l’avversario o tagliare la linea del passaggio. Ogni difensore intercetta in un piccolo raggio: più largo se è bravo in difesa, più stretto se chi passa è bravo nei passaggi. Tocca un compagno per comandarlo."
+msgstr "守備では<b>味方選手から線を引こう</b>(GK以外全員): 引いた道筋に沿って走り、相手を寄せたりパスコースを切ったりします。各DFは小さな範囲でインターセプトします: 守備が上手いほど広く、パスの出し手が上手いほど狭くなります。味方をタップすると操作できます。"
+
+msgid "In difesa <b>disegna una linea dai tuoi giocatori</b> (tutti tranne il portiere): corrono lungo la strada che tracci. Mandali addosso all'avversario o sulla linea del passaggio per intercettarlo: ogni difensore prende la palla dentro un piccolo raggio, più largo se è bravo in difesa e più stretto se chi passa è bravo nei passaggi."
+msgstr "守備では<b>味方選手から線を引こう</b>(GK以外全員): 引いた道筋に沿って走ります。相手に寄せたりパスコース上に送ってインターセプトしよう: 各DFは小さな範囲内でボールを奪い、守備が上手いほど広く、パスの出し手が上手いほど狭くなります。"
+
+msgid "Intercetti"
+msgstr "インターセプト"
+
+msgid "La prossima stagione giochi in <b>%s</b>. Controlla la rosa e apri qualche pacchetto."
+msgstr "来シーズンは<b>%s</b>でプレー。スカッドを確認してパックを開けてみよう。"
+
+msgid "Linea <b>curva</b> che finisce in porta: tiro a giro."
+msgstr "ゴールで終わる<b>カーブ</b>した線: カーブシュート。"
+
+msgid "Linea <b>curva</b> dalla palla al compagno: la palla si alza e scavalca il difensore."
+msgstr "ボールから味方への<b>カーブ</b>した線: ボールが浮いてDFを越えます。"
+
+msgid "Linea <b>dritta</b> che finisce dentro la porta: tiro rasoterra."
+msgstr "ゴールの中で終わる<b>まっすぐ</b>な線: グラウンダーシュート。"
+
+msgid "Linea <b>dritta</b> dalla palla al compagno: rasoterra."
+msgstr "ボールから味方への<b>まっすぐ</b>な線: グラウンダー。"
+
+msgid "Mediano"
+msgstr "ボランチ"
+
+msgid "Negli <b>ultimi 20 metri</b> il tempo rallenta: linea in porta per <b>tirare</b>, ogni altra linea è un <b>passaggio</b> (anche sulle rimesse il passaggio si disegna)."
+msgstr "<b>ゴール前20m</b>では時間がスローに: ゴールへの線で<b>シュート</b>、それ以外の線はすべて<b>パス</b>(スローインでもパスを描けます)。"
+
+msgid "Nessuna offerta per ora. Le squadre fanno offerte dopo le partite, soprattutto per chi ha una buona media voti. Per vendere un giocatore: <b>Rosa</b> → <b>Cerca acquirenti</b>, e alla giornata dopo arriva un'offerta."
+msgstr "まだオファーはありません。オファーは試合後に届き、平均評価点の高い選手ほど多くなります。選手を売るには: <b>スカッド</b> → <b>買い手を探す</b>、次の節でオファーが届きます。"
+
+msgid "Passaggio corto"
+msgstr "ショートパス"
+
+msgid "Passaggio lungo"
+msgstr "ロングパス"
+
+msgid "Piazzamento"
+msgstr "ポジショニング"
+
+msgid "Possesso palla"
+msgstr "ポゼッション"
+
+msgid "Potenza di tiro"
+msgstr "シュートパワー"
+
+msgid "Premio di fine stagione: <b>%s</b>"
+msgstr "シーズン終了賞金: <b>%s</b>"
+
+msgid "Presa"
+msgstr "キャッチング"
+
+msgid "Pressing alto"
+msgstr "ハイプレス"
+
+msgid "Punizioni"
+msgstr "FK"
+
+msgid "Quando arrivi addosso a un difensore la visuale si abbassa e il tempo rallenta: puoi <b>passare</b> a un compagno libero oppure toccare <b>Dribbling</b> in basso: il tuo giocatore punta il difensore e lo salta quando gli arriva vicino."
+msgstr "DFに迫ると視点が下がり時間がスローに: 空いている味方に<b>パス</b>するか、下の<b>ドリブル</b>をタップ: 選手がDFに仕掛け、近づいたところで抜き去ります。"
+
+msgid "Quando l'avversario tira la visuale va dietro la tua porta e il tempo <b>si ferma per 3 secondi</b>: il <b>bersaglio rosso</b> sulla porta mostra dove arriva la palla, più o meno. <b>Tira una linea dal portiere al punto della porta</b> dove vuoi tuffarti: alzato il dito il tempo riparte e il portiere va lì. Un tiro forte nell'angolo lontano può restare imprendibile; senza linea il portiere fa da solo, ma in ritardo."
+msgstr "相手がシュートすると視点が自陣ゴールの後ろに移り、時間が<b>3秒止まります</b>: ゴール上の<b>赤い的</b>がボールのおおよその行き先です。<b>GKからゴールの飛びつきたい位置へ線を引こう</b>: 指を離すと時間が動き出し、GKがそこへ向かいます。遠い隅への強いシュートは止められないことも。線がなければGKは自動で動きますが、反応は遅れます。"
+
+msgid "Quando ti avvicini a un difensore la visuale si abbassa e il tempo rallenta: <b>disegna fino a un compagno</b> (uno qualunque) per passare, oppure tocca <b>Dribbling</b> per saltarlo. Se invece un avversario ti arriva <b>alla pari o alle spalle</b> il tempo rallenta e compare <b>Scatto</b>: il tuo giocatore si stacca e prosegue dritto (oppure passi disegnando fino a un compagno). Trascinando il dito di lato sul campo giri la visuale."
+msgstr "DFに近づくと視点が下がり時間がスローに: <b>味方まで線を引いて</b>(誰でもOK)パスするか、<b>ドリブル</b>をタップして抜き去ろう。相手が<b>横や背後</b>から来たときは時間がスローになり<b>ダッシュ</b>が出ます: 選手が相手を振り切ってまっすぐ進みます(味方まで線を引いてパスも可)。ピッチを横にドラッグすると視点が回ります。"
+
+msgid "Resistenza"
+msgstr "スタミナ"
+
+msgid "Riflessi"
+msgstr "反応"
+
+msgid "Rigori"
+msgstr "PK"
+
+msgid "Rosa: %d/24. Tocca un giocatore per fare un'offerta alla sua squadra. Per vendere vai in <b>Rosa</b> e tocca <b>Cerca acquirenti</b>."
+msgstr "スカッド: %d/24。選手をタップしてそのクラブにオファー。売るには<b>スカッド</b>で<b>買い手を探す</b>をタップ。"
+
+msgid "Se in mezzo c'è un avversario <b>curva la linea</b>: la palla gira dal lato della curva e <b>si alza</b>, scavalcando chi sta in mezzo. Più curvi, più va alta. Una linea appena storta resta un passaggio rasoterra."
+msgstr "間に相手がいるなら<b>線をカーブさせよう</b>: ボールはカーブの側に曲がって<b>浮き上がり</b>、間の選手を越えます。カーブが強いほど高く上がります。少し曲がった程度ならグラウンダーのパスのままです。"
+
+msgid "Se un avversario ti arriva <b>alla pari o alle spalle</b> il tempo rallenta e in basso compare <b>Scatto</b>: toccalo e il tuo giocatore si stacca e prosegue dritto. Puoi anche <b>passare</b> disegnando fino a un compagno. Con l'avversario davanti, invece, si dribbla o si passa."
+msgstr "相手が<b>横や背後</b>から来ると時間がスローになり、下に<b>ダッシュ</b>が出ます: タップすると選手が相手を振り切ってまっすぐ進みます。味方まで線を引いて<b>パス</b>もできます。相手が前にいるときはドリブルかパスで。"
+
+msgid "Terzino destro"
+msgstr "右サイドバック"
+
+msgid "Terzino sinistro"
+msgstr "左サイドバック"
+
+msgid "Tiri da lontano"
+msgstr "ロングシュート"
+
+msgid "Trequartista"
+msgstr "トップ下"
+
+msgid "Tuffo"
+msgstr "ダイビング"
+
+msgid "Una linea che <b>finisce dentro la porta</b> è un tiro. Se è <b>dritta</b> il tiro è <b>rasoterra</b>, forte e teso verso il punto dove l'hai finita."
+msgstr "<b>ゴールの中で終わる</b>線はシュート。<b>まっすぐ</b>ならシュートは<b>グラウンダー</b>で、線の終わりへ強く低く飛びます。"
+
+msgid "Velocità massima"
+msgstr "トップスピード"
+
+msgid "%s (valutazione %d-%d):"
+msgstr "%s（評価 %d-%d）："
+
+msgid "+%d%% di crediti in più"
+msgstr "クレジット +%d%% お得"
+
+msgid "+%s: grazie!"
+msgstr "+%s：ありがとうございます！"
+
+msgid "Carta %d"
+msgstr "カード %d"
+
+msgid "Carte %d-%d"
+msgstr "カード %d-%d"
+
+msgid "Compra crediti ▴"
+msgstr "クレジットを購入 ▴"
+
+msgid "Compra crediti ▾"
+msgstr "クレジットを購入 ▾"
+
+msgid "Conferma %s"
+msgstr "%s で確定"
+
+msgid "In un pacchetto: %s"
+msgstr "1パックで：%s"
+
+msgid "Ogni %d pacchetti di questo tipo uno ha un giocatore assicurato da %d a %d."
+msgstr "このパックは%d個ごとに1個、%d〜%dの選手が確定で入ります。"
+
+msgid "Ogni carta"
+msgstr "各カード"
+
+msgid "PROBABILITÀ"
+msgstr "排出確率"
+
+msgid "Probabilità ▴"
+msgstr "排出確率 ▴"
+
+msgid "Probabilità ▾"
+msgstr "排出確率 ▾"
+
+msgid "Versione di prova: nessun pagamento, i crediti arrivano subito. Nel gioco sull'App Store qui si pagherà davvero."
+msgstr "テスト版：支払いはなく、クレジットはすぐに届きます。App Store版ではここで実際に支払います。"
+
+msgid "almeno un %s: %s"
+msgstr "%s 1枚以上：%s"

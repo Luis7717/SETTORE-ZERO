@@ -52,10 +52,11 @@ func _draw() -> void:
 		draw_arc(centro, raggio, a0, a0 + TAU * frazione, maxi(4, int(PUNTI * frazione)), colore, spessore, true)
 	if testo == "":
 		return
-	var w := _font.get_string_size(testo, HORIZONTAL_ALIGNMENT_LEFT, -1, TESTO_DIM).x
+	var scritta := Lingua.t(testo)
+	var w := _font.get_string_size(scritta, HORIZONTAL_ALIGNMENT_LEFT, -1, TESTO_DIM).x
 	var p := centro + Vector2(-w / 2.0, -raggio - TESTO_SU)
 	# col giocatore vicino al bordo la scritta resta tutta dentro lo schermo (Luis 2026-12-01: "scritte a metà")
 	p.x = clampf(p.x, BORDO_SCHERMO, maxf(BORDO_SCHERMO, size.x - w - BORDO_SCHERMO))
 	p.y = maxf(p.y, BORDO_SCHERMO + TESTO_DIM)
-	draw_string_outline(_font, p, testo, HORIZONTAL_ALIGNMENT_LEFT, -1, TESTO_DIM, 4, OMBRA)
-	draw_string(_font, p, testo, HORIZONTAL_ALIGNMENT_LEFT, -1, TESTO_DIM, colore)
+	draw_string_outline(_font, p, scritta, HORIZONTAL_ALIGNMENT_LEFT, -1, TESTO_DIM, 4, OMBRA)
+	draw_string(_font, p, scritta, HORIZONTAL_ALIGNMENT_LEFT, -1, TESTO_DIM, colore)

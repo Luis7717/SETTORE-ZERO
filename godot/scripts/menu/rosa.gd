@@ -95,7 +95,7 @@ func carriera() -> Object:
 
 
 func _pillola_cambi() -> void:
-	pillola = "Cambi %d/%d" % [cambi.restano(), cambi.MAX_CAMBI]
+	pillola = Lingua.t("Cambi %d/%d") % [cambi.restano(), cambi.MAX_CAMBI]
 
 
 func costruisci() -> void:
@@ -156,9 +156,9 @@ func costruisci() -> void:
 	lbl.add_child(U.testo(str(bench.size()), 11.5, T.TXT, T.PESO_NERO))
 	lbl.add_child(U.riempi())
 	if in_partita:
-		lbl.add_child(U.testo("Cambi: %d/%d" % [cambi.restano(), cambi.MAX_CAMBI], 11.5, T.GOLD, T.PESO_FORTE))
+		lbl.add_child(U.testo(Lingua.t("Cambi: %d/%d") % [cambi.restano(), cambi.MAX_CAMBI], 11.5, T.GOLD, T.PESO_FORTE))
 	else:
-		lbl.add_child(U.testo("Rosa %d/24" % s.squad.size(), 11.5, T.DIM, T.PESO_FORTE))
+		lbl.add_child(U.testo(Lingua.t("Rosa %d/24") % s.squad.size(), 11.5, T.DIM, T.PESO_FORTE))
 	corpo.add_child(lbl)
 	var bm := MarginContainer.new()
 	bm.add_theme_constant_override("margin_left", -16)
@@ -341,7 +341,7 @@ func _vietato_toast(id: Variant) -> bool:
 		return false
 	var c := carriera()
 	var nome: String = c.player(id).name if c.player(id) != null else "?"
-	toast(("%s è espulso: non si può cambiare" if vietato == "espulso" else "%s è già uscito: non può rientrare") % nome)
+	toast((Lingua.t("%s è espulso: non si può cambiare") if vietato == "espulso" else Lingua.t("%s è già uscito: non può rientrare")) % nome)
 	return true
 
 
@@ -384,11 +384,11 @@ func _scambia_con(a: Variant, b: Variant) -> bool:
 			toast(err)
 			return false
 	if not in_partita and c.campioneInPanchina(a, b):
-		toast("%s è il tuo campione: resta sempre in campo" % c.campione().name)
+		toast(Lingua.t("%s è il tuo campione: resta sempre in campo") % c.campione().name)
 		return false
 	if c.entraInfortunato(a, b):
 		var chi: Variant = b if s.lineup.has(a) else a
-		toast("%s è infortunato: non può giocare (ancora %d)" % [c.player(chi).name, c.infortunio(chi)])
+		toast(Lingua.t("%s è infortunato: non può giocare (ancora %d)") % [c.player(chi).name, c.infortunio(chi)])
 		return false
 	var prima: Array = s.lineup.duplicate()
 	c.swap(a, b, in_partita)
@@ -549,7 +549,7 @@ func _scarta(id: int) -> void:
 		toast(err)
 		return
 	sel = null
-	toast("Scartato: +%d crediti" % cr)
+	toast(Lingua.t("Scartato: +%d crediti") % cr)
 
 
 ## "Cerca acquirenti" (mercato con le squadre, nascosto finché Pacchetti.MERCATO_VISIBILE è falso): il giocatore va in lista e alla giornata dopo arriva un'offerta
@@ -557,7 +557,7 @@ func _scarta(id: int) -> void:
 func _cerca_acquirenti(id: int) -> void:
 	var s := stato()
 	var ora := Mercato.cerca_acquirenti(carriera(), id, not Mercato.in_vendita(s, id))
-	toast("In vendita: dopo la prossima partita arriva un'offerta" if ora else "Tolto dalla vendita")
+	toast(Lingua.t("In vendita: dopo la prossima partita arriva un'offerta") if ora else Lingua.t("Tolto dalla vendita"))
 
 
 # ---------------------------------------------------------------- pannelli in alto
@@ -570,7 +570,7 @@ func _controlli() -> Control:
 	g.add_child(Scelte.tasto("Attacco", Stili.CORTI[c.stileAtt()], _apri_menu.bind("attacco")))
 	g.add_child(Scelte.tasto("Difesa", Stili.CORTI[c.stileDif()], _apri_menu.bind("difesa")))
 	v.add_child(g)
-	var forza := U.bb("[font_size=13]Forza squadra [/font_size][font_size=20][color=#ffd93d][b]%d[/b][/color][/font_size]" % int(c.myRating()), 13, T.DIM)
+	var forza := U.bb(Lingua.t("[font_size=13]Forza squadra [/font_size][font_size=20][color=#ffd93d][b]%d[/b][/color][/font_size]") % int(c.myRating()), 13, T.DIM)
 	forza.autowrap_mode = TextServer.AUTOWRAP_OFF
 	forza.fit_content = true
 	forza.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -593,7 +593,7 @@ func _controlli() -> Control:
 		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		v.add_child(sl)
 	if in_partita:
-		v.add_child(U.paragrafo("Trascina uno della panchina su un titolare per il cambio: restano %d cambi su %d." % [cambi.restano(), cambi.MAX_CAMBI], 12.5))
+		v.add_child(U.paragrafo(Lingua.t("Trascina uno della panchina su un titolare per il cambio: restano %d cambi su %d.") % [cambi.restano(), cambi.MAX_CAMBI], 12.5))
 	else:
 		v.add_child(U.paragrafo("Tocca un giocatore per vederlo, trascinalo su un altro per scambiarli.", 12.5))
 	return v
@@ -628,13 +628,13 @@ func _mostra_menu(quale: String) -> void:
 		titolo_menu = "Formazioni salvate"
 		for k in D.Car.SLOT_FORMAZIONI:
 			var t: String = c.testoSlot(k)
-			voci.append({"id": str(k), "nome": "Formazione %d" % (k + 1), "spiega": t if t != "" else "Vuota: tocca per salvarci la squadra di adesso."})
+			voci.append({"id": str(k), "nome": Lingua.t("Formazione %d") % (k + 1), "spiega": t if t != "" else Lingua.t("Vuota: tocca per salvarci la squadra di adesso.")})
 	elif quale.begins_with("slot:"): # usa o salva lo slot
 		var k := int(quale.get_slice(":", 1))
-		titolo_menu = "Formazione %d" % (k + 1)
+		titolo_menu = Lingua.t("Formazione %d") % (k + 1)
 		var t: String = c.testoSlot(k)
 		if t != "":
-			voci.append({"id": "carica", "nome": "Usa questa formazione", "spiega": t + ", con titolari, istruzioni e calci piazzati."})
+			voci.append({"id": "carica", "nome": "Usa questa formazione", "spiega": t + Lingua.t(", con titolari, istruzioni e calci piazzati.")})
 		voci.append({"id": "salva", "nome": "Salva qui la squadra di adesso", "spiega": "%s · %s · %s%s" % [str(stato().formation),
 			Stili.CORTI[c.stileAtt()], Stili.CORTI[c.stileDif()], " (prende il posto di quella salvata)" if t != "" else ""]})
 	elif quale.begins_with("istr:"): # istruzioni del posto del titolare scelto (Luis 2026-11-28, sim/istruzioni.gd)
@@ -642,10 +642,10 @@ func _mostra_menu(quale: String) -> void:
 		var g: Variant = c.player(int(pz[1]))
 		var ruolo := _ruolo_istr(g)
 		if pz.size() == 2: # le istruzioni del suo ruolo, ognuna con la scelta attuale
-			titolo_menu = "Istruzioni del posto · %s" % D.pos_name(ruolo) # valgono per chi gioca lì
+			titolo_menu = Lingua.t("Istruzioni del posto · %s") % D.pos_name(ruolo) # valgono per chi gioca lì
 			for k: String in Istr.del_ruolo(ruolo):
 				var ora := Istr.di(c.istruzioni(g.id), k)
-				voci.append({"id": k, "nome": "%s: %s" % [Istr.nome(k), Istr.nome_scelta(k, ora)], "spiega": Istr.scelte(k)[Istr.verso(c.istruzioni(g.id), k) + 1][2]})
+				voci.append({"id": k, "nome": "%s: %s" % [Lingua.t(Istr.nome(k)), Lingua.t(Istr.nome_scelta(k, ora))], "spiega": Istr.scelte(k)[Istr.verso(c.istruzioni(g.id), k) + 1][2]})
 		else: # le tre scelte di un'istruzione
 			var k2 := pz[2]
 			titolo_menu = Istr.nome(k2)
@@ -695,7 +695,7 @@ func _piazzato_ora(k: String) -> String:
 	if g == null:
 		return "Automatico: batte il più vicino al pallone." if k.begins_with("pun") else "Automatico: batte il migliore in campo."
 	if not stato().lineup.has(g.id) or _stato_partita(g.id) != "":
-		return "%s (non è in campo: per ora automatico)" % g.name
+		return Lingua.t("%s (non è in campo: per ora automatico)") % g.name
 	return "%s · %s" % [g.name, _piazzato_stat(g, k)]
 
 
@@ -714,9 +714,9 @@ func _scelto(id: String, quale: String) -> void:
 		var c := carriera()
 		_menu = ""
 		if id == "carica" and c.caricaSlot(k):
-			toast("Formazione %d: %s" % [k + 1, c.testoSlot(k)])
+			toast(Lingua.t("Formazione %d: %s") % [k + 1, c.testoSlot(k)])
 		elif id == "salva" and c.salvaSlot(k):
-			toast("Salvata nella formazione %d" % (k + 1))
+			toast(Lingua.t("Salvata nella formazione %d") % (k + 1))
 		_aggiorna()
 		return
 	if quale.begins_with("istr:"):
@@ -771,7 +771,7 @@ func _tasto_istruzioni(p: Dictionary, ruolo: String) -> Control:
 		return null
 	# segnato in giallo se ha istruzioni diverse da "come sempre" (il riassunto è nel menu)
 	var cambiate := Istr.testo(carriera().istruzioni(p.id), ruolo) != ""
-	var b := U.bottone("Istruzioni" + (" •" if cambiate else ""), "BtnFantasma", _apri_menu.bind("istr:%d" % int(p.id)), 44)
+	var b := U.bottone(Lingua.t("Istruzioni") + (" •" if cambiate else ""), "BtnFantasma", _apri_menu.bind("istr:%d" % int(p.id)), 44)
 	b.name = "TastoIstruzioni"
 	b.custom_minimum_size.x = TASTO_STRETTO
 	b.clip_text = true
@@ -819,14 +819,14 @@ func _pannello_giocatore(p: Dictionary, F: Array) -> Control:
 	var fis := Fisico.di(p)
 	var info := D.ruolo_testo(p) + " · " + Fisico.testo(fis)
 	if c.infortunio(p.id) > 0:
-		info += " · INFORTUNATO (%d)" % c.infortunio(p.id)
+		info += Lingua.t(" · INFORTUNATO (%d)") % c.infortunio(p.id)
 	else: # sempre scritta (Luis 2026-11-25: "non capisco se si sono rigenerate")
-		info += " · energia %d%%" % (cambi.energia(p.id) if in_partita else c.forma_di(p.id))
+		info += Lingua.t(" · energia %d%%") % (cambi.energia(p.id) if in_partita else c.forma_di(p.id))
 	if at.where != D.pos_name(D.ruolo_di(p)) and at.where != "Panchina":
-		info += " · in campo %s%s" % [at.where, " (fuori ruolo)" if D.fuori_ruolo(p, str(at.role)) else ""]
-	info += " · %d anni" % int(p.age)
+		info += Lingua.t(" · in campo %s%s") % [at.where, Lingua.t(" (fuori ruolo)") if D.fuori_ruolo(p, str(at.role)) else ""]
+	info += Lingua.t(" · %d anni") % int(p.age)
 	if p.get("num") != null:
-		info += " · n. %d" % int(p.num)
+		info += Lingua.t(" · n. %d") % int(p.num)
 	var riga_info := U.paragrafo(info, 11.5, T.DIM, T.PESO_MEDIO) # va a capo: coi puntini si perdevano età e valore
 	riga_info.add_theme_constant_override("line_spacing", 0)
 	riga_info.max_lines_visible = 2
@@ -893,7 +893,7 @@ func _pannello_giocatore(p: Dictionary, F: Array) -> Control:
 		vendi = U.bottone("In vendita · togli" if gia else "Cerca acquirenti", "BtnFantasma", _cerca_acquirenti.bind(int(p.id)), 44)
 	else:
 		var cr := Pacchetti.scarto(c, p)
-		vendi = U.bottone("Conferma +%d" % cr if _scarta_id == p.id else "Scarta +%d" % cr, "BtnFantasma", _scarta.bind(int(p.id)), 44)
+		vendi = U.bottone(Lingua.t("Conferma +%d") % cr if _scarta_id == p.id else Lingua.t("Scarta +%d") % cr, "BtnFantasma", _scarta.bind(int(p.id)), 44)
 	vendi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stat.custom_minimum_size.x = TASTO_STAT if ti == null else TASTO_STRETTO
 	bt.add_child(vendi)
@@ -951,7 +951,7 @@ func _confronto(a: Dictionary, b: Dictionary, F: Array) -> Control:
 	v.add_child(U.riempi())
 	var basso := U.hbox(8)
 	var col_dopo := "#4aeb9f" if r_dopo > r_ora else ("#ff7079" if r_dopo < r_ora else "#ffd93d")
-	var f := U.bb("Forza %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]" % [r_ora, col_dopo, r_dopo], 13, T.DIM)
+	var f := U.bb(Lingua.t("Forza %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]") % [r_ora, col_dopo, r_dopo], 13, T.DIM)
 	f.size_flags_horizontal = Control.SIZE_FILL
 	f.autowrap_mode = TextServer.AUTOWRAP_OFF
 	f.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -979,7 +979,7 @@ func _lato(p: Dictionary, at: Dictionary, destra: bool) -> Control:
 	nv.add_child(n)
 	var col: Color = MenuTema.STAT[D.ovr_cls(at.o)]
 	var pallino := "[color=#cfe0ff]●[/color]" if destra else "[color=#ffd93d]●[/color]"
-	var riga := U.bb("%s%s %s [color=#%s][b]%d[/b][/color]%s" % ["[right]" if destra else "", pallino, at.where, col.to_html(false), int(at.o), "[/right]" if destra else ""], 11, T.DIM)
+	var riga := U.bb(Lingua.t("%s%s %s [color=#%s][b]%d[/b][/color]%s") % ["[right]" if destra else "", pallino, at.where, col.to_html(false), int(at.o), "[/right]" if destra else ""], 11, T.DIM)
 	riga.autowrap_mode = TextServer.AUTOWRAP_OFF
 	nv.add_child(riga)
 	if destra:

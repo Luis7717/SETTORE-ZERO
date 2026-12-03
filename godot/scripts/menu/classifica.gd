@@ -55,11 +55,11 @@ func costruisci() -> void:
 		leg.add_child(_voce(T.GOLD, "Obiettivo"))
 	corpo.add_child(leg)
 	if posto_ob > 0:
-		corpo.add_child(U.paragrafo("Obiettivo della dirigenza: %s." % Dirigenza.testo(ob), 13.5))
+		corpo.add_child(U.paragrafo(Lingua.t("Obiettivo della dirigenza: %s.") % Dirigenza.testo(ob), 13.5))
 	var n: int = righe.size()
 	var sale: int = c.promossi(n)
-	var quante := "due" if sale == 2 else "tre"
-	var nota := ("Le prime %s salgono di divisione. " % quante if d > 0 else "La prima vince il titolo, le prime tre giocano la Champions la stagione dopo. ") + ("Le ultime %s retrocedono." % quante if d < 2 else "")
+	var quante := str(sale)
+	var nota := (Lingua.t("Le prime %s salgono di divisione. ") % quante if d > 0 else Lingua.t("La prima vince il titolo, le prime tre giocano la Champions la stagione dopo. ")) + (Lingua.t("Le ultime %s retrocedono.") % quante if d < 2 else "")
 	corpo.add_child(U.paragrafo(nota, 13.5))
 
 
@@ -72,11 +72,11 @@ func _champions(ch: Dictionary) -> void:
 	for i in righe.size():
 		tab.add_child(_riga(righe[i], i, CHAMPIONS))
 	corpo.add_child(tab)
-	var testo := "Girone di sola andata: le prime due giocano la finale. Turni giocati: %d di %d." % [mini(int(ch.turno), (ch.fix as Array).size()), (ch.fix as Array).size()]
+	var testo := Lingua.t("Girone di sola andata: le prime due giocano la finale. Turni giocati: %d di %d.") % [mini(int(ch.turno), (ch.fix as Array).size()), (ch.fix as Array).size()]
 	if ch.finale is Array:
-		testo = "Finale: %s contro %s." % [str(c.team(ch.finale[0]).name), str(c.team(ch.finale[1]).name)]
+		testo = Lingua.t("Finale: %s contro %s.") % [str(c.team(ch.finale[0]).name), str(c.team(ch.finale[1]).name)]
 	if str(ch.vincitore) != "":
-		testo = "Champions vinta da %s!" % ("te" if ch.vincitore == "me" else str(c.team(ch.vincitore).name))
+		testo = Lingua.t("Champions vinta da %s!") % ("te" if ch.vincitore == "me" else str(c.team(ch.vincitore).name))
 	corpo.add_child(U.paragrafo(testo, 13.5))
 
 

@@ -1,0 +1,4015 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid "  (C)"
+msgstr "  (C)"
+
+msgid "  ·  Nessun record"
+msgstr "  ·  Kein Rekord"
+
+msgid "  ·  Record %d"
+msgstr "  ·  Rekord %d"
+
+msgid "  · capitano"
+msgstr "  · Kapitän"
+
+msgid " (fuori ruolo)"
+msgstr " (falsche Position)"
+
+msgid " (nuovo)"
+msgstr " (neu)"
+
+msgid " (prende il posto di quella salvata)"
+msgstr " (ersetzt die gespeicherte)"
+
+msgid " + Meteo.testo(meteo))"
+msgstr " + Meteo.testo(meteo))"
+
+msgid " M€"
+msgstr " M€"
+
+msgid " k€"
+msgstr " k€"
+
+msgid " · %d anni"
+msgstr " · %d J."
+
+msgid " · %d giorni di fila"
+msgstr " · %d Tage in Folge"
+
+msgid " · %d pres. %d gol"
+msgstr " · %d Sp. %d Tore"
+
+msgid " · 2ª scelta %s"
+msgstr " · 2. Wahl %s"
+
+msgid " · INFORTUNATO (%d)"
+msgstr " · VERLETZT (%d)"
+
+msgid " · [color=#ff7079]piena: scarta qualcuno[/color]"
+msgstr " · [color=#ff7079]voll: gib jemanden ab[/color]"
+
+msgid " · abbandonata"
+msgstr " · abgebrochen"
+
+msgid " · energia %d%%"
+msgstr " · Energie %d%%"
+
+msgid " · forza %d"
+msgstr " · Stärke %d"
+
+msgid " · in campo %s%s"
+msgstr " · spielt %s%s"
+
+msgid " · infortunato (%d)"
+msgstr " · verletzt (%d)"
+
+msgid " · media %s"
+msgstr " · Schnitt %s"
+
+msgid " · n. %d"
+msgstr " · Nr. %d"
+
+msgid " · torna domani per averne di più"
+msgstr " · morgen gibt's mehr"
+
+msgid "%2d %-6s %2d pt  %2d-%-2d  %dV %dN %dP"
+msgstr "%2d %-6s %2d Pk  %2d-%-2d  %dS %dU %dN"
+
+msgid "%d GIOCATORI"
+msgstr "%d SPIELER"
+
+msgid "%d anni · valore %s"
+msgstr "%d J. · Wert %s"
+
+msgid "%d di %d"
+msgstr "%d von %d"
+
+msgid "%d di %d disponibili oggi"
+msgstr "%d von %d heute verfügbar"
+
+msgid "%d° su 10"
+msgstr "%d. von 10"
+
+msgid "%s  ·  cambia"
+msgstr "%s  ·  ändern"
+
+msgid "%s  ·  tocca per saltare"
+msgstr "%s  ·  tippen zum Überspringen"
+
+msgid "%s %s  [color=#4aeb9f][b]+%s[/b][/color]"
+msgstr "%s %s  [color=#4aeb9f][b]+%s[/b][/color]"
+
+msgid "%s (non è in campo: per ora automatico)"
+msgstr "%s (nicht auf dem Platz: vorerst automatisch)"
+
+msgid "%s arriva in rosa!"
+msgstr "%s kommt in den Kader!"
+
+msgid "%s crediti"
+msgstr "%s Credits"
+
+msgid "%s potenziato: %d → %d"
+msgstr "%s verbessert: %d → %d"
+
+msgid "%s venduto!"
+msgstr "%s verkauft!"
+
+msgid "%s · %d anni"
+msgstr "%s · %d J."
+
+msgid "%s · %s · %d anni · valore %s"
+msgstr "%s · %s · %d J. · Wert %s"
+
+msgid "%s · Stagione %d · [color=#ffd93d][b]%d°[/b][/color] posto"
+msgstr "%s · Saison %d · [color=#ffd93d][b]%d.[/b][/color] Platz"
+
+msgid "%s è espulso: non si può cambiare"
+msgstr "%s ist vom Platz gestellt: kein Wechsel möglich"
+
+msgid "%s è già uscito: non può rientrare"
+msgstr "%s wurde schon ausgewechselt: kein Comeback"
+
+msgid "%s è il tuo campione: resta sempre in campo"
+msgstr "%s ist dein Star: er bleibt immer auf dem Platz"
+
+msgid "%s è infortunato: non può giocare (ancora %d)"
+msgstr "%s ist verletzt: kann nicht spielen (noch %d)"
+
+msgid "%s%s %s [color=#%s][b]%d[/b][/color]%s"
+msgstr "%s%s %s [color=#%s][b]%d[/b][/color]%s"
+
+msgid "%s%s · %d anni"
+msgstr "%s%s · %d J."
+
+msgid "%s.%s: manca nel primo"
+msgstr "%s.%s: fehlt im ersten"
+
+msgid "%s.%s: manca nel secondo"
+msgstr "%s.%s: fehlt im zweiten"
+
+msgid "%s: %d %s, %d gol, %d %s"
+msgstr "%s: %d %s, %d Tore, %d %s"
+
+msgid "%s: %s contro %s"
+msgstr "%s: %s gegen %s"
+
+msgid "%s: doppione segnato"
+msgstr "%s: Duplikat vermerkt"
+
+msgid "%s: lunghezza %d contro %d"
+msgstr "%s: Länge %d gegen %d"
+
+msgid "%s: tipo %s contro %s (%s / %s)"
+msgstr "%s: Typ %s gegen %s (%s / %s)"
+
+msgid "+%d valutazione"
+msgstr "+%d Wertung"
+
+msgid ", con titolari, istruzioni e calci piazzati."
+msgstr ", mit Startelf, Anweisungen und Standards."
+
+msgid ".AppleSystemUIFont"
+msgstr ".AppleSystemUIFont"
+
+msgid ".bak"
+msgstr ".bak"
+
+msgid ".remap"
+msgstr ".remap"
+
+msgid ".rotto"
+msgstr ".rotto"
+
+msgid ".tmp"
+msgstr ".tmp"
+
+msgid "1 contro 1"
+msgstr "1 gegen 1"
+
+msgid "1 di 2"
+msgstr "1 von 2"
+
+msgid "10 tiri da posti diversi, dentro e fuori area"
+msgstr "10 Schüsse von verschiedenen Stellen, im und vor dem Strafraum"
+
+msgid "2 di 2"
+msgstr "2 von 2"
+
+msgid "2ª scelta %s"
+msgstr "2. Wahl %s"
+
+msgid "3 giocatori d'argento, a volte un oro"
+msgstr "3 Silberspieler, manchmal ein Gold"
+
+msgid "3 giocatori d'oro, raramente un fuoriclasse"
+msgstr "3 Goldspieler, selten Weltklasse"
+
+msgid "3 giocatori, quasi tutti di bronzo"
+msgstr "3 Spieler, fast alle Bronze"
+
+msgid "4 ori, uno sicuro da 80 in su"
+msgstr "4 Gold, einer sicher ab 80"
+
+msgid "4-1-2-1-2 largo"
+msgstr "4-1-2-1-2 breit"
+
+msgid "4-3-3 difensivo"
+msgstr "4-3-3 defensiv"
+
+msgid "4-3-3 offensivo"
+msgstr "4-3-3 offensiv"
+
+msgid "5 rigori, poi a oltranza fino al primo errore"
+msgstr "5 Elfmeter, dann weiter bis zum ersten Fehlschuss"
+
+msgid "8 punizioni con la barriera, da posti diversi"
+msgstr "8 Freistöße mit Mauer, von verschiedenen Stellen"
+
+msgid ":menu"
+msgstr ":menu"
+
+msgid ":partita"
+msgstr ":partita"
+
+msgid "<b>"
+msgstr "<b>"
+
+msgid "<b>%s</b>: prima chi ha questo ruolo, poi chi lo ha come seconda scelta, poi i ruoli compatibili."
+msgstr "<b>%s</b>: zuerst wer diese Position hat, dann wer sie als 2. Wahl hat, dann passende Positionen."
+
+msgid "<b>Curva la linea</b> che finisce in porta: il pallone gira attorno al portiere e <b>si alza</b>, ed entra all'altezza dove finisce la linea. Più curvi, più gira."
+msgstr "<b>Bieg die Linie</b>, die im Tor endet: Der Ball dreht sich um den Torwart, <b>steigt</b> und geht in der Höhe rein, wo die Linie endet. Je stärker gebogen, desto mehr Drall."
+
+msgid "<br>"
+msgstr "<br>"
+
+msgid "A UN DITO"
+msgstr "MIT EINEM FINGER"
+
+msgid "A V"
+msgstr "V-Hals"
+
+msgid "A mandorla"
+msgstr "Mandel"
+
+msgid "A punte"
+msgstr "Stacheln"
+
+msgid "A uomo"
+msgstr "Manndeckung"
+
+msgid "A. Pedretti"
+msgstr "A. Pedretti"
+
+msgid "AA"
+msgstr "AA"
+
+msgid "AC"
+msgstr "AC"
+
+msgid "ACD"
+msgstr "ACD"
+
+msgid "AD"
+msgstr "RF"
+
+msgid "ALL"
+msgstr "TRN"
+
+msgid "ALLENAMENTO LIBERO"
+msgstr "FREIES TRAINING"
+
+msgid "ALLENAMENTO · %d DI %d"
+msgstr "TRAINING · %d VON %d"
+
+msgid "AMI"
+msgstr "TST"
+
+msgid "ARRIVA DA"
+msgstr "KOMMT AUS"
+
+msgid "AS"
+msgstr "LF"
+
+msgid "ASDFGHJKL'"
+msgstr "ASDFGHJKL'"
+
+msgid "ATT"
+msgstr "ST"
+
+msgid "AUR"
+msgstr "AUR"
+
+msgid "AVANTI"
+msgstr "WEITER"
+
+msgid "AVANTI: STEMMA E CAMPIONE"
+msgstr "WEITER: WAPPEN UND STAR"
+
+msgid "Aa"
+msgstr "Aa"
+
+msgid "Abbandona (sconfitta 0–3)"
+msgstr "Aufgeben (0–3-Niederlage)"
+
+msgid "Abracadabra"
+msgstr "Abrakadabra"
+
+msgid "Accelerazione"
+msgstr "Beschleunigung"
+
+msgid "Accentramento al tiro"
+msgstr "Zieht zum Abschluss"
+
+msgid "Accesa"
+msgstr "An"
+
+msgid "Acceso"
+msgstr "An"
+
+msgid "Accetta"
+msgstr "Annehmen"
+
+msgid "Accetta per %s"
+msgstr "Annehmen für %s"
+
+msgid "Accompagna la manovra"
+msgstr "Rückt mit auf"
+
+msgid "Aderente"
+msgstr "Eng"
+
+msgid "Aeroplano"
+msgstr "Flugzeug"
+
+msgid "Africa"
+msgstr "Afrika"
+
+msgid "Afro"
+msgstr "Afro"
+
+msgid "Aggressività"
+msgstr "Aggressivität"
+
+msgid "Agilità"
+msgstr "Beweglichkeit"
+
+msgid "Al termine: +%s"
+msgstr "Am Ende: +%s"
+
+msgid "Al volo e in girata"
+msgstr "Volleys"
+
+msgid "Al volo!"
+msgstr "Volley!"
+
+msgid "Ala destra"
+msgstr "Rechter Flügel"
+
+msgid "Ala sinistra"
+msgstr "Linker Flügel"
+
+msgid "Albero di Natale: due mezze punte strette dietro al centravanti."
+msgstr "Tannenbaum: zwei enge Halbstürmer hinter dem Mittelstürmer."
+
+msgid "Ali larghe vicino alla linea laterale, corsa sulla fascia e cross."
+msgstr "Breite Flügel an der Seitenlinie, Läufe außen und Flanken."
+
+msgid "All'indietro"
+msgstr "Nach hinten"
+
+msgid "Allenamento"
+msgstr "Training"
+
+msgid "Allenamento finito!"
+msgstr "Training beendet!"
+
+msgid "Allenamento guidato"
+msgstr "Geführtes Training"
+
+msgid "Allenamento libero"
+msgstr "Freies Training"
+
+msgid "Allenati senza rischi"
+msgstr "Trainiere ohne Risiko"
+
+msgid "Allungati"
+msgstr "Länglich"
+
+msgid "Alone"
+msgstr "Alone"
+
+msgid "Altezza"
+msgstr "Größe"
+
+msgid "Alti"
+msgstr "Hoch"
+
+msgid "Alto"
+msgstr "Groß"
+
+msgid "Altre partite: "
+msgstr "Weitere Spiele: "
+
+msgid "Altri risultati: "
+msgstr "Weitere Ergebnisse: "
+
+msgid "Ambiente"
+msgstr "Ambiente"
+
+msgid "Ambra"
+msgstr "Bernstein"
+
+msgid "Ambrata"
+msgstr "Goldbraun"
+
+msgid "Amichevole"
+msgstr "Testspiel"
+
+msgid "Amichevole: nessun effetto sulla carriera"
+msgstr "Testspiel: kein Einfluss auf die Karriere"
+
+msgid "Ammonito"
+msgstr "Verwarnt"
+
+msgid "Ammonito {n} per il fallo su {o}."
+msgstr "Gelb für {n} nach dem Foul an {o}."
+
+msgid "Ammonizioni"
+msgstr "Gelbe Karten"
+
+msgid "Ampiezza"
+msgstr "Breite"
+
+msgid "Anche loro cambiano adesso, secondo come è andato il girone d'andata."
+msgstr "Auch sie ändern sich jetzt, je nach Verlauf der Hinrunde."
+
+msgid "Ancora"
+msgstr "Anker"
+
+msgid "Anello"
+msgstr "Anello"
+
+msgid "Angoli"
+msgstr "Ecken"
+
+msgid "Angolino!"
+msgstr "Ins Eck!"
+
+msgid "Angolo destro"
+msgstr "Ecke rechts"
+
+msgid "Angolo per {s}."
+msgstr "Ecke für {s}."
+
+msgid "Angolo sinistro"
+msgstr "Ecke links"
+
+msgid "Animazioni"
+msgstr "Animazioni"
+
+msgid "Annulla"
+msgstr "Abbrechen"
+
+msgid "Anteprima"
+msgstr "Anteprima"
+
+msgid "Anticipa cross e lanci, anche rischiando."
+msgstr "Fängt Flanken und lange Bälle ab, auch mit Risiko."
+
+msgid "Appoggio corto"
+msgstr "Kurzes Anspiel"
+
+msgid "Apri %d pacchetti"
+msgstr "%d Packs öffnen"
+
+msgid "Apri il primo pacchetto"
+msgstr "Öffne dein erstes Pack"
+
+msgid "Apri · %s"
+msgstr "Öffnen · %s"
+
+msgid "Aquila"
+msgstr "Adler"
+
+msgid "Arancio"
+msgstr "Orange"
+
+msgid "Arcuate"
+msgstr "Gewölbt"
+
+msgid "Area di tiro"
+msgstr "Schusszone"
+
+msgid "Argento"
+msgstr "Silber"
+
+msgid "Arial"
+msgstr "Arial"
+
+msgid "Asia, Oceania e America"
+msgstr "Asien, Ozeanien und Amerika"
+
+msgid "Aspetto"
+msgstr "Aussehen"
+
+msgid "Aspetto salvato"
+msgstr "Aussehen gespeichert"
+
+msgid "Assicurato da %d+ al prossimo!"
+msgstr "Garantiert %d+ im nächsten!"
+
+msgid "Assicurato da %d+ fra %d pacchetti"
+msgstr "Garantiert %d+ in %d Packs"
+
+msgid "Assist di {a}, gol di {n}!"
+msgstr "Vorlage von {a}, Tor von {n}!"
+
+msgid "Assonnati"
+msgstr "Verschlafen"
+
+msgid "Atletico"
+msgstr "Atletico"
+
+msgid "Attacca il mezzo spazio"
+msgstr "Halbraum attackieren"
+
+msgid "Attacca il secondo palo"
+msgstr "Geht zum 2. Pfosten"
+
+msgid "Attaccante"
+msgstr "Stürmer"
+
+msgid "Attacco"
+msgstr "Angriff"
+
+msgid "Attacco della profondità"
+msgstr "Tiefe Läufe"
+
+msgid "Attacco: il portatore corre da solo; ogni linea dal pallone è un calcio: in porta = tiro, altrimenti passaggio. Dritta = rasoterra, curva = alta a effetto.\nDifesa: disegna linee dai tuoi giocatori, oppure tieni premuto per muovere il difensore.\nPortiere: tira una linea dal portiere al punto della porta."
+msgstr "Angriff: Der Ballführer läuft allein; jede Linie vom Ball ist ein Schuss oder Pass: ins Tor = Schuss, sonst Pass. Gerade = flach, gebogen = hoch mit Effet.\nAbwehr: Zieh Linien von deinen Spielern oder halte gedrückt, um den Verteidiger zu bewegen.\nTorwart: Zieh eine Linie vom Torwart zur Stelle im Tor."
+
+msgid "Attende al limite"
+msgstr "Wartet am Sechzehner"
+
+msgid "Audace"
+msgstr "Audace"
+
+msgid "Audio"
+msgstr "Sound"
+
+msgid "Aurora"
+msgstr "Aurora"
+
+msgid "Aurora Portosole"
+msgstr "Aurora Portosole"
+
+msgid "Autogol"
+msgstr "Eigentor"
+
+msgid "Autogol! Sfortuna per {z}."
+msgstr "Eigentor! Pech für {z}."
+
+msgid "Automatica (telefono)"
+msgstr "Automatisch (Telefon)"
+
+msgid "Automatico"
+msgstr "Automatisch"
+
+msgid "Automatico: batte il migliore in campo."
+msgstr "Automatisch: Der Beste auf dem Platz schießt."
+
+msgid "Automatico: batte il più vicino al pallone."
+msgstr "Automatisch: Der Nächste am Ball schießt."
+
+msgid "Autorete: regalo per {s}!"
+msgstr "Eigentor: Geschenk für {s}!"
+
+msgid "Avanti"
+msgstr "Weiter"
+
+msgid "Avanza dove c'è spazio."
+msgstr "Rückt vor, wo Platz ist."
+
+msgid "Avversari della tua divisione"
+msgstr "Gegner aus deiner Liga"
+
+msgid "Avversario facile"
+msgstr "Leichter Gegner"
+
+msgid "Avversario forte"
+msgstr "Starker Gegner"
+
+msgid "Avversario medio"
+msgstr "Mittlerer Gegner"
+
+msgid "Avvicinati al difensore e tocca Dribbling."
+msgstr "Lauf auf den Verteidiger zu und tippe Dribbling."
+
+msgid "Azzurre"
+msgstr "Hellblau"
+
+msgid "Azzurro"
+msgstr "Hellblau"
+
+msgid "Baffi"
+msgstr "Schnurrbart"
+
+msgid "Baffi e pizzetto"
+msgstr "Schnauzer & Kinnbart"
+
+msgid "Balletto"
+msgstr "Tänzchen"
+
+msgid "Banda centrale"
+msgstr "Mittelband"
+
+msgid "Banda diagonale"
+msgstr "Schrägband"
+
+msgid "Bandierina"
+msgstr "Bandierina"
+
+msgid "Barba"
+msgstr "Bart"
+
+msgid "Barba corta"
+msgstr "Kurzer Bart"
+
+msgid "Barba piena"
+msgstr "Vollbart"
+
+msgid "Barra"
+msgstr "Barra"
+
+msgid "Bassi"
+msgstr "Niedrig"
+
+msgid "Basso"
+msgstr "Klein"
+
+msgid "Batte il migliore in campo, come sempre."
+msgstr "Der Beste auf dem Platz schießt, wie immer."
+
+msgid "Batte il più vicino al pallone, come sempre."
+msgstr "Der Nächste am Ball schießt, wie immer."
+
+msgid "Bel contrasto di {n}."
+msgstr "Starkes Tackling von {n}."
+
+msgid "Benvenuto"
+msgstr "Willkommen"
+
+msgid "Bianca"
+msgstr "Weiß"
+
+msgid "Bianche"
+msgstr "Weiß"
+
+msgid "Bianco"
+msgstr "Weiß"
+
+msgid "Bicicletta"
+msgstr "Regenbogen"
+
+msgid "Bionda"
+msgstr "Blond"
+
+msgid "Biondo"
+msgstr "Blond"
+
+msgid "Biondo cenere"
+msgstr "Aschblond"
+
+msgid "Biondo con punte rosa"
+msgstr "Blond, rosa Spitzen"
+
+msgid "Biondo platino"
+msgstr "Platinblond"
+
+msgid "Biondo scuro"
+msgstr "Dunkelblond"
+
+msgid "Blocco basso e stretto davanti all'area; si pressa solo vicino."
+msgstr "Tiefer, enger Block vor dem Strafraum; Pressing nur nah am Tor."
+
+msgid "Blu"
+msgstr "Blau"
+
+msgid "Box to box"
+msgstr "Box-to-Box"
+
+msgid "Braccia conserte"
+msgstr "Arme verschränkt"
+
+msgid "Bravo!"
+msgstr "Stark!"
+
+msgid "Bronzo"
+msgstr "Bronze"
+
+msgid "Bruna"
+msgstr "Braun"
+
+msgid "Button"
+msgstr "Button"
+
+msgid "C. Fumagalli"
+msgstr "C. Fumagalli"
+
+msgid "CA"
+msgstr "CA"
+
+msgid "CAMBI"
+msgstr "WECHSEL"
+
+msgid "CAMBIO"
+msgstr "WECHSEL"
+
+msgid "CAMPIONATO"
+msgstr "LIGA"
+
+msgid "CAMPIONI!"
+msgstr "MEISTER!"
+
+msgid "CASA"
+msgstr "HEIM"
+
+msgid "CC"
+msgstr "ZM"
+
+msgid "CD"
+msgstr "CD"
+
+msgid "CDC"
+msgstr "ZDM"
+
+msgid "CEN"
+msgstr "MIT"
+
+msgid "CHAMPIONS · TURNO %d DI 7"
+msgstr "CHAMPIONS · RUNDE %d VON 7"
+
+msgid "COC"
+msgstr "ZOM"
+
+msgid "COLORI"
+msgstr "FARBEN"
+
+msgid "CONTINUA"
+msgstr "WEITER"
+
+msgid "CONTINUA CARRIERA"
+msgstr "KARRIERE FORTSETZEN"
+
+msgid "CUR"
+msgstr "CUR"
+
+msgid "CURVE"
+msgstr "CURVE"
+
+msgid "Calci piazzati"
+msgstr "Standards"
+
+msgid "Calci piazzati  ▾"
+msgstr "Standards  ▾"
+
+msgid "Calcio alla bandierina"
+msgstr "Eckstoß"
+
+msgid "Calcio d'angolo"
+msgstr "Eckstoß"
+
+msgid "Calcio d'angolo per {s}."
+msgstr "Eckstoß für {s}."
+
+msgid "Calcio di rigore! {n} atterra {o}."
+msgstr "Elfmeter! {n} bringt {o} zu Fall."
+
+msgid "Calendario"
+msgstr "Spielplan"
+
+msgid "Calvo"
+msgstr "Glatze"
+
+msgid "Calzettoni"
+msgstr "Stutzen"
+
+msgid "Cambi %d/%d"
+msgstr "Wechsel %d/%d"
+
+msgid "Cambi: %d/%d"
+msgstr "Wechsel: %d/%d"
+
+msgid "Cambio pronto"
+msgstr "Wechsel bereit"
+
+msgid "Cambio: "
+msgstr "Wechsel: "
+
+msgid "Campionato"
+msgstr "Liga"
+
+msgid "Campioni"
+msgstr "Meister"
+
+msgid "Campioni!"
+msgstr "Meister!"
+
+msgid "Campo"
+msgstr "Campo"
+
+msgid "Cancella"
+msgstr "Löschen"
+
+msgid "Cancella carriera"
+msgstr "Karriere löschen"
+
+msgid "Cancella la carriera salvata"
+msgstr "Gespeicherte Karriere löschen"
+
+msgid "Capelli"
+msgstr "Haare"
+
+msgid "Capitano"
+msgstr "Kapitän"
+
+msgid "Capriola"
+msgstr "Salto"
+
+msgid "Carriera"
+msgstr "Karriere"
+
+msgid "Carta"
+msgstr "Carta"
+
+msgid "Cartellino giallo per {n}."
+msgstr "Gelbe Karte für {n}."
+
+msgid "Cartellino rosso: {n} lascia il campo."
+msgstr "Rote Karte: {n} muss vom Platz."
+
+msgid "Cartelloni"
+msgstr "Cartelloni"
+
+msgid "Casa"
+msgstr "Heim"
+
+msgid "Caschetto"
+msgstr "Bob"
+
+msgid "Cassa"
+msgstr "Kasse"
+
+msgid "Castana"
+msgstr "Braun"
+
+msgid "Castano"
+msgstr "Braun"
+
+msgid "Castano chiaro"
+msgstr "Hellbraun"
+
+msgid "Castano con punte bionde"
+msgstr "Braun, blonde Spitzen"
+
+msgid "Castano scuro"
+msgstr "Dunkelbraun"
+
+msgid "Casuale"
+msgstr "Zufall"
+
+msgid "Catenaccio"
+msgstr "Catenaccio"
+
+msgid "Cavallo"
+msgstr "Pferd"
+
+msgid "Ce l'hai già: il doppione lo potenzia"
+msgstr "Hast du schon: das Duplikat verbessert ihn"
+
+msgid "Centrocampista"
+msgstr "Mittelfeldspieler"
+
+msgid "Cerca acquirenti"
+msgstr "Käufer suchen"
+
+msgid "Cerca il fondo"
+msgstr "Sucht die Grundlinie"
+
+msgid "Cerco... (se non compare, scrivi sotto l'indirizzo che vede il tuo amico)"
+msgstr "Suche... (erscheint nichts, gib unten die Adresse ein, die dein Freund sieht)"
+
+msgid "Champions"
+msgstr "Champions"
+
+msgid "Champions vinta da %s!"
+msgstr "Champions gewonnen von %s!"
+
+msgid "Champions vinta!"
+msgstr "Champions gewonnen!"
+
+msgid "Champions · Turno %d"
+msgstr "Champions · Runde %d"
+
+msgid "Champions: non sei tra le prime due del girone, niente finale."
+msgstr "Champions: Du bist nicht unter den ersten zwei der Gruppe, kein Finale."
+
+msgid "Che gol di {n}!"
+msgstr "Was für ein Tor von {n}!"
+
+msgid "Che numero di {n} su {o}!"
+msgstr "Was für ein Trick von {n} gegen {o}!"
+
+msgid "Che occasione per {n}! Chiude {o}."
+msgstr "Riesenchance für {n}! {o} klärt."
+
+msgid "Che sfortuna per {n}: palo!"
+msgstr "Pech für {n}: Pfosten!"
+
+msgid "Che sfortuna: autogol, punto per {s}."
+msgstr "So ein Pech: Eigentor, Treffer für {s}."
+
+msgid "Chevron"
+msgstr "Chevron"
+
+msgid "Chi crea la sfida gioca in casa e sceglie la durata (quella delle sue Impostazioni). Su iPhone, la prima volta, permetti l'accesso alla rete locale."
+msgstr "Wer das Duell erstellt, spielt zu Hause und wählt die Dauer (aus seinen Einstellungen). Auf dem iPhone beim ersten Mal den Zugriff aufs lokale Netzwerk erlauben."
+
+msgid "Chiara"
+msgstr "Hell"
+
+msgid "Chiarissima"
+msgstr "Sehr hell"
+
+msgid "Chiave"
+msgstr "Schlüssel"
+
+msgid "Chignon"
+msgstr "Dutt"
+
+msgid "Chip"
+msgstr "Chip"
+
+msgid "Chiudi"
+msgstr "Schließen"
+
+msgid "Chiudi %d partite senza subire gol"
+msgstr "Spiele %d Mal zu null"
+
+msgid "Chiudi una partita senza subire gol"
+msgstr "Spiele einmal zu null"
+
+msgid "Cinque a centrocampo e una punta sola: compatta, si chiude bene."
+msgstr "Fünf im Mittelfeld und nur eine Spitze: kompakt, macht gut dicht."
+
+msgid "Cinque dietro con gli esterni che spingono, due punte in avanti."
+msgstr "Fünferkette mit offensiven Außen, zwei Spitzen vorne."
+
+msgid "Città di"
+msgstr "Città di"
+
+msgid "Ciuffo"
+msgstr "Tolle"
+
+msgid "Claim"
+msgstr "Claim"
+
+msgid "Classica: due punte e quattro a centrocampo, coperta in ogni zona."
+msgstr "Klassisch: zwei Spitzen und vier im Mittelfeld, überall abgesichert."
+
+msgid "Classifica"
+msgstr "Tabelle"
+
+msgid "Clic"
+msgstr "Clic"
+
+msgid "Coda"
+msgstr "Zopf"
+
+msgid "Col pallone corre lungo la fascia fino in fondo per il cross."
+msgstr "Mit Ball läuft er die Linie entlang bis zur Grundlinie und flankt."
+
+msgid "Col pallone il tuo giocatore <b>corre da solo</b>: tu <b>disegni dal pallone</b> e ogni linea è un calcio. Se la linea <b>finisce dentro la porta</b> è un tiro, altrimenti è un <b>passaggio</b> (a un compagno o nello spazio). Linea dritta = rasoterra; linea <b>curva</b> = palla alta a effetto, che gira dal lato della curva."
+msgstr "Mit Ball <b>läuft dein Spieler allein</b>: Du <b>zeichnest vom Ball aus</b>, jede Linie ist ein Schuss oder Pass. <b>Endet die Linie im Tor</b>, ist es ein Schuss, sonst ein <b>Pass</b> (zu einem Mitspieler oder in den Raum). Gerade Linie = flach; <b>gebogene</b> Linie = hoher Ball mit Effet, der zur Seite der Kurve dreht."
+
+msgid "Col pallone il tuo giocatore corre da solo: tu <b>disegni dalla palla</b>. Una linea <b>dritta</b> fino a un compagno è un passaggio <b>rasoterra</b>, forte quanto basta per arrivare dove finisce la linea. Funziona in ogni zona del campo. Segui la linea tratteggiata."
+msgstr "Mit Ball läuft dein Spieler allein: Du <b>zeichnest vom Ball aus</b>. Eine <b>gerade</b> Linie zu einem Mitspieler ist ein <b>flacher</b> Pass, genau so fest, dass er dort ankommt, wo die Linie endet. Klappt überall auf dem Platz. Folge der gestrichelten Linie."
+
+msgid "Col pallone rientra verso il centro e cerca la porta."
+msgstr "Mit Ball zieht er nach innen und sucht den Abschluss."
+
+msgid "Col pallone stringe verso il centro e cerca il passaggio dentro."
+msgstr "Mit Ball zieht er nach innen und sucht den Pass in die Mitte."
+
+msgid "Col pallone sull'altra fascia entra in area sul palo lontano."
+msgstr "Ist der Ball auf der anderen Seite, geht er an den langen Pfosten."
+
+msgid "Col pallone sull'altra fascia resta fuori area per la respinta."
+msgstr "Ist der Ball auf der anderen Seite, wartet er vor dem Strafraum auf Abpraller."
+
+msgid "Col pallone va dritto verso la porta."
+msgstr "Mit Ball geht er direkt aufs Tor."
+
+msgid "Col pallone va sul fondo per il cross."
+msgstr "Mit Ball geht er zur Grundlinie und flankt."
+
+msgid "Collegamento in corso..."
+msgstr "Verbinde..."
+
+msgid "Collegamento non riuscito (errore %d)"
+msgstr "Verbindung fehlgeschlagen (Fehler %d)"
+
+msgid "Colletto"
+msgstr "Kragen"
+
+msgid "Colore"
+msgstr "Farbe"
+
+msgid "Colore degli occhi"
+msgstr "Augenfarbe"
+
+msgid "Colore della barba"
+msgstr "Bartfarbe"
+
+msgid "Colori presi dalla maglia (%s)."
+msgstr "Farben vom Trikot übernommen (%s)."
+
+msgid "Colpetto e giro"
+msgstr "Tippen & Drehen"
+
+msgid "Colpito il legno!"
+msgstr "Aluminium!"
+
+msgid "Colpo di tacco"
+msgstr "Hackentrick"
+
+msgid "Colpo di testa"
+msgstr "Kopfball"
+
+msgid "Colpo di testa!"
+msgstr "Kopfball!"
+
+msgid "Come i capelli"
+msgstr "Wie die Haare"
+
+msgid "Come il 4-3-3, ma con un mediano basso davanti alla difesa."
+msgstr "Wie das 4-3-3, aber mit einem tiefen Sechser vor der Abwehr."
+
+msgid "Come il 4-3-3, ma con un trequartista dietro ai tre davanti."
+msgstr "Wie das 4-3-3, aber mit einem Zehner hinter den drei Stürmern."
+
+msgid "Come si gioca"
+msgstr "So wird gespielt"
+
+msgid "Come una nuova carriera, senza rifare squadra e campione: restano nome, maglie, stemma e l'aspetto e il ruolo del campione (le sue statistiche ripartono). Tutto il resto da zero: rosa, crediti, divisione, pacchetti e obiettivi. Il tutorial si salta."
+msgstr "Wie eine neue Karriere, ohne Team und Star neu zu erstellen: Name, Trikots, Wappen sowie Aussehen und Position des Stars bleiben (seine Werte starten neu). Alles andere beginnt bei null: Kader, Credits, Liga, Packs und Ziele. Das Tutorial wird übersprungen."
+
+msgid "Compra"
+msgstr "Kaufen"
+
+msgid "Con la palla"
+msgstr "Mit Ball"
+
+msgid "Conduzione in avanti"
+msgstr "Andribbeln"
+
+msgid "Conduzione interna"
+msgstr "Zieht nach innen"
+
+msgid "Conduzione palla"
+msgstr "Ballführung"
+
+msgid "Conferma +%d"
+msgstr "Bestätigen +%d"
+
+msgid "Conferma e allenati"
+msgstr "Bestätigen und trainieren"
+
+msgid "Conferma: scarta tutti +%d"
+msgstr "Bestätigen: alle abgeben +%d"
+
+msgid "Consolas"
+msgstr "Consolas"
+
+msgid "Continua"
+msgstr "Weiter"
+
+msgid "Contrasto"
+msgstr "Tackling"
+
+msgid "Contrasto vinto da {n} su {o}."
+msgstr "Zweikampf gewonnen: {n} gegen {o}."
+
+msgid "Controfferta: vogliono %s"
+msgstr "Gegenangebot: sie wollen %s"
+
+msgid "Controfferta: vogliono %s."
+msgstr "Gegenangebot: sie wollen %s."
+
+msgid "Controllo palla"
+msgstr "Ballkontrolle"
+
+msgid "Contropiede"
+msgstr "Konter"
+
+msgid "Copertura della profondità"
+msgstr "Tiefe absichern"
+
+msgid "Coriandoli"
+msgstr "Konfetti"
+
+msgid "Corona"
+msgstr "Krone"
+
+msgid "Corpo"
+msgstr "Corpo"
+
+msgid "Corporatura"
+msgstr "Statur"
+
+msgid "Corre da un'area all'altra e si inserisce in area quando attacchiamo."
+msgstr "Läuft von Strafraum zu Strafraum und stößt im Angriff in den Strafraum."
+
+msgid "Corre sulla fascia oltre il compagno e arriva fino al fondo."
+msgstr "Hinterläuft den Mitspieler auf dem Flügel bis zur Grundlinie."
+
+msgid "Corte"
+msgstr "Kurz"
+
+msgid "Corti"
+msgstr "Kurz"
+
+msgid "Corto o lungo secondo chi è libero."
+msgstr "Kurz oder lang, je nachdem wer frei ist."
+
+msgid "Costruzione dal basso"
+msgstr "Spielaufbau hinten"
+
+msgid "Courier New"
+msgstr "Courier New"
+
+msgid "Crea il tuo campione"
+msgstr "Erstelle deinen Star"
+
+msgid "Crea la sfida"
+msgstr "Duell erstellen"
+
+msgid "Crea la tua squadra e parti dalla Terza Divisione."
+msgstr "Erstelle dein Team und starte in der 3. Liga."
+
+msgid "Crediti insufficienti"
+msgstr "Nicht genug Credits"
+
+msgid "Cresta"
+msgstr "Iro"
+
+msgid "Croce"
+msgstr "Kreuz"
+
+msgid "Croqueta"
+msgstr "Croqueta"
+
+msgid "Cross"
+msgstr "Flanken"
+
+msgid "Cuore con le mani"
+msgstr "Herz mit Händen"
+
+msgid "D. Sartori"
+msgstr "D. Sartori"
+
+msgid "DA"
+msgstr "DA"
+
+msgid "DC"
+msgstr "IV"
+
+msgid "DD"
+msgstr "DD"
+
+msgid "DERBY"
+msgstr "DERBY"
+
+msgid "DERBY!"
+msgstr "DERBY!"
+
+msgid "DIF"
+msgstr "ABW"
+
+msgid "DIVERSE"
+msgstr "ANDERE"
+
+msgid "DR"
+msgstr "TD"
+
+msgid "DRI"
+msgstr "DRI"
+
+msgid "Decise"
+msgstr "Kräftig"
+
+msgid "Derby perso o pareggiato: niente premio in più."
+msgstr "Derby verloren oder unentschieden: keine Extraprämie."
+
+msgid "Derby · "
+msgstr "Derby · "
+
+msgid "Di testa!"
+msgstr "Per Kopf!"
+
+msgid "Diagonale"
+msgstr "Diagonal"
+
+msgid "Difende la sua zona."
+msgstr "Verteidigt seine Zone."
+
+msgid "Difensore"
+msgstr "Verteidiger"
+
+msgid "Difensore centrale"
+msgstr "Innenverteidiger"
+
+msgid "Difensori in linea, alti, che salgono insieme: fuorigioco."
+msgstr "Hohe Abwehrkette, die gemeinsam aufrückt: Abseits."
+
+msgid "Difesa"
+msgstr "Abwehr"
+
+msgid "Difesa alta"
+msgstr "Hohe Abwehr"
+
+msgid "Difficile"
+msgstr "Schwer"
+
+msgid "Difficoltà avversari"
+msgstr "Gegnerstärke"
+
+msgid "Dinamo"
+msgstr "Dinamo"
+
+msgid "Disco"
+msgstr "Disco"
+
+msgid "Disegna la giocata. Vinci il campionato."
+msgstr "Zeichne den Spielzug. Gewinne die Liga."
+
+msgid "Disegna una linea che finisce in porta. Angolini = più punti."
+msgstr "Zieh eine Linie, die im Tor endet. Ecken = mehr Punkte."
+
+msgid "Disegna una linea dal tuo giocatore fino all'avversario."
+msgstr "Zieh eine Linie von deinem Spieler bis zum Gegner."
+
+msgid "Dito sulla bocca"
+msgstr "Finger auf den Mund"
+
+msgid "Divisa"
+msgstr "Dress"
+
+msgid "Divisa salvata"
+msgstr "Dress gespeichert"
+
+msgid "Dopo ogni suo gol il campione esulta così, con la telecamera su di lui. Tocca una scelta per vederla; in partita un tocco la salta."
+msgstr "Nach jedem Tor jubelt dein Star so, die Kamera auf ihm. Tippe eine Option, um sie zu sehen; im Spiel überspringt ein Tippen sie."
+
+msgid "Doppio passo"
+msgstr "Übersteiger"
+
+msgid "Doppio passo inverso"
+msgstr "Umgek. Übersteiger"
+
+msgid "Doppione al massimo (+5)"
+msgstr "Duplikat am Maximum (+5)"
+
+msgid "Doppione: %s"
+msgstr "Duplikat: %s"
+
+msgid "Dribbling"
+msgstr "Dribbling"
+
+msgid "Dribbling di {n}, {o} resta lì."
+msgstr "Dribbling von {n}, {o} bleibt stehen."
+
+msgid "Dribbling fallito"
+msgstr "Dribbling misslungen"
+
+msgid "Dritte"
+msgstr "Gerade"
+
+msgid "Due ali e due punte: quattro davanti, solo due in mezzo a coprire."
+msgstr "Zwei Flügel und zwei Spitzen: vier vorne, nur zwei sichern die Mitte."
+
+msgid "Due mediani, due esterni e un trequartista dietro all'unica punta."
+msgstr "Zwei Sechser, zwei Außen und ein Zehner hinter der einzigen Spitze."
+
+msgid "Due mediani, due trequartisti e due punte: tutto per vie centrali."
+msgstr "Zwei Sechser, zwei Zehner und zwei Spitzen: alles durchs Zentrum."
+
+msgid "Duello e passaggio"
+msgstr "Duell und Pass"
+
+msgid "Durata di un tempo"
+msgstr "Dauer einer Halbzeit"
+
+msgid "Durata, difficoltà"
+msgstr "Dauer, Schwierigkeit"
+
+msgid "E. Mazzoleni"
+msgstr "E. Mazzoleni"
+
+msgid "E. Ronchi"
+msgstr "E. Ronchi"
+
+msgid "ED"
+msgstr "RM"
+
+msgid "ENTRA"
+msgstr "REIN"
+
+msgid "ES"
+msgstr "LM"
+
+msgid "ESCE"
+msgstr "RAUS"
+
+msgid "ESPULSO"
+msgstr "ROT"
+
+msgid "Effetti"
+msgstr "Effetti"
+
+msgid "Effetto"
+msgstr "Effet"
+
+msgid "Elastico"
+msgstr "Elastico"
+
+msgid "Elastico inverso"
+msgstr "Umgek. Elastico"
+
+msgid "Elevazione"
+msgstr "Sprungkraft"
+
+msgid "Entra"
+msgstr "Beitreten"
+
+msgid "Entra in area quando serve."
+msgstr "Geht in den Strafraum, wenn nötig."
+
+msgid "Entra in una sfida"
+msgstr "Duell beitreten"
+
+msgid "Equilibrata"
+msgstr "Ausgewogen"
+
+msgid "Equilibrato"
+msgstr "Ausgewogen"
+
+msgid "Equilibrio"
+msgstr "Balance"
+
+msgid "Erba"
+msgstr "Erba"
+
+msgid "Esagono"
+msgstr "Sechseck"
+
+msgid "Esce forte su chi ha il pallone nella sua zona."
+msgstr "Geht hart auf den Ballführer in seiner Zone."
+
+msgid "Esce quando arriva prima degli attaccanti."
+msgstr "Kommt raus, wenn er vor den Stürmern da ist."
+
+msgid "Esce solo sui palloni sicuri."
+msgstr "Kommt nur bei sicheren Bällen raus."
+
+msgid "Esce un po' quando la squadra sale."
+msgstr "Rückt etwas mit auf, wenn das Team aufrückt."
+
+msgid "Esci"
+msgstr "Verlassen"
+
+msgid "Esci dall'allenamento"
+msgstr "Training verlassen"
+
+msgid "Esci dall'amichevole"
+msgstr "Testspiel verlassen"
+
+msgid "Esci dalla sfida"
+msgstr "Duell verlassen"
+
+msgid "Espulsioni"
+msgstr "Rote Karten"
+
+msgid "Espulso {n}! {s} in dieci."
+msgstr "Rot für {n}! {s} nur noch zu zehnt."
+
+msgid "Espulso!"
+msgstr "Platzverweis!"
+
+msgid "Espulso: non si può cambiare"
+msgstr "Vom Platz gestellt: kein Wechsel"
+
+msgid "Esterno destro"
+msgstr "Rechtes Mittelfeld"
+
+msgid "Esterno sinistro"
+msgstr "Linkes Mittelfeld"
+
+msgid "Esultanza"
+msgstr "Jubel"
+
+msgid "Eterocromia azzurro e marrone"
+msgstr "Zweifarbig hellblau/braun"
+
+msgid "Eterocromia verde e nocciola"
+msgstr "Zweifarbig grün/hasel"
+
+msgid "Europa centrale"
+msgstr "Mitteleuropa"
+
+msgid "Europa dell'Est"
+msgstr "Osteuropa"
+
+msgid "F. Zanella"
+msgstr "F. Zanella"
+
+msgid "FC Tiro a Giro"
+msgstr "FC Tiro a Giro"
+
+msgid "FINALE DI CHAMPIONS"
+msgstr "CHAMPIONS-FINALE"
+
+msgid "FIS"
+msgstr "PHY"
+
+msgid "FPS %d · %.1f ms"
+msgstr "FPS %d · %.1f ms"
+
+msgid "FPS %d · peggiore %.1f ms\n%s\ndisegni %d · 3D %d×%d"
+msgstr "FPS %d · schlechteste %.1f ms\n%s\nDraws %d · 3D %d×%d"
+
+msgid "FPS medi %.1f · %s\n"
+msgstr "FPS im Schnitt %.1f · %s\n"
+
+msgid "FUORICLASSE"
+msgstr "WELTKLASSE"
+
+msgid "Facile"
+msgstr "Leicht"
+
+msgid "Fai %d assist"
+msgstr "Gib %d Vorlagen"
+
+msgid "Fai %d assist coi giocatori di fascia (terzini, esterni, ali)"
+msgstr "Gib %d Vorlagen mit Flügelspielern (AV, Außen, Flügel)"
+
+msgid "Fai %d assist coi tuoi trequartisti (COC)"
+msgstr "Gib %d Vorlagen mit deinen Zehnern (ZOM)"
+
+msgid "Fai %d dribbling riusciti"
+msgstr "Schaffe %d erfolgreiche Dribblings"
+
+msgid "Fai 2 assist"
+msgstr "Gib 2 Vorlagen"
+
+msgid "Fai 3 dribbling riusciti"
+msgstr "Schaffe 3 erfolgreiche Dribblings"
+
+msgid "Fai 40 passaggi riusciti"
+msgstr "Spiele 40 angekommene Pässe"
+
+msgid "Fai 6 tiri in porta"
+msgstr "Gib 6 Schüsse aufs Tor ab"
+
+msgid "Fai il primo assist"
+msgstr "Gib die erste Vorlage"
+
+msgid "Fai l'offerta: %s"
+msgstr "Bieten: %s"
+
+msgid "Fai segnare il tuo campione"
+msgstr "Lass deinen Star treffen"
+
+msgid "Falli"
+msgstr "Fouls"
+
+msgid "Fallo"
+msgstr "Foul"
+
+msgid "Fallo di {n} su {o}: punizione."
+msgstr "Foul von {n} an {o}: Freistoß."
+
+msgid "Faro"
+msgstr "Faro"
+
+msgid "Fasce"
+msgstr "Flügel"
+
+msgid "Fase difensiva"
+msgstr "Defensivphase"
+
+msgid "Fase offensiva"
+msgstr "Offensivphase"
+
+msgid "Fatto"
+msgstr "Fertig"
+
+msgid "Fiamma"
+msgstr "Flamme"
+
+msgid "Figura"
+msgstr "Figura"
+
+msgid "Finale di Champions"
+msgstr "Champions-Finale"
+
+msgid "Finale: %s contro %s."
+msgstr "Finale: %s gegen %s."
+
+msgid "Finalizzazione"
+msgstr "Abschluss"
+
+msgid "Fine partita"
+msgstr "Spielende"
+
+msgid "Fine partita: %d – %d"
+msgstr "Spielende: %d – %d"
+
+msgid "Fine stagione: %d° posto · %s · premio %s"
+msgstr "Saisonende: %d. Platz · %s · Prämie %s"
+
+msgid "Finisci prima il pacchetto aperto"
+msgstr "Erst das offene Pack fertig machen"
+
+msgid "Finta avanti e giro"
+msgstr "Antäuschen & Drehen"
+
+msgid "Finta col cucchiaio"
+msgstr "Löffeltäuschung"
+
+msgid "Finta di corpo"
+msgstr "Körpertäuschung"
+
+msgid "Finta di tiro"
+msgstr "Schusstäuschung"
+
+msgid "Finta e giro"
+msgstr "Täuschen & Drehen"
+
+msgid "Fisico"
+msgstr "Physis"
+
+msgid "Fix"
+msgstr "Fix"
+
+msgid "Flash"
+msgstr "Flash"
+
+msgid "Folte"
+msgstr "Buschig"
+
+msgid "Fondo o dentro secondo lo spazio."
+msgstr "Grundlinie oder innen, je nach Platz."
+
+msgid "Forma"
+msgstr "Form"
+
+msgid "Formazione"
+msgstr "Formation"
+
+msgid "Formazione %d"
+msgstr "Formation %d"
+
+msgid "Formazione %d: %s"
+msgstr "Formation %d: %s"
+
+msgid "Formazione e titolari"
+msgstr "Formation und Startelf"
+
+msgid "Formazioni salvate"
+msgstr "Meine Formationen"
+
+msgid "Formazioni salvate  ▾"
+msgstr "Meine Formationen  ▾"
+
+msgid "Fortitudo"
+msgstr "Fortitudo"
+
+msgid "Forza"
+msgstr "Stärke"
+
+msgid "Forza %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
+msgstr "Stärke %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
+
+msgid "Francia e Belgio"
+msgstr "Frankreich und Belgien"
+
+msgid "Frangia"
+msgstr "Pony"
+
+msgid "Fulmine"
+msgstr "Blitz"
+
+msgid "Fuori"
+msgstr "Auswärts"
+
+msgid "Fuori!"
+msgstr "Daneben!"
+
+msgid "Fuoriclasse"
+msgstr "Weltklasse"
+
+msgid "Fuorigioco"
+msgstr "Abseits"
+
+msgid "G. Bonfanti"
+msgstr "G. Bonfanti"
+
+msgid "GIOCA"
+msgstr "SPIELEN"
+
+msgid "GIORNATA %d DI %d"
+msgstr "SPIELTAG %d VON %d"
+
+msgid "GOL di {n} al {m}'!"
+msgstr "TOR von {n} ({m}')!"
+
+msgid "GOL!"
+msgstr "TOR!"
+
+msgid "GOL! +%d · %s"
+msgstr "TOR! +%d · %s"
+
+msgid "Gialle"
+msgstr "Gelb"
+
+msgid "Giallo a {n}: entrata in ritardo."
+msgstr "Gelb für {n}: zu spät eingestiegen."
+
+msgid "Giglio"
+msgstr "Lilie"
+
+msgid "Gioca %d partite"
+msgstr "Spiele %d Partien"
+
+msgid "Gioca 3 partite"
+msgstr "Spiele 3 Partien"
+
+msgid "Gioca corto: i centrali si aprono ai lati dell'area e il mediano viene a prendere palla."
+msgstr "Kurzes Spiel: Die IV fächern neben dem Strafraum auf, der Sechser holt sich den Ball."
+
+msgid "Gioca la prima partita"
+msgstr "Spiele dein erstes Spiel"
+
+msgid "Gioca tra le linee"
+msgstr "Zwischen den Linien"
+
+msgid "Gioca una partita"
+msgstr "Spiele eine Partie"
+
+msgid "Gioca: giornata %d %s %s"
+msgstr "Spielen: Spieltag %d %s %s"
+
+msgid "Giocatore"
+msgstr "Spieler"
+
+msgid "Giocatore non più disponibile"
+msgstr "Spieler nicht mehr verfügbar"
+
+msgid "Giocatore non trovato"
+msgstr "Spieler nicht gefunden"
+
+msgid "Gioco a due tocchi"
+msgstr "Zwei-Kontakt-Spiel"
+
+msgid "Gioco di sponda"
+msgstr "Ablagen"
+
+msgid "Gioco sulle fasce"
+msgstr "Flügelspiel"
+
+msgid "Giornata %d · %s"
+msgstr "Spieltag %d · %s"
+
+msgid "Giravolta"
+msgstr "Pirouette"
+
+msgid "Giro e tocco"
+msgstr "Drehen & Tippen"
+
+msgid "Girocollo"
+msgstr "Rundhals"
+
+msgid "Girone di sola andata: le prime due giocano la finale. Turni giocati: %d di %d."
+msgstr "Nur Hinrunde: Die ersten zwei spielen das Finale. Gespielte Runden: %d von %d."
+
+msgid "Già al massimo: si può solo scartare"
+msgstr "Schon am Maximum: nur Abgeben möglich"
+
+msgid "Già uscito: non rientra"
+msgstr "Schon raus: kein Comeback"
+
+msgid "Gol"
+msgstr "Tore"
+
+msgid "Gol %d su %d · Angolini %d"
+msgstr "Tore %d von %d · Ecken %d"
+
+msgid "Gol subito"
+msgstr "Gegentor"
+
+msgid "Gol! {n} fa esplodere lo stadio."
+msgstr "Tor! {n} bringt das Stadion zum Beben."
+
+msgid "Grande intervento di {o} su {n}!"
+msgstr "Starke Parade von {o} gegen {n}!"
+
+msgid "Grande intervento di {o}!"
+msgstr "Starke Parade von {o}!"
+
+msgid "Grandi"
+msgstr "Groß"
+
+msgid "Gratis"
+msgstr "Gratis"
+
+msgid "Gratis, uno solo: 5 giocatori per partire"
+msgstr "Gratis, nur einmal: 5 Spieler zum Start"
+
+msgid "Grigia"
+msgstr "Grau"
+
+msgid "Grigio"
+msgstr "Grau"
+
+msgid "Guarda un video"
+msgstr "Video ansehen"
+
+msgid "HScrollBar"
+msgstr "HScrollBar"
+
+msgid "Hai chiuso al <b>%d° posto</b> in %s."
+msgstr "Du hast auf <b>Platz %d</b> in der %s abgeschlossen."
+
+msgid "Hai già fatto %d cambi"
+msgstr "Du hast schon %d Mal gewechselt"
+
+msgid "Hai già fatto un'offerta oggi: riprova alla prossima giornata"
+msgstr "Heute schon geboten: versuch es am nächsten Spieltag"
+
+msgid "Hai un avversario alle spalle: tocca Scatto."
+msgstr "Gegner im Rücken: tippe Sprint."
+
+msgid "Head"
+msgstr "Head"
+
+msgid "Helvetica Neue"
+msgstr "Helvetica Neue"
+
+msgid "Ho capito, vai al menu"
+msgstr "Verstanden, zum Menü"
+
+msgid "I comandi"
+msgstr "Steuerung"
+
+msgid "I. Duarte"
+msgstr "I. Duarte"
+
+msgid "II"
+msgstr "II"
+
+msgid "IN CASA"
+msgstr "HEIM"
+
+msgid "IN TRASFERTA"
+msgstr "AUSWÄRTS"
+
+msgid "Il campione entra in rosa come un giovane forte della Terza Divisione (%s), con l'aspetto che hai scelto."
+msgstr "Dein Star kommt als starkes Talent der 3. Liga in den Kader (%s), mit dem Aussehen, das du gewählt hast."
+
+msgid "Il mercato per ora è chiuso: i giocatori nuovi arrivano dai pacchetti. Quelli che non servono si scartano per crediti, di più per i più forti."
+msgstr "Der Transfermarkt ist vorerst zu: Neue Spieler kommen aus Packs. Wen du nicht brauchst, gibst du für Credits ab, mehr für die Stärkeren."
+
+msgid "Il pacchetto Weekend c'è solo sabato e domenica"
+msgstr "Das Weekend-Pack gibt es nur samstags und sonntags"
+
+msgid "Il pacchetto di benvenuto si apre una volta sola"
+msgstr "Das Willkommens-Pack gibt es nur einmal"
+
+msgid "Il pallone sbatte sul palo!"
+msgstr "Der Ball knallt an den Pfosten!"
+
+msgid "Il portiere para da solo, secondo la sua bravura e quella di chi tira. Nelle Impostazioni puoi provare il portiere <b>Manuale</b>: quando tirano il tempo si ferma per 3 secondi, un <b>bersaglio rosso</b> sulla porta mostra dove arriva la palla e <b>tiri una linea dal portiere al punto</b> dove tuffarti. Un tiro forte nell'angolo lontano può restare imprendibile."
+msgstr "Der Torwart hält von allein, je nach seinem Können und dem des Schützen. In den Einstellungen kannst du den <b>manuellen</b> Torwart testen: Beim Schuss stoppt die Zeit für 3 Sekunden, ein <b>rotes Ziel</b> im Tor zeigt, wohin der Ball geht, und du <b>ziehst eine Linie vom Torwart zur Stelle</b>, wohin er springen soll. Ein harter Schuss ins lange Eck kann unhaltbar bleiben."
+
+msgid "Il tuo amico tocca \"Entra in una sfida\": ti vede nell'elenco, oppure scrive questo indirizzo:"
+msgstr "Dein Freund tippt \"Duell beitreten\": Er sieht dich in der Liste oder gibt diese Adresse ein:"
+
+msgid "Il tuo campione fa %d triplette"
+msgstr "Dein Star schafft %d Hattricks"
+
+msgid "Il tuo campione fa una tripletta"
+msgstr "Dein Star schafft einen Hattrick"
+
+msgid "Il tuo campione non si vende"
+msgstr "Dein Star ist unverkäuflich"
+
+msgid "Il tuo campione segna %d gol"
+msgstr "Dein Star erzielt %d Tore"
+
+msgid "Il tuo campione segna il primo gol"
+msgstr "Dein Star erzielt sein erstes Tor"
+
+msgid "Il tuo portiere fa %d parate"
+msgstr "Dein Torwart macht %d Paraden"
+
+msgid "Impostazioni"
+msgstr "Einstellungen"
+
+msgid "In attesa dell'amico..."
+msgstr "Warte auf deinen Freund..."
+
+msgid "In attesa dell'avversario..."
+msgstr "Warte auf den Gegner..."
+
+msgid "In difesa <b>disegna una linea dai tuoi giocatori</b> (tutti tranne il portiere): corrono lungo la strada che tracci, per chiudere l’avversario o tagliare la linea del passaggio. Ogni difensore intercetta in un piccolo raggio: più largo se è bravo in difesa, più stretto se chi passa è bravo nei passaggi. Tocca un compagno per comandarlo."
+msgstr "In der Abwehr <b>zieh eine Linie von deinen Spielern</b> (alle außer dem Torwart): Sie laufen den Weg, den du zeichnest, um den Gegner zu stellen oder den Passweg zu schließen. Jeder Verteidiger fängt in einem kleinen Radius ab: größer, wenn er gut verteidigt, kleiner, wenn der Passgeber gut passt. Tippe einen Mitspieler, um ihn zu steuern."
+
+msgid "In difesa <b>disegna una linea dai tuoi giocatori</b> (tutti tranne il portiere): corrono lungo la strada che tracci. Mandali addosso all'avversario o sulla linea del passaggio per intercettarlo: ogni difensore prende la palla dentro un piccolo raggio, più largo se è bravo in difesa e più stretto se chi passa è bravo nei passaggi."
+msgstr "In der Abwehr <b>zieh eine Linie von deinen Spielern</b> (alle außer dem Torwart): Sie laufen den Weg, den du zeichnest. Schick sie auf den Gegner oder in den Passweg, um abzufangen: Jeder Verteidiger holt den Ball in einem kleinen Radius, größer, wenn er gut verteidigt, kleiner, wenn der Passgeber gut passt."
+
+msgid "In due sul portatore già nella sua metà campo, linea alta."
+msgstr "Zu zweit auf den Ballführer schon in seiner Hälfte, hohe Linie."
+
+msgid "In formazione %s al posto di %s."
+msgstr "In der Formation %s statt %s."
+
+msgid "In ginocchio"
+msgstr "Kniefall"
+
+msgid "In partita: %s. Alto = più forte di testa (e il portiere copre di più), meno agile; basso = più agile nel dribbling, meno forte di testa e nei contrasti; robusto = più forte nei contrasti, meno veloce; snello = più veloce e resistente, meno forte."
+msgstr "Im Spiel: %s. Groß = kopfballstärker (und der Torwart deckt mehr ab), weniger wendig; klein = wendiger im Dribbling, schwächer per Kopf und im Zweikampf; kräftig = stärker im Zweikampf, langsamer; schlank = schneller und ausdauernder, schwächer."
+
+msgid "In porta"
+msgstr "Aufs Tor"
+
+msgid "In vendita · togli"
+msgstr "Zum Verkauf · zurückziehen"
+
+msgid "In vendita: dopo la prossima partita arriva un'offerta"
+msgstr "Zum Verkauf: nach dem nächsten Spiel kommt ein Angebot"
+
+msgid "Incasso %s · stipendi %s"
+msgstr "Einnahmen %s · Gehälter %s"
+
+msgid "Incasso partita"
+msgstr "Spieleinnahmen"
+
+msgid "Inchino"
+msgstr "Verbeugung"
+
+msgid "Indici al cielo"
+msgstr "Finger zum Himmel"
+
+msgid "Indietro"
+msgstr "Zurück"
+
+msgid "Indirizzo"
+msgstr "Adresse"
+
+msgid "Indirizzo non valido"
+msgstr "Ungültige Adresse"
+
+msgid "Inserimento in area"
+msgstr "Läuft in den Strafraum"
+
+msgid "Intercetti"
+msgstr "Abfangen"
+
+msgid "Intervallo"
+msgstr "Halbzeit"
+
+msgid "Isole britanniche"
+msgstr "Britische Inseln"
+
+msgid "Istruzioni"
+msgstr "Anweisungen"
+
+msgid "Istruzioni del posto · %s"
+msgstr "Positionsanweisungen · %s"
+
+msgid "Italia"
+msgstr "Italien"
+
+msgid "J. Novak"
+msgstr "J. Novak"
+
+msgid "K. Mensah"
+msgstr "K. Mensah"
+
+msgid "Kit"
+msgstr "Kit"
+
+msgid "Km percorsi"
+msgstr "Gelaufene km"
+
+msgid "L'amico ha un'altra versione del gioco"
+msgstr "Dein Freund hat eine andere Spielversion"
+
+msgid "L'amico si è scollegato"
+msgstr "Dein Freund hat die Verbindung getrennt"
+
+msgid "L'arbitro indica il dischetto: rigore per {z}!"
+msgstr "Der Schiri zeigt auf den Punkt: Elfmeter für {z}!"
+
+msgid "L'avversario ha lasciato la sfida"
+msgstr "Der Gegner hat das Duell verlassen"
+
+msgid "L. Ferrante"
+msgstr "L. Ferrante"
+
+msgid "La dirigenza è contenta, obiettivo raggiunto: %s."
+msgstr "Der Vorstand ist zufrieden, Ziel erreicht: %s."
+
+msgid "La dirigenza è delusa, obiettivo mancato: %s."
+msgstr "Der Vorstand ist enttäuscht, Ziel verfehlt: %s."
+
+msgid "La prima vince il titolo, le prime tre giocano la Champions la stagione dopo. "
+msgstr "Der Erste wird Meister, die ersten drei spielen in der nächsten Saison Champions. "
+
+msgid "La prossima stagione giochi in <b>%s</b>. Controlla la rosa e apri qualche pacchetto."
+msgstr "Nächste Saison spielst du in der <b>%s</b>. Check deinen Kader und öffne ein paar Packs."
+
+msgid "La tua rosa"
+msgstr "Dein Kader"
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Lanci lunghi"
+msgstr "Lange Bälle"
+
+msgid "Larga"
+msgstr "Weit"
+
+msgid "Le offerte durano 2 giornate. Accetta = il giocatore lascia la squadra per quella cifra."
+msgstr "Angebote gelten 2 Spieltage. Annehmen = der Spieler verlässt das Team für diese Summe."
+
+msgid "Le prime %s salgono di divisione. "
+msgstr "Die ersten %s steigen auf. "
+
+msgid "Le ultime %s retrocedono."
+msgstr "Die letzten %s steigen ab."
+
+msgid "Legno! {n} sfiora il gol."
+msgstr "Aluminium! {n} knapp am Tor vorbei."
+
+msgid "Leone"
+msgstr "Löwe"
+
+msgid "Libertas"
+msgstr "Libertas"
+
+msgid "Linea <b>curva</b> che finisce in porta: tiro a giro."
+msgstr "<b>Gebogene</b> Linie, die im Tor endet: Schlenzer."
+
+msgid "Linea <b>curva</b> dalla palla al compagno: la palla si alza e scavalca il difensore."
+msgstr "<b>Gebogene</b> Linie vom Ball zum Mitspieler: Der Ball steigt und fliegt über den Verteidiger."
+
+msgid "Linea <b>dritta</b> che finisce dentro la porta: tiro rasoterra."
+msgstr "<b>Gerade</b> Linie, die im Tor endet: Flachschuss."
+
+msgid "Linea <b>dritta</b> dalla palla al compagno: rasoterra."
+msgstr "<b>Gerade</b> Linie vom Ball zum Mitspieler: flach."
+
+msgid "Linea dal pallone all'angolo che vuoi. Il portiere si tuffa."
+msgstr "Linie vom Ball in die gewünschte Ecke. Der Torwart springt."
+
+msgid "Linea dal pallone in porta, curvala per scavalcare la barriera."
+msgstr "Linie vom Ball ins Tor, biege sie, um über die Mauer zu kommen."
+
+msgid "Lingua"
+msgstr "Sprache"
+
+msgid "Lo stemma"
+msgstr "Das Wappen"
+
+msgid "Lo stile vale per tutta la squadra; i colori sono quelli scelti per la maglia."
+msgstr "Der Stil gilt fürs ganze Team; die Farben sind die des Trikots."
+
+msgid "Lunghe"
+msgstr "Lang"
+
+msgid "Lunghi"
+msgstr "Lang"
+
+msgid "Lupo"
+msgstr "Wolf"
+
+msgid "M. Bellucci"
+msgstr "M. Bellucci"
+
+msgid "M. Okoye"
+msgstr "M. Okoye"
+
+msgid "MERCATO"
+msgstr "TRANSFERMARKT"
+
+msgid "MIA"
+msgstr "WIR"
+
+msgid "Maglia"
+msgstr "Trikot"
+
+msgid "Mani alle orecchie"
+msgstr "Hände an die Ohren"
+
+msgid "Maniche"
+msgstr "Ärmel"
+
+msgid "Mantiene la posizione"
+msgstr "Hält Position"
+
+msgid "Manuale (prova)"
+msgstr "Manuell (Test)"
+
+msgid "Mappa dei tiri"
+msgstr "Schusskarte"
+
+msgid "Marcatura stretta"
+msgstr "Enge Deckung"
+
+msgid "Marrone"
+msgstr "Braun"
+
+msgid "Marrone scuro"
+msgstr "Dunkelbraun"
+
+msgid "Master"
+msgstr "Master"
+
+msgid "Maxischermo"
+msgstr "Maxischermo"
+
+msgid "Mediano"
+msgstr "Defensives Mittelfeld"
+
+msgid "Medio"
+msgstr "Mittel"
+
+msgid "Mediterraneo e Medio Oriente"
+msgstr "Mittelmeer und Nahost"
+
+msgid "Menlo"
+msgstr "Menlo"
+
+msgid "Mercato"
+msgstr "Transfermarkt"
+
+msgid "Meteo"
+msgstr "Wetter"
+
+msgid "Metà classifica (primi %d)"
+msgstr "Tabellenmitte (Top %d)"
+
+msgid "Metà classifica (primi 5)"
+msgstr "Tabellenmitte (Top 5)"
+
+msgid "Metà e metà"
+msgstr "Halb-halb"
+
+msgid "Metà stagione"
+msgstr "Saisonmitte"
+
+msgid "Mezzala di copertura"
+msgstr "Absichernder Achter"
+
+msgid "Migliorati: "
+msgstr "Verbessert: "
+
+msgid "Mirino"
+msgstr "Mirino"
+
+msgid "Modello"
+msgstr "Modello"
+
+msgid "Molto scura"
+msgstr "Sehr dunkel"
+
+msgid "Montagna"
+msgstr "Berg"
+
+msgid "Motivo"
+msgstr "Muster"
+
+msgid "Musica"
+msgstr "Musik"
+
+msgid "N. Corradi"
+msgstr "N. Corradi"
+
+msgid "NOME DEL CAMPIONE"
+msgstr "NAME DES STARS"
+
+msgid "NOME DELLA TUA SQUADRA"
+msgstr "NAME DEINES TEAMS"
+
+msgid "Naturali"
+msgstr "Natürlich"
+
+msgid "Negli <b>ultimi 20 metri</b> il tempo rallenta: linea in porta per <b>tirare</b>, ogni altra linea è un <b>passaggio</b> (anche sulle rimesse il passaggio si disegna)."
+msgstr "Auf den <b>letzten 20 Metern</b> wird die Zeit langsamer: Linie ins Tor zum <b>Schießen</b>, jede andere Linie ist ein <b>Pass</b> (auch beim Einwurf wird der Pass gezeichnet)."
+
+msgid "Nella tua squadra cresce solo il tuo [b]campione[/b], giocando. Gli altri si migliorano coi [b]doppioni[/b] dei pacchetti."
+msgstr "In deinem Team wird nur dein [b]Star[/b] durchs Spielen besser. Die anderen verbesserst du mit [b]Duplikaten[/b] aus Packs."
+
+msgid "Nera"
+msgstr "Schwarz"
+
+msgid "Nere"
+msgstr "Schwarz"
+
+msgid "Nero"
+msgstr "Schwarz"
+
+msgid "Nero con punte blu"
+msgstr "Schwarz, blaue Spitzen"
+
+msgid "Nero corvino"
+msgstr "Rabenschwarz"
+
+msgid "Nessun dato sui giocatori per questa partita."
+msgstr "Keine Spielerdaten für dieses Spiel."
+
+msgid "Nessun record"
+msgstr "Kein Rekord"
+
+msgid "Nessuna"
+msgstr "Keiner"
+
+msgid "Nessuna carriera salvata."
+msgstr "Keine gespeicherte Karriere."
+
+msgid "Nessuna controfferta da accettare"
+msgstr "Kein Gegenangebot zum Annehmen"
+
+msgid "Nessuna offerta per ora. Le squadre fanno offerte dopo le partite, soprattutto per chi ha una buona media voti. Per vendere un giocatore: <b>Rosa</b> → <b>Cerca acquirenti</b>, e alla giornata dopo arriva un'offerta."
+msgstr "Noch keine Angebote. Teams bieten nach den Spielen, vor allem für Spieler mit gutem Notenschnitt. Um einen Spieler zu verkaufen: <b>Kader</b> → <b>Käufer suchen</b>, am nächsten Spieltag kommt ein Angebot."
+
+msgid "Nessuna risposta da %s: siete sulla stessa rete Wi-Fi?"
+msgstr "Keine Antwort von %s: Seid ihr im selben WLAN?"
+
+msgid "Nessuno"
+msgstr "Keine"
+
+msgid "Neve"
+msgstr "Schnee"
+
+msgid "Niente da fare per {n}: il tiro esce."
+msgstr "Nichts zu machen für {n}: Schuss geht vorbei."
+
+msgid "Niente tiro"
+msgstr "Kein Schuss"
+
+msgid "Nocciola"
+msgstr "Haselnuss"
+
+msgid "Nome"
+msgstr "Name"
+
+msgid "Nomi"
+msgstr "Namen"
+
+msgid "Nomi sopra i giocatori"
+msgstr "Namen über den Spielern"
+
+msgid "Non riesco ad aprire la partita (errore %d)"
+msgstr "Spiel kann nicht geöffnet werden (Fehler %d)"
+
+msgid "Non trovo la rete Wi-Fi: collegati al Wi-Fi e riprova."
+msgstr "Kein WLAN gefunden: verbinde dich mit dem WLAN und versuch es nochmal."
+
+msgid "Non è un doppione"
+msgstr "Kein Duplikat"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Nord Europa"
+msgstr "Nordeuropa"
+
+msgid "Normale"
+msgstr "Normal"
+
+msgid "Notte"
+msgstr "Nacht"
+
+msgid "Numeri della partita"
+msgstr "Spielstatistik"
+
+msgid "Numero di maglia"
+msgstr "Rückennummer"
+
+msgid "Nuova %d"
+msgstr "Neu %d"
+
+msgid "Nuova carriera"
+msgstr "Neue Karriere"
+
+msgid "Nuova partita"
+msgstr "Neues Spiel"
+
+msgid "Nuovo record!"
+msgstr "Neuer Rekord!"
+
+msgid "Nuvoloso"
+msgstr "Bewölkt"
+
+msgid "O. Lindqvist"
+msgstr "O. Lindqvist"
+
+msgid "ONE-FINGER FOOTBALL"
+msgstr "ONE-FINGER FOOTBALL"
+
+msgid "OSPITI"
+msgstr "GÄSTE"
+
+msgid "Obiettivi"
+msgstr "Ziele"
+
+msgid "Obiettivo"
+msgstr "Ziel"
+
+msgid "Obiettivo della dirigenza: %s."
+msgstr "Ziel des Vorstands: %s."
+
+msgid "Obiettivo: [color=%s][b]%s[/b][/color]"
+msgstr "Ziel: [color=%s][b]%s[/b][/color]"
+
+msgid "Occasione per {n}, respinta da {o}!"
+msgstr "Chance für {n}, {o} wehrt ab!"
+
+msgid "Occhi"
+msgstr "Augen"
+
+msgid "Offerta accettata: %s arriva in rosa!"
+msgstr "Angebot angenommen: %s kommt in den Kader!"
+
+msgid "Offerta non più valida"
+msgstr "Angebot nicht mehr gültig"
+
+msgid "Offerta rifiutata"
+msgstr "Angebot abgelehnt"
+
+msgid "Offerta rifiutata. Riprova alla prossima giornata."
+msgstr "Angebot abgelehnt. Versuch es am nächsten Spieltag."
+
+msgid "Offerte alle squadre"
+msgstr "Angebote an Teams"
+
+msgid "Offerte per i tuoi"
+msgstr "Angebote für deine"
+
+msgid "Offerte per i tuoi (%d)"
+msgstr "Angebote für deine (%d)"
+
+msgid "Oggi"
+msgstr "Heute"
+
+msgid "Oggi %d/%d fatti · ★ %d traguardi"
+msgstr "Heute %d/%d erledigt · ★ %d Meilensteine"
+
+msgid "Ognuno segue da vicino il suo avversario per tutto il campo."
+msgstr "Jeder folgt seinem Gegenspieler eng über den ganzen Platz."
+
+msgid "Olanda"
+msgstr "Niederlande"
+
+msgid "Olimpia"
+msgstr "Olimpia"
+
+msgid "Olivastra"
+msgstr "Oliv"
+
+msgid "Ombra"
+msgstr "Stoppeln"
+
+msgid "Onda"
+msgstr "Welle"
+
+msgid "Opzione"
+msgstr "Opzione"
+
+msgid "Ora sei pronto per il campionato"
+msgstr "Jetzt bist du bereit für die Liga"
+
+msgid "Oro"
+msgstr "Gold"
+
+msgid "Ospiti"
+msgstr "Gäste"
+
+msgid "Ottieni %d promozioni"
+msgstr "Steige %d Mal auf"
+
+msgid "Ottieni la promozione"
+msgstr "Steige auf"
+
+msgid "Ovale"
+msgstr "Oval"
+
+msgid "P"
+msgstr "TW"
+
+msgid "P. Valsecchi"
+msgstr "P. Valsecchi"
+
+msgid "PADC"
+msgstr "PADC"
+
+msgid "PANCHINA"
+msgstr "BANK"
+
+msgid "PAREGGIO"
+msgstr "REMIS"
+
+msgid "PAS"
+msgstr "PAS"
+
+msgid "PDCA"
+msgstr "PDCA"
+
+msgid "POR"
+msgstr "TW"
+
+msgid "PP"
+msgstr "PP"
+
+msgid "PROMOSSI!"
+msgstr "AUFGESTIEGEN!"
+
+msgid "PROVA IN CAMPO"
+msgstr "AUF DEM PLATZ TESTEN"
+
+msgid "PT"
+msgstr "PKT"
+
+msgid "PUBBLICITÀ DI PROVA"
+msgstr "TESTWERBUNG"
+
+msgid "Pacchetti"
+msgstr "Packs"
+
+msgid "Pacchetto [b]%s[/b] · rosa [b]%d/%d[/b]%s"
+msgstr "Pack [b]%s[/b] · Kader [b]%d/%d[/b]%s"
+
+msgid "Pacchetto sconosciuto"
+msgstr "Unbekanntes Pack"
+
+msgid "Pagella"
+msgstr "Noten"
+
+msgid "Palla lunga e alta verso le punte, anche saltando il centrocampo."
+msgstr "Langer, hoher Ball auf die Spitzen, auch übers Mittelfeld hinweg."
+
+msgid "Pallone"
+msgstr "Ball"
+
+msgid "Palo di {n}!"
+msgstr "Pfosten von {n}!"
+
+msgid "Palo!"
+msgstr "Pfosten!"
+
+msgid "Panchina"
+msgstr "Bank"
+
+msgid "Pannello"
+msgstr "Pannello"
+
+msgid "Pantaloncini"
+msgstr "Hose"
+
+msgid "Para!"
+msgstr "Halten!"
+
+msgid "Parata"
+msgstr "Parade"
+
+msgid "Parata di {o} sul tiro di {n}!"
+msgstr "{o} pariert den Schuss von {n}!"
+
+msgid "Parata di {o}!"
+msgstr "Parade von {o}!"
+
+msgid "Parata!"
+msgstr "Parade!"
+
+msgid "Parate"
+msgstr "Paraden"
+
+msgid "Parato, respinto o fuori"
+msgstr "Gehalten, abgewehrt oder vorbei"
+
+msgid "Pareggio"
+msgstr "Remis"
+
+msgid "Partita di prova: non conta per il campionato e non cambia i crediti."
+msgstr "Testspiel: zählt nicht für die Liga und ändert keine Credits."
+
+msgid "Partita non valida"
+msgstr "Ungültiges Spiel"
+
+msgid "Passa o avanza secondo lo spazio."
+msgstr "Passt oder rückt vor, je nach Platz."
+
+msgid "Passa subito al compagno più vicino."
+msgstr "Passt sofort zum nächsten Mitspieler."
+
+msgid "Passaggi"
+msgstr "Pässe"
+
+msgid "Passaggi riusciti"
+msgstr "Angekommene Pässe"
+
+msgid "Passaggio a effetto"
+msgstr "Pass mit Effet"
+
+msgid "Passaggio corto"
+msgstr "Kurzpass"
+
+msgid "Passaggio lungo"
+msgstr "Langer Pass"
+
+msgid "Passaggio rasoterra"
+msgstr "Flacher Pass"
+
+msgid "Passare e tirare"
+msgstr "Passen und schießen"
+
+msgid "Pausa"
+msgstr "Pause"
+
+msgid "Pedalata"
+msgstr "Pedalada"
+
+msgid "Pelle"
+msgstr "Haut"
+
+msgid "Pericolo! Il tiro di {n} è murato da {o}."
+msgstr "Gefahr! {o} blockt den Schuss von {n}."
+
+msgid "Piazzamento"
+msgstr "Stellungsspiel"
+
+msgid "Pillola"
+msgstr "Pillola"
+
+msgid "Pioggia"
+msgstr "Regen"
+
+msgid "Pizzetto"
+msgstr "Kinnbart"
+
+msgid "Polisportiva"
+msgstr "Polisportiva"
+
+msgid "Polo"
+msgstr "Polo"
+
+msgid "Pomeriggio"
+msgstr "Nachmittag"
+
+msgid "Porta%s"
+msgstr "Porta%s"
+
+msgid "Portiere"
+msgstr "Torwart"
+
+msgid "Portiere classico"
+msgstr "Klassischer TW"
+
+msgid "Portiere libero"
+msgstr "Mitspielender TW"
+
+msgid "Portogallo e Brasile"
+msgstr "Portugal und Brasilien"
+
+msgid "Possesso"
+msgstr "Ballbesitz"
+
+msgid "Possesso palla"
+msgstr "Ballbesitz"
+
+msgid "Potenza di tiro"
+msgstr "Schusskraft"
+
+msgid "Potenzia"
+msgstr "Verbessern"
+
+msgid "Precipitazione"
+msgstr "Precipitazione"
+
+msgid "Premio del derby"
+msgstr "Derby-Prämie"
+
+msgid "Premio di fine stagione: <b>%s</b>"
+msgstr "Saisonprämie: <b>%s</b>"
+
+msgid "Presa"
+msgstr "Fangsicherheit"
+
+msgid "Pressa quando il pallone è vicino."
+msgstr "Presst, wenn der Ball nah ist."
+
+msgid "Pressa solo quando il pallone è vicino."
+msgstr "Presst nur, wenn der Ball nah ist."
+
+msgid "Pressing"
+msgstr "Pressing"
+
+msgid "Pressing alto"
+msgstr "Hohes Pressing"
+
+msgid "Pressione sui difensori"
+msgstr "Presst Verteidiger"
+
+msgid "Pressione sul portatore"
+msgstr "Druck auf Ballführer"
+
+msgid "Prezzo chiesto"
+msgstr "Geforderter Preis"
+
+msgid "Prima"
+msgstr "Erste"
+
+msgid "Prima Divisione"
+msgstr "1. Liga"
+
+msgid "Prima crea la tua squadra."
+msgstr "Erstelle zuerst dein Team."
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "Promossi!"
+msgstr "Aufgestiegen!"
+
+msgid "Promozione"
+msgstr "Aufstieg"
+
+msgid "Promozione (primi %d posti)"
+msgstr "Aufstieg (Top %d)"
+
+msgid "Promozione (primi 2 posti)"
+msgstr "Aufstieg (Top 2)"
+
+msgid "Protegge palla spalle alla porta e scarica sui compagni."
+msgstr "Schirmt den Ball mit dem Rücken zum Tor ab und legt ab."
+
+msgid "Prova"
+msgstr "Prova"
+
+msgid "Prova della vista: computer contro computer · scena "
+msgstr "Ansichtstest: Computer gegen Computer · Szene "
+
+msgid "Pugno al cielo"
+msgstr "Faust zum Himmel"
+
+msgid "Punizione per {z}: fallo di {n}."
+msgstr "Freistoß für {z}: Foul von {n}."
+
+msgid "Punizioni"
+msgstr "Freistöße"
+
+msgid "Punizioni lontane"
+msgstr "Freistöße weit"
+
+msgid "Punizioni vicine"
+msgstr "Freistöße nah"
+
+msgid "Punta l'uomo e avanza col pallone."
+msgstr "Geht auf den Gegner zu und rückt mit Ball vor."
+
+msgid "Punta la porta"
+msgstr "Geht aufs Tor"
+
+msgid "Punti [color=#ffe14a][b]%d[/b][/color]"
+msgstr "Punkte [color=#ffe14a][b]%d[/b][/color]"
+
+msgid "QWERTYUIOP"
+msgstr "QWERTYUIOP"
+
+msgid "Quadrato"
+msgstr "Quadrat"
+
+msgid "Quando abbiamo palla scende tra i due centrali e fa partire l'azione."
+msgstr "Bei eigenem Ballbesitz lässt er sich zwischen die IV fallen und leitet den Angriff ein."
+
+msgid "Quando arrivi addosso a un difensore la visuale si abbassa e il tempo rallenta: puoi <b>passare</b> a un compagno libero oppure toccare <b>Dribbling</b> in basso: il tuo giocatore punta il difensore e lo salta quando gli arriva vicino."
+msgstr "Kommst du an einen Verteidiger heran, senkt sich die Kamera und die Zeit wird langsamer: Du kannst zu einem freien Mitspieler <b>passen</b> oder unten <b>Dribbling</b> tippen: Dein Spieler geht auf den Verteidiger zu und lässt ihn aus der Nähe stehen."
+
+msgid "Quando attacchiamo resta basso, vicino alla sua porta."
+msgstr "Im Angriff bleibt er tief, nah an seinem Tor."
+
+msgid "Quando attacchiamo sale fuori area e copre lo spazio dietro la difesa."
+msgstr "Im Angriff rückt er aus dem Strafraum und sichert den Raum hinter der Abwehr."
+
+msgid "Quando attacchiamo si alza fino a metà campo."
+msgstr "Im Angriff rückt er bis zur Mittellinie auf."
+
+msgid "Quando l'avversario tira la visuale va dietro la tua porta e il tempo <b>si ferma per 3 secondi</b>: il <b>bersaglio rosso</b> sulla porta mostra dove arriva la palla, più o meno. <b>Tira una linea dal portiere al punto della porta</b> dove vuoi tuffarti: alzato il dito il tempo riparte e il portiere va lì. Un tiro forte nell'angolo lontano può restare imprendibile; senza linea il portiere fa da solo, ma in ritardo."
+msgstr "Schießt der Gegner, geht die Kamera hinter dein Tor und die Zeit <b>stoppt für 3 Sekunden</b>: Das <b>rote Ziel</b> im Tor zeigt ungefähr, wohin der Ball geht. <b>Zieh eine Linie vom Torwart zur Stelle im Tor</b>, wohin er springen soll: Finger hoch, die Zeit läuft weiter und der Torwart springt dorthin. Ein harter Schuss ins lange Eck kann unhaltbar bleiben; ohne Linie hält der Torwart allein, aber zu spät."
+
+msgid "Quando la palla è loro resta su, pronto a ripartire."
+msgstr "Hat der Gegner den Ball, bleibt er vorne, bereit zum Gegenstoß."
+
+msgid "Quando la palla è loro resta su, pronto al contropiede."
+msgstr "Hat der Gegner den Ball, bleibt er vorne, bereit zum Konter."
+
+msgid "Quando la palla è loro torna ad aiutare i centrocampisti."
+msgstr "Hat der Gegner den Ball, hilft er im Mittelfeld aus."
+
+msgid "Quando perdiamo palla resta su, pronto al contropiede."
+msgstr "Bei Ballverlust bleibt er vorne, bereit zum Konter."
+
+msgid "Quando perdiamo palla rincorre e aiuta il terzino del suo lato."
+msgstr "Bei Ballverlust läuft er zurück und hilft seinem AV."
+
+msgid "Quando ti avvicini a un difensore la visuale si abbassa e il tempo rallenta: <b>disegna fino a un compagno</b> (uno qualunque) per passare, oppure tocca <b>Dribbling</b> per saltarlo. Se invece un avversario ti arriva <b>alla pari o alle spalle</b> il tempo rallenta e compare <b>Scatto</b>: il tuo giocatore si stacca e prosegue dritto (oppure passi disegnando fino a un compagno). Trascinando il dito di lato sul campo giri la visuale."
+msgstr "Kommst du einem Verteidiger nahe, senkt sich die Kamera und die Zeit wird langsamer: <b>Zeichne bis zu einem Mitspieler</b> (egal welchem), um zu passen, oder tippe <b>Dribbling</b>, um ihn auszuspielen. Kommt ein Gegner dagegen <b>auf gleicher Höhe oder von hinten</b>, wird die Zeit langsamer und <b>Sprint</b> erscheint: Dein Spieler zieht davon und läuft geradeaus (oder du passt, indem du bis zu einem Mitspieler zeichnest). Zieh den Finger seitlich übers Feld, um die Ansicht zu drehen."
+
+msgid "Quando tira, il tempo si ferma: linea dal portiere al bersaglio."
+msgstr "Beim Schuss stoppt die Zeit: Linie vom Torwart zum Ziel."
+
+msgid "Quarti"
+msgstr "Geviertelt"
+
+msgid "Quercia"
+msgstr "Eiche"
+
+msgid "R. Tessari"
+msgstr "R. Tessari"
+
+msgid "RAM libera %.0f MB"
+msgstr "Freier RAM %.0f MB"
+
+msgid "RECORD"
+msgstr "REKORD"
+
+msgid "RES"
+msgstr "AUS"
+
+msgid "RIGORE!"
+msgstr "ELFMETER!"
+
+msgid "RIV"
+msgstr "RIV"
+
+msgid "Raccattapalle"
+msgstr "Raccattapalle"
+
+msgid "Raccattapalle%d"
+msgstr "Raccattapalle%d"
+
+msgid "Rallenty e portatore"
+msgstr "Zeitlupe und Ballführer"
+
+msgid "Rasato"
+msgstr "Rasiert"
+
+msgid "Real"
+msgstr "Real"
+
+msgid "Record: %d"
+msgstr "Rekord: %d"
+
+msgid "Recupera %d palloni"
+msgstr "Erobere %d Bälle"
+
+msgid "Recupera 6 palloni (contrasti e intercetti)"
+msgstr "Erobere 6 Bälle (Tacklings und Abfangen)"
+
+msgid "Recupera palla"
+msgstr "Ball erobern"
+
+msgid "Recupero di {n} su {o}."
+msgstr "Ballgewinn von {n} gegen {o}."
+
+msgid "Regista basso"
+msgstr "Tiefer Spielmacher"
+
+msgid "Resistenza"
+msgstr "Ausdauer"
+
+msgid "Respingi!"
+msgstr "Klären!"
+
+msgid "Respinta"
+msgstr "Abgewehrt"
+
+msgid "Respinta!"
+msgstr "Abgewehrt!"
+
+msgid "Resta alto in transizione"
+msgstr "Bleibt vorne"
+
+msgid "Resta davanti alla difesa e sale un po' con la manovra."
+msgstr "Bleibt vor der Abwehr und rückt etwas mit auf."
+
+msgid "Resta dietro a coprire lo spazio alle spalle, non esce mai."
+msgstr "Bleibt hinten und sichert den Raum dahinter, rückt nie raus."
+
+msgid "Resta dietro coi centrali anche quando attacchiamo."
+msgstr "Bleibt auch im Angriff hinten bei den IV."
+
+msgid "Resta dietro la palla a proteggere la difesa."
+msgstr "Bleibt hinter dem Ball und schützt die Abwehr."
+
+msgid "Resta dietro le punte ad aspettare il pallone, non entra in area."
+msgstr "Wartet hinter den Spitzen auf den Ball, geht nicht in den Strafraum."
+
+msgid "Resta in linea"
+msgstr "Bleibt in der Kette"
+
+msgid "Resta in porta anche quando attacchiamo."
+msgstr "Bleibt auch im Angriff im Tor."
+
+msgid "Resta nella sua zona e chiude le linee di passaggio."
+msgstr "Bleibt in seiner Zone und stellt Passwege zu."
+
+msgid "Resta sulla linea"
+msgstr "Bleibt auf der Linie"
+
+msgid "Resta sulla linea laterale e allarga il gioco."
+msgstr "Bleibt an der Seitenlinie und macht das Spiel breit."
+
+msgid "Rete"
+msgstr "Rete"
+
+msgid "Rete! {n} non perdona."
+msgstr "Tor! {n} lässt sich nicht bitten."
+
+msgid "Retrocessi"
+msgstr "Abgestiegen"
+
+msgid "Retrocessione"
+msgstr "Abstieg"
+
+msgid "Retropassaggio: solo coi piedi"
+msgstr "Rückpass: nur mit dem Fuß"
+
+msgid "Ricci"
+msgstr "Locken"
+
+msgid "Ricevitore"
+msgstr "Ricevitore"
+
+msgid "Ricomincia da capo"
+msgstr "Von vorne beginnen"
+
+msgid "Rifiuta"
+msgstr "Ablehnen"
+
+msgid "Riflessi"
+msgstr "Reflexe"
+
+msgid "Riga"
+msgstr "Riga"
+
+msgid "Riga di lato"
+msgstr "Seitenscheitel"
+
+msgid "Righe"
+msgstr "Righe"
+
+msgid "Righe orizzontali"
+msgstr "Querstreifen"
+
+msgid "Righe verticali"
+msgstr "Längsstreifen"
+
+msgid "Rigore per {z}! Fallo di {n} su {o}."
+msgstr "Elfmeter für {z}! Foul von {n} an {o}."
+
+msgid "Rigori"
+msgstr "Elfmeter"
+
+msgid "Rigorista"
+msgstr "Elfmeterschütze"
+
+msgid "Rinvia lontano verso le punte; la squadra sale per la seconda palla."
+msgstr "Schlägt weit auf die Spitzen; das Team rückt für den zweiten Ball auf."
+
+msgid "Rinvio lungo"
+msgstr "Langer Abstoß"
+
+msgid "Ripiega a centrocampo"
+msgstr "Hilft im Mittelfeld"
+
+msgid "Ripiegamento difensivo"
+msgstr "Arbeitet zurück"
+
+msgid "Ripiegati"
+msgstr "Umgeschlagen"
+
+msgid "Riprendi"
+msgstr "Fortsetzen"
+
+msgid "Riprova"
+msgstr "Nochmal"
+
+msgid "Riquadro"
+msgstr "Riquadro"
+
+msgid "Risultati e prossime"
+msgstr "Ergebnisse und nächste Spiele"
+
+msgid "Ritratti"
+msgstr "Ritratti"
+
+msgid "Roboto"
+msgstr "Roboto"
+
+msgid "Robur"
+msgstr "Robur"
+
+msgid "Robusto"
+msgstr "Kräftig"
+
+msgid "Rombo"
+msgstr "Raute"
+
+msgid "Rombo largo: mediano, due esterni, trequartista e due punte."
+msgstr "Breite Raute: Sechser, zwei Außen, Zehner und zwei Spitzen."
+
+msgid "Rosa"
+msgstr "Kader"
+
+msgid "Rosa %d/24"
+msgstr "Kader %d/24"
+
+msgid "Rosa al completo (massimo 24)"
+msgstr "Kader voll (max. 24)"
+
+msgid "Rosa confetto"
+msgstr "Rosa"
+
+msgid "Rosa e tattica"
+msgstr "Kader und Taktik"
+
+msgid "Rosa piena (massimo %d): scarta qualcuno"
+msgstr "Kader voll (max. %d): gib jemanden ab"
+
+msgid "Rosa: %d/24. Tocca un giocatore per fare un'offerta alla sua squadra. Per vendere vai in <b>Rosa</b> e tocca <b>Cerca acquirenti</b>."
+msgstr "Kader: %d/24. Tippe einen Spieler, um seinem Team ein Angebot zu machen. Zum Verkaufen geh in den <b>Kader</b> und tippe <b>Käufer suchen</b>."
+
+msgid "Rosata"
+msgstr "Rosig"
+
+msgid "Rossa"
+msgstr "Rot"
+
+msgid "Rosse"
+msgstr "Rot"
+
+msgid "Rossi"
+msgstr "Rot"
+
+msgid "Rosso"
+msgstr "Rot"
+
+msgid "Rosso acceso"
+msgstr "Knallrot"
+
+msgid "Rosso per {n}!"
+msgstr "Rot für {n}!"
+
+msgid "Rosso ramato"
+msgstr "Kupferrot"
+
+msgid "Ruolo"
+msgstr "Position"
+
+msgid "Ruota"
+msgstr "Rad"
+
+msgid "S. Galvani"
+msgstr "S. Galvani"
+
+msgid "SCONFITTA"
+msgstr "NIEDERLAGE"
+
+msgid "SF Pro Display"
+msgstr "SF Pro Display"
+
+msgid "SF Pro Text"
+msgstr "SF Pro Text"
+
+msgid "SQUADRA"
+msgstr "TEAM"
+
+msgid "STATISTICHE E PAGELLE"
+msgstr "STATISTIK UND NOTEN"
+
+msgid "Sale con la squadra fino a centrocampo e oltre."
+msgstr "Rückt mit dem Team bis zur Mitte und weiter auf."
+
+msgid "Sale e torna secondo l'azione."
+msgstr "Rückt vor und zurück, je nach Spielzug."
+
+msgid "Sale un po' con la squadra."
+msgstr "Rückt etwas mit dem Team auf."
+
+msgid "Sale vicino alle punte ed entra in area sui cross e sui tiri."
+msgstr "Rückt zu den Spitzen auf und geht bei Flanken und Schüssen in den Strafraum."
+
+msgid "Salta"
+msgstr "Überspringen"
+
+msgid "Salta l'allenamento"
+msgstr "Training überspringen"
+
+msgid "Salto col pugno"
+msgstr "Faustsprung"
+
+msgid "Saluto militare"
+msgstr "Salutieren"
+
+msgid "Salva"
+msgstr "Speichern"
+
+msgid "Salva qui la squadra di adesso"
+msgstr "Aktuelles Team hier speichern"
+
+msgid "Salvata nella formazione %d"
+msgstr "In Formation %d gespeichert"
+
+msgid "Salvezza (non negli ultimi 2)"
+msgstr "Klassenerhalt (nicht letzte 2)"
+
+msgid "Salvezza (non negli ultimi 3)"
+msgstr "Klassenerhalt (nicht letzte 3)"
+
+msgid "Salvi"
+msgstr "Gerettet"
+
+msgid "Sbuffo"
+msgstr "Sbuffo"
+
+msgid "Scacchi"
+msgstr "Schach"
+
+msgid "Scambia"
+msgstr "Tauschen"
+
+msgid "Scarpe"
+msgstr "Schuhe"
+
+msgid "Scarpe del campione"
+msgstr "Schuhe des Stars"
+
+msgid "Scarta +%d"
+msgstr "Abgeben +%d"
+
+msgid "Scarta tutti +%d"
+msgstr "Alle abgeben +%d"
+
+msgid "Scartati: +%d crediti"
+msgstr "Abgegeben: +%d Credits"
+
+msgid "Scartato: +%d crediti"
+msgstr "Abgegeben: +%d Credits"
+
+msgid "Scatto"
+msgstr "Sprint"
+
+msgid "Scatto!"
+msgstr "Sprint!"
+
+msgid "Scheda"
+msgstr "Scheda"
+
+msgid "Schiene"
+msgstr "Schiene"
+
+msgid "Scia"
+msgstr "Scia"
+
+msgid "Sconfitta"
+msgstr "Niederlage"
+
+msgid "Scudo a coda"
+msgstr "Schweifschild"
+
+msgid "Scudo a punta"
+msgstr "Spitzschild"
+
+msgid "Scudo arcuato"
+msgstr "Bogenschild"
+
+msgid "Scudo classico"
+msgstr "Klassisch"
+
+msgid "Scura"
+msgstr "Dunkel"
+
+msgid "Se ha spazio sale col pallone fino a centrocampo."
+msgstr "Hat er Platz, trägt er den Ball bis zur Mitte."
+
+msgid "Se in mezzo c'è un avversario <b>curva la linea</b>: la palla gira dal lato della curva e <b>si alza</b>, scavalcando chi sta in mezzo. Più curvi, più va alta. Una linea appena storta resta un passaggio rasoterra."
+msgstr "Steht ein Gegner dazwischen, <b>bieg die Linie</b>: Der Ball dreht zur Seite der Kurve und <b>steigt</b> über den Gegner. Je stärker gebogen, desto höher. Eine nur leicht schiefe Linie bleibt ein flacher Pass."
+
+msgid "Se un avversario ti arriva <b>alla pari o alle spalle</b> il tempo rallenta e in basso compare <b>Scatto</b>: toccalo e il tuo giocatore si stacca e prosegue dritto. Puoi anche <b>passare</b> disegnando fino a un compagno. Con l'avversario davanti, invece, si dribbla o si passa."
+msgstr "Kommt ein Gegner <b>auf gleicher Höhe oder von hinten</b>, wird die Zeit langsamer und unten erscheint <b>Sprint</b>: Tipp darauf und dein Spieler zieht davon und läuft geradeaus. Du kannst auch <b>passen</b>, indem du bis zu einem Mitspieler zeichnest. Steht der Gegner vor dir, wird gedribbelt oder gepasst."
+
+msgid "Seconda"
+msgstr "Zweite"
+
+msgid "Seconda Divisione"
+msgstr "2. Liga"
+
+msgid "Secondo tempo"
+msgstr "Zweite Halbzeit"
+
+msgid "Segna %d gol"
+msgstr "Erziele %d Tore"
+
+msgid "Segna %d gol coi tuoi attaccanti (ATT)"
+msgstr "Erziele %d Tore mit deinen Stürmern (ST)"
+
+msgid "Segna %d gol coi tuoi difensori"
+msgstr "Erziele %d Tore mit deinen Verteidigern"
+
+msgid "Segna %d gol di testa"
+msgstr "Erziele %d Kopfballtore"
+
+msgid "Segna 3 gol"
+msgstr "Erziele 3 Tore"
+
+msgid "Segna 6 gol"
+msgstr "Erziele 6 Tore"
+
+msgid "Segna di testa"
+msgstr "Triff per Kopf"
+
+msgid "Segna il primo gol"
+msgstr "Erziele das erste Tor"
+
+msgid "Segna il primo gol di testa"
+msgstr "Erziele dein erstes Kopfballtor"
+
+msgid "Segna un gol con un difensore"
+msgstr "Triff mit einem Verteidiger"
+
+msgid "Segnalino"
+msgstr "Segnalino"
+
+msgid "Segoe UI"
+msgstr "Segoe UI"
+
+msgid "Sempre pallone e controllato"
+msgstr "Immer Ball und gesteuerter Spieler"
+
+msgid "Sempre sul filo del fuorigioco, scatta alle spalle dei difensori."
+msgstr "Immer an der Abseitslinie, startet hinter die Verteidiger."
+
+msgid "Senza maniche"
+msgstr "Ärmellos"
+
+msgid "Sereno"
+msgstr "Klar"
+
+msgid "Serve almeno un portiere"
+msgstr "Mindestens ein Torwart nötig"
+
+msgid "Servono almeno 14 giocatori in rosa"
+msgstr "Mindestens 14 Spieler im Kader nötig"
+
+msgid "Sfida aperta"
+msgstr "Duell offen"
+
+msgid "Sfida rifiutata"
+msgstr "Duell abgelehnt"
+
+msgid "Sfida un amico"
+msgstr "Fordere einen Freund"
+
+msgid "Sfida un amico vicino: tutti e due sulla stessa rete Wi-Fi, ognuno con la sua squadra."
+msgstr "Fordere einen Freund in der Nähe: beide im selben WLAN, jeder mit seinem Team."
+
+msgid "Sfide vicine"
+msgstr "Duelle in der Nähe"
+
+msgid "Sfondo"
+msgstr "Sfondo"
+
+msgid "Si abbassa verso il pallone e fa da appoggio, niente tagli alle spalle."
+msgstr "Lässt sich zum Ball fallen und dient als Anspielstation, keine Läufe in die Tiefe."
+
+msgid "Si tira coi gesti della partita: linea che finisce in porta, curvala per l'effetto. Gol = %d punti, vicino al palo +%d, sotto la traversa +%d."
+msgstr "Geschossen wird wie im Spiel: Linie, die im Tor endet, gebogen für Effet. Tor = %d Punkte, nah am Pfosten +%d, unter die Latte +%d."
+
+msgid "Si torna alla punizione"
+msgstr "Zurück zum Freistoß"
+
+msgid "Sicuro? Si riparte dalla Terza Divisione"
+msgstr "Sicher? Neustart in der 3. Liga"
+
+msgid "Sicuro? Tocca di nuovo per cancellare tutto"
+msgstr "Sicher? Nochmal tippen, um alles zu löschen"
+
+msgid "Simbolo"
+msgstr "Symbol"
+
+msgid "Snello"
+msgstr "Schlank"
+
+msgid "Soldi"
+msgstr "Soldi"
+
+msgid "Soldi insufficienti"
+msgstr "Nicht genug Geld"
+
+msgid "Sole"
+msgstr "Sonne"
+
+msgid "Solo sabato e domenica: 4 giocatori dall'80 in su"
+msgstr "Nur samstags und sonntags: 4 Spieler ab 80"
+
+msgid "Sombrero"
+msgstr "Sombrero"
+
+msgid "Sopracciglia"
+msgstr "Brauen"
+
+msgid "Sottili"
+msgstr "Schmal"
+
+msgid "Sotto la traversa"
+msgstr "Unter die Latte"
+
+msgid "Sovrapposizione"
+msgstr "Hinterlaufen"
+
+msgid "Spagna"
+msgstr "Spanien"
+
+msgid "Sparring %d"
+msgstr "Sparring %d"
+
+msgid "Spazzola"
+msgstr "Bürste"
+
+msgid "Spenta"
+msgstr "Aus"
+
+msgid "Spento"
+msgstr "Aus"
+
+msgid "Spiga"
+msgstr "Ähre"
+
+msgid "Sponda!"
+msgstr "Ablage!"
+
+msgid "Sporting"
+msgstr "Sporting"
+
+msgid "Squadra"
+msgstr "Team"
+
+msgid "Squadra "
+msgstr "Team "
+
+msgid "Squadra bassa; appena si ruba palla, passaggi rapidi in avanti."
+msgstr "Tiefes Team; nach Ballgewinn schnelle Pässe nach vorne."
+
+msgid "Squadra non valida"
+msgstr "Ungültiges Team"
+
+msgid "Sta attaccato all'avversario vicino e prova ad anticiparlo."
+msgstr "Klebt am nahen Gegenspieler und versucht, ihn abzufangen."
+
+msgid "Stadio"
+msgstr "Stadio"
+
+msgid "Stagione %d · giornata %d di %d · soldi %s · forza %d"
+msgstr "Saison %d · Spieltag %d von %d · Geld %s · Stärke %d"
+
+msgid "Stagione finita"
+msgstr "Saison beendet"
+
+msgid "Stat"
+msgstr "Stat"
+
+msgid "Statistiche"
+msgstr "Statistiken"
+
+msgid "Stella"
+msgstr "Stern"
+
+msgid "Stemma"
+msgstr "Wappen"
+
+msgid "Stemma salvato"
+msgstr "Wappen gespeichert"
+
+msgid "Stendardo"
+msgstr "Banner"
+
+msgid "Stile della divisa"
+msgstr "Dress-Stil"
+
+msgid "Stile difensivo"
+msgstr "Defensivstil"
+
+msgid "Stile offensivo"
+msgstr "Offensivstil"
+
+msgid "Stipendi"
+msgstr "Gehälter"
+
+msgid "Stop e passaggio: cerca subito il compagno libero."
+msgstr "Stoppen und passen: sucht sofort den freien Mitspieler."
+
+msgid "Stop e via"
+msgstr "Stopp & los"
+
+msgid "Stringe tra il terzino e il centrale avversario."
+msgstr "Stößt zwischen AV und IV des Gegners."
+
+msgid "Sud"
+msgstr "Sud"
+
+msgid "Sudamerica"
+msgstr "Südamerika"
+
+msgid "Suola"
+msgstr "Sohle"
+
+msgid "Suola e giro"
+msgstr "Sohle & Drehung"
+
+msgid "Suola indietro e via"
+msgstr "Sohle zurück & los"
+
+msgid "T. Carrara"
+msgstr "T. Carrara"
+
+msgid "T. Silva"
+msgstr "T. Silva"
+
+msgid "TAG"
+msgstr "TAG"
+
+msgid "TAG|%d|%s"
+msgstr "TAG|%d|%s"
+
+msgid "TD"
+msgstr "RV"
+
+msgid "TES"
+msgstr "KOP"
+
+msgid "TIR"
+msgstr "SCH"
+
+msgid "TORNA AL RISULTATO"
+msgstr "ZURÜCK ZUM ERGEBNIS"
+
+msgid "TS"
+msgstr "LV"
+
+msgid "Taglio"
+msgstr "Frisur"
+
+msgid "Taglio secco"
+msgstr "Harter Haken"
+
+msgid "Tanti passaggi corti e pazienza, pochi lanci; appoggi sempre vicini."
+msgstr "Viele kurze Pässe und Geduld, wenig lange Bälle; immer nahe Anspielstationen."
+
+msgid "Telecamera"
+msgstr "Telecamera"
+
+msgid "Telo"
+msgstr "Telo"
+
+msgid "Terza"
+msgstr "Dritte"
+
+msgid "Terza Divisione"
+msgstr "3. Liga"
+
+msgid "Terzino bloccato"
+msgstr "Defensiver AV"
+
+msgid "Terzino destro"
+msgstr "Rechter Verteidiger"
+
+msgid "Terzino sinistro"
+msgstr "Linker Verteidiger"
+
+msgid "Testa"
+msgstr "Testa"
+
+msgid "Tettoia"
+msgstr "Tettoia"
+
+msgid "Tiene il suo posto a centrocampo."
+msgstr "Hält seine Position im Mittelfeld."
+
+msgid "Tiene il suo posto dietro le punte."
+msgstr "Hält seine Position hinter den Spitzen."
+
+msgid "Tieni"
+msgstr "Behalten"
+
+msgid "Tieni tutti"
+msgstr "Alle behalten"
+
+msgid "Tile"
+msgstr "Tile"
+
+msgid "Tinta unita"
+msgstr "Einfarbig"
+
+msgid "Tira il tuo campione: [color=#ffd93d][b]%s[/b][/color] · Tiro %d"
+msgstr "Dein Star schießt: [color=#ffd93d][b]%s[/b][/color] · Schuss %d"
+
+msgid "Tiri"
+msgstr "Schüsse"
+
+msgid "Tiri da lontano"
+msgstr "Fernschüsse"
+
+msgid "Tiri in porta"
+msgstr "Schüsse aufs Tor"
+
+msgid "Tiri, punizioni, rigori: batti il record"
+msgstr "Schüsse, Freistöße, Elfer: knack den Rekord"
+
+msgid "Tiro"
+msgstr "Schuss"
+
+msgid "Tiro a giro"
+msgstr "Schlenzer"
+
+msgid "Tiro di {n}: fuori di poco."
+msgstr "Schuss von {n}: knapp vorbei."
+
+msgid "Tiro rasoterra"
+msgstr "Flachschuss"
+
+msgid "Titolo"
+msgstr "Titel"
+
+msgid "Tocca di nuovo per confermare"
+msgstr "Nochmal tippen zum Bestätigen"
+
+msgid "Tocca per aprire"
+msgstr "Tippen zum Öffnen"
+
+msgid "Tocca per continuare"
+msgstr "Tippen zum Fortfahren"
+
+msgid "Tocca per finire"
+msgstr "Tippen zum Beenden"
+
+msgid "Tocca per saltare"
+msgstr "Tippen zum Überspringen"
+
+msgid "Tocca un giocatore per sceglierlo · tocca il campo per mandarlo lì\nTrascina per spostare la visuale"
+msgstr "Tippe einen Spieler zum Auswählen · tippe aufs Feld, um ihn hinzuschicken\nZiehen, um die Ansicht zu bewegen"
+
+msgid "Tocca un giocatore per vederlo, trascinalo su un altro per scambiarli."
+msgstr "Tippe einen Spieler zum Ansehen, zieh ihn auf einen anderen zum Tauschen."
+
+msgid "Tolto dalla vendita"
+msgstr "Vom Verkauf zurückgezogen"
+
+msgid "Tondi"
+msgstr "Rund"
+
+msgid "Tondo"
+msgstr "Rund"
+
+msgid "Torna alla partita"
+msgstr "Zurück zum Spiel"
+
+msgid "Torna domani per altri crediti"
+msgstr "Komm morgen für mehr Credits wieder"
+
+msgid "Torna secondo l'azione."
+msgstr "Arbeitet je nach Spielzug zurück."
+
+msgid "Tornado"
+msgstr "Tornado"
+
+msgid "Toro"
+msgstr "Stier"
+
+msgid "Torre"
+msgstr "Turm"
+
+msgid "Traguardi"
+msgstr "Meilensteine"
+
+msgid "Tramonto"
+msgstr "Abend"
+
+msgid "Trascina uno della panchina su un titolare per il cambio: restano %d cambi su %d."
+msgstr "Zieh einen Bankspieler auf einen Startspieler zum Wechseln: noch %d von %d Wechseln."
+
+msgid "Trascinalo su un altro per scambiarli"
+msgstr "Zieh ihn auf einen anderen zum Tauschen"
+
+msgid "Trascinalo su un giocatore in campo"
+msgstr "Zieh ihn auf einen Spieler auf dem Platz"
+
+msgid "Tre attaccanti larghi, ali che puntano il fondo e crossano."
+msgstr "Drei breite Stürmer, Flügel gehen zur Grundlinie und flanken."
+
+msgid "Tre dietro, due mediani, due esterni e un trequartista per le due punte."
+msgstr "Dreierkette, zwei Sechser, zwei Außen und ein Zehner für die zwei Spitzen."
+
+msgid "Tre difensori e tre attaccanti: tanta gente in avanti, rischiosa."
+msgstr "Drei Verteidiger und drei Stürmer: viele Leute vorne, riskant."
+
+msgid "Treccine"
+msgstr "Zöpfchen"
+
+msgid "Trequartista"
+msgstr "Offensives Mittelfeld"
+
+msgid "Triplo elastico"
+msgstr "Dreifach-Elastico"
+
+msgid "Trottola"
+msgstr "Kreisel"
+
+msgid "Tuffo"
+msgstr "Hechtsprung"
+
+msgid "Tunnel"
+msgstr "Tunnel"
+
+msgid "Tutti"
+msgstr "Alle"
+
+msgid "Tutti e tre: +%s in più · %d/%d fatti · cambiano a mezzanotte. Contano le partite della carriera (campionato, Champions, amichevoli)."
+msgstr "Alle drei: +%s extra · %d/%d erledigt · neu um Mitternacht. Es zählen Karrierespiele (Liga, Champions, Testspiele)."
+
+msgid "Tutti gli obiettivi di oggi"
+msgstr "Alle Ziele von heute"
+
+msgid "Tutti presi"
+msgstr "Alle geholt"
+
+msgid "USCITO"
+msgstr "RAUS"
+
+msgid "Ultima: %s [color=#eef3fb][b]%d – %d[/b][/color] %s"
+msgstr "Letztes: %s [color=#eef3fb][b]%d – %d[/b][/color] %s"
+
+msgid "Un anno in più per tutti (il campione no). Le statistiche cambiano adesso, una volta a metà stagione: con la [b]media dei voti[/b] e l'[b]età[/b] (i giovani crescono, i più vecchi calano)."
+msgstr "Alle ein Jahr älter (außer dem Star). Die Werte ändern sich jetzt, einmal zur Saisonmitte: nach [b]Notenschnitt[/b] und [b]Alter[/b] (Junge legen zu, Ältere bauen ab)."
+
+msgid "Un mediano davanti alla difesa, quattro in mezzo, una punta."
+msgstr "Ein Sechser vor der Abwehr, vier in der Mitte, eine Spitze."
+
+msgid "Un po' di tutto: passaggi, corse e tiri quando c'è l'occasione."
+msgstr "Von allem etwas: Pässe, Läufe und Schüsse, wenn sich die Chance bietet."
+
+msgid "Un po' in profondità e un po' incontro."
+msgstr "Mal in die Tiefe, mal entgegen."
+
+msgid "Un po' largo e un po' dentro, secondo l'azione."
+msgstr "Mal breit, mal innen, je nach Spielzug."
+
+msgid "Una linea che <b>finisce dentro la porta</b> è un tiro. Se è <b>dritta</b> il tiro è <b>rasoterra</b>, forte e teso verso il punto dove l'hai finita."
+msgstr "Eine Linie, die <b>im Tor endet</b>, ist ein Schuss. Ist sie <b>gerade</b>, ist der Schuss <b>flach</b>, hart und straff zu der Stelle, wo sie endet."
+
+msgid "Una nuova carriera sostituisce quella salvata."
+msgstr "Eine neue Karriere ersetzt die gespeicherte."
+
+msgid "Unione"
+msgstr "Unione"
+
+msgid "Uno va sul portatore, gli altri tengono la posizione."
+msgstr "Einer geht auf den Ballführer, die anderen halten Position."
+
+msgid "Usa questa formazione"
+msgstr "Diese Formation nutzen"
+
+msgid "Uscite alte"
+msgstr "Läuft weit heraus"
+
+msgid "V. Benali"
+msgstr "V. Benali"
+
+msgid "VE"
+msgstr "VE"
+
+msgid "VEL"
+msgstr "TEM"
+
+msgid "VIR"
+msgstr "VIR"
+
+msgid "VITTORIA"
+msgstr "SIEG"
+
+msgid "VS"
+msgstr "VS"
+
+msgid "VScrollBar"
+msgstr "VScrollBar"
+
+msgid "Va addosso ai difensori quando impostano."
+msgstr "Attackiert die Verteidiger im Spielaufbau."
+
+msgid "Valore"
+msgstr "Wert"
+
+msgid "Vantaggio!"
+msgstr "Vorteil!"
+
+msgid "Vedi le offerte"
+msgstr "Angebote ansehen"
+
+msgid "Velocità"
+msgstr "Tempo"
+
+msgid "Velocità massima"
+msgstr "Höchstgeschwindigkeit"
+
+msgid "Verde"
+msgstr "Grün"
+
+msgid "Veronica"
+msgstr "Veronica"
+
+msgid "Veronica di classe"
+msgstr "Edle Veronica"
+
+msgid "Versione %s"
+msgstr "Version %s"
+
+msgid "Versioni diverse del gioco: aggiornate tutti e due"
+msgstr "Unterschiedliche Spielversionen: beide aktualisieren"
+
+msgid "Vibrazione"
+msgstr "Vibration"
+
+msgid "Vicino al palo"
+msgstr "Nah am Pfosten"
+
+msgid "Video finiti"
+msgstr "Keine Videos mehr"
+
+msgid "Viene incontro"
+msgstr "Kommt entgegen"
+
+msgid "Vincere il titolo"
+msgstr "Meister werden"
+
+msgid "Vinci %d partite"
+msgstr "Gewinne %d Spiele"
+
+msgid "Vinci %d partite con 3 o più gol di scarto"
+msgstr "Gewinne %d Spiele mit 3+ Toren Vorsprung"
+
+msgid "Vinci %d volte la Champions"
+msgstr "Gewinne %d Mal die Champions"
+
+msgid "Vinci %d volte la Prima Divisione"
+msgstr "Gewinne %d Mal die 1. Liga"
+
+msgid "Vinci 2 partite"
+msgstr "Gewinne 2 Spiele"
+
+msgid "Vinci con 3 o più gol di scarto"
+msgstr "Gewinne mit 3+ Toren Vorsprung"
+
+msgid "Vinci con almeno 2 gol di scarto"
+msgstr "Gewinne mit mind. 2 Toren Vorsprung"
+
+msgid "Vinci la Champions"
+msgstr "Gewinne die Champions"
+
+msgid "Vinci la Prima Divisione"
+msgstr "Gewinne die 1. Liga"
+
+msgid "Vinci la prima partita"
+msgstr "Gewinne dein erstes Spiel"
+
+msgid "Vinci una partita"
+msgstr "Gewinne ein Spiel"
+
+msgid "Viola"
+msgstr "Lila"
+
+msgid "Virtus"
+msgstr "Virtus"
+
+msgid "Virtus Borgoalto"
+msgstr "Virtus Borgoalto"
+
+msgid "Viso"
+msgstr "Gesicht"
+
+msgid "Vittoria!"
+msgstr "Sieg!"
+
+msgid "Voto da 4 a 10: base 6, più per gol, assist, dribbling, contrasti e parate, meno per gol subiti e palle perse; il risultato conta un po'."
+msgstr "Note von 4 bis 10: Basis 6, mehr für Tore, Vorlagen, Dribblings, Tacklings und Paraden, weniger für Gegentore und Ballverluste; das Ergebnis zählt etwas."
+
+msgid "Vuota: tocca per salvarci la squadra di adesso."
+msgstr "Leer: tippen, um das aktuelle Team hier zu speichern."
+
+msgid "Vuoto"
+msgstr "Leer"
+
+msgid "Weekend"
+msgstr "Weekend"
+
+msgid "Y. Moreau"
+msgstr "Y. Moreau"
+
+msgid "ZXCVBNM.-"
+msgstr "ZXCVBNM.-"
+
+msgid "[^A-Za-z]"
+msgstr "[^A-Za-z]"
+
+msgid "[^A-Za-zÀ-ú]"
+msgstr "[^A-Za-zÀ-ú]"
+
+msgid "[b]"
+msgstr "[b]"
+
+msgid "[b]%s cresce:[/b] %s"
+msgstr "[b]%s legt zu:[/b] %s"
+
+msgid "[b]%s[/b] %s · %d anni · %s · %d → [color=%s][b]%d[/b] (%s%d)[/color]"
+msgstr "[b]%s[/b] %s · %d J. · %s · %d → [color=%s][b]%d[/b] (%s%d)[/color]"
+
+msgid "[b]%s[/b] (%s) chiede [color=#ffd93d][b]%s[/b][/color]"
+msgstr "[b]%s[/b] (%s) verlangt [color=#ffd93d][b]%s[/b][/color]"
+
+msgid "[b]%s[/b] offre [color=#4aeb9f][b]%s[/b][/color] · %s"
+msgstr "[b]%s[/b] bietet [color=#4aeb9f][b]%s[/b][/color] · %s"
+
+msgid "[b]%s[/b] · %s"
+msgstr "[b]%s[/b] · %s"
+
+msgid "[b]Energia:[/b] il campione riparte al 100%%; gli altri recuperano %d punti, %d chi ha riposato (vedi la barretta in Rosa)."
+msgstr "[b]Energie:[/b] Dein Star startet wieder mit 100%%; die anderen erholen sich um %d Punkte, %d wer pausiert hat (siehe Balken im Kader)."
+
+msgid "[center]%s [color=%s][b]%s[/b][/color][/center]"
+msgstr "[center]%s [color=%s][b]%s[/b][/color][/center]"
+
+msgid "[center]Loro: [color=#eef3fb][b]%s[/b][/color][/center]"
+msgstr "[center]Gegner: [color=#eef3fb][b]%s[/b][/color][/center]"
+
+msgid "[center]Obiettivo della nuova stagione: [b]%s[/b][/center]"
+msgstr "[center]Ziel der neuen Saison: [b]%s[/b][/center]"
+
+msgid "[center]forza [color=#eef3fb][b]%d[/b][/color][/center]"
+msgstr "[center]Stärke [color=#eef3fb][b]%d[/b][/color][/center]"
+
+msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d/%d[/b]"
+msgstr "[color=#4aeb9f][b]%s[/b][/color] · Kader [b]%d/%d[/b]"
+
+msgid "[color=#4aeb9f][b]Offerta:[/b][/color] %s offre %s per %s."
+msgstr "[color=#4aeb9f][b]Angebot:[/b][/color] %s bietet %s für %s."
+
+msgid "[color=#ff7079][b]Infortunio:[/b][/color] %s si è fatto male: fuori %d %s."
+msgstr "[color=#ff7079][b]Verletzung:[/b][/color] %s hat sich verletzt: fällt %d %s aus."
+
+msgid "[color=#ffd93d][b]"
+msgstr "[color=#ffd93d][b]"
+
+msgid "[color=#ffd93d][b]Bonus del giorno: +%d crediti[/b][/color]%s"
+msgstr "[color=#ffd93d][b]Tagesbonus: +%d Credits[/b][/color]%s"
+
+msgid "[color=#ffd93d][b]Derby vinto![/b][/color] Premio in più dalla società."
+msgstr "[color=#ffd93d][b]Derby gewonnen![/b][/color] Extraprämie vom Verein."
+
+msgid "[color=#ffd93d][b]MIGLIORE IN CAMPO[/b][/color]"
+msgstr "[color=#ffd93d][b]SPIELER DES SPIELS[/b][/color]"
+
+msgid "[color=#ffd93d][b]Metà stagione![/b][/color] Un anno in più per tutti (il campione no) e statistiche aggiornate con la media dei voti: tocca CONTINUA per il riepilogo."
+msgstr "[color=#ffd93d][b]Saisonmitte![/b][/color] Alle ein Jahr älter (außer dem Star) und Werte nach Notenschnitt angepasst: tippe WEITER für die Übersicht."
+
+msgid "[color=#ffd93d][b]Obiettivi completati[/b][/color]"
+msgstr "[color=#ffd93d][b]Ziele erreicht[/b][/color]"
+
+msgid "[color=#ffd93d][b]Video guardato: +%d crediti[/b][/color]"
+msgstr "[color=#ffd93d][b]Video angesehen: +%d Credits[/b][/color]"
+
+msgid "[color=#ffd93d][b]★ Traguardo: %s[/b][/color] +%s"
+msgstr "[color=#ffd93d][b]★ Meilenstein: %s[/b][/color] +%s"
+
+msgid "[color=#ffe14a][b]"
+msgstr "[color=#ffe14a][b]"
+
+msgid "[color=#ffe45e][b]★ CAMPIONE[/b][/color]"
+msgstr "[color=#ffe45e][b]★ STAR[/b][/color]"
+
+msgid "[color=%s]%s %s%d[/color]"
+msgstr "[color=%s]%s %s%d[/color]"
+
+msgid "[color=%s]in calo[/color]"
+msgstr "[color=%s]baut ab[/color]"
+
+msgid "[color=%s]in crescita[/color]"
+msgstr "[color=%s]legt zu[/color]"
+
+msgid "[font_size=11][color=#ffe14a][b]%s · PROVA %d DI %d[/b][/color][/font_size]\n"
+msgstr "[font_size=11][color=#ffe14a][b]%s · ÜBUNG %d VON %d[/b][/color][/font_size]\n"
+
+msgid "[font_size=11][color=#ffe14a][b]%s · TENTATIVO %d DI %d[/b][/color][/font_size]\n"
+msgstr "[font_size=11][color=#ffe14a][b]%s · VERSUCH %d VON %d[/b][/color][/font_size]\n"
+
+msgid "[font_size=13]Forza squadra [/font_size][font_size=20][color=#ffd93d][b]%d[/b][/color][/font_size]"
+msgstr "[font_size=13]Teamstärke [/font_size][font_size=20][color=#ffd93d][b]%d[/b][/color][/font_size]"
+
+msgid "[lb]"
+msgstr "[lb]"
+
+msgid "[right]"
+msgstr "[right]"
+
+msgid "^.*\\.\\s*"
+msgstr "^.*\\.\\s*"
+
+msgid "allenamento: %s · lezione %d di %d · prove riuscite %d · per lezione %s"
+msgstr "Training: %s · Lektion %d von %d · Übungen geschafft %d · pro Lektion %s"
+
+msgid "ancora %d giornate"
+msgstr "noch %d Spieltage"
+
+msgid "ancora %d per salire"
+msgstr "noch %d bis zum Aufstieg"
+
+msgid "bot: "
+msgstr "bot: "
+
+msgid "ch%d"
+msgstr "ch%d"
+
+msgid "color:a"
+msgstr "color:a"
+
+msgid "crest."
+msgstr "crest."
+
+msgid "entra %s, esce %s"
+msgstr "rein %s, raus %s"
+
+msgid "es. Atletico Sole"
+msgstr "z. B. Atletico Sole"
+
+msgid "esulta%d"
+msgstr "esulta%d"
+
+msgid "fatto ✓"
+msgstr "erledigt ✓"
+
+msgid "fine partita %s %d - %d %s · tempo di gioco %.0f s · %s"
+msgstr "Spielende %s %d - %d %s · Spielzeit %.0f s · %s"
+
+msgid "fuori con"
+msgstr "auswärts bei"
+
+msgid "gioca:"
+msgstr "gioca:"
+
+msgid "gioca:prove"
+msgstr "gioca:prove"
+
+msgid "gioco fermo"
+msgstr "Spiel unterbrochen"
+
+msgid "gol subiti"
+msgstr "Gegentore"
+
+msgid "gol subito"
+msgstr "Gegentor"
+
+msgid "il migliore della squadra"
+msgstr "der Beste im Team"
+
+msgid "in casa con"
+msgstr "zu Hause gegen"
+
+msgid "in corso"
+msgstr "läuft"
+
+msgid "istr:"
+msgstr "istr:"
+
+msgid "istr:%d"
+msgstr "istr:%d"
+
+msgid "l'avversario"
+msgstr "der Gegner"
+
+msgid "media %s"
+msgstr "Schnitt %s"
+
+msgid "menu provvisorio · schermata \"%s\""
+msgstr "vorläufiges Menü · Bildschirm \"%s\""
+
+msgid "modulate:a"
+msgstr "modulate:a"
+
+msgid "motore %.0f MB"
+msgstr "Engine %.0f MB"
+
+msgid "nessun effetto"
+msgstr "kein Effekt"
+
+msgid "nomi sopra i giocatori (%s): %.3f ms a fotogramma\n"
+msgstr "Namen über den Spielern (%s): %.3f ms pro Frame\n"
+
+msgid "non ha giocato"
+msgstr "nicht gespielt"
+
+msgid "palla persa"
+msgstr "Ballverlust"
+
+msgid "palle perse"
+msgstr "Ballverluste"
+
+msgid "piazzati:"
+msgstr "piazzati:"
+
+msgid "position:y"
+msgstr "position:y"
+
+msgid "primi\\u00a0"
+msgstr "primi\\u00a0"
+
+msgid "prove %s: punti %d · gol %d su %d · %s · record %d%s"
+msgstr "Übungen %s: Punkte %d · Tore %d von %d · %s · Rekord %d%s"
+
+msgid "prove: niente"
+msgstr "Übungen: keine"
+
+msgid "rete-prova: turni %d/%d, risultato %s / %s, %s, desync %s"
+msgstr "rete-prova: Ticks %d/%d, Ergebnis %s / %s, %s, Desync %s"
+
+msgid "slot:"
+msgstr "slot:"
+
+msgid "squadra %d"
+msgstr "Team %d"
+
+msgid "style."
+msgstr "style."
+
+msgid "t%d"
+msgstr "t%d"
+
+msgid "ultima giornata"
+msgstr "letzter Spieltag"
+
+msgid "video %.0f MB"
+msgstr "Video %.0f MB"
+
+msgid "{a} serve {n}: è gol!"
+msgstr "{a} bedient {n}: Tor!"
+
+msgid "{n} calcia, ma la porta è lontana."
+msgstr "{n} schießt, aber das Tor ist weit weg."
+
+msgid "{n} calcia, {o} c'è!"
+msgstr "{n} schießt, {o} ist da!"
+
+msgid "{n} calcia, {o} si oppone!"
+msgstr "{n} schießt, {o} wehrt ab!"
+
+msgid "{n} ci prova, palla a lato."
+msgstr "{n} versucht es, Ball geht vorbei."
+
+msgid "{n} colpisce il palo!"
+msgstr "{n} trifft den Pfosten!"
+
+msgid "{n} insacca: palla in fondo al sacco!"
+msgstr "{n} versenkt ihn: Ball im Netz!"
+
+msgid "{n} la mette dentro! {s} esulta."
+msgstr "{n} macht ihn rein! {s} jubelt."
+
+msgid "{n} ruba palla a {o}."
+msgstr "{n} nimmt {o} den Ball ab."
+
+msgid "{n} salta {o} con un dribbling."
+msgstr "{n} lässt {o} mit einem Dribbling stehen."
+
+msgid "{n} se ne va: {o} è saltato."
+msgstr "{n} zieht davon: {o} ist ausgespielt."
+
+msgid "{n} segna su assist di {a}!"
+msgstr "{n} trifft nach Vorlage von {a}!"
+
+msgid "{n} stende {o}, punizione per {z}."
+msgstr "{n} legt {o}, Freistoß für {z}."
+
+msgid "{o} dice di no a {n}!"
+msgstr "{o} sagt Nein zu {n}!"
+
+msgid "{o} salva la porta!"
+msgstr "{o} rettet!"
+
+msgid "{s} guadagna un calcio d'angolo."
+msgstr "{s} holt einen Eckstoß heraus."
+
+msgid "ÀÈÉÌÒÙ"
+msgstr "ÀÈÉÌÒÙ"
+
+msgid "‹ › Trascina il campo per girare la visuale"
+msgstr "‹ › Zieh übers Feld, um die Ansicht zu drehen"
+
+msgid "↑ attacca %s"
+msgstr "↑ greift an: %s"
+
+msgid "↓ attacca %s"
+msgstr "↓ greift an: %s"
+
+msgid "● %d %s per i tuoi"
+msgstr "● %d %s für deine"
+
+msgid "● Giocatori da scegliere"
+msgstr "● Spieler zum Auswählen"
+
+msgid "● Pacchetto gratis!"
+msgstr "● Gratis-Pack!"
+
+msgid "● REPLAY"
+msgstr "● WIEDERHOLUNG"
+
+msgid "★ ASSICURATO"
+msgstr "★ GARANTIERT"
+
+msgid "★ Traguardo:"
+msgstr "★ Meilenstein:"
+
+msgid "✓ Oggi:"
+msgstr "✓ Heute:"
+
+msgid "%s (valutazione %d-%d):"
+msgstr "%s (Wertung %d-%d):"
+
+msgid "+%d%% di crediti in più"
+msgstr "+%d%% mehr Credits"
+
+msgid "+%s: grazie!"
+msgstr "+%s: danke!"
+
+msgid "Carta %d"
+msgstr "Karte %d"
+
+msgid "Carte %d-%d"
+msgstr "Karten %d-%d"
+
+msgid "Compra crediti ▴"
+msgstr "Credits kaufen ▴"
+
+msgid "Compra crediti ▾"
+msgstr "Credits kaufen ▾"
+
+msgid "Conferma %s"
+msgstr "%s bestätigen"
+
+msgid "In un pacchetto: %s"
+msgstr "In einem Pack: %s"
+
+msgid "Ogni %d pacchetti di questo tipo uno ha un giocatore assicurato da %d a %d."
+msgstr "Alle %d Packs dieser Art enthält eines einen garantierten Spieler mit %d bis %d."
+
+msgid "Ogni carta"
+msgstr "Jede Karte"
+
+msgid "PROBABILITÀ"
+msgstr "WAHRSCHEINLICHKEITEN"
+
+msgid "Probabilità ▴"
+msgstr "Wahrscheinlichkeiten ▴"
+
+msgid "Probabilità ▾"
+msgstr "Wahrscheinlichkeiten ▾"
+
+msgid "Versione di prova: nessun pagamento, i crediti arrivano subito. Nel gioco sull'App Store qui si pagherà davvero."
+msgstr "Testversion: keine Zahlung, die Credits kommen sofort. Im Spiel aus dem App Store wird hier wirklich bezahlt."
+
+msgid "almeno un %s: %s"
+msgstr "mindestens ein %s: %s"

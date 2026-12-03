@@ -60,7 +60,7 @@ func costruisci() -> void:
 	var n_off: int = Mercato.aperte(s).size()
 	var schede := U.hbox(8)
 	schede.add_child(U.chip("Compra", vista == "compra", _vista.bind("compra")))
-	schede.add_child(U.chip("Offerte per i tuoi (%d)" % n_off if n_off > 0 else "Offerte per i tuoi", vista == "offerte", _vista.bind("offerte")))
+	schede.add_child(U.chip(Lingua.t("Offerte per i tuoi (%d)") % n_off if n_off > 0 else Lingua.t("Offerte per i tuoi"), vista == "offerte", _vista.bind("offerte")))
 	corpo.add_child(schede)
 	if vista == "offerte":
 		_costruisci_offerte(s)
@@ -89,8 +89,8 @@ func costruisci() -> void:
 			sotto.add_child(c)
 		corpo.add_child(sotto)
 		if Mercato.e_ruolo(filtro):
-			corpo.add_child(U.ricco("<b>%s</b>: prima chi ha questo ruolo, poi chi lo ha come seconda scelta, poi i ruoli compatibili." % Ruoli.nome(filtro), 13.0, T.NOTE, false))
-	corpo.add_child(U.ricco("Rosa: %d/24. Tocca un giocatore per fare un'offerta alla sua squadra. Per vendere vai in <b>Rosa</b> e tocca <b>Cerca acquirenti</b>." % s.squad.size(), 13.5, T.NOTE, false))
+			corpo.add_child(U.ricco(Lingua.t("<b>%s</b>: prima chi ha questo ruolo, poi chi lo ha come seconda scelta, poi i ruoli compatibili.") % Ruoli.nome(filtro), 13.0, T.NOTE, false))
+	corpo.add_child(U.ricco(Lingua.t("Rosa: %d/24. Tocca un giocatore per fare un'offerta alla sua squadra. Per vendere vai in <b>Rosa</b> e tocca <b>Cerca acquirenti</b>.") % s.squad.size(), 13.5, T.NOTE, false))
 	var righe := U.vbox(7)
 	for g: Dictionary in _lista():
 		var k := Mercato.chiave(str(g.squadra.id), int(g.i))
@@ -137,9 +137,9 @@ func _riga(g: Dictionary, s: Dictionary, k: String) -> Control:
 	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nome.alignment = BoxContainer.ALIGNMENT_CENTER
 	nome.add_child(U.corto(str(p.name), 15, T.TXT, T.PESO_FORTE))
-	var riga2 := "%s · %d anni" % [str(g.squadra.short), int(p.age)]
+	var riga2 := Lingua.t("%s · %d anni") % [str(g.squadra.short), int(p.age)]
 	if Mercato.e_ruolo(filtro) and int(g.get("livello", 0)) > 0: # ricerca per ruolo: perché è nella lista
-		riga2 += " · " + ("2ª scelta %s" % filtro if int(g.livello) == 1 else "compatibile")
+		riga2 += " · " + (Lingua.t("2ª scelta %s") % filtro if int(g.livello) == 1 else "compatibile")
 	nome.add_child(U.testo(riga2, 11.5, T.DIM, T.PESO_MEDIO))
 	h.add_child(nome)
 	h.add_child(U.valutazione(o, D.ovr_cls(o)))
@@ -177,19 +177,19 @@ func _pannello_offerta(g: Dictionary, s: Dictionary) -> Control:
 	var i := int(g.i)
 	var chiesto := int(g.prezzo)
 	var v := U.vbox(8)
-	var chi := "il migliore della squadra" if g.migliore else "titolare"
-	v.add_child(U.bb("[b]%s[/b] (%s) chiede [color=#ffd93d][b]%s[/b][/color]" % [U.esc(str(g.squadra.name)), chi, D.fmt_money(chiesto)], 13.5, Color("#d7e1f3")))
+	var chi := Lingua.t("il migliore della squadra") if g.migliore else Lingua.t("titolare")
+	v.add_child(U.bb(Lingua.t("[b]%s[/b] (%s) chiede [color=#ffd93d][b]%s[/b][/color]") % [U.esc(str(g.squadra.name)), chi, D.fmt_money(chiesto)], 13.5, Color("#d7e1f3")))
 	var tr: Variant = Mercato.trattativa(s, tid, i)
 	if tr is Dictionary and tr.esito == "rifiuta":
 		v.add_child(U.paragrafo("Offerta rifiutata. Riprova alla prossima giornata.", 13.5, T.BAD))
 		return v
 	if tr is Dictionary and tr.esito == "contro":
-		v.add_child(U.paragrafo("Controfferta: vogliono %s." % D.fmt_money(float(tr.prezzo)), 13.5, T.GOLD))
-		v.add_child(U.bottone("Accetta per %s" % D.fmt_money(float(tr.prezzo)), "", func() -> void:
+		v.add_child(U.paragrafo(Lingua.t("Controfferta: vogliono %s.") % D.fmt_money(float(tr.prezzo)), 13.5, T.GOLD))
+		v.add_child(U.bottone(Lingua.t("Accetta per %s") % D.fmt_money(float(tr.prezzo)), "", func() -> void:
 			var err := D.errore(Mercato.accetta_contro(carriera(), tid, i))
 			if err == "":
 				aperto = null
-			toast(err if err != "" else "%s arriva in rosa!" % str(g.p.name)), 46))
+			toast(err if err != "" else Lingua.t("%s arriva in rosa!") % str(g.p.name)), 46))
 		return v
 	var soldi := Mercato.importo(chiesto, parte)
 	var passi := U.hbox(8)
@@ -209,7 +209,7 @@ func _pannello_offerta(g: Dictionary, s: Dictionary) -> Control:
 		v.add_child(U.bottone("Prezzo chiesto", "BtnFantasma", func() -> void:
 			parte = 1.0
 			ridisegna(), 40))
-	v.add_child(U.bottone("Fai l'offerta: %s" % D.fmt_money(soldi), "", _offri.bind(tid, i, soldi, str(g.p.name)), 46))
+	v.add_child(U.bottone(Lingua.t("Fai l'offerta: %s") % D.fmt_money(soldi), "", _offri.bind(tid, i, soldi, str(g.p.name)), 46))
 	return v
 
 
@@ -226,9 +226,9 @@ func _offri(tid: String, i: int, soldi: int, nome: String) -> void:
 	match r.esito:
 		"accetta":
 			aperto = null
-			toast("Offerta accettata: %s arriva in rosa!" % nome)
+			toast(Lingua.t("Offerta accettata: %s arriva in rosa!") % nome)
 		"contro":
-			toast("Controfferta: vogliono %s" % D.fmt_money(float(r.prezzo)))
+			toast(Lingua.t("Controfferta: vogliono %s") % D.fmt_money(float(r.prezzo)))
 		_:
 			toast("Offerta rifiutata")
 
@@ -259,17 +259,17 @@ func _carta_offerta(s: Dictionary, o: Dictionary, k: int) -> Control:
 	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nome.add_child(U.corto(str(p.name), 15.5, T.TXT, T.PESO_FORTE))
 	var media: Variant = c.media_voti(p.id)
-	var info := "%d anni · valore %s" % [int(p.age), D.fmt_money(D.value(p))]
+	var info := Lingua.t("%d anni · valore %s") % [int(p.age), D.fmt_money(D.value(p))]
 	if media != null:
-		info += " · media %s" % ("%.1f" % float(media)).replace(".", ",")
+		info += Lingua.t(" · media %s") % ("%.1f" % float(media)).replace(".", ",")
 	nome.add_child(U.testo(info, 11.5, T.DIM, T.PESO_MEDIO))
 	h.add_child(nome)
 	var o_ := D.overall(p)
 	h.add_child(U.valutazione(o_, D.ovr_cls(o_)))
 	v.add_child(h)
 	var resta := int(o.scade) - Mercato.giorno(s)
-	v.add_child(U.bb("[b]%s[/b] offre [color=#4aeb9f][b]%s[/b][/color] · %s" % [U.esc(str(t.name)), D.fmt_money(float(o.soldi)),
-		"ultima giornata" if resta <= 1 else "ancora %d giornate" % resta], 13.5, Color("#d7e1f3")))
+	v.add_child(U.bb(Lingua.t("[b]%s[/b] offre [color=#4aeb9f][b]%s[/b][/color] · %s") % [U.esc(str(t.name)), D.fmt_money(float(o.soldi)),
+		Lingua.t("ultima giornata") if resta <= 1 else Lingua.t("ancora %d giornate") % resta], 13.5, Color("#d7e1f3")))
 	var bt := U.griglia(2, 8, 8)
 	var si := U.bottone("Accetta", "", _accetta.bind(k, str(p.name)), 44)
 	si.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -283,7 +283,7 @@ func _carta_offerta(s: Dictionary, o: Dictionary, k: int) -> Control:
 
 func _accetta(k: int, nome: String) -> void:
 	var err := D.errore(Mercato.accetta(carriera(), k))
-	toast(err if err != "" else "%s venduto!" % nome)
+	toast(err if err != "" else Lingua.t("%s venduto!") % nome)
 
 
 func _rifiuta(k: int) -> void:
@@ -298,11 +298,11 @@ static func scheda(p: Dictionary, sotto: Control) -> Control:
 	pann.add_child(v)
 	var testa := MenuUi.vbox(4)
 	testa.add_child(MenuUi.testo(str(p.name), 18, MenuTema.TXT, MenuTema.PESO_NERO))
-	var info := "%s · %s · %d anni · valore %s" % [MenuDati.ruolo_testo(p), Fisico.testo(Fisico.di(p)), int(p.age), MenuDati.fmt_money(MenuDati.value(p))]
+	var info := Lingua.t("%s · %s · %d anni · valore %s") % [MenuDati.ruolo_testo(p), Fisico.testo(Fisico.di(p)), int(p.age), MenuDati.fmt_money(MenuDati.value(p))]
 	if p.get("num") != null:
-		info += " · n. %d" % int(p.num)
+		info += Lingua.t(" · n. %d") % int(p.num)
 	if int(p.get("apps", 0)) > 0:
-		info += " · %d pres. %d gol" % [int(p.apps), int(p.get("goals", 0))]
+		info += Lingua.t(" · %d pres. %d gol") % [int(p.apps), int(p.get("goals", 0))]
 	testa.add_child(MenuUi.paragrafo(info, 12.5, MenuTema.DIM, MenuTema.PESO_MEDIO))
 	v.add_child(testa)
 	var g := MenuUi.griglia(4, 8, 8)

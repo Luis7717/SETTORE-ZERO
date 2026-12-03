@@ -30,7 +30,7 @@ static func tasto(etichetta: String, valore: String, cb: Callable) -> Button:
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var e := U.testo(etichetta.to_upper(), 10.5, T.DIM, T.PESO_NERO, HORIZONTAL_ALIGNMENT_CENTER)
+	var e := U.testo(Lingua.t(etichetta).to_upper(), 10.5, T.DIM, T.PESO_NERO, HORIZONTAL_ALIGNMENT_CENTER)
 	var val := U.testo(valore + "  ▾", 15, T.GOLD, T.PESO_NERO, HORIZONTAL_ALIGNMENT_CENTER)
 	for l: Label in [e, val]:
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -58,7 +58,7 @@ static func menu(titolo: String, voci: Array, scelto: String, area: Rect2, scegl
 	var v := U.vbox(6)
 	pann.add_child(v)
 	var testa := U.hbox(8)
-	var tit := U.testo(titolo.to_upper(), 13, T.TXT, T.PESO_NERO)
+	var tit := U.testo(Lingua.t(titolo).to_upper(), 13, T.TXT, T.PESO_NERO)
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tit.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	testa.add_child(tit)

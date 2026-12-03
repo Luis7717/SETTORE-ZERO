@@ -2204,3 +2204,22 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
   (0,1 s), intervallo automatico di 5 s, niente pausa (la partita è di due persone), uscita = 3-0 per l'altro. La
   ricerca con l'annuncio UDP può non funzionare su iPhone (permesso della rete locale, multicast): c'è sempre
   l'indirizzo da scrivere a mano. Da provare su due telefoni veri: non è mai stato fatto.
+
+## 2026-12-03 — lingue, crediti a pagamento, probabilità dei pacchetti, linee di pressing viola
+- Luis: "fallo multilingua non solo inglese e italiano". Scelte mie: 9 lingue (it, en, es, fr, de, pt_BR, ja, ko,
+  zh_CN), lingua del telefono con riserva inglese, testi italiani come chiave (gettext), traduzioni fatte da
+  subagenti con un controllo dei segnaposto. "Campione" in coreano = 에이스 (per non confonderlo con Champions);
+  sigle dei ruoli come nei giochi di calcio di ogni paese (GK/CB/ST in inglese, giapponese, coreano e cinese).
+- Luis: "metti anche l'acquisto di crediti con soldi veri, bilanciati". Scelte mie: solo crediti (niente giocatori
+  in vendita diretta), 500 crediti per euro con bonus crescente: 0,99 € = 500 · 2,99 € = 1.650 (+10%) · 4,99 € =
+  2.900 (+16%) · 9,99 € = 6.250 (+25%) · 19,99 € = 13.500 (+35%) · 49,99 € = 37.500 (+50%). Una stagione di Terza
+  vale circa 8.700 crediti (partite + bonus + video), quindi 0,99 € ≈ 5 partite e la confezione più grande ≈ 4
+  stagioni: chi paga va più veloce ma non salta tutto il gioco con poco. Per ora PROVA (nessun pagamento): il
+  negozio vero (StoreKit / Google Play Billing, prodotti consumabili crediti_1..6) va collegato per l'uscita, con
+  i contratti per le app a pagamento firmati in App Store Connect.
+- Luis: "metti le probabilità dei pacchetti". Calcolate dalle stesse fasce dell'estrazione (Pacchetti.probabilita,
+  il test le confronta con 20.000 estrazioni): per ogni carta la rarità e per il pacchetto "almeno un argento /
+  oro / fuoriclasse". Servono anche per l'App Store (Apple chiede le probabilità delle buste comprabili con soldi).
+- Luis: "le strisce del pressing falle viola così riprendiamo i colori del logo": le linee di difesa (quelle che si
+  disegnano per mandare un giocatore a pressare), sia mentre si disegnano sia assegnate, ora sono #b84dff, il
+  viola della fine della scia dell'icona. I puntini dell'anteprima del volo restano azzurri.

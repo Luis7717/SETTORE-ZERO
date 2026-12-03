@@ -22,7 +22,7 @@ func costruisci() -> void:
 	for g: Dictionary in gg:
 		corpo.add_child(_riga(str(g.testo), int(g.fatto), int(g.quanti), int(g.crediti), bool(g.completato), ""))
 		fatti += 1 if g.completato else 0
-	corpo.add_child(U.paragrafo("Tutti e tre: +%s in più · %d/%d fatti · cambiano a mezzanotte. Contano le partite della carriera (campionato, Champions, amichevoli)." % [D.fmt_money(Ob.BONUS_TUTTI), fatti, gg.size()], 12.5, T.DIM, T.PESO_MEDIO))
+	corpo.add_child(U.paragrafo(Lingua.t("Tutti e tre: +%s in più · %d/%d fatti · cambiano a mezzanotte. Contano le partite della carriera (campionato, Champions, amichevoli).") % [D.fmt_money(Ob.BONUS_TUTTI), fatti, gg.size()], 12.5, T.DIM, T.PESO_MEDIO))
 	corpo.add_child(U.sezione("Traguardi"))
 	for t: Dictionary in Ob.traguardi(s):
 		var finita := int(t.soglia) == 0

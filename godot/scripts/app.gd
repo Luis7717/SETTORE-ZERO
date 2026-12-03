@@ -86,6 +86,9 @@ func _ready() -> void:
 	if opzioni.has("salvataggio"):
 		carriera.percorso = opzioni.salvataggio
 	carriera.load()
+	if opzioni.has("lingua"):
+		Lingua.forzata = str(opzioni.lingua)
+	Lingua.applica(_lingua())
 	_prepara_audio()
 	# a ogni cambio di schermata: musica sì/no (niente nella partita) e impostazioni di una carriera appena
 	# creata o cancellata
@@ -139,9 +142,9 @@ func gioca_campionato() -> void:
 		vai(PRINCIPALE)
 		return
 	var derby := carriera.isDerby(nm.opp)
-	var titolo := ("Derby · " if derby else "") + "Giornata %d · %s" % [nm.day, CarrieraScript.DIV_NAMES[nm.div]]
+	var titolo := (Lingua.t("Derby · ") if derby else "") + Lingua.t("Giornata %d · %s") % [nm.day, Lingua.t(CarrieraScript.DIV_NAMES[nm.div])]
 	if nm.get("coppa", false): # Champions (champions.gd)
-		titolo = "Finale di Champions" if nm.get("finale", false) else "Champions · Turno %d" % int(nm.turno)
+		titolo = Lingua.t("Finale di Champions") if nm.get("finale", false) else Lingua.t("Champions · Turno %d") % int(nm.turno)
 	# stadio (taglio e manto dell'erba) della squadra di casa: in casa il mio, fuori quello dell'avversario
 	var stadio: Variant = carriera.s.get("seed") if nm.home else nm.opp.get("seed")
 	_partita("campionato", carriera.avversarioPartita(nm.opp), titolo, float(carriera.s.settings.half), stadio, derby,
@@ -376,6 +379,7 @@ func clic() -> void:
 ## applica subito le impostazioni (api.settings del web); la chiamano la schermata Impostazioni dopo ogni scelta,
 ## l'avvio e ogni cambio di schermata
 func impostazioni() -> void:
+	Lingua.applica(_lingua())
 	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), not _impostazione("sound"))
 	if _musica == null:
 		return
@@ -387,6 +391,14 @@ func impostazioni() -> void:
 		# tornando al menu (dopo la partita o riaccesa la musica) parte un altro brano
 		if _musica.stream != null:
 			_carica_brano()
+
+
+# lingua scelta nelle Impostazioni (settings.lingua; "" o senza carriera = lingua del telefono)
+func _lingua() -> String:
+	if carriera == null or carriera.s == null:
+		return ""
+	var st: Variant = carriera.s.get("settings")
+	return str(st.get("lingua", "")) if st is Dictionary else ""
 
 
 # impostazione della carriera (accese se mancano o se la carriera non c'è ancora: come SETTINGS_DEFAULT)

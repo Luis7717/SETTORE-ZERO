@@ -18,12 +18,12 @@ func prepara() -> void:
 
 func costruisci() -> void:
 	var s := stato()
-	corpo.add_child(U.paragrafo("Si tira coi gesti della partita: linea che finisce in porta, curvala per l'effetto. Gol = %d punti, vicino al palo +%d, sotto la traversa +%d." % [
+	corpo.add_child(U.paragrafo(Lingua.t("Si tira coi gesti della partita: linea che finisce in porta, curvala per l'effetto. Gol = %d punti, vicino al palo +%d, sotto la traversa +%d.") % [
 		ProveTiro.PUNTI_GOL, ProveTiro.PUNTI_PALO, ProveTiro.PUNTI_ALTO], 13.5))
 	var c := carriera()
 	var champ: Variant = c.campione() if c != null and c.has_method("campione") and not s.is_empty() else null
 	if champ is Dictionary:
-		corpo.add_child(U.bb("Tira il tuo campione: [color=#ffd93d][b]%s[/b][/color] · Tiro %d" % [
+		corpo.add_child(U.bb(Lingua.t("Tira il tuo campione: [color=#ffd93d][b]%s[/b][/color] · Tiro %d") % [
 			U.esc(champ.get("name", "")), int(champ.get("tir", 0))], 14, T.DIM))
 	for prova: String in ProveTiro.PROVE:
 		corpo.add_child(_carta_prova(prova, RecordProve.record(s, prova)))

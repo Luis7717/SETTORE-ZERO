@@ -20,7 +20,7 @@ const SKINS := [["Chiarissima", "#f6d5bc"], ["Chiara", "#eec09c"], ["Rosata", "#
 # delle punte). Mai cambiare l'ordine: nei salvataggi c'è l'indice.
 const HAIR_COLORS := [["Nero", "#17110e"], ["Castano scuro", "#3a2417"], ["Castano", "#5f3b22"], ["Castano chiaro", "#8b5b33"], ["Biondo scuro", "#a97c46"], ["Biondo", "#d7b26b"], ["Biondo platino", "#eadfba"], ["Rosso", "#9e3c1b"], ["Rosso ramato", "#c2692d"], ["Grigio", "#8e8e8e"], ["Bianco", "#e6e6e6"],
 	["Nero corvino", "#0a0c14"], ["Biondo cenere", "#b5a587"],
-	["Blu", "#2456c8"], ["Verde", "#2f9a4a"], ["Rosa", "#e87cb4"], ["Viola", "#7a3fb8"], ["Rosso acceso", "#d8162a"], ["Argento", "#c3c8d2"],
+	["Blu", "#2456c8"], ["Verde", "#2f9a4a"], ["Rosa confetto", "#e87cb4"], ["Viola", "#7a3fb8"], ["Rosso acceso", "#d8162a"], ["Argento", "#c3c8d2"],
 	["Nero con punte blu", "#17110e", "#2f86e8"], ["Castano con punte bionde", "#4a2d1a", "#e3c37c"], ["Biondo con punte rosa", "#d7b26b", "#ee6fb0"]]
 const HAIR_PARTICOLARI := 13     # da qui in poi colori particolari (rari nei giocatori casuali)
 const HAIR_STYLES := ["Calvo", "Rasato", "Corti", "Spazzola", "Ciuffo", "Riga di lato", "Cresta", "A punte", "Ricci", "Afro", "Caschetto", "Lunghi", "Coda", "Chignon", "Treccine", "Frangia", "All'indietro"]

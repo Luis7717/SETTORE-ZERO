@@ -61,14 +61,14 @@ static func ricco(html: String, dim: float = 17.0, colore: Color = T.TXT, oro :=
 	r.add_theme_font_size_override("bold_font_size", int(round(dim)))
 	r.add_theme_color_override("default_color", colore)
 	r.add_theme_constant_override("line_separation", int(round(dim * 0.12)))
-	r.text = html_a_bbcode(html, oro)
+	r.text = html_a_bbcode(Lingua.t(html), oro)
 	return r
 
 
 ## testo già in BBCode ([b], [color=...], [center])
 static func bb(bbcode: String, dim: float = 14.0, colore: Color = T.TXT) -> RichTextLabel:
 	var r := ricco("", dim, colore, false)
-	r.text = bbcode
+	r.text = Lingua.t(bbcode)
 	return r
 
 
@@ -227,7 +227,7 @@ static func riempi() -> Control:
 static func sezione(t: String, em := "") -> Control:
 	var h := hbox(10)
 	h.custom_minimum_size.y = 20
-	var l := testo(t.to_upper(), 12, T.DIM, T.PESO_NERO)
+	var l := testo(Lingua.t(t).to_upper(), 12, T.DIM, T.PESO_NERO)
 	l.add_theme_constant_override("outline_size", 0)
 	h.add_child(l)
 	if em != "":

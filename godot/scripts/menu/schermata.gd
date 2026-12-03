@@ -389,7 +389,7 @@ func _costruisci_testata() -> void:
 	if pillola != "":
 		var pl := U.pannello("Pillola")
 		pl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		pl.add_child(U.testo(pillola.to_upper(), 11.5, Color("#c9d6ee"), T.PESO_NERO))
+		pl.add_child(U.testo(Lingua.t(pillola).to_upper(), 11.5, Color("#c9d6ee"), T.PESO_NERO))
 		riga.add_child(pl)
 	elif soldi and s.has("money"):
 		var box := U.pannello("Soldi")

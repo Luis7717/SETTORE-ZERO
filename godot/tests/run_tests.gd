@@ -9,6 +9,8 @@ const H := preload("harness.gd")
 
 
 func _init() -> void:
+	Lingua.forzata = "it" # i test controllano i testi italiani, qualunque sia la lingua del PC
+	TranslationServer.set_locale("it")
 	var args := OS.get_cmdline_user_args()
 	var filt: String = args[0] if args.size() > 0 else ""
 	var files: Array[String] = []

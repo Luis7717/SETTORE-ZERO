@@ -160,7 +160,7 @@ func _process(delta: float) -> void:
 	_fps_t += delta
 	_peggiore_ms = maxf(_peggiore_ms, delta * 1000.0)
 	if _fps_t >= FPS_OGNI:
-		_fps.text = "FPS %d · %.1f ms" % [Engine.get_frames_per_second(), _peggiore_ms]
+		_fps.text = Lingua.t("FPS %d · %.1f ms") % [Engine.get_frames_per_second(), _peggiore_ms]
 		_fps_t = 0.0
 		_peggiore_ms = 0.0
 	var f: float = _rallenty_mat.get_shader_parameter("forza")
@@ -631,6 +631,7 @@ func largo_big() -> float:
 ## scritta grande al centro (big() del web); classe "g" = gialla, "b" = rossa; alta = piccola e più su (nota())
 func big(testo: String, classe: String = "", ms: int = 1400, piccolo: String = "", alta: bool = false) -> void:
 	_big_alta = alta
+	testo = Lingua.t(testo)   # tradotto prima di misurarlo (la Label lo tradurrebbe solo dopo)
 	var tutto := get_viewport().get_visible_rect().size
 	var largo := largo_big()
 	var font := _big.get_theme_font("font")

@@ -90,7 +90,7 @@ func avvia(e: Dictionary, _m: Object, me: int, vista: Object) -> bool:
 	# verso il centro del campo: lì dietro c'è la telecamera e il pubblico lo vede in faccia
 	var pos := Vector3(_flip * _p.x, 0.0, -_flip * _p.y)
 	_verso = atan2(-pos.x, -pos.z) if pos.length() > 1.0 else fig.rotation.y
-	_scritta.text = "%s  ·  tocca per saltare" % Esultanze.nome(id)
+	_scritta.text = Lingua.t("%s  ·  tocca per saltare") % Esultanze.nome(id)
 	_scritta.visible = true
 	return true
 

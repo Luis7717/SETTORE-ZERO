@@ -73,7 +73,7 @@ func _scrivi() -> void:
 	var chiamate := int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 	var vp := get_viewport()
 	var res := Vector2(vp.get_visible_rect().size) * vp.get_final_transform().get_scale() * vp.scaling_3d_scale
-	_etichetta.text = "FPS %d · peggiore %.1f ms\n%s\ndisegni %d · 3D %d×%d" % [
+	_etichetta.text = Lingua.t("FPS %d · peggiore %.1f ms\n%s\ndisegni %d · 3D %d×%d") % [
 		fps, _peggiore_ms, testo_memoria(), chiamate, int(res.x), int(res.y)]
 
 
@@ -85,14 +85,14 @@ static func testo_memoria() -> String:
 	var parti := PackedStringArray()
 	var motore_mb := OS.get_static_memory_usage() / 1048576.0
 	if motore_mb > 0.5:
-		parti.append("motore %.0f MB" % motore_mb)
-	parti.append("video %.0f MB" % video_mb)
+		parti.append(Lingua.t("motore %.0f MB") % motore_mb)
+	parti.append(Lingua.t("video %.0f MB") % video_mb)
 	var info := OS.get_memory_info()
 	var libera: int = info.get("available", -1)
 	if libera < 0:
 		libera = info.get("free", -1)
 	if libera >= 0:
-		parti.append("RAM libera %.0f MB" % (libera / 1048576.0))
+		parti.append(Lingua.t("RAM libera %.0f MB") % (libera / 1048576.0))
 	return " · ".join(parti)
 
 

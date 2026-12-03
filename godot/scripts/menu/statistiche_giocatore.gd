@@ -99,7 +99,7 @@ static func _testa(p: Dictionary, ovr: int, colori: Array, k1: int, chiudi: Call
 	nm.alignment = BoxContainer.ALIGNMENT_CENTER
 	nm.add_child(U.corto(str(p.get("name", "")), 16, T.TXT, T.PESO_NERO))
 	var r2 := D.ruolo2_di(p) # ruolo per esteso e seconda scelta in testa (Luis 2026-11-26)
-	var info := "%s%s · %d anni" % [D.ruolo_nome(D.ruolo_di(p)), "" if r2 == "" else " · 2ª scelta %s" % r2, int(p.get("age", 0))]
+	var info := Lingua.t("%s%s · %d anni") % [D.ruolo_nome(D.ruolo_di(p)), "" if r2 == "" else Lingua.t(" · 2ª scelta %s") % r2, int(p.get("age", 0))]
 	nm.add_child(U.corto(info, 12, T.DIM, T.PESO_MEDIO))
 	testa.add_child(nm)
 	testa.add_child(U.valutazione(ovr, D.ovr_cls(ovr)))
@@ -119,7 +119,7 @@ static func _gruppo(gr: Array) -> Control:
 	var cv := U.vbox(5)
 	cella.add_child(cv)
 	cv.add_child(_arco(int(gr[2])))
-	cv.add_child(U.testo(str(gr[1]).to_upper(), 12, T.TXT, T.PESO_NERO, HORIZONTAL_ALIGNMENT_CENTER))
+	cv.add_child(U.testo(Lingua.t(str(gr[1])).to_upper(), 12, T.TXT, T.PESO_NERO, HORIZONTAL_ALIGNMENT_CENTER))
 	cv.add_child(U.spazio(2))
 	for r: Array in gr[3]:
 		cv.add_child(_riga(str(r[1]), int(r[2])))

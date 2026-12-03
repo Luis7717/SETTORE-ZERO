@@ -161,7 +161,7 @@ func _entra_ip(ip: String) -> void:
 	get_tree().create_timer(8.0).timeout.connect(func() -> void:
 		if is_instance_valid(self) and _fase == "collega" and not _rete.connesso:
 			_rete.chiudi()
-			_avviso = "Nessuna risposta da %s: siete sulla stessa rete Wi-Fi?" % ip
+			_avviso = Lingua.t("Nessuna risposta da %s: siete sulla stessa rete Wi-Fi?") % ip
 			_fase = "cerca"
 			_rete.cerca()
 			ridisegna())
