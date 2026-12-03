@@ -82,3 +82,27 @@ Richieste testuali di Luis, da fare tutte prima della build:
 9. 1 contro 1 locale (Wi-Fi, con la propria rosa).
 Stato: tutte e 9 fatte nella build 0.1.3 (dettagli in CLAUDE.md e DECISIONI.md). Da provare sui telefoni: il 1 contro 1
 su due telefoni nella stessa rete Wi-Fi, il permesso della rete locale su iPhone.
+
+## Verso l'uscita (piano del 2026-12-03, Luis: "Procedi" sul piano a fasi fino ad aprile 2027)
+Una fase al mese, ogni fase = una build da provare sull'iPhone. Accanto: cosa può fare solo Luis.
+
+- **Fase 1 — dicembre: inglese e licenze.** Tutti i testi del gioco passano da `tr()` con traduzioni
+  (italiano + inglese), lingua presa dal telefono e scelta nelle Impostazioni; controllo che nessun testo esca
+  dallo schermo in inglese. Licenze ricontrollate una per una (modello dei giocatori, musiche, suoni, caratteri)
+  in `godot/CREDITI.md`. *Luis:* iscrizione all'Apple Developer Program (99 $ l'anno).
+- **Fase 2 — gennaio: build vera e prove.** Firma di distribuzione nei segreti di GitHub, build su TestFlight.
+  Segnalazione dei crash e statistiche di base (Sentry ha un SDK per Godot; dove la gente smette di giocare).
+  Prestazioni su iPhone A12 (XR/XS): misura, qualità grafica che si abbassa da sola, batteria.
+  *Luis:* un iPhone vecchio e un Android per provare (anche in prestito).
+- **Fase 3 — febbraio: pubblicità e privacy.** Video a premio veri (AdMob "rewarded") al posto della prova,
+  consenso GDPR (UMP di Google) e richiesta di tracciamento di Apple (ATT), pagina della privacy.
+  Game Center: classifiche e trofei presi dagli obiettivi; salvataggio su iCloud.
+  *Luis:* account AdMob, dati di contatto per la pagina della privacy.
+- **Fase 4 — marzo: scheda dello Store e beta.** Foto per le misure richieste, video di 30 s, descrizione e
+  parole chiave in italiano e inglese, questionario dell'età. Beta su TestFlight con 10-20 persone, correzioni dai
+  crash. *Luis:* chi prova la beta e il giudizio sulla scheda.
+- **Fase 5 — aprile: uscita.** Invio alla revisione di Apple (1-3 giorni, mettere in conto un rifiuto e un
+  secondo invio). Android dopo: su Google Play un account personale nuovo deve fare un test chiuso con almeno 12
+  persone per 14 giorni prima di poter uscire.
+- **Dopo l'uscita:** acquisti (maglie, esultanze, crediti; se i crediti si comprano coi soldi, Apple chiede di
+  mostrare le probabilità dei pacchetti), sfide settimanali, telecronaca e cori, poi l'online.
