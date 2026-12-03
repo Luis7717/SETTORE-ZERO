@@ -1,7 +1,14 @@
 # Crediti dei file in godot/assets/
 
 Copie dei file di `assets/` del gioco web (fonti e lavorazioni descritte in `assets/CREDITI.md`), più l'icona.
-Licenze: tutto **CC0 1.0** (pubblico dominio; attribuzione non obbligatoria, la diamo lo stesso).
+Licenze: tutto **CC0 1.0** (pubblico dominio; attribuzione non obbligatoria, la diamo lo stesso), tranne le animazioni
+mocap (pack gratuito di Anderson Rohr: uso libero anche commerciale, attribuzione non obbligatoria).
+
+**Controllo del 2026-12-03** (Luis: "controlla le licenze", in vista dell'App Store): elencati tutti i file di
+`godot/assets/` e riaperte le pagine d'origine. Freesound: tutte e 23 le pagine qui sotto dicono ancora CC0 1.0.
+Quaternius (Universal Base Characters e Universal Animation Library): "Creative Commons Zero v1.0 Universal", uso anche
+commerciale. Kenney: "CC0 License". Mocap di Anderson Rohr: la pagina Gumroad ora lo scrive (vedi sotto). Nessun file
+con licenza che chieda attribuzione obbligatoria, quote o divieti commerciali.
 
 ## Modelli 3D
 
@@ -17,11 +24,10 @@ Licenze: tutto **CC0 1.0** (pubblico dominio; attribuzione non obbligatoria, la 
 |------|---------|--------|---------|------|
 | mocap/mocap.res | "Free mocap pack 05: Soccer", https://andersonrohr.gumroad.com/l/mocap_pack5 (versione UE5, file FBX 01-21) | Anderson Rohr (https://andersonrohr.gumroad.com) | pack gratuito, uso secondo la pagina Gumroad confermata da Luis (vedi sotto) | Reindirizzate sul nostro scheletro da `tools/converti_mocap.gd`: solo le clip usate, tagliate, bacino senza spostamento orizzontale, compresse |
 
-Licenza: nel pack non c'è un testo di licenza (il PDF `Importing_into_UE5.pdf` spiega solo come importare in Unreal e
-finisce coi link alla pagina Gumroad e al LinkedIn dell'autore; nei file nessun LICENSE o README). Anche il testo della
-pagina Gumroad letto il 2026-11-20 non riporta condizioni scritte. Vale quindi la licenza della pagina Gumroad del
-pack, che Luis ha confermato. Citiamo comunque l'autore, qui e nel README. Se l'autore pubblica condizioni diverse,
-valgono quelle.
+Licenza: nel pack non c'è un testo di licenza (il PDF `Importing_into_UE5.pdf` spiega solo come importare in Unreal;
+nei file nessun LICENSE o README). La pagina Gumroad del pack, riletta il 2026-12-03, dice: "This pack can be used for
+free in both personal and commercial projects. Attribution is not required, but feel free to tag me". Quindi uso
+libero anche nel gioco a pagamento. Citiamo comunque l'autore, qui e nel README.
 
 ## Suoni (partita; musiche `music*.mp3` nei menu dal 2026-11-21)
 
@@ -64,8 +70,8 @@ riverbero. Nessuna registrazione esterna: è del progetto, CC0 come il resto.
 
 ## Icona
 
-`icons/icon_1024.png`: l'icona dell'app web (`App/AppIcon60x60@3x.png`, 180×180, disegno originale del progetto)
-ingrandita a 1024×1024 da `tools/genera_icona.gd`. È un po' morbida: un'icona disegnata a 1024 sarà meglio.
+`icons/icon_1024.png`: disegno originale del progetto, dal 2026-12-03 disegnato a 1024 in `tools/icona.svg` (porta,
+pallone, scia del tiro a giro) e reso in PNG da `tools/genera_icona.gd`. Nessuna immagine esterna.
 
 ## Texture HD (fase 4)
 
@@ -74,7 +80,16 @@ ingrandita a 1024×1024 da `tools/genera_icona.gd`. È un po' morbida: un'icona 
 | textures/pallone.png, textures/pallone_n.png | disegno originale del progetto, generato da `tools/genera_texture.gd` (32 spicchi su un icosaedro troncato, cuciture in rilievo) | CC0 1.0 |
 | textures/erba_fili.png | disegno originale del progetto, generato da `tools/genera_texture.gd` (fili d'erba casuali con seme fisso, rumore di Godot: normale e altezza) | CC0 1.0 |
 
-Nessuna texture scaricata: tutte si rigenerano con `$G --headless --path godot -s res://tools/genera_texture.gd`.
+| textures/capelli_tinta.png | disegno originale del progetto: tinta dei capelli dipinta dal codice del gioco web (`paintHairTex`), una cella per taglio, esportata da `tools/make-godot-tex.mjs` | CC0 1.0 |
+| textures/viso_maschere.png | disegno originale del progetto: sopracciglia, occhi e labbra dipinti dal codice del gioco web, esportati da `tools/make-godot-tex.mjs` | CC0 1.0 |
+
+Nessuna texture scaricata: pallone ed erba si rigenerano con `$G --headless --path godot -s res://tools/genera_texture.gd`.
+
+## Caratteri
+
+Nessun file di caratteri nel gioco: il tema (`assets/tema/tema.tres`, `scripts/menu/tema_menu.gd`) usa i caratteri del
+telefono (SystemFont: San Francisco su iPhone, Roboto su Android), che il sistema mette a disposizione delle app;
+anche giapponese, coreano e cinese usano quelli del telefono. Niente da includere né da licenziare.
 
 ## Fatto nel codice (niente file esterni)
 
