@@ -1144,10 +1144,11 @@ static func _righe_cartellini(st: Dictionary) -> Array:
 
 func riassunto() -> String:
 	var secondi := maxf(0.001, (Time.get_ticks_msec() - _inizio_ms) / 1000.0)
-	var testo := Lingua.t("FPS medi %.1f · %s\n") % [_fotogrammi / secondi, HudFase1.testo_memoria()]
+	# solo per il registro, mai tradotto: la build cerca "FPS medi" (il Mac di GitHub è in inglese)
+	var testo := "FPS medi %.1f · %s\n" % [_fotogrammi / secondi, HudFase1.testo_memoria()]
 	if nomi != null and nomi.fotogrammi > 0:
-		testo += Lingua.t("nomi sopra i giocatori (%s): %.3f ms a fotogramma\n") % [nomi.modo, nomi.us_tot / 1000.0 / nomi.fotogrammi]
-	testo += Lingua.t("fine partita %s %d - %d %s · tempo di gioco %.0f s · %s") % [
+		testo += "nomi sopra i giocatori (%s): %.3f ms a fotogramma\n" % [nomi.modo, nomi.us_tot / 1000.0 / nomi.fotogrammi]
+	testo += "fine partita %s %d - %d %s · tempo di gioco %.0f s · %s" % [
 		m.teams[0].short, m.score[0], m.score[1], m.teams[1].short, m.time, "abbandonata" if abbandonata else ("finita" if stato == "fine" else Lingua.t("in corso"))]
 	if bot != null:
 		testo += "\n" + bot.riassunto()
