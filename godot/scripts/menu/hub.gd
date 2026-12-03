@@ -11,12 +11,15 @@ const Meteo := preload("res://scripts/partita/meteo.gd")
 const Stili := preload("res://sim/stili.gd")
 const Pacchetti := preload("res://scripts/carriera/pacchetti.gd")
 const Obiettivi := preload("res://scripts/carriera/obiettivi.gd")
+const VideoPremioScript := preload("res://scripts/carriera/video_premio.gd")
 const GIORNATE := 18
 const PULSA := 2.4                 # s: un respiro del pulsante GIOCA (uiPulse)
 
 
 var _bonus_fatto := false
 var _bonus := {}
+var _video: Control = null         # video a premio di prova a schermo (null = nessuno)
+var _premio_video := 0             # crediti dell'ultimo video guardato (riga gialla in cima, 0 = niente)
 
 
 func prepara() -> void:
@@ -36,6 +39,8 @@ func costruisci() -> void:
 		_bonus = Pacchetti.accesso(c)
 	for x: Dictionary in Obiettivi.controlla(c): # traguardi che non vengono dalle partite (pacchetti aperti)
 		corpo.add_child(U.bb("[color=#ffd93d][b]★ Traguardo: %s[/b][/color] +%s" % [U.esc(str(x.testo)), D.fmt_money(float(x.crediti))], 13.5, Color("#d7e1f3")))
+	if _premio_video > 0:
+		corpo.add_child(U.bb("[color=#ffd93d][b]Video guardato: +%d crediti[/b][/color]" % _premio_video, 13.5, Color("#d7e1f3")))
 	if not _bonus.is_empty():
 		var serie := int(_bonus.serie)
 		corpo.add_child(U.bb("[color=#ffd93d][b]Bonus del giorno: +%d crediti[/b][/color]%s" % [int(_bonus.crediti),
@@ -68,6 +73,8 @@ func costruisci() -> void:
 	var nm: Variant = c.nextMatch()
 	if nm != null:
 		corpo.add_child(_carta_prossima(nm, me, cs[0]))
+	# video a premio per i crediti (Luis 2026-12-03): sotto GIOCA, sopra Obiettivi
+	corpo.add_child(_tasto_video(s))
 	var last: Variant = s.get("last")
 	if last is Dictionary:
 		corpo.add_child(_ultima(last, str(s.club)))
@@ -274,3 +281,76 @@ func _pulsa(b: Button) -> void:
 	tw.tween_method(func(f: float) -> void:
 		st.shadow_size = int(lerpf(10.0, 18.0, f))
 		st.shadow_color = Color(1, 0.851, 0.239, lerpf(0.25, 0.5, f)), 1.0, 0.0, PULSA / 2.0).set_trans(Tween.TRANS_SINE)
+
+
+# ---------------------------------------------------------------- video a premio (VideoPremio)
+## tasto "Guarda un video": +100 crediti, al massimo 2 al giorno; finiti = "torna domani" (spento)
+func _tasto_video(s: Dictionary) -> Control:
+	var resto := VideoPremioScript.rimasti(s)
+	var b := U.bottone("", "Tile", func() -> void: _guarda_video(), 64)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.disabled = resto <= 0
+	var h := U.hbox(12)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.set_anchors_preset(Control.PRESET_FULL_RECT)
+	h.offset_left = 14
+	h.offset_right = -14
+	h.alignment = BoxContainer.ALIGNMENT_BEGIN
+	var ic := U.pannello_stile(T.stile(T.GOLD if resto > 0 else Color("#3a4766"), 17, Color(0, 0, 0, 0), 0, Vector4(8, 8, 6, 8)))
+	ic.custom_minimum_size = Vector2(34, 34)
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var play := MenuDisegno.nuovo(I.play(), Vector2(24, 24), Vector2(18, 18))
+	play.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	play.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ic.add_child(play)
+	h.add_child(ic)
+	var v := U.vbox(2)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	if resto > 0:
+		v.add_child(U.testo("Guarda un video", 16, T.TXT, T.PESO_NERO))
+		v.add_child(U.testo("%d di %d disponibili oggi" % [resto, VideoPremioScript.MAX_GIORNO], 12.5, T.DIM, T.PESO_MEDIO))
+	else:
+		v.add_child(U.testo("Video finiti", 16, T.DIM, T.PESO_NERO))
+		v.add_child(U.testo("Torna domani per altri crediti", 12.5, T.DIM, T.PESO_MEDIO))
+	h.add_child(v)
+	if resto > 0:
+		var premio := U.testo("+%s" % D.fmt_money(float(VideoPremioScript.CREDITI)), 15, T.GOLD, T.PESO_NERO)
+		premio.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(premio)
+	b.add_child(h)
+	return b
+
+
+## video finto di prova (VideoPremio.DURATA_PROVA s, non si salta): finito dà i crediti. Con la rete vera qui si
+## aprirà il video "rewarded" e i crediti arriveranno solo a video guardato fino in fondo
+func _guarda_video() -> void:
+	if _video != null or VideoPremioScript.rimasti(stato()) <= 0:
+		return
+	var velo := ColorRect.new()
+	velo.color = Color(0, 0, 0, 0.94)
+	velo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	velo.mouse_filter = Control.MOUSE_FILTER_STOP
+	var v := U.vbox(14)
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(U.testo("PUBBLICITÀ DI PROVA", 13, T.DIM, T.PESO_NERO, HORIZONTAL_ALIGNMENT_CENTER))
+	var conta := U.testo(str(int(VideoPremioScript.DURATA_PROVA)), 64, T.TXT, T.PESO_NERO, HORIZONTAL_ALIGNMENT_CENTER)
+	v.add_child(conta)
+	v.add_child(U.testo("Al termine: +%s" % D.fmt_money(float(VideoPremioScript.CREDITI)), 15, T.GOLD, T.PESO_FORTE, HORIZONTAL_ALIGNMENT_CENTER))
+	velo.add_child(v)
+	add_child(velo)
+	_video = velo
+	var tw := velo.create_tween()
+	tw.tween_method(func(x: float) -> void: conta.text = str(ceili(x)), VideoPremioScript.DURATA_PROVA, 0.0, VideoPremioScript.DURATA_PROVA)
+	tw.tween_callback(_video_finito)
+
+
+func _video_finito() -> void:
+	if _video != null and is_instance_valid(_video):
+		_video.queue_free()
+	_video = null
+	_premio_video = VideoPremioScript.guardato(carriera())
+	ridisegna()

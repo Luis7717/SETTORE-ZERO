@@ -50,6 +50,8 @@ class Allenato:
 	extends RefCounted
 	var vx := 0.0
 	var vy := 0.0
+	var fx := 0.0  # dove guarda: figura.gd lo legge per i passi all'indietro (0 = mai all'indietro)
+	var fy := 0.0
 	var state := "play"
 	var cele := 0
 	var kickAnim := 0.0
