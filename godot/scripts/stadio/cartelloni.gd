@@ -18,7 +18,7 @@ const W := 512
 const H := 64
 # [nome, slogan, colore, colore 2, icona] — tutti inventati (gli stessi del web)
 const MARCHI := [
-	["TIRO A GIRO", "IL CALCIO A UN DITO", "#0b3d91", "#ffd43b", "ball"],
+	["CURVE", "ONE-FINGER FOOTBALL", "#0b3d91", "#ffd43b", "ball"],
 	["CAFFÈ BORGO", "IL CAFFÈ DEL QUARTIERE", "#5a2f17", "#f2d1a0", "cup"],
 	["GELATERIA STELLA", "GUSTO DA CAMPIONI", "#d6336c", "#fff0f6", "star"],
 	["FORNO DEL CORSO", "PANE FRESCO OGNI GIORNO", "#c77700", "#fff4d6", "loaf"],

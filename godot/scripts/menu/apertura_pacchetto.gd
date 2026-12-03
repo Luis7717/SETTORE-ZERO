@@ -490,7 +490,7 @@ static func disegna_pacchetto(ci: CanvasItem, r: Rect2, tipo_p: String, lucido :
 	ci.draw_rect(r.grow(-7.0 * k), Color(col[2], 0.2), false, 1.0 * k)
 	var f := T.font(900)
 	var fs := T.font(T.PESO_FORTE)
-	var t1 := "TIRO A GIRO"
+	var t1 := "CURVE"
 	var d1 := int(11 * k)
 	ci.draw_string(fs, Vector2(r.position.x + (r.size.x - fs.get_string_size(t1, HORIZONTAL_ALIGNMENT_LEFT, -1, d1).x) / 2.0, r.position.y + 28 * k), t1, HORIZONTAL_ALIGNMENT_LEFT, -1, d1, Color(col[2], 0.8))
 	var nome := str(Pk.TIPI.get(tipo_p, {}).get("nome", "")).to_upper()

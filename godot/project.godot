@@ -1,4 +1,4 @@
-; Tiro a Giro 3D — progetto Godot 4.7 (versione app del gioco, in costruzione).
+; CURVE: One-Finger Football (prima Tiro a Giro 3D) — progetto Godot 4.7 (versione app del gioco, in costruzione).
 ; Questo file lo scrive a mano chi lavora al progetto: se lo apri e lo salvi dall'editor, Godot lo riordina
 ; (va bene) ma controlla nel diff che le impostazioni sotto restino uguali.
 ;
@@ -12,9 +12,9 @@ config_version=5
 
 [application]
 
-config/name="Tiro a Giro 3D"
+config/name="CURVE"
 config/description="Gioco di calcio a un dito, schermo verticale."
-config/version="0.1.5"
+config/version="0.1.6"
 run/main_scene="res://scenes/app.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://assets/icons/icon_1024.png"

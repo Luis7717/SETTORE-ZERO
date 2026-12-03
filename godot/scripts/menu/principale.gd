@@ -1,4 +1,4 @@
-# Menu principale (title() di src/ui.js senza "new"): logo TIRO A GIRO, frase, tre etichette, "Continua carriera",
+# Menu principale (title() di src/ui.js senza "new"): logo CURVE, frase, tre etichette, "Continua carriera",
 # "Allenamento libero" (tiri, punizioni, rigori a punti) e "Nuova carriera". Senza carriera salvata porta subito alla nuova carriera (come il web).
 # Dietro i pulsanti c'è lo sfondo 3D del campione che palleggia (con_3d, vedi MenuSchermata.crea_sfondo); senza
 # (--senza-3d o scena mancante) resta la sfumatura con il campo disegnato.
@@ -60,18 +60,31 @@ func costruisci() -> void:
 	corpo.add_child(U.bottone("Nuova carriera", "BtnFantasma", func() -> void: vai("nuova_carriera")))
 
 
-## logo TIRO A GIRO in corsivo pesante con la A gialla (.logo del web)
+## logo CURVE (Luis 2026-12-03, nome del gioco "CURVE: One-Finger Football"; prima TIRO A GIRO): corsivo pesante
+## con "VE" gialla, sotto "ONE-FINGER FOOTBALL" piccolo, giallo e spaziato
 static func logo(dim: float) -> Control:
+	var v := VBoxContainer.new()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 0)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var h := HBoxContainer.new()
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
-	h.add_theme_constant_override("separation", int(dim * 0.12))
+	h.add_theme_constant_override("separation", 0)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for parte: Array in [["TIRO", MenuTema.TXT], ["A", MenuTema.GOLD], ["GIRO", MenuTema.TXT]]:
-		var l := MenuUi.testo(parte[0], dim, parte[1], 900, HORIZONTAL_ALIGNMENT_CENTER)
+	v.add_child(h)
+	for parte: Array in [["CUR", MenuTema.TXT], ["VE", MenuTema.GOLD]]:
+		var l := MenuUi.testo(parte[0], dim * 1.15, parte[1], 900, HORIZONTAL_ALIGNMENT_CENTER)
 		l.add_theme_font_override("font", MenuTema.font(900, true))
 		l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.45))
 		l.add_theme_constant_override("shadow_offset_y", 4)
 		l.add_theme_constant_override("shadow_offset_x", 0)
 		l.add_theme_constant_override("shadow_outline_size", 0)
 		h.add_child(l)
-	return h
+	var spaziato := FontVariation.new()
+	spaziato.base_font = MenuTema.font(900)
+	spaziato.spacing_glyph = maxi(1, int(dim * 0.07))
+	var sotto := MenuUi.testo("ONE-FINGER FOOTBALL", maxf(10.0, dim * 0.24), MenuTema.GOLD, 900, HORIZONTAL_ALIGNMENT_CENTER)
+	sotto.add_theme_font_override("font", spaziato)
+	sotto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(sotto)
+	return v

@@ -132,7 +132,7 @@ class _Disegno:
 				_testo(stato.nomi[i], Vector2(x, 128), 140, 40, Color.WHITE)
 			draw_rect(Rect2(w / 2 - 70, 70, 140, 84), Color(0, 0, 0, 0.35))
 			_testo("%d - %d" % [stato.punti[0], stato.punti[1]], Vector2(w / 2, 114), 124, 60, Color.WHITE)
-			_testo("TIRO A GIRO", Vector2(w / 2, 164), 200, 16, Color(1, 1, 1, 0.55))
+			_testo("CURVE", Vector2(w / 2, 164), 200, 16, Color(1, 1, 1, 0.55))
 		var y := 8
 		while y < H - 8:   # righe dello schermo
 			draw_rect(Rect2(8, y, w - 16, 1), Color(0, 0, 0, 0.18))

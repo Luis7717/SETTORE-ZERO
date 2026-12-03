@@ -39,7 +39,7 @@ func _disegna() -> void:
 	for c in _box.get_children():
 		c.queue_free()
 	var arg: Variant = get_meta("arg") if has_meta("arg") else null
-	_testo("TIRO A GIRO 3D", 26, GIALLO)
+	_testo("CURVE", 26, GIALLO)
 	_testo("menu provvisorio · schermata \"%s\"" % get_meta("schermata", "?"), 12, GRIGIO)
 	var c: CarrieraScript = App.carriera
 	if c.s == null:
