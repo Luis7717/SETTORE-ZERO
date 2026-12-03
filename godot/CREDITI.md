@@ -5,7 +5,7 @@ Licenze: tutto **CC0 1.0** (pubblico dominio; attribuzione non obbligatoria, la 
 mocap (pack gratuito di Anderson Rohr: uso libero anche commerciale, attribuzione non obbligatoria).
 
 **Controllo del 2026-12-03** (Luis: "controlla le licenze", in vista dell'App Store): elencati tutti i file di
-`godot/assets/` e riaperte le pagine d'origine. Freesound: tutte e 23 le pagine qui sotto dicono ancora CC0 1.0.
+`godot/assets/` e riaperte le pagine d'origine. Freesound: tutte le pagine controllate dicono ancora CC0 1.0 (le 9 musiche aggiunte la sera: CC0 sulla pagina; 16 musiche vecchie tolte lo stesso giorno).
 Quaternius (Universal Base Characters e Universal Animation Library): "Creative Commons Zero v1.0 Universal", uso anche
 commerciale. Kenney: "CC0 License". Mocap di Anderson Rohr: la pagina Gumroad ora lo scrive (vedi sotto). Nessun file
 con licenza che chieda attribuzione obbligatoria, quote o divieti commerciali.
@@ -41,28 +41,23 @@ Tutti da Freesound, **CC0 1.0**, ritagliati per il web (dettagli e tempi in `ass
 | audio/whistle_long.mp3 | https://freesound.org/people/SpliceSound/sounds/218318/ | SpliceSound |
 | audio/kick.mp3 | https://freesound.org/people/bittermelonheart/sounds/555042/ | bittermelonheart |
 | audio/music_commercial.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/660452/ | Seth_Makes_Sounds |
-| audio/music_happy.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/722428/ | Seth_Makes_Sounds |
-| audio/music_orchestral.mp3 | https://freesound.org/people/MusicByMisterbates/sounds/608811/ | MusicByMisterbates |
-| audio/music_lofipiano.mp3 | https://freesound.org/people/ZHR%C3%98/sounds/688675/ | ZHRØ |
-| audio/music_easygoing.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/691837/ | Seth_Makes_Sounds |
-| audio/music_synth.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/676858/ | Seth_Makes_Sounds |
 | audio/music_lofibeat.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/687006/ | Seth_Makes_Sounds |
-| audio/music_schmoop.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/722425/ | Seth_Makes_Sounds |
-| audio/music_lofi70.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/664145/ | Seth_Makes_Sounds |
-| audio/music_fuzzy.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/680134/ | Seth_Makes_Sounds |
-| audio/music_chillgame.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/706018/ | Seth_Makes_Sounds |
-| audio/music_calmlofi.mp3 | https://freesound.org/people/FortHell0/sounds/746329/ | FortHell0 |
-| audio/music_chitarra.mp3 | https://freesound.org/people/TheWandermiles/sounds/449812/ | TheWandermiles |
-| audio/music_lincoln.mp3 | https://freesound.org/people/TheWandermiles/sounds/582263/ | TheWandermiles |
-| audio/music_ambient.mp3 | https://freesound.org/people/SondreDrakensson/sounds/506495/ | SondreDrakensson |
-| audio/music_faro.mp3 | https://freesound.org/people/jcmbo369/sounds/819108/ | jcmbo369 |
-| audio/music_sera.mp3 | https://freesound.org/people/mochadaddy/sounds/712772/ | mochadaddy |
-| audio/music_notte.mp3 | https://freesound.org/people/GaryRea/sounds/730752/ | GaryRea |
+| audio/music_springtime.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/685370/ | Seth_Makes_Sounds |
+| audio/music_bubblegum.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/686610/ | Seth_Makes_Sounds |
+| audio/music_funhappy.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/684614/ | Seth_Makes_Sounds |
+| audio/music_cute.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/666720/ | Seth_Makes_Sounds |
+| audio/music_warmguitar.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/678019/ | Seth_Makes_Sounds |
+| audio/music_catchy.mp3 | https://freesound.org/people/Seth_Makes_Sounds/sounds/686611/ | Seth_Makes_Sounds |
+| audio/music_bluesky.mp3 | https://freesound.org/people/Sergmusic/sounds/639933/ | Sergmusic |
+| audio/music_cubana.mp3 | https://freesound.org/people/szegvari/sounds/619557/ | szegvari |
+| audio/music_swing.mp3 | https://freesound.org/people/SG80_MED1A/sounds/789403/ | SG80_MED1A |
 
-Le musiche dei menu (diciotto, a rotazione: `scripts/menu/musiche.gd`) sono l'anteprima MP3 di qualità alta di
+Le musiche dei menu (undici, a rotazione: `scripts/menu/musiche.gd`) sono l'anteprima MP3 di qualità alta di
 Freesound (`cdn.freesound.org/previews/..._hq.mp3`), intere e senza ritocchi. Il 2026-12-01 (Luis: "troppo
 squillanti") sono state tolte le più brillanti e movimentate e sostituite con brani morbidi da sottofondo (lofi, piano,
 chitarra, ambient); licenza CC0 controllata sulla pagina di ognuna il 2026-11-28 (le vecchie) e il 2026-12-01 (le nuove).
+Il 2026-12-03 Luis ne ha scelte altre nove più melodiche (springtime ... swing), CC0 controllata sulla pagina
+di ognuna il 2026-12-03, e delle vecchie ha tenuto solo commercial e lofibeat.
 
 `audio/cori.wav` (2026-11-22): coro dello stadio **sintetizzato da noi** (`tools/cori_sintesi.gd`, rifatto con
 `tools/genera_cori.gd`): melodia originale, voci a dente di sega col filtro della vocale "o", battimani di rumore,

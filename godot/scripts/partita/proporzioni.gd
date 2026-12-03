@@ -2,7 +2,7 @@
 # carica si ritocca in posa di riposo (a T), una volta per tutti i giocatori:
 #   - braccia un po' più corte, mani più piccole e con le dita meno aperte;
 #   - spalle più larghe; collo più corto (la testa scende, non cambia forma: viso, sopracciglia e capelli uguali);
-#   - sedere e fianchi meno sporgenti dietro.
+#   - sedere e fianchi meno sporgenti dietro; schiena alta meno gobba (2026-12-03).
 # Si spostano insieme i vertici (deforma, usata da scripts/giocatore.gd quando prepara la mesh della divisa) e le
 # ossa (applica: posa di riposo dello scheletro e pose di legame della pelle), così clip, IK e shader della divisa
 # (che misurano tutto dalle ossa) seguono da soli. Le gambe non si toccano: i piedi appoggiano come prima.
@@ -41,6 +41,15 @@ const COLLO_X1 := 0.15
 const SEDERE_K := 0.8          # quanto resta della sporgenza dietro
 const SEDERE_Z := -0.07        # oltre questa profondità (dietro)
 const SEDERE_Y := [0.74, 0.88, 1.02, 1.12]   # fascia dei fianchi: sale, piena, scende
+# schiena meno gobba (Luis 2026-12-03, "la schiena dei giocatori, tipo una sporgenza"; tools/misura_schiena.gd): dal
+# collo la schiena alta andava indietro di 7-8 cm in 15 cm (petto profondo 28,5 cm, un atleta vero 23-25): vista di
+# fianco era una gobba dietro il collo. Oltre SCHIENA_Z resta SCHIENA_K della sporgenza (petto ~25 cm).
+const SCHIENA_K := 0.65
+const SCHIENA_Z := -0.07
+const SCHIENA_Y := [1.2, 1.32, 1.5, 1.6]    # fascia della schiena alta: sale, piena, scende verso il collo
+const SCHIENA_X := [0.26, 0.32]             # fino a dietro le spalle; le braccia (più in là) restano
+const SCHIENA_Z_SPALLA := -0.1              # dietro le spalle si comincia più indietro (il retro del braccio resta)
+const SCHIENA_SPALLA_X := [0.12, 0.2]
 # ---- viso (sopracciglia e attaccatura dei capelli non si toccano: sono dipinte e misurate dal centro degli occhi)
 const OCCHIO := Vector3(0.034, 1.698, 0.07)   # centro dell'occhio sinistro del modello originale
 const OCCHI_K := 0.2           # occhi più grandi: l'apertura si allarga di tanto attorno al centro...
@@ -102,10 +111,16 @@ static func deforma(p: Vector3) -> Vector3:
 		var su := smoothstep(SPALLE_SU_X[0], SPALLE_SU_X[1], ax)
 		su *= lerpf(smoothstep(SPALLE_SU_Y[0], SPALLE_SU_Y[1], p.y), 1.0, smoothstep(SPALLA_X - 0.02, SPALLA_X + 0.03, ax))
 		q.y += SPALLE_SU * su
+	# schiena alta meno sporgente (niente gobba)
+	var zs := lerpf(SCHIENA_Z, SCHIENA_Z_SPALLA, smoothstep(SCHIENA_SPALLA_X[0], SCHIENA_SPALLA_X[1], ax))
+	if p.z < zs and ax < SCHIENA_X[1]:
+		var ws := smoothstep(SCHIENA_Y[0], SCHIENA_Y[1], p.y) * (1.0 - smoothstep(SCHIENA_Y[2], SCHIENA_Y[3], p.y))
+		ws *= 1.0 - smoothstep(SCHIENA_X[0], SCHIENA_X[1], ax)
+		q.z = zs + (p.z - zs) * lerpf(1.0, SCHIENA_K, ws)
 	# sedere meno sporgente
 	if p.z < SEDERE_Z:
 		var wf := smoothstep(SEDERE_Y[0], SEDERE_Y[1], p.y) * (1.0 - smoothstep(SEDERE_Y[2], SEDERE_Y[3], p.y))
-		q.z = SEDERE_Z + (p.z - SEDERE_Z) * lerpf(1.0, SEDERE_K, wf)
+		q.z = SEDERE_Z + (q.z - SEDERE_Z) * lerpf(1.0, SEDERE_K, wf)   # q.z: non cancella la schiena di sopra
 	return q
 
 

@@ -14,7 +14,7 @@
 #  5) contropiede palla a terra (meno pallonetti), lanci lunghi con più lanci alti;
 #  6) terzino ed esterno sulla stessa fascia sfalsati: il più arretrato un po' più dentro.
 # Tutto in metodi che ridefiniscono quelli di ai.gd/base.gd e chiamano super(): con l'opzione spenta niente cambia.
-extends "ai.gd"
+extends "cervello.gd"
 
 # 1) attacchi all'area
 const RUN_FROM := 0.6          # pallone oltre questa frazione del campo (dalla nostra linea di fondo): un compagno attacca l'area

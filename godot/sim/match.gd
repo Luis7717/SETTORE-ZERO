@@ -19,6 +19,8 @@
 # scelto rispettato (parata.gd).
 # Opzione "attacco" (predefinita false, la accende il gioco): fase d'attacco della CPU e dei compagni CPU (attacco.gd):
 # corse in area e cross verso chi arriva, qualche taglio in fuorigioco, contropiede, fasce, lanci lunghi.
+# Opzione "cervello" (predefinita false, la accende il gioco; anche [bool, bool] per squadra): i compagni senza palla
+# scelgono la meta col cervello (cervello.gd): spazio, linee libere, tagli sul lato cieco, niente corse incontro.
 class_name SimMatch
 extends "parata.gd"
 
@@ -177,6 +179,7 @@ func _init(o: Dictionary) -> void:
 	contattiOn = bool(o.get("contatti", false))
 	retroOn = bool(o.get("retropassaggio", false))
 	attaccoOn = bool(o.get("attacco", false))
+	cervelloOpzioni(o) # cervello.gd: movimenti senza palla col cervello
 	if riprese:
 		raccattaPrepara() # raccattapalle dietro le porte (raccatta.gd)
 	roll = wx.roll
@@ -1564,5 +1567,6 @@ func dispose() -> void:
 	cornerKick = null
 	for p: R.Player in players:
 		p.supC = null
+		p.cvC = null
 		p.beatBy = null
 		p.claim = null

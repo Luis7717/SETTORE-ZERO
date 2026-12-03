@@ -188,7 +188,8 @@ func test_scala_della_figura_piedi_a_terra() -> bool:
 	var snello := Fisico.scala({"altezza": 1, "corporatura": 0})
 	var robusto := Fisico.scala({"altezza": 1, "corporatura": 2})
 	check(alto.y > 1.04 and basso.y < 0.96, "alto %.2f, basso %.2f" % [alto.y, basso.y])
-	check(snello.x < 0.95 and robusto.x > 1.05 and snello.y == 1.0 and robusto.y == 1.0, "la corporatura cambia solo la larghezza")
+	check(snello.x < 0.98 and robusto.x > 1.02 and snello.y == 1.0 and robusto.y == 1.0, "la corporatura cambia solo la larghezza")
+	check(robusto.x < 1.06, "robusto: la figura intera poco più larga (faccia non larga), il resto è massa muscolare")
 	eq(robusto.x, robusto.z, "uguale in X e Z (girando non si deforma)")
 	var hs: Array = []
 	for f_: Dictionary in [{"altezza": 0, "corporatura": 1}, Fisico.PREDEFINITO, {"altezza": 2, "corporatura": 1}]:
@@ -203,3 +204,18 @@ func test_scala_della_figura_piedi_a_terra() -> bool:
 	near(hs[2] / hs[1], 1.06, 0.005, "l'alto ha la testa più in alto del 6%")
 	near(hs[0] / hs[1], 0.94, 0.005, "il basso più in basso del 6%")
 	return done()
+
+
+func test_massa_muscolare_nell_alfa_delle_scarpe() -> bool:
+	var asp := {"scarpe": Color(0.1, 0.2, 0.3), "pelle": Color.WHITE}
+	var robusto := Fisico.con_massa(asp, {"altezza": 1, "corporatura": 2})
+	var normale := Fisico.con_massa(asp, Fisico.PREDEFINITO)
+	var snello := Fisico.con_massa(asp, {"altezza": 0, "corporatura": 0})
+	eq(normale.scarpe, Color(0.1, 0.2, 0.3, 1.0), "normale: colore delle scarpe senza ritocchi")
+	eq((robusto.scarpe as Color).a, 0.75, "robusto: alfa 0,75")
+	eq((snello.scarpe as Color).a, 0.25, "snello: alfa 0,25")
+	eq(Color(robusto.scarpe.r, robusto.scarpe.g, robusto.scarpe.b), Color(0.1, 0.2, 0.3), "il colore resta")
+	eq((asp.scarpe as Color).a, 1.0, "l'aspetto di partenza non cambia (copia)")
+	check(Fisico.con_massa({}, Fisico.PREDEFINITO).has("scarpe"), "senza scarpe: colore predefinito")
+	return done()
+

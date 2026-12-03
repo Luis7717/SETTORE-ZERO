@@ -50,14 +50,38 @@ func test_stagione_piu_pioggia_e_neve_d_inverno() -> bool:
 
 
 func test_prove_da_riga_di_comando_e_app() -> bool:
-	eq(Meteo.per_partita({}, {"meteo": "neve", "ora": "notte"}, 5), {"meteo": "neve", "ora": "notte"}, "--meteo e --ora")
-	eq(Meteo.per_partita({"meteo": "pioggia", "ora": "tramonto"}, {}, 5), {"meteo": "pioggia", "ora": "tramonto"}, "dall'app")
+	eq(Meteo.per_partita({}, {"meteo": "neve", "ora": "notte"}, 5), {"meteo": "neve", "ora": "notte", "inverno": true}, "--meteo e --ora (neve = maniche lunghe)")
+	eq(Meteo.per_partita({"meteo": "pioggia", "ora": "tramonto"}, {}, 5), {"meteo": "pioggia", "ora": "tramonto", "inverno": false}, "dall'app")
 	eq(Meteo.per_partita({"meteo": "pioggia", "ora": "tramonto"}, {"ora": "giorno"}, 5).ora, "giorno", "la riga di comando vince")
 	eq(Meteo.per_partita({}, {}, 5), Meteo.scegli(5), "senza niente: dal seme della partita")
-	eq(Meteo.per_partita({}, {}, 5, true), {"meteo": "sereno", "ora": "giorno"}, "allenamento sempre sereno di giorno")
+	eq(Meteo.per_partita({}, {}, 5, true), {"meteo": "sereno", "ora": "giorno", "inverno": false}, "allenamento sempre sereno di giorno")
 	eq(Meteo.per_partita({"meteo": "grandine"}, {}, 5).meteo, Meteo.scegli(5).meteo, "valore sconosciuto ignorato")
 	eq(Meteo.testo({"meteo": "pioggia", "ora": "notte"}), "Notte · Pioggia", "testo")
 	eq(Meteo.testo({"meteo": "sereno", "ora": "giorno"}), "Pomeriggio · Sereno", "testo di giorno")
+	return done()
+
+
+func test_d_inverno_e_con_la_neve_maniche_lunghe() -> bool:
+	# Luis 2026-12-03, "d'inverno fai giocare i giocatori con le maniche lunghe"
+	check(not Meteo.inverno(1) and not Meteo.inverno(Meteo.GIORNATE), "prima e ultima giornata: maniche corte")
+	check(Meteo.inverno(9) and Meteo.inverno(10), "giornate in mezzo: inverno")
+	check(not Meteo.inverno(0), "senza giornata (amichevole) non è inverno")
+	var d := 0
+	for g in range(1, Meteo.GIORNATE + 1):
+		if Meteo.inverno(g):
+			d += 1
+	check(d >= 4 and d <= 8, "giornate d'inverno su %d: %d" % [Meteo.GIORNATE, d])
+	for sd in 200:
+		var x := Meteo.per_giornata(sd, 1, 9)
+		check(x.inverno, "giornata 9 sempre maniche lunghe (seme %d)" % sd)
+		var y := Meteo.per_giornata(sd, 1, 1)
+		check(y.inverno == (y.meteo == "neve"), "giornata 1: lunghe solo con la neve (seme %d)" % sd)
+	var sn := 0
+	while Meteo.scegli(sn).meteo != "neve":
+		sn += 1
+	check(Meteo.per_partita({}, {}, sn).inverno, "amichevole con la neve: maniche lunghe")
+	check(Meteo.per_partita({"meteo": "sereno", "ora": "giorno", "inverno": true}, {}, 5).inverno, "dall'app: giornata d'inverno")
+	check(Meteo.per_partita({}, {"inverno": "1"}, 5).inverno, "--inverno per le prove")
 	return done()
 
 

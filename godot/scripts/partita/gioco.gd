@@ -335,7 +335,9 @@ func _crea_partita() -> void:
 		# falli sui contrasti da dietro e in ritardo (sim/falli.gd): non nelle lezioni e nelle prove di tiro
 		"falli": tipo() != "allenamento" and tipo() != "prove", "contatti": true,
 		# retropassaggio (Luis 2026-12-01): il portiere non prende in mano il passaggio di piede di un compagno
-		"retropassaggio": true}
+		"retropassaggio": true,
+		# cervello dei compagni senza palla (Luis 2026-12-03, sim/cervello.gd): non nelle lezioni e nelle prove di tiro
+		"cervello": tipo() != "allenamento" and tipo() != "prove"}
 	m = SimMatchScript.new(opz_m)
 	if _opzioni.has("rete-prova"): # prova del 1 contro 1 senza rete: l'altro telefono è una partita ombra qui dentro
 		_ombra = SimMatchScript.new(opz_m.duplicate(true))
@@ -369,6 +371,8 @@ func _crea_vista() -> void:
 	else:
 		vista = VistaFinta.new()
 	add_child(vista)
+	if "maniche_lunghe" in vista:   # d'inverno e con la neve tutti con le maniche lunghe (meteo.gd)
+		vista.maniche_lunghe = bool(meteo.get("inverno", false))
 	vista.setup(m, me)
 	if vista.has_method("set_taglio"):
 		vista.set_taglio(taglio_campo(_avvio, _seme_partita))

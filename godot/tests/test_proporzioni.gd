@@ -77,6 +77,20 @@ func test_gambe_e_piedi_non_si_toccano_e_tutto_resta_simmetrico() -> bool:
 	return done()
 
 
+func test_schiena_alta_meno_gobba() -> bool:
+	# Luis 2026-12-03, "la schiena dei giocatori, tipo una sporgenza": la schiena alta sporge meno, davanti e braccia uguali
+	var dietro := P.deforma(Vector3(0.0, 1.4, -0.16))
+	check(dietro.z > -0.145 and dietro.z < -0.12, "schiena alta più piatta (z %.3f, prima -0.160)" % dietro.z)
+	var scapola := P.deforma(Vector3(0.12, 1.42, -0.155))
+	check(scapola.z > -0.145, "anche dietro le scapole (z %.3f)" % scapola.z)
+	near(P.deforma(Vector3(0.05, 1.38, 0.11)).z, 0.11, 1e-6, "petto uguale")
+	near(P.deforma(Vector3(0.4, 1.45, -0.11)).z, -0.11, 1e-6, "braccio uguale")
+	near(P.deforma(Vector3(0.0, 0.9, -0.05)).z, -0.05, 1e-6, "pancia e schiena bassa sopra SEDERE_Z uguali")
+	# il sedere si ritocca ancora (prima cancellava la schiena: ora parte da q.z)
+	check(P.deforma(Vector3(0.0, 0.95, -0.14)).z > -0.14, "sedere meno sporgente come prima")
+	return done()
+
+
 func test_ossa_e_pelle_seguono_i_vertici() -> bool:
 	var m := _modello()
 	var sk := m.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D

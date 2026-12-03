@@ -2223,3 +2223,51 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
 - Luis: "le strisce del pressing falle viola così riprendiamo i colori del logo": le linee di difesa (quelle che si
   disegnano per mandare un giocatore a pressare), sia mentre si disegnano sia assegnate, ora sono #b84dff, il
   viola della fine della scia dell'icona. I puntini dell'anteprima del volo restano azzurri.
+
+## 2026-12-03 — Cervello dei compagni senza palla (sim/cervello.gd)
+- Luis: "spesso il giocatore senza palla mi corre incontro o taglia dalla parte sbagliata. Manca il senso. Manca il
+  cervello." Prima di toccare qualcosa ho misurato (`tools/misura_cervello.gd`, 40 partite col dito finto, semi 1-40,
+  tempi da 60 s, moduli/stili/meteo diversi per seme). Prima (squadra della persona / CPU):
+  corsa incontro al portatore libero 18,9% / 21,6% dei campioni · compagni entro 8 m dal portatore libero 7,2% / 8,2% ·
+  tagli che passano addosso al difensore 23,2% / 24,4%, sul lato del pallone 35,3% / 41,8% (lato cieco 41,6% / 33,8%) ·
+  linee di passaggio libere 3,53 / 3,54 (in avanti 0,40 / 0,55) · spazio alla ricezione 3,7 / 6,1 m, ricezioni libere
+  48% / 84% · passaggi riusciti 76,5% / 90,5% · occasioni (palla in area) 0,33 / 0,60 a partita · xG 0,06 / 0,26.
+  La causa: in `ai.gd` i due più vicini al portatore andavano su un cerchio di 8-18 m intorno a lui anche quando era
+  libero, gli altri su 7 punti fissi intorno al posto scelti con `rnd()`, senza guardare difensori, linee né compagni.
+- Cosa fa il cervello (opzione `cervello` del Match, la accende il gioco tranne lezioni e prove di tiro; spenta nei
+  confronti col JS: motore identico, i 18 test di `test_equivalence` restano bit per bit): ogni 0,4 s (sfasati) ogni
+  giocatore di movimento senza palla valuta una ventina di mete (posto e anello intorno, piccoli passi, smarcamento,
+  taglio sul lato cieco del difensore davanti fino alla linea del fuorigioco, ampiezza, appoggio vicino al portatore)
+  con un punteggio: chi ci arriva prima (velocità vere, costo del cambio di verso, il difensore che si deve girare sul
+  taglio), linea libera dal portatore e dal probabile prossimo, minaccia, guadagno, spazio, compagni (stesso spazio,
+  stessa linea), posto della formazione come freno, niente corsa verso il portatore libero, appoggio solo se è
+  pressato o senza linee, niente corsa addosso a un avversario, premio al lato cieco, al taglio al momento giusto,
+  all'ampiezza libera, al movimento a vuoto, alle punte sulla linea; isteresi. Mai oltre il fuorigioco finché il
+  pallone non parte; col nostro passaggio in volo chi tagliava continua 7 m oltre. Nessun numero casuale e nessun
+  sin/cos (direzioni scritte come numeri: stessi bit su ogni telefono, serve al 1 contro 1).
+- Costo: dati degli avversari copiati una volta per giocatore, niente array per ogni segmento: sul PC il passo del
+  motore resta ~0,95-1,0 ms con o senza cervello (prima della versione veloce +20%).
+- Regolazione automatica (`tools/allena_cervello.gd`, strategia (1+3) con regola di 1/5, ogni variante giocata da
+  processi Godot a parte sulle stesse partite a seme fisso; obiettivo = indicatori sopra, persona ×1,5, più freni su
+  equilibrio e partite sterili). Due giri: 19 generazioni × 3 varianti × 16 partite e 13 generazioni × 3 × 20 partite,
+  circa 1.800 partite. Le due migliori provate su 40 partite nuove (semi 1-40): la seconda era "fortunata" sulle sue
+  20 partite e peggiorava (xG della persona 0,03), la prima teneva: è quella scritta nelle costanti (W_CTRL 0,46,
+  W_LANE 0,47, W_LANE_OK 0,63, W_LANE2 0,43, W_GAIN 0,12, W_SPACE 0,25, W_STACK 0,89, W_WIDTH 1,33, W_DECOY 0,49;
+  W_THREAT 4,0 e il resto come partenza). Il motore è caotico (un peso cambiato = partite diverse), quindi gol e xG
+  su 40 partite ballano molto: contano gli indicatori dei movimenti.
+- Il test del taglio ha trovato un difetto rimasto: con i pesi nuovi la punta col difensore proprio davanti sceglieva
+  il taglio "dritto" o "in diagonale", che passava dalla parte del pallone. Ora con un difensore entro
+  `CV_RUN_DAVANTI` 6 m di lato si taglia solo sul suo lato cieco (a 2,5 m o 6 m da lui); dritto e in diagonale solo se
+  davanti non c'è nessuno.
+- Dopo (stessi 40 semi, versione finale; persona / CPU): corsa incontro al portatore libero 12,3% / 8,1% ·
+  entro 8 m 7,0% / 4,6% · tagli addosso al difensore 23,3% / 19,9%, lato palla 34,4% / 30,7%, lato cieco 42,3% /
+  49,5% · linee libere 3,74 / 3,68 (in avanti 0,51 / 0,53) · spazio alla ricezione 4,0 / 6,9 m, ricezioni libere
+  50% / 87% · passaggi riusciti 79,0% / 89,4% · occasioni 0,45 / 0,55 · xG 0,06 / 0,28 · tiri 0,82 / 3,70.
+  Risultati della persona 4 vinte / 22 pari / 14 perse (prima 4/24/12), gol 0,10-0,40 (prima 0,13-0,35): la CPU
+  un filo più pericolosa, dentro il rumore di 40 partite (le altre prove degli stessi pesi davano 0,07-0,33 e
+  0,17-0,42). Da tenere d'occhio con `tools/controllo_gameplay.gd` (`--senza-cervello` per confronto).
+- Non raggiunto: la profondità della persona resta bassa (0,07 compagni sulla linea del fuorigioco, 0,11 prima) e i
+  tagli addosso della persona scendono poco (23%): il portatore della persona va da solo e non sceglie il
+  passaggio, e i tagli del dito finto contano corse fatte anche per altri motivi (rientri, corse in area di
+  `attacco.gd`). Prossimo passo sensato: tagli legati al momento in cui il dito disegna (la linea parte) e
+  taglio del terzo uomo dopo il passaggio.

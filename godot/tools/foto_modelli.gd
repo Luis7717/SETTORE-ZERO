@@ -1,22 +1,31 @@
 # Foto dei modelli dei giocatori per controllarli a occhio (proporzioni, divisa, viso, capelli): un foglio con una
 # riga per giocatore (maniche corte aderente, corte larga, lunghe aderente, lunghe larga, portiere) e per colonna
-# corpo intero di fronte, di fianco, da dietro, di tre quarti, e la testa di fronte, di tre quarti e di fianco.
+# corpo intero di fronte, di fianco, da dietro, di tre quarti, la testa di fronte, di tre quarti e di fianco, il busto
+# (7-9) e lo scollo da vicino (10-13).
 # Uso (finestra vera, non --headless):
 #   $G --path godot -s res://tools/foto_modelli.gd -- --file=CARTELLA/nome.png [--corsa=5] [--tagli=2,4,8,15,9]
-#   [--solo=N] [--viste=0,1,2] [--tile=300x460] [--fascia]   (--corsa: velocità in m/s, 0 = fermo; --tagli: taglio dei
-#   capelli per riga; --fascia: fascia da capitano sul braccio sinistro)
+#   [--solo=N | --righe=1,1,1] [--viste=0,1,2] [--tile=300x460] [--fascia]   (--corsa: velocità in m/s, 0 = fermo; --tagli: taglio dei
+#   capelli per riga; --riposo: posa a T, senza clip; --fascia: fascia da capitano sul braccio sinistro; --fisico=A,C;A,C;...: altezza e corporatura
+#   per riga, indici di Fisico.ALTEZZE / CORPORATURE, es. --fisico=1,0;1,1;1,2 = snello, normale, robusto)
 extends SceneTree
 
 const Figura := preload("res://scripts/partita/figura.gd")
 const Asp := preload("res://scripts/carriera/aspetto.gd")
 const TV := preload("res://scripts/partita/texture_vista.gd")
 const Coord := preload("res://scripts/coord.gd")
+const Fisico := preload("res://scripts/carriera/fisico.gd")
 
 # [posizione della telecamera rispetto al punto guardato, altezza del punto guardato (m del modello), fov]
 const VISTE := [
 	[Vector3(0, 0.1, 5.2), 0.95, 30.0], [Vector3(5.2, 0.1, 0), 0.95, 30.0], [Vector3(0, 0.1, -5.2), 0.95, 30.0],
 	[Vector3(3.4, 0.5, 3.9), 0.95, 30.0],
 	[Vector3(0, 0.0, 2.6), 1.64, 13.0], [Vector3(1.7, 0.1, 2.0), 1.64, 13.0], [Vector3(2.6, 0.0, 0), 1.64, 13.0],
+	# 7-9 busto e colletto: di fronte, di fianco, da dietro
+	[Vector3(0, 0.2, 2.8), 1.42, 16.0], [Vector3(2.8, 0.2, 0), 1.42, 16.0], [Vector3(0, 0.3, -2.8), 1.42, 16.0],
+	# 10-11 scollo da vicino: di tre quarti dietro, da dietro
+	[Vector3(1.6, 0.3, -1.6), 1.54, 6.0], [Vector3(0, 0.4, -2.4), 1.54, 6.0],
+	# 12-13 scollo da vicino: davanti, di tre quarti davanti
+	[Vector3(0, 0.3, 2.4), 1.44, 10.0], [Vector3(1.6, 0.3, 1.6), 1.44, 10.0],
 ]
 const RIGHE := [
 	{"sleeves": 0, "fit": 0, "skin": 1, "maglia": "#c8102e", "pos": "A"},
@@ -99,6 +108,8 @@ func _giro(opz: Dictionary) -> void:
 	var righe: Array = range(RIGHE.size())
 	if opz.has("solo"):
 		righe = [int(opz.solo)]
+	if opz.has("righe"):   # --righe=1,1,1: le righe da fotografare (anche ripetute, con --fisico diversi)
+		righe = Array(String(opz.righe).split(",")).map(func(x: String) -> int: return int(x))
 	var viste: Array = range(VISTE.size())
 	if opz.has("viste"):
 		viste = Array(String(opz.viste).split(",")).map(func(x: String) -> int: return int(x))
@@ -108,17 +119,22 @@ func _giro(opz: Dictionary) -> void:
 	for r: int in righe:
 		var d: Dictionary = RIGHE[r]
 		var fig := Figura.new()
-		fig.scale = Vector3.ONE * Coord.SCALE
+		var fis: Dictionary = Fisico.PREDEFINITO
+		if opz.has("fisico"):
+			var fl := String(opz.fisico).split(";")
+			var fv := fl[riga % fl.size()].split(",")
+			fis = {"altezza": int(fv[0]), "corporatura": int(fv[1])}
+		fig.scale = Coord.SCALE * Fisico.scala(fis)
 		vp.add_child(fig)
 		var stile := {"fit": d.fit, "sleeves": d.sleeves, "collar": r % 3, "pattern": 0, "shorts": 0, "socks": 0}
 		var kit := {"maglia": Color(d.maglia), "calzoncini": Color("#20242c"), "calzettoni": Color(d.maglia), "bordino": Color.WHITE,
 			"stile": Asp.stile_figura(stile), "numero": Vector4(0, 0, 2.0 if opz.has("fascia") else 0.0, d.fit)}
 		var look := {"skin": d.skin, "hair": int(tagli[r % tagli.size()]), "hairColor": r % 5, "eyes": r % 6, "beard": [0, 1, 0, 5, 0][r % 5], "brows": r % 6}
-		fig.prepara(kit, Asp.parametri_figura(look, stile), 0.0, TV.avviso())
+		fig.prepara(kit, Fisico.con_massa(Asp.parametri_figura(look, stile), fis), 0.0, TV.avviso())
 		var p := Fermo.new()
 		p.pos = d.pos
 		p.vy = corsa
-		for k in 20:
+		for k in (0 if opz.has("riposo") else 20):   # --riposo: posa a T, le ossa non deformano niente
 			fig.posa(p, 1.0 / 30.0, ctx)
 		for col in viste.size():
 			var v: int = viste[col]

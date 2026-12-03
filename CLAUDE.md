@@ -514,6 +514,24 @@
   `AGGR_LARGO` 22 m dal centro) il giocatore più vicino tra lui e la porta (`blocker`, `_aggrBlocker` in `sim/ai.gd`)
   gli esce addosso di corsa davanti sulla linea verso la porta (`AGGR_GAP`), e il pressatore va di corsa. Misura:
   riga PRESSIONE SUI TIRI di `tools/controllo_gameplay.gd`.
+- **Cervello dei compagni senza palla** (Luis 2026-12-03, "mi corre incontro o taglia dalla parte sbagliata. Manca
+  il cervello", `godot/sim/cervello.gd`, tra `ai.gd` e `attacco.gd`, opzione `"cervello": true` del Match messa dal
+  gioco tranne lezioni e prove di tiro; spenta = motore identico, confronti col JS intatti): col pallone di un compagno
+  ogni giocatore di movimento rivaluta la meta ogni `CV_THINK` 0,4 s (sfasati) tra una ventina di candidati (posto e
+  anello intorno, passi, smarcamento dal marcatore, taglio sul lato cieco del difensore fino alla linea del
+  fuorigioco, ampiezza, appoggio) con un punteggio: chi arriva prima (velocità vere), linea libera dal portatore e dal
+  prossimo (terzo uomo), minaccia, spazio, niente due compagni nello stesso spazio o sulla stessa linea, posto come
+  freno, **niente corsa incontro al portatore libero** (appoggio solo se pressato `CV_PRESS` o con meno di
+  `CV_FREE_OPZ` linee), niente corsa addosso a un avversario, isteresi. Mai oltre il fuorigioco finché il pallone non
+  parte; col passaggio in volo chi taglia va `CV_RUN_OLTRE` 7 m oltre. Niente `rnd()` né sin/cos (1 contro 1). Pesi
+  `W_*` in cima al file, regolati con partite senza schermo (numeri prima/dopo in DECISIONI.md). Misura:
+  `$G --headless --path godot -s res://tools/misura_cervello.gd -- --partite=10 --seme=1 --cervello=1 [--pesi=F.json]
+  [--json=F] [--modo=cpu]` (`--somma=a.json,b.json` somma più pezzi; righe: corsa incontro, coppie, stessa linea,
+  linee libere, profondità, ampiezza, tagli addosso/lato palla/lato cieco, spazio alla ricezione, occasioni, xG, costo
+  per passo); regolazione: `-s res://tools/allena_cervello.gd -- --cartella=C:/... --lavoratori=3 --pezzi=2
+  --partite=20 --generazioni=20` (processi in parallelo, scrive `allena.log` e `migliori.json`; i pesi migliori vanno
+  riprovati su semi nuovi prima di scriverli). `controllo_gameplay.gd -- --senza-cervello` per confronto. Test
+  `tests/test_cervello.gd`.
 - **Portiere della CPU sui tiri** (Luis 2026-12-01, "5 tiri 4 gol", "ho tirato male e segnato comunque", con
   `rifiniture`): reazione più corta e legata ai riflessi (`GK_REACT_R` 0,27 s − `GK_REACT_R_RIF` × `rif`, × (1,15 −
   0,3 × forza della squadra), in `detectShot` di `sim/match.gd`; prima ~0,3 s e un rasoterra da 13 m a 2 m da lui
@@ -579,6 +597,57 @@
   `capelli.gd`). Polsi di saluto, cuore, orecchie e silenzio rimisurati (`mosse/esultanza.gd`), `MANO_PALLA` del
   portiere più su. Foto di controllo: `-s res://tools/foto_modelli.gd -- --file=CARTELLA/x.png [--corsa=5]
   [--solo=N --viste=0,1,2,3 --tile=480x720]`; test `tests/test_proporzioni.gd`.
+- **Facce rifatte** (Luis 2026-12-03, "anche la grafica delle facce, cercane un po' online per prendere i dettagli";
+  tutto in `shaders/divisa.gdshader`, costanti in cima): seguendo le guide di texturing della pelle (rosso su guance,
+  naso, orecchie e labbra, scuro dove il viso rientra, chiaro dove sporge) il viso ha macchie leggere della pelle
+  (`MACCHIE`), punta del naso e orecchie più rosse, luce sugli zigomi, narici, piega naso-labbro, riga della bocca,
+  ombra sotto il labbro, labbro di sotto lucido, zona T più lucida, sopracciglia a peli; occhi con bianco mai puro
+  (`OCCHIO_BIANCO`), angolo rosa verso il naso, iride più grande (`IRIDE_K` 1,32) con anello chiaro e bordo scuro,
+  ombra della palpebra più forte, ciglia più spesse in fuori, palpebre color pelle (prima macchia grigia sotto
+  l'occhio); bordo chiaro (`contorno`) più tenue sul viso. **Luce della pelle**: `light()` dello shader rifà lambert e
+  GGX come prima, ma dove è pelle (`pelle_k`) la luce gira oltre il confine d'ombra e lo tinge di rosso (`PELLE_WRAP`,
+  `PELLE_ROSSO`: finto subsurface); la stoffa resta com'era (`SPECULAR_MAT`; in `light()` `SPECULAR_AMOUNT` è quello
+  della luce). Punti del viso misurati con `-s res://tools/misura_viso_punti.gd`; foto: `tools/foto_modelli.gd --
+  --viste=4,5`. Ritratti dei menu rifatti (`Ritratti.VERSIONE` 4).
+- **Movimenti più fluidi** (Luis 2026-12-03, "il movimento dei giocatori deve essere più fluido", solo grafica, `sim/`
+  intatto; costanti in cima a `scripts/partita/figura.gd`): il corpo gira con una molla e una velocità massima (`gira()`,
+  `YAW_W`, `YAW_VMAX`; teletrasporto oltre `TELETRASPORTO` 1,5 m = subito; dribbling `gira_fisso()`; `vista.gd`,
+  `cambio_regia.gd` ed `esultanza_regia.gd` passano da lì); cambio di posa calcolata (calcio, scivolata, a terra, tuffo,
+  testa, palla in mano...) con inerzia `INERZIA_S` 0,18 s su `OSSA_INERZIA`; pesi delle animazioni a velocità limitata
+  (`SALTO_S`, `MOTO_S`, `CORSA_S`, velocità smussata `VEL_TAU`); portiere "pronto" con isteresi (`PRONTO_V_*`); corsa e
+  scatto con la stessa frequenza dei passi (`FREQ_ACC`) e lo scatto allineato allo stesso piede (`sk_sprint`,
+  `_fase_appoggio`); `RUN_REF` 5,5 e `SPRINT_REF` 9 (piedi che scivolano meno); clip fermo/corsa/scatto/salto cubiche
+  (`clip_lisce`). Costo misurato sul PC: circa +20 µs per figura a fotogramma. Misura:
+  `-s res://tools/misura_fluidita.gd -- --seme=N --secondi=90 [--bot] [--cause]`; test `tests/test_fluidita.gd`.
+- **Capelli dalle foto vere** (Luis 2026-12-03, "stesso lavoro per taglio capelli, cerchi immagini vere"; confronto con
+  foto di Wikimedia Commons, `shaders/capelli.gdshader`): nei tagli corti (2, 3, 4, 5, 7, 12, 13, 16, `con_fade`) i lati e
+  la nuca sfumano verso la pelle come un fade da barbiere (`FADE_*`; la cute sotto in `divisa.gdshader` `fade_cute` ha la
+  stessa sfumatura), attaccatura a ciocche con le punte a cuneo invece di una riga netta (`BORDO_ROTTO`, `PUNTA_CUNEO`;
+  mai nei ricci e nell'afro: dai buchi si vedrebbe lo sfondo), ciocche di colore un po' diverso (`CIOCCHE*`), ricci e afro
+  con grumi in rilievo nella sagoma (`RICCI_GRUMI`, `AFRO_GRUMI` in `capelli.gd`) e ombre tra un ricciolo e l'altro
+  (`RICCI_*`); 1800 triangoli al massimo (`test_capelli.gd`). Il taglio arriva allo shader nel colore dei vertici
+  (`COLOR.r` × 32) e si arrotonda nel fragment (interpolato veniva 1,9999 a puntini). Ritratti `VERSIONE` 5.
+- **Corporature dalle misure vere** (Luis 2026-12-03, "corporature e forma del corpo, sempre immagini vere"; studi
+  antropometrici sui calciatori: quasi tutti mesomorfi magri, portieri e centrali più grossi, la testa resta uguale):
+  la corporatura allarga poco la figura intera (`Fisico.SCALA_LARGHEZZA` 0,96 / 1 / 1,04, prima 0,92 / 1,09 con la
+  faccia larga) e mette massa muscolare su spalle, trapezi, petto, braccia, cosce e polpacci (`massa_muscoli` in
+  `divisa.gdshader`, `MASSA_*`; snello `MASSA_SNELLO` −0,6), testa, mani e piedi uguali. Passa nell'alfa del colore
+  "scarpe" dell'aspetto (`Fisico.con_massa`, `MASSA_ALFA`: 1 normale, 0,75 robusto, 0,25 snello; le instance uniform
+  sono tutte usate), messa in `vista.gd` e nell'anteprima del menu. Foto: `tools/foto_modelli.gd -- --righe=0,0,0
+  "--fisico=1,0;1,1;1,2"`. Test `test_massa_muscolare_nell_alfa_delle_scarpe` in `tests/test_fisico.gd`.
+- **Schiena e colletto** (Luis 2026-12-03, "la schiena dei giocatori, tipo una sporgenza", "il colletto a V non ti
+  sembra strano?"): la schiena alta del modello sporgeva (petto profondo 28,5 cm, un atleta vero 23-25): ora resta
+  `SCHIENA_K` 0,65 della sporgenza oltre `SCHIENA_Z` (`proporzioni.gd`, fino a dietro le spalle, braccia uguali; il
+  ritocco del sedere parte da `q.z` e non la cancella più); misura `-s res://tools/misura_schiena.gd`. Colletto
+  (`divisa.gdshader`): alla base del collo c'è un anello di triangoli irregolari dove ogni linea dipinta va a zig-zag
+  (bordino "fuori fase", Luis 2026-12-03; non sono le ossa: anche nella posa a T, `foto_modelli.gd -- --riposo`): lo
+  scollo sta fuori da quell'anello, davanti e sui lati più giù (`SCOLLO_GIU` 1,5 cm), dietro più su sul collo
+  (`SCOLLO_DIETRO` 3 cm, cilindro `SCOLLO_R_DIETRO`); bordo del collo largo un pixel come sul busto; sulla nuca i
+  triangoli della testa dipingono la maglia. **V a goccia al contrario** (Luis 2026-12-03, "falla più morbida, alzala, una sola linea col colletto
+  dietro"): punta `V_FONDO` 4 cm sotto lo scollo tondo (prima 10), lati che salendo piegano dolci in su lungo il collo
+  (`V_LATO`) e si uniscono al colletto dietro senza spigoli (`smin`/`smax` con `V_MORBIDO` 3 cm); girocollo e polo
+  come prima. Foto: `tools/foto_modelli.gd -- --viste=7,8,9` (busto) e
+  `10..13` (scollo da vicino). Ritratti `VERSIONE` 6.
 - **Nome del campione con la tastiera del gioco** (Luis 2026-11-27, "se clicco Nome crasha l'app",
   `scripts/menu/tastiera_nome.gd`): nell'editor del campione (scheda Nome) niente LineEdit né tastiera di iOS; il
   nome è un tasto che apre una tastiera fatta di tasti del menu (QWERTY, accentate, ' . -, maiuscola automatica,
@@ -626,7 +695,9 @@
   **morbidi da sottofondo** (Luis: "alcune sono troppo squillanti": tolte rock, 8bit, EDM, funk ecc., al loro posto
   lofi, piano, chitarra, ambient, scelte misurando brillantezza, acuti e movimento); `music.mp3` (quella di prima) è
   stata tolta (Luis 2026-12-02, "troppo rumorosa"), e anche Slow World Relax (`music_relax.mp3`, "sembra horror,
-  tremolante e creepy"): ora sono diciotto, a **mazzo** fin dall'avvio (`Musiche.mazzo`, Fisher-Yates: tutti una volta prima di ripeterne
+  tremolante e creepy"); il 2026-12-03 Luis ha aggiunto 9 brani più melodici scelti da una pagina d'ascolto
+  (springtime, bubblegum, funhappy, cute, warmguitar, catchy, bluesky, cubana, swing) e delle vecchie ha tenuto
+  solo commercial e lofibeat ("25 e 32 sì"): ora sono undici, a **mazzo** fin dall'avvio (`Musiche.mazzo`, Fisher-Yates: tutti una volta prima di ripeterne
   uno, il primo del mazzo nuovo mai uguale all'ultimo; coda `_coda` in `app.gd`). Volume per brano
   (`Musiche.VOLUME_DB`, i file vanno da -7 a -29 dBFS): tutti intorno a -21 dBFS.
   Test `tests/test_musiche.gd`.
@@ -666,6 +737,11 @@
   --solo=saluto`; misure: `-s res://tools/misura_esultanza.gd -- --id=saluto --t=2`; test `tests/test_esultanze.gd`.
 - Allenamento libero (tiri/punizioni/rigori a punti, record nel campo `prove` del salvataggio): `scripts/partita/prove_tiro*.gd`, menu `scripts/menu/allenamento_libero.gd`, prova `-- --prove=tiri --bot`.
 - Meteo e ora della partita: `scripts/partita/meteo.gd` (prove: `--meteo=sereno|nuvoloso|pioggia|neve`, `--ora=giorno|tramonto|notte`).
+- **Maniche lunghe d'inverno** (Luis 2026-12-03): nelle giornate d'inverno del campionato (`Meteo.inverno`: la fascia
+  in mezzo, `PROB_INVERNO`) e con la neve (anche in amichevole) tutti giocano con le maniche lunghe, anche chi ha
+  maniche corte o canotta: campo `inverno` di `Meteo.scegli`/`per_partita` → `vista.maniche_lunghe` (messo da
+  `gioco.gd` prima di `setup`) → `_kit_di`. Solo grafica, il salvataggio non cambia. Prova `--inverno`; test in
+  `tests/test_meteo.gd`.
 - **Tempo da 1 minuto** (Luis 2026-12-02, "mettimelo fisso a 1 minuto"): le carriere nuove partono con un tempo da
   1:00 e i salvataggi vecchi passano a 1:00 una volta sola (`Carriera.tempo1min`, chiave nuova `s.tempo1min`, in
   `novita()`); poi la durata scelta nelle Impostazioni resta. Nei confronti col JS (`test_carriera.gd`) resta il 2:30

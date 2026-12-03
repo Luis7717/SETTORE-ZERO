@@ -179,7 +179,7 @@ func _posa_finto(c: Dictionary, dt: float) -> void:
 	var s: float = _vista.get("flip") if _vista.get("flip") != null else 1.0
 	var yaw := atan2(s * p.fx, -s * p.fy)
 	f.position = Vector3(s * p.x, 0.0, -s * p.y)
-	f.rotation = Vector3(0.0, yaw, 0.0)
+	f.gira(yaw, dt, p.x, p.y)   # (figura.gd: verso senza scatti)
 	f.posa(p, dt, {"t": t, "phase": _m.phase, "flip": s, "yaw": yaw, "ball": _m.ball, "trick": null, "coreo": null, "m": _m})
 
 

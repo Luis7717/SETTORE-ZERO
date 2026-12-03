@@ -50,7 +50,7 @@ func _initialize() -> void:
 func _partita(seme: int, sq_a: Dictionary, sq_b: Dictionary) -> Object:
 	return SimMatchScript.new({"seed": seme, "halfLen": tempo, "human": [true, true], "autoGk": [true, true],
 		"teams": [sq_a, sq_b], "testa": true, "parata": true, "rifiniture": true, "attacco": true,
-		"portaAuto": true, "riprese": true, "falli": true, "contatti": true, "retropassaggio": true})
+		"portaAuto": true, "riprese": true, "falli": true, "contatti": true, "retropassaggio": true, "cervello": true})
 
 
 func _msg_a(msg: Dictionary) -> void:

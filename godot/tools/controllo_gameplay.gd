@@ -7,6 +7,7 @@
 #            --meteo=caso|sereno|pioggia|neve · --righe (una riga per partita) · --senza-falli (opzione "falli" spenta)
 #            --sotto (giocatori con le statistiche dettagliate, sottostat.gd)
 #            --senza-contatti (opzione "contatti" spenta: giocatori a 0,7 m, niente respiro dopo il recupero)
+#            --senza-cervello (opzione "cervello" spenta: compagni senza palla come prima di sim/cervello.gd)
 # Stampa una tabella per gruppi: risultati, tiri, meccaniche della persona, riprese, fluidità, possibili bug.
 extends SceneTree
 
@@ -112,7 +113,7 @@ func _partita(sd: int, opz: Dictionary) -> void:
 		meteo = ["sereno", "sereno", "nuvoloso", "pioggia", "neve"][sd % 5]
 	var m := H.newMatch(sd, tempo, [true, false], ta, tb, meteo, {"portaAuto": true, "testa": true, "rifiniture": not opz.has("senza-rifiniture"),
 		"falli": not opz.has("senza-falli"), "contatti": not opz.has("senza-contatti"), "attacco": not opz.has("senza-attacco"),
-		"retropassaggio": true})
+		"retropassaggio": true, "cervello": not opz.has("senza-cervello")})
 	var dito := Dito.new(sd * 31 + 7)
 	var st := {"ts": 1.0, "testa_reale": -1.0, "last_restart": ["", ""], "last_restart_t": [-99.0, -99.0],
 		"pass": null, "owner_prev": null, "fermo_t": 0.0, "libera_t": 0.0, "slow": false, "ultimo_calcio": {},

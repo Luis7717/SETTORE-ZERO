@@ -44,7 +44,13 @@ const STAT_MAX := 99
 ## scala della figura: altezza su tutti gli assi (i piedi restano a terra: l'origine è ai piedi), corporatura in
 ## larghezza e profondità (X e Z, così il giro della figura intorno a Y non la deforma)
 const SCALA_ALTEZZA := [0.94, 1.0, 1.06]
-const SCALA_LARGHEZZA := [0.92, 1.0, 1.09]
+# Luis 2026-12-03 ("corporature e forma del corpo, sempre immagini vere"): nelle persone vere la corporatura non
+# allarga la testa né le mani, cambia spalle, petto, braccia e cosce (i calciatori sono quasi tutti mesomorfi magri,
+# portieri e centrali più grossi). La larghezza della figura intera cambia poco (prima 0,92 / 1,09: faccia larga nei
+# robusti); il resto è la massa muscolare dipinta in shaders/divisa.gdshader (MASSA_*), passata nell'alfa del colore
+# "scarpe" dell'aspetto (canale libero: le instance uniform sono tutte usate) con con_massa().
+const SCALA_LARGHEZZA := [0.96, 1.0, 1.04]
+const MASSA_ALFA := [0.25, 1.0, 0.75]   # snello, normale (= colore senza ritocchi), robusto
 
 
 static func valido(v: Variant) -> bool:
@@ -129,6 +135,15 @@ static func scala(f: Dictionary) -> Vector3:
 	var h: float = SCALA_ALTEZZA[int(f.altezza)]
 	var w: float = SCALA_LARGHEZZA[int(f.corporatura)]
 	return Vector3(h * w, h, h * w)
+
+
+## copia dell'aspetto (Aspetto.parametri_figura) con la massa muscolare del fisico f nell'alfa di "scarpe"
+static func con_massa(aspetto: Dictionary, f: Dictionary) -> Dictionary:
+	var a := aspetto.duplicate()
+	var s: Color = a.get("scarpe", Color(0.08, 0.08, 0.09))
+	s.a = MASSA_ALFA[clampi(int(f.get("corporatura", 1)), 0, N - 1)]
+	a["scarpe"] = s
+	return a
 
 
 ## "Alto · Robusto"

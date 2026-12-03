@@ -44,8 +44,8 @@ const HAIR := [
 	{"line": [Vector2(0, 28), Vector2(45, 22), Vector2(85, 6), Vector2(105, 3), Vector2(180, -20)], "part": -38.0, "cols": 44},  # 5 riga
 	{"buzz": BUZZ, "strip": true},                                                               # 6 cresta
 	{"line": SHORT, "extra": "spikes"},                                                          # 7 a punte
-	{"line": [Vector2(0, 27), Vector2(45, 21), Vector2(85, 2), Vector2(110, -2), Vector2(180, -26)], "cols": 40, "rows": 12, "taper": Vector2(0.55, 0.3)},  # 8 ricci
-	{"line": [Vector2(0, 23), Vector2(45, 17), Vector2(85, -6), Vector2(110, -9), Vector2(180, -30)], "cols": 40, "rows": 12, "taper": Vector2(0.25, 0.4)},  # 9 afro
+	{"line": [Vector2(0, 27), Vector2(45, 21), Vector2(85, 2), Vector2(110, -2), Vector2(180, -26)], "cols": 56, "rows": 14, "taper": Vector2(0.55, 0.3)},  # 8 ricci
+	{"line": [Vector2(0, 23), Vector2(45, 17), Vector2(85, -6), Vector2(110, -9), Vector2(180, -30)], "cols": 56, "rows": 14, "taper": Vector2(0.25, 0.4)},  # 9 afro
 	{"line": [Vector2(0, 19), Vector2(34, 18), Vector2(64, -32), Vector2(120, -36), Vector2(180, -38)], "hang": -4.0, "drop": 1.0, "flare": 0.1, "cols": 44, "taper": Vector2(0.45, 0.25)},  # 10 caschetto
 	{"line": [Vector2(0, 26), Vector2(30, 22), Vector2(66, -44), Vector2(120, -62), Vector2(180, -70)], "hang": -4.0, "drop": 1.15, "flare": 0.14, "cols": 44, "rows": 11, "part": 0.0, "taper": Vector2(0.5, 0.2)},  # 11 lunghi
 	{"line": CODA, "extra": "tail"},                                                             # 12 coda
@@ -73,6 +73,10 @@ const TEX_EDGE := 0.86
 const TEX_UNDER := 0.95
 const TEX_EXTRA := Vector2(0.84, 0.98)
 const LUMP_K := [Vector3(0.62, 0.55, 0.56), Vector3(-0.7, 0.3, 0.65), Vector3(0.2, -0.85, 0.48), Vector3(0.5, 0.45, -0.74), Vector3(-0.3, -0.4, -0.86), Vector3(-0.85, 0.5, -0.1)]
+# ricci e afro più veri (Luis 2026-12-03, foto vere di Wikimedia Commons): grumi piccoli di ricci sulla calotta, che
+# rompono la sagoma liscia (più righe e colonne per farli vedere)
+const RICCI_GRUMI := 0.035
+const AFRO_GRUMI := 0.03
 const AFRO_C := Vector3(0, 0.2, -0.2)
 const AFRO_R := 1.24
 const AFRO_MIN := 0.17
@@ -319,6 +323,9 @@ static func _mesh(taglio: int, pc: Pezzi) -> ArrayMesh:
 	var nr := PackedVector3Array()
 	var uv := PackedVector2Array()
 	var uv2 := PackedVector2Array()
+	var col := PackedColorArray()   # r = taglio / 32: lo shader sa che taglio è (sfumatura, ricci)
+	col.resize(n)
+	col.fill(Color(float(taglio) / 32.0, 0.0, 0.0, 1.0))
 	v.resize(n)
 	nr.resize(n)
 	uv.resize(n)
@@ -352,6 +359,7 @@ static func _mesh(taglio: int, pc: Pezzi) -> ArrayMesh:
 	a[Mesh.ARRAY_NORMAL] = nr
 	a[Mesh.ARRAY_TEX_UV] = uv
 	a[Mesh.ARRAY_TEX_UV2] = uv2
+	a[Mesh.ARRAY_COLOR] = col
 	a[Mesh.ARRAY_INDEX] = ind
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
@@ -431,9 +439,9 @@ static func _th(taglio: int, el: float, az: float, b: float, L: Vector3) -> floa
 		7:
 			return 0.06 + 0.02 * _sm(20, 70, el)
 		8:
-			return 0.12 + 0.05 * _sm(0, 60, el) + 0.07 * _lumps(L, 7.0)
+			return 0.12 + 0.05 * _sm(0, 60, el) + 0.06 * _lumps(L, 7.0) + RICCI_GRUMI * _lumps(L, 17.0)
 		9:
-			return -_soft_min(-AFRO_MIN, b - _afro_t(L), 0.08) + 0.025 * _lumps(L, 9.0)
+			return -_soft_min(-AFRO_MIN, b - _afro_t(L), 0.08) + 0.025 * _lumps(L, 9.0) + AFRO_GRUMI * _lumps(L, 21.0)
 		10:
 			return 0.085 + 0.025 * _sm(20, 70, el)
 		11:

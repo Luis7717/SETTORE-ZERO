@@ -116,7 +116,7 @@ func aggiorna(dt: float, m: Object) -> void:
 			if not attiva or _p == null or not is_instance_valid(_fig):
 				return # chi ascolta "finita" (dopo_esultanza → ferma) ha già chiuso tutto
 	var po := E.posa(id, t)
-	var yaw_fig := atan2(_flip * _p.fx, -_flip * _p.fy)
+	var yaw_fig := _fig.rotation.y   # verso della figura a schermo (lisciato da figura.gd gira, non quello del motore)
 	var giro := wrapf(_verso - yaw_fig, -PI, PI) * smoothstep(0.0, GIRO_T, t)
 	po["corpo"] = Transform3D(Basis(Vector3.UP, giro), Vector3.ZERO) * (po.corpo as Transform3D)
 	po["w"] = smoothstep(0.0, 1.0, _w)

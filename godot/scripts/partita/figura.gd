@@ -20,8 +20,17 @@ const Capelli := preload("capelli.gd")            # capelli: mesh a parte sull'o
 
 const MODEL_H := 1.84          # altezza del modello prima della scala del gioco (come src/athlete3d.js)
 const RUN_FULL := 1.6          # m/s: sopra questa velocità il clip di corsa è a peso pieno
-const RUN_REF := 4.2           # m/s: velocità a cui la corsa gira a velocità 1
-const SPRINT_REF := 8.0
+# m/s: velocità a cui la corsa gira a velocità 1. Il clip a velocità 1 porta indietro il piede a terra a circa 8 m/s
+# del campo (passo lunghissimo: tools/misura_fluidita.gd, "piede a terra rispetto al corpo"); con 4,2 come nel web i
+# piedi scivolavano di 3-6 m/s. A 8 non scivolerebbero ma le gambe andrebbero troppo piano (sembra un rallenty):
+# 2026-12-03 una via di mezzo, scivolano circa la metà di prima
+const RUN_REF := 5.5
+const RUN_TS_MIN := 0.5        # velocità della corsa al minimo (prima 0,6) ...
+const RUN_TS_MAX := 1.45       # ... e al massimo (prima 1,6)
+const SPRINT_REF := 9.0        # m/s: lo stesso per lo scatto (prima 8, velocità tra 0,8 e 1,3)
+const SPRINT_TS_MIN := 0.7
+const SPRINT_TS_MAX := 1.2
+const CORSA_MAGLIA_V := 8.0    # m/s: maglia che ondeggia del tutto (parametro "corsa" dello shader; era SPRINT_REF)
 const SPRINT_FROM := 7.6       # sprintMix: senza scatto il clip di scatto arriva solo a velocità altissime...
 const SPRINT_FULL := 9.5
 const SPRINT_ON_FROM := 5.0    # ... col giocatore che scatta davvero (p.sprint) arriva presto
@@ -68,7 +77,29 @@ const P_CORSA := &"parameters/corsa/blend_amount"
 const P_TS_RUN := &"parameters/ts_run/scale"
 const P_TS_SPRINT := &"parameters/ts_sprint/scale"
 const P_TS_JUMP := &"parameters/ts_jump/scale"
+const P_SEEK_SPRINT := &"parameters/sk_sprint/seek_request"
+const P_POS_RUN := &"parameters/run/current_position"
 const PARAM_EPS := 0.004       # sotto questa differenza un parametro dell'albero non si riscrive
+# fluidità (Luis 2026-12-03, "il movimento dei giocatori deve essere più fluido"; misure: tools/misura_fluidita.gd)
+const SALTO_S := 0.12          # s di gioco: il clip del salto (colpo di testa, festa) entra o esce in tanto (prima subito)
+const MOTO_S := 0.15           # s: da fermo a corsa piena al massimo così in fretta (scivolata, tuffo: prima subito)
+const CORSA_S := 0.3           # s: corsa ↔ scatto (prima saltava quando il motore accendeva o spegneva lo scatto)
+const FREQ_ACC := 6.0          # cicli/s²: la frequenza dei passi cambia al massimo così (all'indietro: prima subito)
+const VEL_TAU := 0.08          # s: velocità del motore lisciata per pesi e velocità delle clip (fermo/corsa non tremola)
+const PRONTO_V_ENTRA := 1.1    # m/s: il portiere si mette pronto sotto questa velocità...
+const PRONTO_V_ESCE := 1.35    # ... e smette sopra questa (prima 1,2 esatti: a cavallo cambiava posa a ogni passo)
+const YAW_W := 24.0            # 1/s: molla del giro del corpo (smorzata critica: un giro secco si fa in ~0,2 s)
+const YAW_VMAX := 12.0         # rad/s: il corpo gira al massimo così (mezzo giro in 0,26 s)
+const TELETRASPORTO := 1.5     # m del motore in un fotogramma: giocatore messo a posto (o replay): niente molla
+const INERZIA_S := 0.18        # s di gioco: una posa calcolata che arriva di colpo si raggiunge in tanto (_inerzia)
+# ossa che le pose calcolate muovono: quelle che l'inerzia porta dolci dalla posa di prima
+const OSSA_INERZIA := ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head", "clavicle_l", "clavicle_r",
+	"upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r", "hand_l", "hand_r", "thigh_l", "thigh_r", "calf_l", "calf_r",
+	"foot_l", "foot_r"]
+# rami di posa() (quale posa calcolata comanda)
+enum { R_FERMO, R_CORSA, R_PALLA, R_COREO, R_MOCAP, R_SCIVOLATA, R_A_TERRA, R_TUFFO, R_FESTA, R_GIOCHETTO, R_TESTA,
+	R_CALCIO, R_CHINO, R_MANO, R_PRONTO, R_ESULTANZA }
+const CLIP_LISCE := ["idle", "run", "sprint", "jump"]   # clip con l'interpolazione cubica (clip_lisce)
 
 # risorse e misure condivise (costruite una volta)
 static var _pronto := false
@@ -79,6 +110,10 @@ static var _fix_y := 0.0
 static var _fix_q := Quaternion.IDENTITY
 static var _rest_q := {}       # osso → orientamento in posa di legame nel riferimento del corpo
 static var _limbs := {}        # "leg_l"... → {up, mid, end, dU, dL, h}
+static var _len_run := 0.933   # s: durata delle clip di corsa e di scatto (dal modello)
+static var _len_sprint := 0.667
+static var _fase_run := 0.0    # punto del ciclo (0..1) col piede sinistro più basso, nella corsa e nello scatto
+static var _fase_sprint := 0.0
 
 var corpo: Node3D
 var _fix: Node3D
@@ -89,6 +124,24 @@ var _todo: Array = []          # [osso, asse, angolo] da applicare sopra il clip
 var _saved: Array = []         # [osso, tipo (0 rotazione, 1 posizione), valore] per rimettere la posa del clip
 var _w_idle := 0.0
 var _params := PackedFloat32Array([0.0, 0.0, 0.0, -1.0, -1.0, -1.0])   # ultimi valori scritti (_param)
+var _pesi := PackedFloat32Array([-1.0, -1.0, -1.0])   # salto, fermo/corsa, corsa/scatto adesso (_peso; −1 = mai scritti)
+var _freq := NAN               # cicli al secondo dei passi di corsa e scatto (_mescola)
+var _vel := Vector2.INF        # velocità del motore lisciata (_liscia_vel)
+var _gk_pronto := false        # portiere in posa "pronto" (con margine sulla velocità)
+var _ramo := -1                # ramo di posa() del fotogramma prima (−1 = nessuno)
+var _kick_prima := 0.0
+var _yaw := 0.0                # verso del corpo a schermo (gira) e sua velocità
+var _yaw_v := 0.0
+var _gira_pronto := false
+var _pos_motore := Vector2.ZERO
+var _inerzia_t := -1.0         # s da quando è cambiata la posa (−1 = nessuna inerzia in corso)
+var _in_presa := false         # posa di prima presa in questo fotogramma
+var _in_idx: Array[int] = []   # ossa di OSSA_INERZIA
+var _in_q: Array = []          # per osso: rotazione di prima, poi differenza (Quaternion)
+var _in_pel := Vector3.ZERO    # bacino: posizione di prima, poi differenza
+var _in_corpo := Transform3D.IDENTITY
+var _in_cq := Quaternion.IDENTITY   # corpo intero: differenza di rotazione e di posizione
+var _in_cp := Vector3.ZERO
 var _gcache := {}              # osso → posa globale calcolata in questo fotogramma (vedi _glob)
 var _avviso: Sprite3D
 var _mesh: MeshInstance3D
@@ -139,6 +192,7 @@ func prepara(kit: Dictionary, aspetto: Dictionary, sfasa: float, tex_avviso: Tex
 	Giocatore._metti_loop(player)
 	if player.has_animation("jump"):
 		player.get_animation("jump").loop_mode = Animation.LOOP_LINEAR
+	clip_lisce(player)
 	mesh.mesh = Giocatore._mesh_divisa
 	mesh.material_override = Giocatore._materiale
 	for k: String in kit:
@@ -195,6 +249,25 @@ func metti_aspetto(aspetto: Dictionary) -> void:
 		_capelli.set_instance_shader_parameter(&"punte", aspetto.punte)
 
 
+## clip fermo/corsa/scatto/salto con l'interpolazione cubica (Luis 2026-12-03, "movimento più fluido"): nel modello
+## hanno una chiave ogni 1/30 s e l'interpolazione lineare, quindi le ossa vanno a tratti dritti con uno spigolo a ogni
+## chiave; a 60 fotogrammi si sente come un tremolio e nel rallenty (8-30%) ogni tratto dura mezzo secondo e si vede.
+## Le clip sono le stesse per tutti i modelli caricati dalla stessa scena: si cambiano una volta (meta CLIP_LISCE)
+static func clip_lisce(player: AnimationPlayer) -> void:
+	for nome: String in CLIP_LISCE:
+		if not player.has_animation(nome):
+			continue
+		var a := player.get_animation(nome)
+		if a.has_meta(&"lisce"):
+			continue
+		a.set_meta(&"lisce", true)
+		for t in a.get_track_count():
+			var tipo := a.track_get_type(t)
+			if (tipo == Animation.TYPE_ROTATION_3D or tipo == Animation.TYPE_POSITION_3D) and not a.track_is_compressed(t):
+				a.track_set_interpolation_type(t, Animation.INTERPOLATION_CUBIC)
+				a.track_set_interpolation_loop_wrap(t, true)
+
+
 ## peso del clip di scatto (0..1) a velocità v (m/s); sprinting = il motore dice che il giocatore sta scattando
 static func sprint_mix(v: float, sprinting: bool) -> float:
 	return smoothstep(SPRINT_ON_FROM, SPRINT_ON_FULL, v) if sprinting else smoothstep(SPRINT_FROM, SPRINT_FULL, v)
@@ -203,15 +276,19 @@ static func sprint_mix(v: float, sprinting: bool) -> float:
 ## Posa a ogni fotogramma (dt = tempo di gioco). p = giocatore del motore; ctx = {t, phase, flip, yaw, ball, trick}
 ## con trick = null oppure {id, q (0..1), side (±1)}.
 func posa(p: Object, dt: float, ctx: Dictionary) -> void:
-	_rimetti()
 	_avviso.visible = p.warn
+	_liscia_vel(p, dt)
 	if esultanza != null:
+		_rimetti()
+		_ramo = R_ESULTANZA   # l'esultanza entra ed esce dolce da sola (w): niente inerzia
+		_inerzia_t = -1.0
 		_posa_esultanza(esultanza, dt, ctx)
 		return
 	var mc := mocap.aggiorna(p, dt, ctx)   # [mocap] peso della clip mocap (0 = nessuna)
-	var v := sqrt(p.vx * p.vx + p.vy * p.vy)
+	# velocità per le animazioni: quella del motore lisciata (_liscia_vel), così fermo/corsa/scatto non tremolano
+	var v := _vel.length()
 	var run := clampf((v - 0.25) / RUN_FULL, 0.0, 1.0)
-	var corsa := clampf(v / SPRINT_REF, 0.0, 1.0)
+	var corsa := clampf(v / CORSA_MAGLIA_V, 0.0, 1.0)
 	if absf(corsa - _corsa) > 0.06:
 		_corsa = corsa
 		_mesh.set_instance_shader_parameter(&"corsa", corsa)
@@ -236,6 +313,20 @@ func posa(p: Object, dt: float, ctx: Dictionary) -> void:
 	mano_gk = move_toward(mano_gk, 1.0 if in_mano else 0.0, dt / (MANO_ENTRA if in_mano else MANO_ESCE)) if dt > 0.0 else (1.0 if in_mano else mano_gk)
 	var giu := chinato(p, m)
 	chino = move_toward(chino, 1.0 if giu else 0.0, dt / CHINO_S) if dt > 0.0 else (1.0 if giu else chino)
+	# portiere pronto con un po' di margine sulla velocità (prima a 1,2 m/s esatti: a cavallo cambiava posa a ogni passo)
+	_gk_pronto = portiere_pronto(p, m, String(ctx.phase), b) and v < (PRONTO_V_ESCE if _gk_pronto else PRONTO_V_ENTRA)
+	var col_palla: bool = b != null and b.owner == p and st == "play"
+	var ramo := _ramo_di(st, p, co != null and not cele, cele, trick != null and st == "play", header, in_mano, run, col_palla)
+	# posa nuova arrivata di colpo (un altro ramo qui sotto, o un calcio che riparte): la si raggiunge dolce (_inerzia)
+	var calcio_nuovo: bool = p.kickAnim > _kick_prima + 0.05
+	_kick_prima = p.kickAnim
+	if ramo != _ramo or (ramo == R_CALCIO and calcio_nuovo):
+		if _ramo >= 0 and _ramo != R_ESULTANZA and dt > 0.0:
+			_inerzia_prendi()   # lo scheletro ha ancora la posa del fotogramma prima
+		else:
+			_inerzia_t = -1.0
+	_ramo = ramo
+	_rimetti()
 	if st == "slide" or st == "down" or (st == "dive" and p.dive != null):
 		w_idle = 1.0
 		w_run = 0.0
@@ -243,90 +334,216 @@ func posa(p: Object, dt: float, ctx: Dictionary) -> void:
 		w_idle = 0.0
 		w_run = 0.0
 		w_jump = 1.0
-	_mescola(w_idle, w_run, w_jump, v, cele, p.sprint, v > RETRO_V and p.vx * p.fx + p.vy * p.fy < -0.5 * v)
+	_mescola(w_idle, w_run, w_jump, v, cele, p.sprint, v > RETRO_V and _vel.x * p.fx + _vel.y * p.fy < -0.5 * v, dt)
 	_w_idle *= 1.0 - mc   # [mocap] le correzioni del clip "fermo" non vanno sopra la clip mocap
 	_anim.advance(dt)
 	_gcache.clear()
 	var s := Coord.SCALE
-	if co != null and not cele:
-		pass   # coreografia del dribbling: tutto il corpo, dopo _applica_rot (la clip mocap della difesa la toglie mocap)
-	elif mocap.al_posto_delle_pose():   # [mocap] la clip fa tutto il corpo: niente pose calcolate, solo il giro
-		by = mocap.yaw
-	elif st == "slide":
-		bx = -1.2
-		py = 0.36 / s
-		pz = -0.3
-		_rot("thigh_l", AX_X, -0.3); _rot("thigh_r", AX_X, -1.05); _rot("calf_l", AX_X, 0.5)
-		_rot("upperarm_l", AX_Z, 0.9); _rot("upperarm_r", AX_Z, -0.9)
-	elif st == "down":
-		bx = -1.42
-		py = 0.26 / s
-		pz = -0.4
-		_rot("thigh_l", AX_X, -0.25); _rot("thigh_r", AX_X, -0.45); _rot("calf_l", AX_X, 0.6); _rot("calf_r", AX_X, 0.25)
-		_rot("upperarm_l", AX_Z, 0.7); _rot("upperarm_r", AX_Z, -0.7)
-	elif st == "dive" and p.dive != null:
-		var d: Object = p.dive
-		var pr := minf(1.0, p.t / 0.35)
-		var lx := 1.0 if float(ctx.flip) * d.dirx * cos(float(ctx.yaw)) >= 0.0 else -1.0
-		var reach := 1.0 if absf(d.tx - d.x0) > 0.9 else 0.35
-		bz = -lx * pr * 1.35 * reach
-		py = (maxf(0.25, d.hh - 0.6) * pr * reach + sin(pr * 3.14) * 0.3) / s
-		_rot("upperarm_l", AX_Z, 2.7 * pr + 0.2); _rot("upperarm_r", AX_Z, -2.7 * pr - 0.2)
-		_rot("thigh_l", AX_Z, 0.2 * pr); _rot("thigh_r", AX_Z, -0.2 * pr)
-		_rot("calf_l", AX_X, 0.3); _rot("calf_r", AX_X, 0.4)
-	elif cele:
-		var t: float = ctx.t
-		py = absf(sin(t * 7.0 + p.i)) * 0.3
-		# braccia a V larghe: dritte in alto sparirebbero dietro la testa
-		var w := 0.2 * sin(t * 9.0 + p.i)
-		_rot("upperarm_l", AX_Z, 1.05 + w); _rot("upperarm_r", AX_Z, -1.05 - w)
-		_rot("lowerarm_l", AX_Z, 0.4); _rot("lowerarm_r", AX_Z, -0.4)
-	elif trick != null and st == "play":
-		pass   # movimento calcolato, dopo _applica_rot
-	elif header:
-		var q: float = 1.0 - p.kickAnim / KICK_T
-		py = sin(q * PI) * 0.35
-		_rot("spine_02", AX_X, 0.5 * sin(q * PI * 2.0 - 0.6))
-		_rot("upperarm_l", AX_Z, 1.0); _rot("upperarm_r", AX_Z, -1.0)
-	elif p.kickAnim > 0.0:
-		var q: float = 1.0 - p.kickAnim / KICK_T
-		_rot("thigh_r", AX_X, 0.5 - 1.9 * sin(q * PI))
-		_rot("calf_r", AX_X, 1.1 * (1.0 - q))
-		_rot("spine_02", AX_X, -0.18)
-		_rot("upperarm_l", AX_Z, 0.8); _rot("upperarm_r", AX_X, -0.7)
-	elif chino > 0.0:
-		# chinato sul pallone (raccoglie o appoggia): ginocchia piegate, busto e braccia verso il pallone
-		var w := chino
-		py = -0.3 * w / s
-		_rot("spine_01", AX_X, 0.3 * w); _rot("spine_02", AX_X, 0.7 * w)
-		_rot("thigh_l", AX_X, -1.1 * w); _rot("thigh_r", AX_X, -1.1 * w)
-		_rot("calf_l", AX_X, 1.5 * w); _rot("calf_r", AX_X, 1.5 * w)
-		_rot("upperarm_l", AX_X, -0.9 * w); _rot("upperarm_r", AX_X, -0.9 * w)
-	elif in_mano:
-		pass   # braccia col pallone, dopo _applica_rot (_tieni_palla)
-	elif v < 1.2 and portiere_pronto(p, m, String(ctx.phase), b):
-		# portiere pronto: gambe piegate, braccia avanti e aperte
-		py = -0.06
-		_rot("spine_02", AX_X, 0.25)
-		_rot("thigh_l", AX_X, -0.45); _rot("thigh_r", AX_X, -0.45)
-		_rot("calf_l", AX_X, 0.75); _rot("calf_r", AX_X, 0.75)
-		_rot("upperarm_l", AX_Z, 0.7); _rot("upperarm_r", AX_Z, -0.7)
-		_rot("upperarm_l", AX_X, -0.6); _rot("upperarm_r", AX_X, -0.6)
-	elif run > 0.3:
-		bx = 0.08 * run
-		if b != null and b.owner == p and st == "play" and mc <= 0.0:
+	match ramo:
+		R_COREO:
+			pass   # coreografia del dribbling: tutto il corpo, dopo _applica_rot (la clip mocap della difesa la toglie mocap)
+		R_MOCAP:   # [mocap] la clip fa tutto il corpo: niente pose calcolate, solo il giro
+			by = mocap.yaw
+		R_SCIVOLATA:
+			bx = -1.2
+			py = 0.36 / s
+			pz = -0.3
+			_rot("thigh_l", AX_X, -0.3); _rot("thigh_r", AX_X, -1.05); _rot("calf_l", AX_X, 0.5)
+			_rot("upperarm_l", AX_Z, 0.9); _rot("upperarm_r", AX_Z, -0.9)
+		R_A_TERRA:
+			bx = -1.42
+			py = 0.26 / s
+			pz = -0.4
+			_rot("thigh_l", AX_X, -0.25); _rot("thigh_r", AX_X, -0.45); _rot("calf_l", AX_X, 0.6); _rot("calf_r", AX_X, 0.25)
+			_rot("upperarm_l", AX_Z, 0.7); _rot("upperarm_r", AX_Z, -0.7)
+		R_TUFFO:
+			var d: Object = p.dive
+			var pr := minf(1.0, p.t / 0.35)
+			var lx := 1.0 if float(ctx.flip) * d.dirx * cos(float(ctx.yaw)) >= 0.0 else -1.0
+			var reach := 1.0 if absf(d.tx - d.x0) > 0.9 else 0.35
+			bz = -lx * pr * 1.35 * reach
+			py = (maxf(0.25, d.hh - 0.6) * pr * reach + sin(pr * 3.14) * 0.3) / s
+			_rot("upperarm_l", AX_Z, 2.7 * pr + 0.2); _rot("upperarm_r", AX_Z, -2.7 * pr - 0.2)
+			_rot("thigh_l", AX_Z, 0.2 * pr); _rot("thigh_r", AX_Z, -0.2 * pr)
+			_rot("calf_l", AX_X, 0.3); _rot("calf_r", AX_X, 0.4)
+		R_FESTA:
+			var t: float = ctx.t
+			py = absf(sin(t * 7.0 + p.i)) * 0.3
+			# braccia a V larghe: dritte in alto sparirebbero dietro la testa
+			var w := 0.2 * sin(t * 9.0 + p.i)
+			_rot("upperarm_l", AX_Z, 1.05 + w); _rot("upperarm_r", AX_Z, -1.05 - w)
+			_rot("lowerarm_l", AX_Z, 0.4); _rot("lowerarm_r", AX_Z, -0.4)
+		R_GIOCHETTO:
+			pass   # movimento calcolato, dopo _applica_rot
+		R_TESTA:
+			var q: float = 1.0 - p.kickAnim / KICK_T
+			py = sin(q * PI) * 0.35
+			_rot("spine_02", AX_X, 0.5 * sin(q * PI * 2.0 - 0.6))
+			_rot("upperarm_l", AX_Z, 1.0); _rot("upperarm_r", AX_Z, -1.0)
+		R_CALCIO:
+			var q: float = 1.0 - p.kickAnim / KICK_T
+			_rot("thigh_r", AX_X, 0.5 - 1.9 * sin(q * PI))
+			_rot("calf_r", AX_X, 1.1 * (1.0 - q))
+			_rot("spine_02", AX_X, -0.18)
+			_rot("upperarm_l", AX_Z, 0.8); _rot("upperarm_r", AX_X, -0.7)
+		R_CHINO:
+			# chinato sul pallone (raccoglie o appoggia): ginocchia piegate, busto e braccia verso il pallone
+			var w := chino
+			py = -0.3 * w / s
+			_rot("spine_01", AX_X, 0.3 * w); _rot("spine_02", AX_X, 0.7 * w)
+			_rot("thigh_l", AX_X, -1.1 * w); _rot("thigh_r", AX_X, -1.1 * w)
+			_rot("calf_l", AX_X, 1.5 * w); _rot("calf_r", AX_X, 1.5 * w)
+			_rot("upperarm_l", AX_X, -0.9 * w); _rot("upperarm_r", AX_X, -0.9 * w)
+		R_MANO:
+			pass   # braccia col pallone, dopo _applica_rot (_tieni_palla)
+		R_PRONTO:
+			# portiere pronto: gambe piegate, braccia avanti e aperte
+			py = -0.06
+			_rot("spine_02", AX_X, 0.25)
+			_rot("thigh_l", AX_X, -0.45); _rot("thigh_r", AX_X, -0.45)
+			_rot("calf_l", AX_X, 0.75); _rot("calf_r", AX_X, 0.75)
+			_rot("upperarm_l", AX_Z, 0.7); _rot("upperarm_r", AX_Z, -0.7)
+			_rot("upperarm_l", AX_X, -0.6); _rot("upperarm_r", AX_X, -0.6)
+		R_CORSA:
+			bx = 0.08 * run
+		R_PALLA:
 			bx = PALLA_BUSTO * run
 			_corsa_col_pallone(run)
 	# rotazione del corpo come Euler "XYZ" di three.js (Rx · Ry · Rz)
 	corpo.basis = Basis(Vector3.RIGHT, bx) * Basis(Vector3.UP, by) * Basis(Vector3.BACK, bz)
 	corpo.position = Vector3(px, py, pz)
 	_applica_rot()
-	if co != null and not cele:
+	if ramo == R_COREO:
 		applica_mossa(co.fr, co.w)
-	elif trick != null and st == "play" and not cele and mc <= 0.0:
+	elif ramo == R_GIOCHETTO and mc <= 0.0:
 		_giochetto(trick)
 	if mano_gk > 0.0 and mc <= 0.0:
 		_tieni_palla(mano_gk)
+	_inerzia(dt)
+
+
+# quale posa calcolata comanda adesso (stesso ordine di prima: la prima che vale vince)
+func _ramo_di(st: String, p: Object, coreo: bool, cele: bool, trick: bool, header: bool, in_mano: bool, run: float, col_palla: bool) -> int:
+	if coreo:
+		return R_COREO
+	if mocap.al_posto_delle_pose():
+		return R_MOCAP
+	if st == "slide":
+		return R_SCIVOLATA
+	if st == "down":
+		return R_A_TERRA
+	if st == "dive" and p.dive != null:
+		return R_TUFFO
+	if cele:
+		return R_FESTA
+	if trick:
+		return R_GIOCHETTO
+	if header:
+		return R_TESTA
+	if p.kickAnim > 0.0:
+		return R_CALCIO
+	if chino > 0.0:
+		return R_CHINO
+	if in_mano:
+		return R_MANO
+	if _gk_pronto:
+		return R_PRONTO
+	if run > 0.3:
+		return R_PALLA if col_palla else R_CORSA
+	return R_FERMO
+
+
+## verso del corpo (rad, come rotation.y) che va verso `yaw` con una molla smorzata (Luis 2026-12-03, "più fluido"):
+## il verso del motore può scattare (giro sul posto: il vettore passa vicino a zero e si ribalta in un passo; faceTo
+## sui calci da fermo; guardare il pallone o la corsa a cavallo di 0,8 m/s), a schermo il corpo gira al massimo di
+## YAW_VMAX e senza strappi. (x, y) = punto del motore: se salta di più di TELETRASPORTO (messo a posto, replay) il
+## verso va subito lì. dt = tempo di gioco (0 = fermo: non gira)
+func gira(yaw: float, dt: float, x: float, y: float) -> void:
+	var dove := Vector2(x, y)
+	if not _gira_pronto or dove.distance_to(_pos_motore) > TELETRASPORTO:
+		_gira_pronto = true
+		_yaw = yaw
+		_yaw_v = 0.0
+		_vel = Vector2.INF   # anche la velocità lisciata riparte da quella del motore
+	elif dt > 0.0:
+		# molla smorzata critica, passo esatto (stabile anche con dt grandi)
+		var e := exp(-YAW_W * dt)
+		var x0 := -wrapf(yaw - _yaw, -PI, PI)   # dove sta rispetto alla meta
+		var k := (_yaw_v + YAW_W * x0) * dt
+		var v1 := (_yaw_v - YAW_W * k) * e
+		var passo := clampf((x0 + k) * e - x0, -YAW_VMAX * dt, YAW_VMAX * dt)
+		_yaw = wrapf(_yaw + passo, -PI, PI)
+		_yaw_v = clampf(v1, -YAW_VMAX, YAW_VMAX)
+	_pos_motore = dove
+	rotation = Vector3(0.0, _yaw, 0.0)
+
+
+## verso deciso da altri (coreografia del dribbling, che gira dolce da sola): la molla riparte da lì
+func gira_fisso(yaw: float, x: float, y: float) -> void:
+	_gira_pronto = true
+	_yaw = wrapf(yaw, -PI, PI)
+	_yaw_v = 0.0
+	_pos_motore = Vector2(x, y)
+	rotation = Vector3(0.0, _yaw, 0.0)
+
+
+# velocità del motore lisciata (VEL_TAU) per pesi e velocità delle clip; dt 0 (pausa, prove) = quella del motore
+func _liscia_vel(p: Object, dt: float) -> void:
+	var v := Vector2(p.vx, p.vy)
+	if _vel == Vector2.INF or dt <= 0.0:
+		_vel = v
+	else:
+		_vel += (v - _vel) * (1.0 - exp(-dt / VEL_TAU))
+
+
+# ---------------------------------------------------------------- inerzia: una posa che cambia di colpo
+# Quando cambia la posa calcolata (fermo → calcio, corsa → scivolata, portiere pronto, braccia del portatore, clip
+# mocap che entra o esce...) le ossa salterebbero da un fotogramma all'altro. Si prende la posa del fotogramma prima
+# (_inerzia_prendi, prima di _rimetti), e alla fine della posa nuova la differenza (per osso, nel riferimento del padre,
+# più quella del corpo intero) si toglie piano in INERZIA_S: si parte da dov'era e si arriva alla posa nuova senza
+# scatti, mentre la posa nuova intanto fa il suo movimento. Costa solo nei INERZIA_S dopo un cambio.
+func _inerzia_prendi() -> void:
+	if _in_idx.is_empty():
+		for n: String in OSSA_INERZIA:
+			if _ossa.has(n):
+				_in_idx.append(_ossa[n])
+		_in_q.resize(_in_idx.size())
+	for k in _in_idx.size():
+		_in_q[k] = _scheletro.get_bone_pose_rotation(_in_idx[k])
+	_in_pel = _scheletro.get_bone_pose_position(_ossa["pelvis"])
+	_in_corpo = corpo.transform
+	_in_presa = true
+
+
+func _inerzia(dt: float) -> void:
+	if _in_presa:
+		# differenza tra la posa di prima e quella nuova (prima = differenza · nuova)
+		_in_presa = false
+		for k in _in_idx.size():
+			_in_q[k] = (_in_q[k] as Quaternion) * _scheletro.get_bone_pose_rotation(_in_idx[k]).inverse()
+		_in_pel -= _scheletro.get_bone_pose_position(_ossa["pelvis"])
+		_in_cq = _in_corpo.basis.get_rotation_quaternion() * corpo.basis.get_rotation_quaternion().inverse()
+		_in_cp = _in_corpo.origin - corpo.position
+		_inerzia_t = 0.0
+	if _inerzia_t < 0.0:
+		return
+	_inerzia_t += dt   # (anche nel fotogramma del cambio: la posa nuova si vede già un poco)
+	if _inerzia_t >= INERZIA_S:
+		_inerzia_t = -1.0
+		return
+	var w := 1.0 - smoothstep(0.0, INERZIA_S, _inerzia_t)
+	for k in _in_idx.size():
+		var b: int = _in_idx[k]
+		var q := _scheletro.get_bone_pose_rotation(b)
+		_saved.append([b, 0, q])
+		_scheletro.set_bone_pose_rotation(b, Quaternion.IDENTITY.slerp(_in_q[k], w) * q)
+	var pb: int = _ossa["pelvis"]
+	var pp := _scheletro.get_bone_pose_position(pb)
+	_saved.append([pb, 1, pp])
+	_scheletro.set_bone_pose_position(pb, pp + _in_pel * w)
+	corpo.basis = Basis(Quaternion.IDENTITY.slerp(_in_cq, w)) * corpo.basis
+	corpo.position += _in_cp * w
+	_gcache.clear()
 
 
 ## portiere col pallone in mano: rilancio dalle mani (ripresa "gk" del motore) finché non calcia
@@ -395,15 +612,42 @@ func _tieni_palla(w: float) -> void:
 		_arto(_limbs["arm_" + s], polso, Vector3(x * MANO_GOMITO.x, MANO_GOMITO.y, MANO_GOMITO.z), null, w)
 
 
-# pesi e velocità dei clip (Athlete3D.blend): sopra SPRINT_FROM lo scatto prende il posto della corsa
-func _mescola(w_idle: float, w_run: float, w_jump: float, v: float, cele: bool, sprinting: bool, retro := false) -> void:
-	_w_idle = 0.0 if w_jump > 0.0 else w_idle
-	_param(0, P_SALTO, w_jump)
-	_param(1, P_MOTO, w_run if w_jump < 1.0 else 0.0)
-	_param(2, P_CORSA, sprint_mix(v, sprinting))
-	_param(3, P_TS_RUN, clampf(v / RUN_REF, 0.6, 1.6) * (-1.0 if retro else 1.0))   # all'indietro: passi al contrario
-	_param(4, P_TS_SPRINT, clampf(v / SPRINT_REF, 0.8, 1.3))
+# pesi e velocità dei clip (Athlete3D.blend): sopra SPRINT_FROM lo scatto prende il posto della corsa. I pesi vanno
+# verso quelli voluti con un limite di velocità (SALTO_S, MOTO_S, CORSA_S): prima saltavano in un fotogramma (scatto
+# acceso o spento dal motore, scivolata, colpo di testa). Corsa e scatto hanno sempre la stessa frequenza dei passi
+# (_freq, in cicli al secondo, che cambia al massimo di FREQ_ACC al secondo) e la stessa fase (_allinea_scatto): così
+# mescolate non fanno due passi diversi insieme (gambe che si incrociano a metà tra corsa e scatto)
+func _mescola(w_idle: float, w_run: float, w_jump: float, v: float, cele: bool, sprinting: bool, retro: bool, dt: float) -> void:
+	_peso(0, P_SALTO, w_jump, SALTO_S, dt)
+	_peso(1, P_MOTO, w_run if w_jump < 1.0 else 0.0, MOTO_S, dt)
+	var ws_prima := _pesi[2]
+	_peso(2, P_CORSA, sprint_mix(v, sprinting), CORSA_S, dt)
+	_w_idle = 0.0 if w_jump > 0.0 else w_idle * (1.0 - _pesi[0])
+	var f_corsa := clampf(v / RUN_REF, RUN_TS_MIN, RUN_TS_MAX) / _len_run
+	var f_scatto := clampf(v / SPRINT_REF, SPRINT_TS_MIN, SPRINT_TS_MAX) / _len_sprint
+	var f := lerpf(f_corsa, f_scatto, _pesi[2]) * (-1.0 if retro else 1.0)   # all'indietro: passi al contrario
+	_freq = move_toward(_freq, f, FREQ_ACC * dt) if dt > 0.0 and not is_nan(_freq) else f
+	if ws_prima <= 0.0 and _pesi[2] > 0.0:
+		_allinea_scatto(dt)
+	_param(3, P_TS_RUN, _freq * _len_run)
+	_param(4, P_TS_SPRINT, _freq * _len_sprint)
 	_param(5, P_TS_JUMP, 1.3 if cele else 1.6)
+
+
+# peso k dell'albero verso `voluto`, da 0 a 1 in `tempo` s di gioco (dt 0: resta; la prima volta va subito lì)
+func _peso(k: int, nome: StringName, voluto: float, tempo: float, dt: float) -> void:
+	if _pesi[k] < 0.0:
+		_pesi[k] = voluto
+	elif dt > 0.0:
+		_pesi[k] = move_toward(_pesi[k], voluto, dt / tempo)
+	_param(k, nome, _pesi[k])
+
+
+# lo scatto riparte (peso da 0): la sua clip va nello stesso punto del passo della corsa (stesso piede a terra)
+func _allinea_scatto(dt: float) -> void:
+	var pos_corsa: float = _anim.get(P_POS_RUN)
+	var fase := pos_corsa / _len_run - _fase_run + _fase_sprint + _freq * dt   # (la corsa intanto va avanti di dt)
+	_anim.set(P_SEEK_SPRINT, fposmod(fase, 1.0) * _len_sprint)
 
 
 # parametro dell'albero delle animazioni, scritto solo se cambia davvero (scriverlo costa: 6 × 22 a fotogramma)
@@ -541,7 +785,7 @@ func _posa_esultanza(e: Dictionary, dt: float, ctx: Dictionary) -> void:
 	mocap.spegni(ctx.get("m"))
 	var w: float = e.get("w", 1.0)
 	var corsa: float = e.corsa
-	_mescola(1.0 - corsa, corsa, 0.0, e.vel, false, false)
+	_mescola(1.0 - corsa, corsa, 0.0, e.vel, false, false, false, dt)
 	_w_idle = 0.0
 	_anim.advance(dt)
 	_gcache.clear()
@@ -636,7 +880,46 @@ static func _prepara_condivisi(mi: MeshInstance3D, sk: Skeleton3D, player: Anima
 		_limbs["arm_" + s] = {"up": "upperarm_" + s, "mid": "lowerarm_" + s, "end": "hand_" + s,
 			"dU": (rp.call("lowerarm_" + s) - rp.call("upperarm_" + s)).normalized(), "dL": (rp.call("hand_" + s) - rp.call("lowerarm_" + s)).normalized(),
 			"h": Vector3(0, -1 if s == "l" else 1, 0)}
+	if player.has_animation("run") and player.has_animation("sprint"):
+		_len_run = player.get_animation("run").length
+		_len_sprint = player.get_animation("sprint").length
+		_fase_run = _fase_appoggio(sk, player.get_animation("run"), "ball_l")
+		_fase_sprint = _fase_appoggio(sk, player.get_animation("sprint"), "ball_l")
 	_albero = _costruisci_albero()
+
+
+# punto del ciclo (0..1) in cui l'osso (punta del piede) è più basso nella clip a: posizioni rifatte dalle tracce
+# (posa di legame dove manca la traccia)
+static func _fase_appoggio(sk: Skeleton3D, a: Animation, osso: String) -> float:
+	if a.length <= 0.0 or a.get_track_count() == 0 or sk.find_bone(osso) < 0:
+		return 0.0
+	var pref := String(a.track_get_path(0)).get_slice(":", 0)
+	var catena: Array[int] = []
+	var b := sk.find_bone(osso)
+	while b >= 0:
+		catena.push_front(b)
+		b = sk.get_bone_parent(b)
+	var tr_r: Array[int] = []
+	var tr_p: Array[int] = []
+	for k in catena:
+		var np := NodePath(pref + ":" + sk.get_bone_name(k))
+		tr_r.append(a.find_track(np, Animation.TYPE_ROTATION_3D))
+		tr_p.append(a.find_track(np, Animation.TYPE_POSITION_3D))
+	var meglio := 0.0
+	var basso := INF
+	var n := 60
+	for i in n:
+		var t := a.length * i / n
+		var g := Transform3D.IDENTITY
+		for j in catena.size():
+			var rest := sk.get_bone_rest(catena[j])
+			var q := a.rotation_track_interpolate(tr_r[j], t) if tr_r[j] >= 0 else rest.basis.get_rotation_quaternion()
+			var o := a.position_track_interpolate(tr_p[j], t) if tr_p[j] >= 0 else rest.origin
+			g = g * Transform3D(Basis(q), o)
+		if g.origin.y < basso:
+			basso = g.origin.y
+			meglio = float(i) / n
+	return meglio
 
 
 # fermo / corsa / scatto / salto, ognuno con la sua velocità (come le azioni del mixer di three)
@@ -651,6 +934,11 @@ static func _costruisci_albero() -> AnimationNodeBlendTree:
 	for nome: String in ["run", "sprint", "jump"]:
 		t.add_node("ts_" + nome, AnimationNodeTimeScale.new(), Vector2(200, 200))
 		t.connect_node("ts_" + nome, 0, nome)
+	# scatto: si può mettere nello stesso punto del passo della corsa (_allinea_scatto)
+	t.add_node("sk_sprint", AnimationNodeTimeSeek.new(), Vector2(200, 400))
+	t.disconnect_node("ts_sprint", 0)
+	t.connect_node("sk_sprint", 0, "sprint")
+	t.connect_node("ts_sprint", 0, "sk_sprint")
 	t.add_node("corsa", AnimationNodeBlend2.new(), Vector2(400, 300))
 	t.connect_node("corsa", 0, "ts_run")
 	t.connect_node("corsa", 1, "ts_sprint")

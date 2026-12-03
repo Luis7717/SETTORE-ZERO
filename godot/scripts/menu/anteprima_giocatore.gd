@@ -48,6 +48,7 @@ var _es_t := 0.0
 var _segui := Vector3.ZERO       # punto seguito dalla telecamera sul prato (bacino durante l'esultanza)
 var _ctx := {"t": 0.0, "phase": "menu", "flip": 1.0, "yaw": 0.0, "ball": null, "trick": null}
 var _fisico: Dictionary = Fisico.PREDEFINITO   # altezza e corporatura mostrate (metti_fisico)
+var _aspetto: Dictionary = {}   # aspetto mostrato, senza la massa (metti): metti_fisico la rimette col fisico nuovo
 
 
 ## giocatore fermo per la posa (STILL del web): i campi che Figura.posa legge
@@ -135,7 +136,9 @@ func _misura() -> void:
 
 ## giocatore da mostrare: kit = {maglia, calzoncini, calzettoni, bordino (Color), stile, numero (Vector4)},
 ## aspetto = Aspetto.parametri_figura (pelle, capelli, iride, scarpe, stile2 con taglio, barba e sopracciglia)
-func metti(kit: Dictionary, aspetto: Dictionary) -> void:
+func metti(kit: Dictionary, aspetto_base: Dictionary) -> void:
+	_aspetto = aspetto_base
+	var aspetto := Fisico.con_massa(aspetto_base, _fisico)   # massa muscolare della corporatura (divisa.gdshader)
 	if _fig == null:
 		_fig = Figura.new()
 		_fig.scale = Coord.SCALE * Fisico.scala(_fisico)
@@ -154,6 +157,8 @@ func metti_fisico(f: Dictionary) -> void:
 	_fisico = {"altezza": int(f.get("altezza", 1)), "corporatura": int(f.get("corporatura", 1))}
 	if _fig != null:
 		_fig.scale = Coord.SCALE * Fisico.scala(_fisico)
+		if not _aspetto.is_empty():
+			_fig.metti_aspetto(Fisico.con_massa(_aspetto, _fisico))
 
 
 ## scala attuale della figura (per le prove)

@@ -1,7 +1,8 @@
 # Meteo e ora del giorno della partita (PIANO.md fase C, punto 10).
 #
 # Scelta (funzioni statiche, niente grafica):
-#   scegli(seme, giornata)      → {"meteo": "sereno"|"nuvoloso"|"pioggia"|"neve", "ora": "giorno"|"tramonto"|"notte"}
+#   scegli(seme, giornata)      → {"meteo": "sereno"|"nuvoloso"|"pioggia"|"neve", "ora": "giorno"|"tramonto"|"notte",
+#                                  "inverno": maniche lunghe (giornate d'inverno o neve)}
 #                                 a caso ma col seme (SimRng, niente randi): stesso seme = stesso meteo;
 #                                 con la giornata di campionato la probabilità segue la stagione (più pioggia e neve
 #                                 d'inverno), senza giornata è fissa (neve al 5%).
@@ -93,7 +94,13 @@ static func scegli(seme: int, giornata: int = 0) -> Dictionary:
 	var r := SimRngScript.new(seme ^ SALE)
 	var m := _pesca(r.next(), probabilita(giornata))
 	var o := _pesca(r.next(), PROB_ORA)
-	return {"meteo": METEO[m], "ora": ORE[o]}
+	return {"meteo": METEO[m], "ora": ORE[o], "inverno": inverno(giornata) or METEO[m] == "neve"}
+
+
+## giornata d'inverno (le giornate in mezzo al campionato, quelle con più neve): si gioca con le maniche lunghe
+## (Luis 2026-12-03, "d'inverno fai giocare i giocatori con le maniche lunghe")
+static func inverno(giornata: int) -> bool:
+	return giornata > 0 and probabilita(giornata) == PROB_INVERNO
 
 
 ## probabilità [sereno, nuvoloso, pioggia, neve] per la giornata (0 = senza giornata)
@@ -116,7 +123,8 @@ static func per_giornata(seme_carriera: int, stagione: int, giornata: int) -> Di
 ## per la partita: --meteo/--ora da riga di comando (prove) vincono, poi avvio.meteo/avvio.ora (l'app, campionato),
 ## poi a caso col seme della partita; l'allenamento è sempre sereno di giorno
 static func per_partita(avvio: Dictionary, opzioni: Dictionary, seme: int, allenamento := false) -> Dictionary:
-	var s := {"meteo": "sereno", "ora": "giorno"} if allenamento else scegli(seme)
+	var s := {"meteo": "sereno", "ora": "giorno", "inverno": false} if allenamento else scegli(seme)
+	s.inverno = bool(avvio.get("inverno", false))   # campionato: lo dice la giornata (app.gd → per_giornata)
 	for k: String in ["meteo", "ora"]:
 		var lista: Array = METEO if k == "meteo" else ORE
 		if avvio.has(k) and String(avvio[k]) in lista:
@@ -126,6 +134,9 @@ static func per_partita(avvio: Dictionary, opzioni: Dictionary, seme: int, allen
 				s[k] = String(opzioni[k])
 			else:
 				push_warning("meteo: --%s=%s sconosciuto (%s)" % [k, opzioni[k], "|".join(lista)])
+	if opzioni.has("inverno"):   # prove: --inverno
+		s.inverno = true
+	s.inverno = bool(s.inverno) or s.meteo == "neve"   # con la neve sempre maniche lunghe
 	return s
 
 

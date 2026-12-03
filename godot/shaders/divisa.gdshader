@@ -85,6 +85,11 @@ uniform sampler2D viso_maschere : hint_default_black, filter_linear_mipmap, repe
 
 const float COLLO_R = 0.085;      // mezza larghezza del collo (m)
 const float SCOLLO_R = 0.078;     // raggio dello scollo attorno al collo (m)
+const float SCOLLO_DIETRO = 0.03;
+const float SCOLLO_GIU = 0.015;    // m: davanti e sui lati lo scollo sta sotto l'anello di triangoli alla base del collo:
+                                   // lì le linee vanno a zig-zag (bordino fuori fase, Luis 2026-12-03), sotto sono lisce
+const float SCOLLO_R_DIETRO = 0.1;  // dietro il cilindro è più largo: decide l'altezza sul collo, non il taglio
+                                    // tra collo e spalle (lì i triangoli si deformano e il bordo veniva a denti) // m: quanto lo scollo dietro sta più su della base del collo (prima 0,004)
 const float BORDO = 0.014;        // bordini (colletto, maniche, calzettoni) (m)
 const float AA = 0.005;           // bordi morbidi dei motivi (m)
 // fascia da capitano (Luis 2026-11-27, "basta una striscia gialla sul braccio"): sul braccio sinistro (x > 0), sopra il
@@ -108,8 +113,10 @@ const vec2 MASCHERE = vec2(960.0, 520.0);
 const float AA_MM = 0.35;
 const float PALPEBRA_MAX = 1.2;   // occhi: apertura massima sopra e sotto (frazioni della semialtezza della finestra);
                                   // 0,9 fino al 2026-11-22: occhi socchiusi, sguardo assonnato
-const float V_FONDO = 0.10;        // scollo a V: quanto scende sul petto sotto lo scollo tondo (m)
-const float V_MEZZA = 0.055;       // scollo a V: mezza larghezza in alto (m)
+const float V_FONDO = 0.04;         // scollo a V: quanto scende sul petto sotto lo scollo tondo (m; 0,10 era una camicia aperta)
+const float V_MEZZA = 0.035;       // scollo a V: mezza larghezza all'altezza dello scollo tondo davanti (m)
+const float V_MORBIDO = 0.03;      // scollo a V: quanto si arrotonda dove la V entra nel colletto tondo (m)
+const float V_LATO = 0.07;         // scollo a V: qui i lati sono già diritti in su, lungo il collo (m)
 const float POLO_ALTO = 0.04;      // polo: altezza del colletto rialzato dietro (davanti POLO_ALTO_DAVANTI) (m)
 const float POLO_ALTO_DAVANTI = 0.028;
 const float POLO_RIALZO = 0.011;   // polo: di quanto il colletto si stacca dal collo (m)
@@ -133,8 +140,30 @@ const float CALZ_LISCIA = 0.7;
 const float RILIEVO = 0.55;        // viso: forza delle ombre del rilievo
 const float RILIEVO_LUCE = 0.3;    // viso: forza delle luci del rilievo
 const float COLLO_OMBRA = 0.88;    // collo: sotto il mento la pelle è in ombra (stacca il viso, il collo sembra meno lungo)
+// dettagli del viso (Luis 2026-12-03, "migliora la grafica delle facce"; riferimenti presi da guide di texturing della
+// pelle: rosso su guance, naso, orecchie e labbra, scuro nelle zone che rientrano, chiaro su quelle che sporgono).
+// Punti in m dalla posa di riposo, y rispetto agli occhi (tools/misura_viso_punti.gd): punta del naso −0,042, base del
+// naso −0,055, bocca −0,079, solco sotto il labbro −0,093, mento −0,121
+const vec3 NARICI = vec3(0.0085, -0.053, 0.0045);      // narici: x, y, raggio
+const vec4 PIEGA_NASO = vec4(0.019, -0.05, 0.03, -0.083); // piega naso-labbro: da (x, y) a (x, y)
+const float PIEGA_FORZA = 0.22;
+const vec3 BOCCA = vec3(-0.079, 0.022, 0.0016);        // riga della bocca: y, mezza larghezza, spessore
+const vec2 SOLCO_LABBRO = vec2(-0.093, 0.0035);        // ombra sotto il labbro di sotto: y, spessore
+const vec3 PUNTA_NASO = vec3(-0.042, 0.011, 0.3);      // rossore della punta del naso: y, raggio, forza
+const vec4 ZIGOMO_LUCE = vec4(0.047, -0.026, 0.014, 0.16);  // luce sullo zigomo: x, y, raggio, forza
+const float MACCHIE = 0.05;        // pelle non uniforme: variazione lenta del colore (5%)
+const float ROSSORE_ORECCHIE = 0.5;
+const vec3 OCCHIO_BIANCO = vec3(0.9, 0.875, 0.85);   // bianco dell'occhio (sRGB circa), prima 0,95: occhi "sgranati"
+const float IRIDE_BORDO = 0.7;
+const vec3 PALPEBRA_COLORE = vec3(0.95, 0.9, 0.88);   // palpebre: pelle appena più scura e rosata (prima 0,74: macchia grigia sotto l'occhio)     // occhi: anello scuro sul bordo dell'iride
+const float OMBRA_PALPEBRA = 0.45; // occhi: ombra della palpebra di sopra sul bulbo (prima 0,3)
+const float CIGLIA_ESTERNO = 0.7;  // occhi: ciglia più spesse verso l'angolo esterno (mm in più)
+const float CONTORNO_PELLE = 0.45;
+const float SPECULAR_MAT = 0.35;  // riflesso del materiale (fragment e light)
+const vec3 PELLE_WRAP = vec3(0.45, 0.22, 0.16);   // pelle: di quanto la luce gira oltre il confine d'ombra (r, g, b)
+const vec3 PELLE_ROSSO = vec3(0.1, 0.025, 0.01);  // pelle: rosso sul confine d'ombra // il bordo chiaro (contorno) sul viso è più tenue: la pelle sembrava di plastica
 const float ADERENTE_MUSCOLI = 9.0; // maglia aderente: scurimento per metro di valle (al massimo 0,2)
-const float IRIDE_K = 1.15;       // occhi: iride più grande del web (la finestra misurata qui è più piccola)
+const float IRIDE_K = 1.32;       // occhi: iride più grande del web (la finestra misurata qui è più piccola)
 const float IRIDE_SU = 0.1;       // occhi: iride al centro dell'apertura, un filo in alto (sguardo dritto, non in basso)
 
 // tagli (HAIR di src/hair3d.js): attaccatura, 5 nodi [|az|, el] per taglio (per rasato e cresta: la nuca rasata)
@@ -171,8 +200,19 @@ varying vec3 riposo;
 varying vec3 normale_riposo;
 varying vec2 classe;   // x = testa, y = collo (osso che muove di più il vertice)
 varying float valle;   // profondità della valle del corpo (m, CUSTOM2.x)
+varying float pelle_k; // quanto il punto è pelle (0..1): luce della pelle in light()
 
 // smoothstep che va bene anche con a > b (come smooth del web)
+// minimo e massimo morbidi (k = quanto si arrotonda l'incontro, m)
+float smin(float a, float b, float k) {
+	float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+	return mix(b, a, h) - k * h * (1.0 - h);
+}
+
+float smax(float a, float b, float k) {
+	return -smin(-a, -b, k);
+}
+
 float sm(float a, float b, float x) {
 	float t = clamp((x - a) / (b - a), 0.0, 1.0);
 	return t * t * (3.0 - 2.0 * t);
@@ -187,6 +227,25 @@ float pelo_hash(vec3 p, float semi) {
 
 float grana(vec3 p) {
 	return fract(sin(dot(floor(p * 1400.0), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+}
+
+// rumore morbido (celle interpolate) per le macchie della pelle: 0..1
+float rumore(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float n = dot(i, vec3(1.0, 57.0, 113.0));
+	vec4 a = fract(sin(vec4(n, n + 1.0, n + 57.0, n + 58.0)) * 43758.5453);
+	vec4 b = fract(sin(vec4(n + 113.0, n + 114.0, n + 170.0, n + 171.0)) * 43758.5453);
+	vec4 m = mix(a, b, f.z);
+	return mix(mix(m.x, m.y, f.x), mix(m.z, m.w, f.x), f.y);
+}
+
+// distanza dal segmento a-b
+float dist_segmento(vec2 p, vec2 a, vec2 b) {
+	vec2 ab = b - a;
+	float t = clamp(dot(p - a, ab) / dot(ab, ab), 0.0, 1.0);
+	return length(p - a - ab * t);
 }
 
 // fondo della maglia: la larga scende sopra i pantaloncini
@@ -209,24 +268,35 @@ float manica_fine(int maniche, float larga) {
 float scollo_y(vec3 p, float zf) {
 	float ax = abs(p.x);
 	float base = collo_y - 0.012;
+	// dietro lo scollo sale sul collo (SCOLLO_DIETRO): alla base del collo i vertici li tirano le spalle quando le braccia
+	// scendono dalla posa a T e una curva disegnata lì si spezza a ogni triangolo (bordino a dente di sega, Luis
+	// 2026-12-03); davanti resta com'era
 	if (zf <= collo_z) {
-		return p.y - (base + 0.004 + 4.0 * ax * ax);
+		float dietro = mix(base + 0.004 + 4.0 * ax * ax, base + SCOLLO_DIETRO + 2.0 * ax * ax, sm(collo_z, collo_z - 0.04, zf));
+		return p.y - dietro;
 	}
-	return p.y - (base - 0.028 + 5.0 * ax * ax);
+	return p.y - (base - 0.028 - SCOLLO_GIU + 5.0 * ax * ax);
 }
 
 // scollo: > 0 dentro lo scollo (pelle), vicino a 0 il bordino
 float scollo(int collar, vec3 p, float zf) {
 	float ax = abs(p.x);
-	float radiale = SCOLLO_R - length(vec2(p.x, (zf - collo_z) * 1.15));
-	float d = min(scollo_y(p, zf), radiale);
-	if (collar == 1 && zf > collo_z) {
-		// V sul petto (neckline di src/body/busto.js): la pelle scende al centro anche fuori dal cilindro del collo;
-		// distanza perpendicolare ai lati, così il bordino è largo uguale in tutta la V
-		float fronte = collo_y - 0.04 + 5.0 * ax * ax;
-		float vy = fronte - V_FONDO * max(0.0, 1.0 - ax / V_MEZZA);
+	float r = mix(SCOLLO_R + SCOLLO_GIU, SCOLLO_R_DIETRO, sm(collo_z, collo_z - 0.04, zf));
+	float radiale = r - length(vec2(p.x, (zf - collo_z) * 1.15));
+	float ay = scollo_y(p, zf);
+	if (collar != 1) {
+		return min(ay, radiale);
+	}
+	// a V = una linea sola dal colletto dietro alla punta davanti, come una goccia al contrario (Luis 2026-12-03, "la V
+	// falla più morbida, alzala, un movimento armonioso con il colletto dietro"): tondo e V uniti con minimo e massimo
+	// morbidi (V_MORBIDO), niente spigoli dove si incontrano; distanza perpendicolare ai lati, bordino largo uguale
+	float d = smin(ay, radiale, V_MORBIDO);
+	if (zf > collo_z - 0.02) {
+		float vy = collo_y - 0.04 - SCOLLO_GIU - V_FONDO + ax * V_FONDO / V_MEZZA;
 		float dv = (p.y - vy) * V_MEZZA / length(vec2(V_MEZZA, V_FONDO));
-		d = max(d, min(dv, (V_MEZZA - ax) * 0.8));
+		dv = smin(dv, V_LATO - ax, V_MORBIDO);           // salendo i lati piegano dolci in su: mai sulle spalle
+		dv -= 1.0 - sm(collo_z - 0.02, collo_z + 0.03, zf);   // dietro la V sparisce piano
+		d = smax(d, dv, V_MORBIDO);
 	}
 	return d;
 }
@@ -248,6 +318,44 @@ float polo_colletto(vec3 p, float zf, float m) {
 	}
 	float h = polo_alto(zf);
 	return sm(-0.003 - m, 0.001, yb) * sm(h + 0.002 + m, h - 0.002, yb);
+}
+
+// massa muscolare della corporatura (Luis 2026-12-03, dalle foto e dalle misure vere dei calciatori): il robusto ha
+// spalle, petto, braccia e cosce più pieni, lo snello meno; testa, mani e piedi uguali. scarpe.a = Fisico.MASSA_ALFA
+// (1 = normale, 0,75 = robusto, 0,25 = snello). Metri lungo la normale nella posa di riposo (a T).
+const float MASSA_TORSO = 0.011;
+const float MASSA_SPALLE = 0.013;    // deltoidi e trapezi
+const float MASSA_BRACCIO = 0.007;
+const float MASSA_COSCIA = 0.011;
+const float MASSA_POLPACCIO = 0.006;
+const float MASSA_COLLO = 0.005;
+const float MASSA_SNELLO = -0.6;     // lo snello toglie questa frazione
+
+float massa_muscoli(vec3 p, float ax, bool braccio) {
+	float k = scarpe.a > 0.875 ? 0.0 : (scarpe.a > 0.5 ? 1.0 : MASSA_SNELLO);
+	if (k == 0.0) {
+		return 0.0;
+	}
+	float m = 0.0;
+	if (braccio && p.y > anca_y + 0.2) {   // braccio a T (più in basso, a quella x, è il fianco della coscia)
+		float sopra = sm(gomito_x + 0.03, gomito_x - 0.04, ax);                   // braccio sopra il gomito
+		float spalla = exp(-pow((ax - spalla_x - 0.035) / 0.05, 2.0));            // deltoide
+		float mano = sm(polso_x - 0.07, polso_x - 0.02, ax);                      // niente sulle mani
+		m = (MASSA_BRACCIO * mix(0.45, 1.0, sopra) + MASSA_SPALLE * spalla) * (1.0 - mano);
+	} else if (p.y > anca_y - 0.03) {
+		float busto = sm(anca_y - 0.03, anca_y + 0.08, p.y) * sm(collo_y + 0.0, collo_y - 0.06, p.y);
+		float petto = exp(-pow((p.y - petto_y) / 0.12, 2.0));
+		float trapezio = exp(-pow((p.y - collo_y + 0.04) / 0.05, 2.0)) * sm(0.03, 0.09, ax);
+		float collo = sm(collo_y - 0.04, collo_y - 0.01, p.y) * sm(collo_y + 0.03, collo_y + 0.0, p.y);
+		m = MASSA_TORSO * busto * mix(0.6, 1.0, petto) + MASSA_SPALLE * 0.5 * trapezio + MASSA_COLLO * collo;
+	} else {
+		float ginocchio = mix(caviglia_y, anca_y, 0.5);
+		float coscia = sm(ginocchio - 0.02, ginocchio + 0.1, p.y) * sm(anca_y + 0.02, anca_y - 0.06, p.y);
+		float polpaccio = exp(-pow((p.y - mix(caviglia_y, ginocchio, 0.62)) / 0.09, 2.0));
+		float piede = sm(caviglia_y + 0.09, caviglia_y + 0.03, p.y);
+		m = (MASSA_COSCIA * coscia + MASSA_POLPACCIO * polpaccio) * (1.0 - piede);
+	}
+	return m * k;
 }
 
 void vertex() {
@@ -288,6 +396,7 @@ void vertex() {
 		if (int(stile.y + 0.5) == 2) {
 			off += POLO_RIALZO * polo_colletto(p, zf, 0.01);   // polo: il colletto si stacca dal collo
 		}
+		off += massa_muscoli(p, ax, braccio);
 		VERTEX += NORMAL * off;
 	}
 }
@@ -362,7 +471,11 @@ vec4 polo(vec3 p, float zf) {
 // spalle prendeva anche la gola sotto il mento; lì, e solo lì, lo si allarga
 float collo_pelle(int collar, vec3 p, float zf) {
 	float k = 1.0 - (1.0 - NECK_RELAX) * sm(NECK_FRONT - 0.01, NECK_FRONT + 0.01, zf - collo_z) * sm(collo_y + 0.005, collo_y + 0.025, p.y) * sm(0.055, 0.035, abs(p.x));
-	return sm(0.0, 2.0 * AA, scollo(collar, vec3(p.x * k, p.y, 0.0), collo_z + (zf - collo_z) * k));
+	// bordo largo un pixel come sul busto (busto()): prima sfumava su 1 cm e dove i triangoli del collo e del busto si
+	// alternano il bordino veniva a dente di sega (Luis 2026-12-03, "il colletto non ti sembra strano?")
+	float d = scollo(collar, vec3(p.x * k, p.y, 0.0), collo_z + (zf - collo_z) * k);
+	float px = max(fwidth(d), 1e-5);
+	return sm(-px, px, d);
 }
 
 // busto e maniche (pittura della maglia di src/athlete3d.js)
@@ -476,6 +589,19 @@ float cute(int s, vec3 l, float rumore) {
 	return a;
 }
 
+// sfumatura ai lati dei tagli corti (Luis 2026-12-03, come nelle foto vere): stessa di shaders/capelli.gdshader, così
+// dove la testa tocca la calotta la cute ha il colore della calotta e non si vedono puntini scuri
+float fade_cute(int s, vec3 l) {
+	if (!(s == 2 || s == 3 || s == 4 || s == 5 || s == 7 || s == 12 || s == 13 || s == 16)) {
+		return 0.0;
+	}
+	float el = degrees(atan(l.y, length(l.xz)));
+	float az = degrees(atan(l.x, l.z));
+	float pr = prof(s, az);
+	float v = clamp((el - pr) / max(90.0 - pr, 1.0), 0.0, 1.0);   // 0 all'attaccatura, 1 in cima (come la calotta)
+	return sm(40.0, 80.0, abs(az)) * sm(0.524, 0.0, v);
+}
+
 // maschera del viso: cella k, canale ch, nel punto (u, v) della zona viso del web (0 fuori dalla zona)
 vec4 maschera(int k, vec2 uv) {
 	vec2 q = uv - FACE_CROP.xy;
@@ -527,6 +653,31 @@ vec3 viso(vec3 p, vec3 n, float dettaglio, inout float ruvido) {
 		float fondo = 0.45 * sm(-0.15, -0.65, n.y) * sm(mento - 0.06, mento - 0.01, p.y) * sm(mento + 0.03, mento, p.y);
 		col = mix(col, sk * vec3(0.7, 0.64, 0.66), fondo);
 	}
+	// dettagli (2026-12-03): pelle non uniforme, rossore di punta del naso e orecchie, luce sugli zigomi, narici, piega
+	// naso-labbro, riga della bocca, ombra sotto il labbro; zona T (fronte e naso) un po' più lucida
+	float mac = rumore(p * 90.0) * 0.65 + rumore(p * 260.0) * 0.35;
+	col *= 1.0 + MACCHIE * (mac - 0.5) * vec3(1.0, 0.7, 0.6) * 2.0;
+	vec3 rosso = vec3(sk.r * 1.02 + 0.02, sk.g * 0.86, sk.b * 0.84);
+	float naso_r = PUNTA_NASO.z * gauss(ex * ex * 1.5 + pow(ey - PUNTA_NASO.x, 2.0), PUNTA_NASO.y) * fronte;
+	float orecchie_r = 0.0;
+	if (abs(p.x) > viso_naso_orecchie.y && p.z < viso_naso_orecchie.z) {
+		orecchie_r = ROSSORE_ORECCHIE * sm(0.06, 0.01, abs(ey + 0.01));
+	}
+	col = mix(col, rosso, clamp(naso_r + orecchie_r, 0.0, 1.0) * (0.5 + 0.3 * lum));
+	float zl = gauss(pow(ex - ZIGOMO_LUCE.x, 2.0) + pow(ey - ZIGOMO_LUCE.y, 2.0) * 2.0, ZIGOMO_LUCE.z) * fronte;
+	col = mix(col, min(vec3(1.0), sk * 1.1 + 0.02), ZIGOMO_LUCE.w * zl);
+	float sotto_naso = sm(0.15, -0.45, n.y);
+	float narici = gauss(pow(ex - NARICI.x, 2.0) + pow(ey - NARICI.y, 2.0) * 2.0, NARICI.z) * sotto_naso * fronte;
+	col = mix(col, sk * vec3(0.42, 0.3, 0.3), 0.8 * narici);
+	float piega = gauss(pow(dist_segmento(vec2(ex, ey), PIEGA_NASO.xy, PIEGA_NASO.zw), 2.0), 0.0035)
+		* sm(-0.045, -0.055, ey) * fronte;
+	col = mix(col, sk * vec3(0.74, 0.64, 0.64), PIEGA_FORZA * piega);
+	float bocca = gauss(pow(ey - BOCCA.x - 0.0035 * ex * ex / (BOCCA.y * BOCCA.y), 2.0), BOCCA.z) * sm(BOCCA.y + 0.004, BOCCA.y - 0.006, ex) * fronte;
+	col = mix(col, sk * vec3(0.45, 0.3, 0.3), 0.55 * bocca);
+	float solco = gauss(pow(ey - SOLCO_LABBRO.x, 2.0), SOLCO_LABBRO.y) * sm(0.02, 0.008, ex) * fronte;
+	col = mix(col, sk * vec3(0.76, 0.68, 0.68), 0.35 * solco);
+	float zona_t = max(gauss(ex * ex * 3.0 + pow(ey + 0.025, 2.0) * 0.4, 0.02), gauss(ex * ex * 0.4 + pow(ey - 0.05, 2.0), 0.025));
+	ruvido = mix(0.68, 0.5, zona_t * fronte);
 	// linea delle ciglia sopra l'apertura degli occhi (l'occhio destro è lo specchio del sinistro)
 	vec3 q = vec3(abs(p.x), p.y, p.z);
 	float de = length(q - viso_occhio.xyz) - viso_occhio.w;
@@ -562,23 +713,32 @@ vec3 viso(vec3 p, vec3 n, float dettaglio, inout float ruvido) {
 		if (sopracciglia.a > 0.5) {
 			bc = sqrt(sopracciglia.rgb);
 		}
-		col = mix(col, mix(bc, hc * 0.55, s.b), s.g * k);
+		// peli delle sopracciglia (2026-12-03): da vicino la macchia si rompe in peli, più radi verso il bordo
+		float pel = mix(1.0, sm(0.15, 0.75, pelo_hash(p * vec3(1.0, 0.45, 1.0), 0.61) * 0.6 + s.g * 0.7), dettaglio);
+		col = mix(col, mix(bc, hc * 0.55, s.b) * (0.9 + 0.2 * pelo_hash(p, 0.23) * dettaglio), s.g * k * pel);
 		vec4 lb = maschera(6, uv);
-		col = mix(col, sk * vec3(0.86, 0.6, 0.6), lb.r * k);
+		// labbra: colore meno acceso, il labbro di sotto prende luce in alto, angoli più scuri
+		vec3 labbro = sk * vec3(0.88, 0.64, 0.62);
+		float sotto = sm(BOCCA.x + 0.001, BOCCA.x - 0.004, ey) * sm(BOCCA.x - 0.011, BOCCA.x - 0.005, ey);
+		labbro = mix(labbro, min(vec3(1.0), labbro * 1.14 + 0.02), 0.6 * sotto);
+		labbro *= mix(1.0, 0.85, sm(BOCCA.x, BOCCA.x + 0.003, ey));   // labbro di sopra più scuro (guarda in giù)
+		col = mix(col, labbro, lb.r * k);
 		col = mix(col, sk * vec3(0.6, 0.38, 0.38), lb.g * k);
+		ruvido = mix(ruvido, 0.42, lb.r * k);
 	}
 	// cute dei capelli
 	int taglio = clamp(int(stile2.x + 0.5), 0, 16);
 	if (taglio > 0) {
 		float a = cute(taglio, l, mix(0.5, grana(p), dettaglio));
-		col = mix(col, hc * 0.85, a);
+		vec3 tinta_cute = mix(hc * 0.85, mix(sk * 0.93, hc, 0.28), fade_cute(taglio, l));
+		col = mix(col, tinta_cute, a);
 		ruvido = mix(ruvido, 0.85, a);
 	}
 	return col;
 }
 
 // occhio (paintEyeTile di src/body/occhi.js): bulbo, iride, palpebre della forma con ciglia; in sRGB (circa)
-vec3 occhio(vec3 p) {
+vec4 occhio(vec3 p) {   // rgb = colore, a = quanto è occhio aperto (0 = palpebra)
 	vec3 sk = sqrt(pelle.rgb);
 	int fi = clamp(int(occhi_forma + 0.5), 0, 5);
 	vec4 fa = OCCHI_A[fi];
@@ -591,14 +751,14 @@ vec3 occhio(vec3 p) {
 	float H = occhio_finestra.w;
 	float x = (abs(p.x) - occhio_f.x) * 1000.0 - occhio_finestra.x;
 	float y = (p.y - occhio_f.y) * 1000.0 - occhio_finestra.y;
-	vec3 lid = sk * vec3(0.74, 0.7, 0.7);
+	vec3 lid = sk * PALPEBRA_COLORE;
 	vec3 c = lid;
 	// palpebre alla colonna x
 	float xi = -fa.x * W;
 	float xo = fa.y * W;
 	float t = (x - xi) / (xo - xi);
 	if (t <= 0.0 || t >= 1.0) {
-		return c;
+		return vec4(c, 0.0);
 	}
 	float base = (fa.z + (fa.w - fa.z) * t) * H;
 	float tu = t < fb.w ? 0.5 * t / fb.w : 0.5 + 0.5 * (t - fb.w) / (1.0 - fb.w);
@@ -617,28 +777,33 @@ vec3 occhio(vec3 p) {
 		float su0 = b0 + fb.x * H * pow(4.0 * tu0 * (1.0 - tu0), fb.z);
 		float giu0 = b0 - fb.y * H * pow(4.0 * t0 * (1.0 - t0), fb.z);
 		y -= (su0 + giu0) * 0.5 + IRIDE_SU * H;
-		vec3 e = mix(vec3(0.949, 0.929, 0.902), vec3(0.8, 0.745, 0.714), clamp(pow(x / (W * 1.05), 2.0) + pow(y / (H * 1.6), 2.0), 0.0, 1.0));
+		// bianco dell'occhio (2026-12-03): mai bianco puro, più scuro e caldo verso gli angoli, rosa verso il naso
+		vec3 e = mix(OCCHIO_BIANCO, vec3(0.76, 0.69, 0.66), clamp(pow(x / (W * 1.0), 2.0) + pow(y / (H * 1.4), 2.0), 0.0, 1.0));
+		e = mix(e, sk * vec3(1.0, 0.72, 0.7), 0.6 * sm(0.14, 0.0, t));
 		float d = length(vec2(x, y));
 		if (d < rI + 0.3) {
 			vec3 ir = sqrt(iride2.a > 0.5 && p.x > 0.0 ? iride2.rgb : iride.rgb);
 			float k = d / rI;
-			float vena = 0.5 + 0.5 * sin(atan(y, x) * 23.0 + k * 3.0);
+			float ang = atan(y, x);
+			float vena = 0.5 + 0.5 * sin(ang * 23.0 + k * 3.0) * (0.6 + 0.4 * sin(ang * 7.0 + 1.3));
 			vec3 ic = mix(ir, min(vec3(1.0), ir * 1.3 + 0.047), clamp(0.7 - k, 0.0, 1.0) * 0.8);
-			ic = mix(ic, ir * 0.55, clamp(clamp((k - 0.72) / 0.28, 0.0, 1.0) * 0.9 + vena * 0.18, 0.0, 1.0));
+			ic = mix(ic, min(vec3(1.0), ir * 1.25 + 0.06), 0.5 * gauss(pow(k - 0.6, 2.0), 0.06));   // anello chiaro intorno alla pupilla
+			ic = mix(ic, ir * 0.55, clamp(clamp((k - 0.72) / 0.28, 0.0, 1.0) * 0.9 + vena * 0.26, 0.0, 1.0));
+			ic = mix(ic, ir * 0.3, IRIDE_BORDO * sm(0.8, 0.97, k));   // bordo scuro dell'iride
 			ic = k < 0.42 ? vec3(0.043, 0.031, 0.024) : (k < 0.48 ? mix(ic, vec3(0.043, 0.031, 0.024), (0.48 - k) / 0.06) : ic);
 			e = mix(e, ic, clamp((rI - d) / 0.3 + 0.5, 0.0, 1.0));
 		}
-		e = mix(e, vec3(0.275, 0.196, 0.165), 0.3 * clamp(1.0 - dU / (H * 0.35), 0.0, 1.0));   // ombra della palpebra
-		vec2 h = vec2(x + rI * 0.3, y - rI * 0.38);   // riflesso in alto, verso il naso
-		if (dot(h, h) < pow(rI * 0.2, 2.0)) {
-			e = mix(e, vec3(1.0), 0.9);
-		}
+		e = mix(e, vec3(0.275, 0.196, 0.165), OMBRA_PALPEBRA * clamp(1.0 - dU / (H * 0.5), 0.0, 1.0));   // ombra della palpebra
+		vec2 h = vec2(x + rI * 0.3, y - rI * 0.38);   // riflesso in alto, verso il naso, col bordo morbido
+		e = mix(e, vec3(1.0), 0.85 * sm(pow(rI * 0.2, 2.0), pow(rI * 0.12, 2.0), dot(h, h)));
 		c = mix(c, e, aperto);
 	}
 	// ciglia sul bordo sopra, riga sottile sotto, piega della palpebra
 	vec3 scuro = sk * vec3(0.66, 0.6, 0.6);
-	if (dU < 0.25 && dU > -0.95) {
-		c = mix(c, vec3(0.086, 0.059, 0.043), 0.92 * clamp((dU + 0.95) / 0.3, 0.0, 1.0) * clamp((0.25 - dU) / 0.3, 0.0, 1.0));
+	// ciglia più spesse verso l'angolo esterno (2026-12-03)
+	float spessore = 0.95 + CIGLIA_ESTERNO * sm(0.4, 1.0, t);
+	if (dU < 0.25 && dU > -spessore) {
+		c = mix(c, vec3(0.086, 0.059, 0.043), 0.92 * clamp((dU + spessore) / 0.3, 0.0, 1.0) * clamp((0.25 - dU) / 0.3, 0.0, 1.0));
 	}
 	if (dL < 0.15 && dL > -0.5) {
 		c = mix(c, scuro, 0.6 * clamp((dL + 0.5) / 0.25, 0.0, 1.0) * clamp((0.15 - dL) / 0.2, 0.0, 1.0));
@@ -646,7 +811,34 @@ vec3 occhio(vec3 p) {
 	if (fc.y > 0.0 && dU < -1.3 && dU > -2.6) {
 		c = mix(c, scuro, fc.y * sin(3.14159 * (-dU - 1.3) / 1.3));
 	}
-	return c;
+	return vec4(c, aperto);
+}
+
+// luce (2026-12-03, "facce di plastica"): lambert e GGX come prima (render_mode di sopra), ma sulla pelle la luce
+// "passa" un po' oltre il confine d'ombra e lo tinge di rosso (wrap lighting, finto subsurface scattering: la luce entra
+// nella pelle e ne esce più in là, rossa per il sangue sotto). Costo: qualche conto per luce, niente texture.
+void light() {
+	float ndl = dot(NORMAL, LIGHT);
+	vec3 w = PELLE_WRAP * pelle_k;
+	vec3 diff = clamp((vec3(ndl) + w) / (1.0 + w), 0.0, 1.0);
+	// confine d'ombra più caldo: rosso dove la luce è radente
+	diff += PELLE_ROSSO * pelle_k * (1.0 - smoothstep(0.0, 0.45, abs(ndl))) * step(-0.3, ndl);
+	DIFFUSE_LIGHT += diff * ATTENUATION * LIGHT_COLOR / PI;
+	// riflesso: GGX come specular_schlick_ggx (F0 = 0,16 · specular², specular = SPECULAR_MAT come in fragment();
+	// SPECULAR_AMOUNT qui è quello della luce)
+	vec3 h = normalize(VIEW + LIGHT);
+	float nl = max(ndl, 0.0);
+	float nv = max(dot(NORMAL, VIEW), 1e-3);
+	float nh = max(dot(NORMAL, h), 0.0);
+	float a = max(ROUGHNESS * ROUGHNESS, 0.002);
+	float a2 = a * a;
+	float dd = nh * nh * (a2 - 1.0) + 1.0;
+	float D = a2 / (PI * dd * dd);
+	float kk = a * 0.5;
+	float G = 0.25 / ((nl * (1.0 - kk) + kk) * (nv * (1.0 - kk) + kk));
+	float f0 = 0.16 * SPECULAR_MAT * SPECULAR_MAT;
+	float F = f0 + (1.0 - f0) * pow(1.0 - max(dot(LIGHT, h), 0.0), 5.0);
+	SPECULAR_LIGHT += nl * D * G * F * ATTENUATION * LIGHT_COLOR * SPECULAR_AMOUNT;
 }
 
 void fragment() {
@@ -665,16 +857,22 @@ void fragment() {
 
 	vec3 c = pelle.rgb;
 	float ruvido = 0.62;
+	float occhio_a = 0.0;
 	if (UV.x >= OCCHI_UV.x && UV.y >= OCCHI_UV.y) {
-		vec3 e = occhio(p);
-		c = e * e;
-		ruvido = 0.15;
-	} else if (classe.x > 0.5) {
+		vec4 e = occhio(p);
+		c = e.rgb * e.rgb;
+		ruvido = mix(0.62, 0.15, e.a);   // lucido solo l'occhio aperto, la palpebra è pelle
+		occhio_a = e.a;
+	} else if (classe.x > 0.5 && !(p.y < collo_y + 0.05 && zf < collo_z && scollo(colletto, p, zf) < AA)) {
+		// (sulla nuca i triangoli della testa scendono fino allo scollo: lì si dipinge la maglia come il collo, prima il
+		// bordino veniva a dente di sega, Luis 2026-12-03)
 		// testa: dettagli fini (grana) solo finché un pixel è più piccolo di un pelo
 		float dettaglio = 1.0 - smoothstep(0.0007, 0.0025, length(fwidth(p)));
 		vec3 v = viso(p, normalize(normale_riposo), dettaglio, ruvido);
 		c = v * v;
-	} else if (classe.y > 0.5) {
+		// sotto il mento la testa è già collo: stessa ombra del collo, niente "taglio" chiaro tra testa e collo
+		c *= mix(1.0, COLLO_OMBRA, sm(viso_mento, viso_mento - 0.02, p.y));
+	} else if (classe.y > 0.5 || classe.x > 0.5) {
 		// collo: vicino allo scollo si dipinge come il busto, poi pelle fin sotto il mento
 		vec3 pc0 = pelle.rgb * mix(1.0, COLLO_OMBRA, sm(collo_y + 0.012, collo_y + 0.04, p.y));
 		vec3 b = scollo(colletto, p, zf) < AA ? busto(p, zf, pixel, valle, ruvido) : pc0;
@@ -727,9 +925,13 @@ void fragment() {
 		c = mix(c, FASCIA_COLORE * mix(0.45, 1.0, sm(0.0, FASCIA_ORLO, e)), dentro);
 		ruvido = mix(ruvido, 0.7, dentro);
 	}
+	// pelle: sul viso e sul collo tutto tranne gli occhi; sul resto dove il colore è quello della pelle
+	pelle_k = UV.x >= OCCHI_UV.x && UV.y >= OCCHI_UV.y ? 1.0 - occhio_a
+		: max(classe.x > 0.5 || classe.y > 0.5 ? 0.85 : 0.0, 1.0 - sm(0.015, 0.08, length(c - pelle.rgb)));
 	ALBEDO = c;
 	ROUGHNESS = ruvido;
-	SPECULAR = 0.35;
+	SPECULAR = SPECULAR_MAT;
 	float bordo = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), CONTORNO_ESP);
-	EMISSION = contorno.rgb * (contorno.a * bordo) * (0.3 + 0.7 * c);   // il colore della stoffa tinge il bordo
+	float k_bordo = classe.x > 0.5 ? CONTORNO_PELLE : 1.0;
+	EMISSION = contorno.rgb * (contorno.a * bordo * k_bordo) * (0.3 + 0.7 * c);   // il colore della stoffa tinge il bordo
 }

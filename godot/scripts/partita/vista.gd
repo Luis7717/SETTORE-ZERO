@@ -80,6 +80,7 @@ const KIT_CASA := {"shirt": 0xc8102e, "shorts": 0xffffff, "socks": 0xc8102e, "gk
 const KIT_OSPITI := {"shirt": 0x1746a2, "shorts": 0xffffff, "socks": 0x1746a2, "gk": {"shirt": 0x2ad17a, "shorts": 0x15803d, "socks": 0x15803d}}
 
 ## angolo (rad) della visuale girata col dito: lo scrive chi gestisce il dito, qui torna dolcemente a 0 (relaxYaw)
+var maniche_lunghe := false   # d'inverno e con la neve tutti con le maniche lunghe (lo mette gioco.gd prima di setup)
 var user_yaw := 0.0
 ## il dito sta girando la visuale adesso
 var cam_drag := false
@@ -550,9 +551,10 @@ func figura_di(p: Object) -> Node3D:
 func _figura(p: Object) -> Node3D:
 	var f := Figura.new()
 	f.name = "G%d_%d" % [p.team, p.i]
-	f.scale = Coord.SCALE * Fisico.scala(Fisico.di(_src_di(p)))   # altezza e corporatura (fisico.gd)
+	var fis := Fisico.di(_src_di(p))
+	f.scale = Coord.SCALE * Fisico.scala(fis)   # altezza e corporatura (fisico.gd)
 	_giocatori.add_child(f)
-	f.prepara(_kit_di(p), _aspetto_di(p), _rng.randf() * 2.0, _tex_warn)
+	f.prepara(_kit_di(p), Fisico.con_massa(_aspetto_di(p), fis), _rng.randf() * 2.0, _tex_warn)   # massa muscolare
 	return f
 
 
@@ -575,7 +577,7 @@ func _posa(i: int, p: Object, dt: float) -> void:
 	var s := flip
 	var yaw := atan2(s * p.fx, -s * p.fy)
 	f.position = Vector3(s * p.x, 0.0, -s * p.y)
-	f.rotation = Vector3(0.0, yaw, 0.0)
+	f.gira(yaw, dt, p.x, p.y)   # verso del motore, ma senza scatti (figura.gd gira)
 	var tk := _trick_of(p)
 	var co: Coreo = _coreo.get(i)
 	if co != null:   # coreografia del dribbling: il corpo gira dolce (il verso del motore può scattare)
@@ -584,7 +586,7 @@ func _posa(i: int, p: Object, dt: float) -> void:
 			_coreo.erase(i)
 			co = null
 		else:
-			f.rotation = Vector3(0.0, co.yaw, 0.0)
+			f.gira_fisso(co.yaw, p.x, p.y)
 	_ctx.t = t
 	_ctx.phase = m.phase
 	_ctx.flip = s
@@ -629,6 +631,9 @@ func _kit_di(p: Object) -> Dictionary:
 	var squadra: Dictionary = team.get("kit", def)
 	var k: Dictionary = squadra
 	var st := _stile_squadra(p.team)
+	if maniche_lunghe and st.sleeves != 1:   # d'inverno (Luis 2026-12-03): anche chi ha le maniche corte o la canotta
+		st = st.duplicate()
+		st.sleeves = 1
 	if p.pos == "P":
 		k = squadra.get("gk", def.gk)
 		st = st.duplicate()
