@@ -395,7 +395,7 @@
   (`fx`, `fy`) girato oltre 60° rispetto al tiro il tiro è via via più debole e impreciso, al massimo da 150° in su
   (velocità ×0,45, errore ×3,5); vale per tutti, non nei calci da fermo (`launch`). La CPU girata non tira subito: si
   gira verso la porta e tira solo dopo almeno `GIRATA_ATTESA` 0,5 s col pallone (`girataAspetta` in `ai.gd`, `presaT`).
-  In grafica il tiro girato oltre 90° è un piatto, non un collo pieno (`figura_mocap.gd`). Test `tests/test_girata.gd`.
+  In grafica il tiro girato oltre 90° è un piatto, non un collo pieno (`mosse/calcio_posa.gd`). Test `tests/test_girata.gd`.
 - **Fischio di fine tempo** (Godot, Luis 2026-11-25, con `rifiniture`, `azioneInCorso` in `sim/match.gd`): a tempo
   scaduto col pallone in gioco entro `FISCHIO_ZONA` 25 m da una delle due porte si lascia finire l'azione; il fischio
   arriva quando il pallone esce dalla zona, il portiere lo tiene, c'è un vantaggio o il gioco si ferma (fuori, fallo,
@@ -710,6 +710,33 @@
   `_fase_appoggio`); `RUN_REF` 5,5 e `SPRINT_REF` 9 (piedi che scivolano meno); clip fermo/corsa/scatto/salto cubiche
   (`clip_lisce`). Costo misurato sul PC: circa +20 µs per figura a fotogramma. Misura:
   `-s res://tools/misura_fluidita.gd -- --seme=N --secondi=90 [--bot] [--cause]`; test `tests/test_fluidita.gd`.
+- **Animazioni dei calci per tipo** (Luis 2026-12-04, "migliora le animazioni di tiro, guarda dei video sui vari tipi
+  di tiro"; solo grafica, `sim/` intatto): lo **stile** lo dice il calcio del motore (`mosse/calcio_posa.gd`
+  `stile_calcio`: tipo, angolo, salita, effetto, altezza del pallone, ripresa): **collo** (tiro dritto, anche alto:
+  busto avanti nel teso e indietro in quello che sale, braccio opposto largo), **giro** (tiro a giro: clip collo
+  mescolata al 35% col piatto, `mc_mix`/`mc_clip2` in `figura_mocap.gd`, corpo aperto, busto indietro e lontano dal
+  pallone, accompagnamento attraverso il corpo), **rasoterra** (piatto col busto sopra il pallone), **piatto**
+  (passaggio), **lancio** (lancio e cross: busto indietro, accompagnamento un po' attraverso), **volo** (pallone tra
+  0,42 e 1,3 m: anca aperta fino all'altezza del pallone, busto inclinato dall'altra parte), **rigore**; i ritocchi
+  (`ritocchi`, entrano 0,28 s prima del contatto ed escono dolci) li mette `figura.gd` `_ritocchi_calcio` sopra la
+  clip. **Carica** (`figura_mocap.gd` `_carica`): quando si sa che il calcio sta per partire la clip parte prima del
+  contatto: dito che disegna dal pallone col portatore quasi fermo (`CARICA_V` 1,5 m/s; `gesti.gd` `carica_calcio` →
+  `vista.carica`): gamba carica `CARICA_FERMA` 0,07 s prima del contatto e aspetta, al dito alzato la gamba va sul
+  pallone in `FRUSTA_S` 0,02 s di gioco (inerzia solo su quella gamba, `_in_solo` in `figura.gd`); rincorsa di
+  rigore, punizione e angolo (`restart.pend`) e calcio di prima (`m.queued`): velocità della clip regolata per
+  arrivare al contatto col calcio (`ARRIVA_PRIMA`); di prima lo stile si prevede dal calcio in coda (`m.launch` senza numeri casuali, `_stile_previsto`). **Piede** (`_scegli_piede`): ogni calcio usa il piede dal lato dove sta il pallone (rifatto nella carica fino a `CAMBIA_PIEDE_S` 0,2 s dal contatto). **Giro del corpo** verso il bersaglio graduale (`YAW_CONTATTO` 0,35 al contatto, tutto dopo `YAW_GIRA_S` 0,25 s): il piede resta sul pallone. Calcio del motore senza carica = clip sul contatto a peso pieno,
+  piede quasi sul pallone nel fotogramma in cui parte (gamba che calcia sul pallone in 2 fotogrammi, `GAMBA_CALCIO_S`, il resto in `INERZIA_CALCIO`,
+  il giro del corpo dolce in `INERZIA_S`, `_in_gamba`, `_inerzia_cs`). **Piede d'appoggio piantato** (`_appoggio_calcio`, `APP_*`): da 0,12 s prima a 0,1 s dopo il contatto
+  la caviglia resta dove la clip l'ha appoggiata (IK della gamba; se la gamba non ci arriva segue solo per terra, mai
+  tirata su). Test `tests/test_tiri.gd` (stili, ritocchi senza salti, carica, e partite vere con lo scheletro
+  nell'albero: salti di caviglie e ginocchia, ginocchio mai al contrario, piede sul pallone al calcio, piede
+  d'appoggio basso e fermo; di prima il motore calcia appena il pallone entra nel raggio di controllo, la figura non
+  si sposta verso il pallone: piede fino a ~0,8 m, `PIEDE_PALLA_PRIMA`); `run_tests.gd` ora parte al primo fotogramma (radice nell'albero, l'AnimationTree muove lo
+  scheletro). Foto: `$G --path godot -s res://tools/foto_tiri.gd -- --cartella=DIR [--tipi=...] [--vista=lato,diag]`;
+  misure delle clip: `-s res://tools/misura_calci.gd -- --clip=collo_dx`. Fonti: Lees et al. 2010 (review
+  biomeccanica del calcio), Kellis & Katis 2007 (J Sports Sci Med 6:154), Alcock et al. 2012 (collo e tiro a giro),
+  Langhout 2015 (fasi del collo pieno), Scurr & Hall 2009 (rigore), Katis & Kellis 2010 (esterno), Iitake & Nunome
+  2025 e Sugi 2022 (al volo), manuale US Youth Soccer 2017.
 - **Capelli dalle foto vere** (Luis 2026-12-03, "stesso lavoro per taglio capelli, cerchi immagini vere"; confronto con
   foto di Wikimedia Commons, `shaders/capelli.gdshader`): nei tagli corti (2, 3, 4, 5, 7, 12, 13, 16, `con_fade`) i lati e
   la nuca sfumano verso la pelle come un fade da barbiere (`FADE_*`; la cute sotto in `divisa.gdshader` `fade_cute` ha la

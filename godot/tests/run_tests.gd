@@ -8,7 +8,13 @@ const TEST_DIR := "res://tests/"
 const H := preload("harness.gd")
 
 
-func _init() -> void:
+# (al primo fotogramma e non in _init: allora la radice è nell'albero dei nodi, così un test può metterci una figura
+# e far muovere lo scheletro all'AnimationTree come in partita, tests/test_tiri.gd)
+func _initialize() -> void:
+	_esegui.call_deferred()
+
+
+func _esegui() -> void:
 	(load("res://scripts/menu/guida.gd") as GDScript).set("abilitata", false) # guida dei menu spenta nei test
 	Lingua.forzata = "it" # i test controllano i testi italiani, qualunque sia la lingua del PC
 	TranslationServer.set_locale("it")

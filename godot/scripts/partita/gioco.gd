@@ -454,6 +454,7 @@ func _process(delta: float) -> void:
 		hud.aggiorna_anteprima() # anche un fotogramma dopo la fine del disegno, per toglierla
 	_anteprima_viva = gesti.drawing
 	vista.drawing = gesti.drawing
+	vista.carica = gesti.carica_calcio() if gesti.drawing else {}   # gamba carica mentre si disegna il calcio
 	vista.dribbling_cam = _drib.camera()
 	var dt_reale := 0.0 if paused else dt
 	esultanza.aggiorna(dt_reale, m)

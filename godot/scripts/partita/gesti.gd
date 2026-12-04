@@ -431,6 +431,27 @@ func spec() -> Dictionary:
 	return spec_da(partita.ball.x, partita.ball.y)
 
 
+## calcio che si sta disegnando dal pallone, per la carica della gamba del portatore (figura_mocap.gd, Luis
+## 2026-12-04): {p, stile (mosse/calcio_posa.gd: collo, giro, rasoterra, piatto, lancio)} oppure {} se non c'è
+## (linea ancora troppo corta per un calcio, pallone non del controllato, rimessa laterale: si lancia con le mani)
+func carica_calcio() -> Dictionary:
+	var m := partita
+	if mode != "draw" or m == null or pts.size() < 2 or _lunghezza_px(pts) <= LINEA_MIN_PX:
+		return {}
+	var c: R.Player = m.ctrl[team]
+	if c == null or m.ball.owner != c or (m.phase == "restart" and m.restart != null and m.restart.type == "throw"):
+		return {}
+	var sp := spec()
+	var D: float = maxf(1.0, C.hyp(float(sp.tx) - m.ball.x, float(sp.ty) - m.ball.y))
+	var curvo := SimMatchScript.curveIsCurved(D, clampf(float(sp.get("curve", 0.0)), -D * 0.3, D * 0.3))
+	var st := "piatto"
+	if sp.get("type", "") == "shot":
+		st = "giro" if curvo else ("collo" if float(sp.get("th", 0.0)) > SimMatchScript.TIRO_ALTO_H else "rasoterra")
+	elif (curvo and D > SimMatchScript.CURVE_GROUND_M) or D > SimMatchScript.TRATTO_LOFT_M:
+		st = "lancio"
+	return {"p": c, "stile": st}
+
+
 ## calcio della linea pts partendo da (bx, by): il pallone, o il compagno che lo riceverà (di prima)
 func spec_da(bx: float, by: float) -> Dictionary:
 	var e: Dictionary = pts[-1]

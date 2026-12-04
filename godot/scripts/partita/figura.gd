@@ -16,6 +16,7 @@ const Giochetti := preload("mosse/giochetti.gd")
 const Corpo := preload("mosse/corpo.gd")
 const IK := preload("mosse/ik.gd")
 const FiguraMocap := preload("figura_mocap.gd")   # animazioni mocap (esultanze, parate, calci, rimessa, difesa)
+const CalcioPosa := preload("mosse/calcio_posa.gd")   # postura dei calci per stile (ritocchi sopra la clip mocap)
 const Capelli := preload("capelli.gd")            # capelli: mesh a parte sull'osso della testa (barba dipinta)
 
 const MODEL_H := 1.84          # altezza del modello prima della scala del gioco (come src/athlete3d.js)
@@ -92,7 +93,23 @@ const YAW_W := 24.0            # 1/s: molla del giro del corpo (smorzata critica
 const YAW_VMAX := 12.0         # rad/s: il corpo gira al massimo così (mezzo giro in 0,26 s)
 const TELETRASPORTO := 1.5     # m del motore in un fotogramma: giocatore messo a posto (o replay): niente molla
 const INERZIA_S := 0.18        # s di gioco: una posa calcolata che arriva di colpo si raggiunge in tanto (_inerzia)
+const INERZIA_CALCIO := 0.05   # ... ma nel calcio senza carica (figura_mocap.gd secco) il piede deve arrivare sul
+                               # pallone subito: il pallone parte adesso (con 0,18 s la gamba arrivava a calcio finito)
+const GAMBA_CALCIO_S := 0.034  # ... la gamba che calcia ancora più in fretta (2 fotogrammi: a metà strada nel fotogramma
+                               # in cui parte il pallone; in uno solo lo strappo sarebbe quattro volte tanto), mentre il
+                               # giro del corpo resta dolce in INERZIA_S (tests/test_fluidita.gd)
+const FRUSTA_S := 0.02         # s di gioco: dopo la carica col dito il calcio parte quando il dito si alza; la gamba
+                               # carica va sul pallone in questo tempo (a velocità normale poco più di un fotogramma,
+                               # nel rallenty 4-5: prima saltava di mezzo metro in un fotogramma)
 # ossa che le pose calcolate muovono: quelle che l'inerzia porta dolci dalla posa di prima
+# piede d'appoggio del calcio piantato sul campo (Lees 2010: appoggio ~0,45 s prima del contatto nel passo, a terra
+# dalla carica del ginocchio all'accompagnamento): la clip ha il bacino fermo, il motore sposta il giocatore, così il
+# piede scivolerebbe; da APP_DA a APP_A s di clip dal contatto la caviglia resta dove si è appoggiata (IK della
+# gamba), finché la gamba ci arriva (APP_ALLUNGO): oltre, il punto la segue
+const APP_DA := -0.12
+const APP_A := 0.1
+const APP_ENTRA := 0.04
+const APP_ALLUNGO := 0.97
 const OSSA_INERZIA := ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head", "clavicle_l", "clavicle_r",
 	"upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r", "hand_l", "hand_r", "thigh_l", "thigh_r", "calf_l", "calf_r",
 	"foot_l", "foot_r"]
@@ -135,6 +152,8 @@ var _yaw_v := 0.0
 var _gira_pronto := false
 var _pos_motore := Vector2.ZERO
 var _inerzia_t := -1.0         # s da quando è cambiata la posa (−1 = nessuna inerzia in corso)
+var _inerzia_s := INERZIA_S    # durata dell'inerzia in corso (ossa)
+var _inerzia_cs := INERZIA_S   # ... del giro e dello spostamento del corpo intero
 var _in_presa := false         # posa di prima presa in questo fotogramma
 var _in_idx: Array[int] = []   # ossa di OSSA_INERZIA
 var _in_q: Array = []          # per osso: rotazione di prima, poi differenza (Quaternion)
@@ -142,6 +161,11 @@ var _in_pel := Vector3.ZERO    # bacino: posizione di prima, poi differenza
 var _in_corpo := Transform3D.IDENTITY
 var _in_cq := Quaternion.IDENTITY   # corpo intero: differenza di rotazione e di posizione
 var _in_cp := Vector3.ZERO
+var _in_gamba := ""            # "l"/"r": gamba fuori dall'inerzia (calcio senza carica), "" = nessuna
+var _in_solo := ""             # "l"/"r": inerzia solo su questa gamba (frusta dopo la carica), "" = tutto il corpo
+var _mc_prima := ""            # tipo della clip mocap nel fotogramma prima (carica → calcio = frusta)
+var _in_nomi: Array[String] = []   # nomi delle ossa di _in_idx
+var _app_mondo := Vector3.INF # piede d'appoggio del calcio: dove è piantato (riferimento della figura nel padre)
 var _gcache := {}              # osso → posa globale calcolata in questo fotogramma (vedi _glob)
 var _avviso: Sprite3D
 var _mesh: MeshInstance3D
@@ -322,9 +346,22 @@ func posa(p: Object, dt: float, ctx: Dictionary) -> void:
 	_kick_prima = p.kickAnim
 	if ramo != _ramo or (ramo == R_CALCIO and calcio_nuovo):
 		if _ramo >= 0 and _ramo != R_ESULTANZA and dt > 0.0:
+			_inerzia_s = INERZIA_CALCIO if ramo == R_MOCAP and mocap.secco and calcio_nuovo else INERZIA_S
 			_inerzia_prendi()   # lo scheletro ha ancora la posa del fotogramma prima
+			# calcio senza carica: la gamba che calcia arriva in GAMBA_CALCIO_S, il giro del corpo resta dolce
+			_in_gamba = ("l" if mocap.piede() == "sx" else "r") if _inerzia_s == INERZIA_CALCIO else ""
+			_inerzia_cs = INERZIA_S
+			_in_solo = ""
 		else:
 			_inerzia_t = -1.0
+	elif ramo == R_MOCAP and _mc_prima == "carica" and mocap.tipo == "calcio" and dt > 0.0:
+		# frusta: dalla gamba carica al contatto in FRUSTA_S, solo la gamba che calcia (il resto è già lì)
+		_inerzia_s = FRUSTA_S
+		_inerzia_cs = FRUSTA_S
+		_inerzia_prendi()
+		_in_gamba = ""
+		_in_solo = "l" if mocap.piede() == "sx" else "r"
+	_mc_prima = mocap.tipo if ramo == R_MOCAP else ""
 	_ramo = ramo
 	_rimetti()
 	if st == "slide" or st == "down" or (st == "dive" and p.dive != null):
@@ -342,8 +379,11 @@ func posa(p: Object, dt: float, ctx: Dictionary) -> void:
 	match ramo:
 		R_COREO:
 			pass   # coreografia del dribbling: tutto il corpo, dopo _applica_rot (la clip mocap della difesa la toglie mocap)
-		R_MOCAP:   # [mocap] la clip fa tutto il corpo: niente pose calcolate, solo il giro
+		R_MOCAP:   # [mocap] la clip fa tutto il corpo: niente pose calcolate, solo il giro (e la postura del calcio)
 			by = mocap.yaw
+			var rc := mocap.ritocchi()
+			if not rc.is_empty():
+				by += _ritocchi_calcio(rc)
 		R_SCIVOLATA:
 			bx = -1.2
 			py = 0.36 / s
@@ -413,6 +453,7 @@ func posa(p: Object, dt: float, ctx: Dictionary) -> void:
 	corpo.basis = Basis(Vector3.RIGHT, bx) * Basis(Vector3.UP, by) * Basis(Vector3.BACK, bz)
 	corpo.position = Vector3(px, py, pz)
 	_applica_rot()
+	_appoggio_calcio(ramo == R_MOCAP)
 	if ramo == R_COREO:
 		applica_mossa(co.fr, co.w)
 	elif ramo == R_GIOCHETTO and mc <= 0.0:
@@ -507,6 +548,7 @@ func _inerzia_prendi() -> void:
 		for n: String in OSSA_INERZIA:
 			if _ossa.has(n):
 				_in_idx.append(_ossa[n])
+				_in_nomi.append(n)
 		_in_q.resize(_in_idx.size())
 	for k in _in_idx.size():
 		_in_q[k] = _scheletro.get_bone_pose_rotation(_in_idx[k])
@@ -521,28 +563,42 @@ func _inerzia(dt: float) -> void:
 		_in_presa = false
 		for k in _in_idx.size():
 			_in_q[k] = (_in_q[k] as Quaternion) * _scheletro.get_bone_pose_rotation(_in_idx[k]).inverse()
+			if _in_solo != "" and not (_in_nomi[k] in ["thigh_" + _in_solo, "calf_" + _in_solo, "foot_" + _in_solo]):
+				_in_q[k] = Quaternion.IDENTITY
 		_in_pel -= _scheletro.get_bone_pose_position(_ossa["pelvis"])
 		_in_cq = _in_corpo.basis.get_rotation_quaternion() * corpo.basis.get_rotation_quaternion().inverse()
 		_in_cp = _in_corpo.origin - corpo.position
+		if _in_solo != "":
+			_in_pel = Vector3.ZERO
+			_in_cq = Quaternion.IDENTITY
+			_in_cp = Vector3.ZERO
 		_inerzia_t = 0.0
 	if _inerzia_t < 0.0:
 		return
 	_inerzia_t += dt   # (anche nel fotogramma del cambio: la posa nuova si vede già un poco)
-	if _inerzia_t >= INERZIA_S:
+	if _inerzia_t >= maxf(_inerzia_s, _inerzia_cs):
 		_inerzia_t = -1.0
 		return
-	var w := 1.0 - smoothstep(0.0, INERZIA_S, _inerzia_t)
-	for k in _in_idx.size():
-		var b: int = _in_idx[k]
-		var q := _scheletro.get_bone_pose_rotation(b)
-		_saved.append([b, 0, q])
-		_scheletro.set_bone_pose_rotation(b, Quaternion.IDENTITY.slerp(_in_q[k], w) * q)
-	var pb: int = _ossa["pelvis"]
-	var pp := _scheletro.get_bone_pose_position(pb)
-	_saved.append([pb, 1, pp])
-	_scheletro.set_bone_pose_position(pb, pp + _in_pel * w)
-	corpo.basis = Basis(Quaternion.IDENTITY.slerp(_in_cq, w)) * corpo.basis
-	corpo.position += _in_cp * w
+	var w := 1.0 - smoothstep(0.0, _inerzia_s, _inerzia_t)
+	var wg := 1.0 - smoothstep(0.0, GAMBA_CALCIO_S, _inerzia_t)   # gamba che calcia (calcio senza carica)
+	var gamba := ["thigh_" + _in_gamba, "calf_" + _in_gamba, "foot_" + _in_gamba] if _in_gamba != "" else []
+	if w > 0.0 or wg > 0.0:
+		for k in _in_idx.size():
+			var wk := wg if not gamba.is_empty() and _in_nomi[k] in gamba else w
+			if wk <= 0.0:
+				continue
+			var b: int = _in_idx[k]
+			var q := _scheletro.get_bone_pose_rotation(b)
+			_saved.append([b, 0, q])
+			_scheletro.set_bone_pose_rotation(b, Quaternion.IDENTITY.slerp(_in_q[k], wk) * q)
+		if w > 0.0:
+			var pb: int = _ossa["pelvis"]
+			var pp := _scheletro.get_bone_pose_position(pb)
+			_saved.append([pb, 1, pp])
+			_scheletro.set_bone_pose_position(pb, pp + _in_pel * w)
+	var wc := 1.0 - smoothstep(0.0, _inerzia_cs, _inerzia_t)
+	corpo.basis = Basis(Quaternion.IDENTITY.slerp(_in_cq, wc)) * corpo.basis
+	corpo.position += _in_cp * wc
 	_gcache.clear()
 
 
@@ -731,6 +787,58 @@ func _corsa_col_pallone(run: float) -> void:
 	_rot("upperarm_r", AX_X, -PALLA_BRACCIA * sw); _rot("upperarm_l", AX_X, PALLA_BRACCIA * sw)
 	_rot("upperarm_l", AX_Z, -PALLA_STRETTE * run); _rot("upperarm_r", AX_Z, PALLA_STRETTE * run)
 	_rot("lowerarm_l", AX_X, -PALLA_GOMITO * run * maxf(0.0, -sw)); _rot("lowerarm_r", AX_X, -PALLA_GOMITO * run * maxf(0.0, sw))
+
+
+# postura del calcio per stile sopra la clip mocap (mosse/calcio_posa.gd ritocchi, segni per un destro: il mancino
+# specchia). Ritorna il giro in più del corpo (rad, come rotation.y: > 0 verso la sinistra del giocatore)
+func _ritocchi_calcio(r: Dictionary) -> float:
+	var k := -1.0 if r.sx else 1.0            # destro 1, mancino −1
+	var calcia := "l" if r.sx else "r"
+	var opposto := "r" if r.sx else "l"
+	var av: float = r.avanti
+	_rot("spine_01", AX_X, av * 0.5); _rot("spine_02", AX_X, av * 0.5)
+	# busto verso il piede d'appoggio: per un destro verso la sua sinistra (+X), cioè giro negativo intorno a +Z
+	var la: float = r.lato
+	_rot("spine_01", AX_Z, -k * la * 0.5); _rot("spine_02", AX_Z, -k * la * 0.5)
+	# coscia che calcia: attraverso il corpo (verso l'altro lato) e aperta di lato al volo
+	_rot("thigh_" + calcia, AX_Z, k * (float(r.coscia) - float(r.anca)))
+	# braccio opposto più largo (sinistro: +Z lo alza di lato)
+	_rot("upperarm_" + opposto, AX_Z, k * float(r.braccio))
+	return -k * float(r.giro)
+
+
+# piede d'appoggio del calcio fermo sul campo (APP_*): IK della gamba verso il punto dove si è appoggiato
+func _appoggio_calcio(attivo: bool) -> void:
+	var a: Dictionary = mocap.appoggio() if attivo else {}
+	var u: float = a.get("u", 99.0)
+	var w := smoothstep(APP_DA, APP_DA + APP_ENTRA, u) * (1.0 - smoothstep(APP_A - APP_ENTRA, APP_A, u))
+	if a.is_empty() or w <= 0.0:
+		_app_mondo = Vector3.INF
+		return
+	if _app_mondo == Vector3.INF and _inerzia_t >= 0.0 and _inerzia_t < _inerzia_s:
+		return   # si pianta dove lo mette la clip, non a metà del passaggio dalla posa di prima (_inerzia)
+	var s: String = a.lato
+	_gcache.clear()
+	var tr := transform * corpo.transform
+	var cav := pos_corpo("foot_" + s)
+	if _app_mondo == Vector3.INF:
+		_app_mondo = tr * cav
+	var b := tr.affine_inverse() * _app_mondo
+	b.y = cav.y   # altezza della clip (tallone e punta come appoggia lei)
+	var anca := pos_corpo("thigh_" + s)
+	var gin := pos_corpo("calf_" + s)
+	var lmax := (anca.distance_to(gin) + gin.distance_to(cav)) * APP_ALLUNGO
+	if b.distance_to(anca) > lmax:
+		# la gamba non ci arriva: il punto la segue solo per terra (scivola il meno possibile), mai tirato su
+		var dy := b.y - anca.y
+		var oriz := Vector3(b.x - anca.x, 0.0, b.z - anca.z)
+		var r := sqrt(maxf(lmax * lmax - dy * dy, 0.0))
+		if oriz.length() > r:
+			oriz = oriz.normalized() * r
+		b = anca + oriz + Vector3(0.0, dy, 0.0)
+		_app_mondo = tr * b
+	_arto(_limbs["leg_" + s], b, gin - anca, null, w * float(a.peso))
+	_gcache.clear()
 
 
 # quanto la coscia del lato s va in avanti (m del modello, riferimento del corpo)
