@@ -4387,3 +4387,6 @@ msgstr "RWB"
 
 msgid "QS"
 msgstr "LWB"
+
+msgid "Nazionalità"
+msgstr "Nationality"

@@ -4387,3 +4387,6 @@ msgstr "ALD"
 
 msgid "QS"
 msgstr "ALE"
+
+msgid "Nazionalità"
+msgstr "Nacionalidade"

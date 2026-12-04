@@ -8,7 +8,9 @@
 #      chi gioca): Italia (RISERVA). Le liste corte del web sono quasi tutte cognomi italiani; i pochi stranieri
 #      ("Kovac" senza accento) sono in DEL_COGNOME.
 # Niente campi nuovi nel salvataggio: la nazione si ricava sempre dal nome, quindi è la stessa per lo stesso giocatore
-# in rosa, nei pacchetti, nelle statistiche. Le bandiere disegnate sono in scripts/menu/bandiera.gd.
+# in rosa, nei pacchetti, nelle statistiche. Solo il campione ha la sua (Luis 2026-12-04: "il campione parte in
+# automatico della nazionalità del telefono ma si può cambiare quando si crea il personaggio"): campo `naz` messo
+# dall'editor (dal_telefono, poi la scelta), che vale prima del nome. Le bandiere disegnate sono in scripts/menu/bandiera.gd.
 extends RefCounted
 
 const NomiCalciatori := preload("res://scripts/carriera/nomi_calciatori.gd")
@@ -97,9 +99,44 @@ const DEL_COGNOME := {
 }
 
 
-## nazione del giocatore (dal nome): sempre una di NAZIONI
+## paese del telefono (sigla ISO di OS.get_locale(), "it_IT" → IT) → nazione
+const DEL_TELEFONO := {"IT": "Italia", "SM": "Italia", "VA": "Italia", "ES": "Spagna", "PT": "Portogallo",
+	"BR": "Brasile", "AR": "Argentina", "UY": "Uruguay", "CO": "Colombia", "MX": "Messico", "FR": "Francia",
+	"BE": "Belgio", "DE": "Germania", "AT": "Austria", "CH": "Svizzera", "NL": "Olanda", "GB": "Inghilterra",
+	"IE": "Irlanda", "SE": "Svezia", "DK": "Danimarca", "NO": "Norvegia", "FI": "Finlandia", "RS": "Serbia",
+	"HR": "Croazia", "SI": "Slovenia", "AL": "Albania", "PL": "Polonia", "CZ": "Repubblica Ceca", "RU": "Russia",
+	"RO": "Romania", "UA": "Ucraina", "GE": "Georgia", "BG": "Bulgaria", "HU": "Ungheria", "TR": "Turchia",
+	"MA": "Marocco", "DZ": "Algeria", "TN": "Tunisia", "EG": "Egitto", "LB": "Libano", "GH": "Ghana",
+	"NG": "Nigeria", "ML": "Mali", "CI": "Costa d'Avorio", "GN": "Guinea", "SN": "Senegal", "CD": "RD del Congo",
+	"CM": "Camerun", "SL": "Sierra Leone", "KE": "Kenya", "ZM": "Zambia", "JP": "Giappone", "KR": "Corea del Sud",
+	"US": "Stati Uniti", "AU": "Australia"}
+## telefono senza paese nella lingua ("it"): dalla lingua
+const DELLA_LINGUA := {"it": "Italia", "es": "Spagna", "pt": "Portogallo", "fr": "Francia", "de": "Germania",
+	"en": "Inghilterra", "nl": "Olanda", "ja": "Giappone", "ko": "Corea del Sud", "pl": "Polonia", "tr": "Turchia"}
+
+
+## nazione del giocatore: quella scelta (campione, campo `naz`), altrimenti dal nome; sempre una di NAZIONI
 static func di(p: Variant) -> String:
-	return dal_nome(str(p.get("name", ""))) if p is Dictionary else RISERVA
+	if not p is Dictionary:
+		return RISERVA
+	var n: Variant = p.get("naz")
+	if n is String and NAZIONI.has(n):
+		return n
+	return dal_nome(str(p.get("name", "")))
+
+
+## nazione del telefono (locale "it_IT", "en-US", "pt_BR"...); sconosciuta = RISERVA
+static func dal_locale(locale: String) -> String:
+	var parti := locale.replace("-", "_").split("_")
+	for i in range(1, parti.size()):
+		var cc := parti[i].to_upper()
+		if DEL_TELEFONO.has(cc):
+			return DEL_TELEFONO[cc]
+	return DELLA_LINGUA.get(parti[0].to_lower() if parti.size() > 0 else "", RISERVA)
+
+
+static func dal_telefono() -> String:
+	return dal_locale(OS.get_locale())
 
 
 ## nazione dal nome breve "L. Ferrante" (o dal nome intero del campione): sempre una di NAZIONI

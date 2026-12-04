@@ -34,6 +34,7 @@ const Sotto := preload("res://sim/sottostat.gd")
 const Forma := preload("res://scripts/carriera/forma.gd")
 const Dirigenza := preload("res://scripts/carriera/dirigenza.gd")
 const Esultanze := preload("res://scripts/partita/esultanze.gd")
+const Nazioni := preload("res://scripts/carriera/nazioni.gd")
 const Fisico := preload("res://scripts/carriera/fisico.gd")
 const Stili := preload("res://sim/stili.gd")
 const Mercato := preload("res://scripts/carriera/mercato_squadre.gd")
@@ -573,7 +574,7 @@ func ricomincia() -> void:
 	if ch is Dictionary:
 		var p := addChampion({"name": ch.name, "pos": ch.pos, "ruolo": ch.get("ruolo"), "ruolo2": ch.get("ruolo2"),
 			"look": ch.get("look"), "num": ch.get("num")})
-		for k: String in ["esultanza", "altezza", "corporatura"]:
+		for k: String in ["esultanza", "altezza", "corporatura", "naz"]:
 			if ch.has(k):
 				p[k] = ch[k]
 	save()
@@ -1494,6 +1495,16 @@ static func esultanza_di(p: Variant) -> String:
 
 
 ## sceglie l'esultanza del campione (solo lui ne ha una); false se id non è il campione
+## nazionalità del campione (scripts/carriera/nazioni.gd, campo nuovo `naz`): solo una di Nazioni.NAZIONI
+func setNazione(id: Variant, n: Variant) -> bool:
+	var p: Variant = player(id)
+	if not p is Dictionary or not p.get("champ", false) or not (n is String and Nazioni.NAZIONI.has(n)):
+		return false
+	p["naz"] = n
+	save()
+	return true
+
+
 func setEsultanza(id: Variant, e: Variant) -> bool:
 	var p: Variant = player(id)
 	if not p is Dictionary or not p.get("champ", false):

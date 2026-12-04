@@ -4387,3 +4387,6 @@ msgstr "RFV"
 
 msgid "QS"
 msgstr "LFV"
+
+msgid "Nazionalità"
+msgstr "Nationalität"

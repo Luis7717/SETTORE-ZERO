@@ -8,6 +8,7 @@ extends "res://tests/test_base.gd"
 
 const ZoneS := preload("res://sim/zone.gd")
 const Istr := preload("res://sim/istruzioni.gd")
+const Nazioni := preload("res://scripts/carriera/nazioni.gd")
 
 const JS := preload("res://scripts/carriera/js.gd")
 const FIXTURE := "res://tests/fixtures/carriera_menu.json"
@@ -796,6 +797,37 @@ func test_editor_nuova_carriera_scheda_nome() -> bool:
 	# liberata; al primo ridimensionamento della barra la build release crashava (queue_redraw su oggetto liberato)
 	eq(n.testata.resized.get_connections().size(), 1, "un solo aggancio della linea della testata dopo i cambi di scheda")
 	n.testata.size += Vector2(0, 3)   # barra che cambia misura: niente linee vecchie da ridisegnare
+	_finisci(n)
+	return done()
+
+
+# nazionalità del campione (Luis 2026-12-04): parte da quella del telefono, nella scheda Nome si cambia dall'elenco
+# con le bandiere e va nel campo `naz` del campione
+func test_editor_nazionalita_del_campione() -> bool:
+	var c := Carriera.new()
+	c.percorso = SALVA
+	_inizia(c)
+	var n := _apri("editor", {"flow": "new", "club": "Prova Naz", "kit": 2})
+	eq(n.d.naz, Nazioni.dal_telefono(), "parte dalla nazione del telefono")
+	n._conferma()
+	n.tab = "me"
+	n.ridisegna()
+	var tn := n.find_children("TastoNazione", "", true, false)
+	eq(tn.size(), 1, "tasto della nazionalità nella scheda Nome")
+	(tn[0] as Button).pressed.emit()
+	var menu := n.find_children("MenuNazioni", "", true, false)
+	eq(menu.size(), 1, "si apre l'elenco")
+	var voci := _bottoni(menu[0])
+	eq(voci.size(), 1 + Nazioni.NAZIONI.size(), "× più una voce per nazione")
+	voci[1 + Nazioni.NAZIONI.find("Giappone")].pressed.emit()
+	eq(n.d.naz, "Giappone", "scelta")
+	n._conferma()
+	var ch: Variant = null
+	for p: Dictionary in c.s.squad:
+		if p.get("champ", false):
+			ch = p
+	check(ch != null and ch.get("naz") == "Giappone", "salvata nel campione")
+	eq(Nazioni.di(ch), "Giappone", "vale prima del nome")
 	_finisci(n)
 	return done()
 

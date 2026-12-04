@@ -14,6 +14,8 @@ const Asp := preload("res://scripts/carriera/aspetto.gd")
 const Esultanze := preload("res://scripts/partita/esultanze.gd")
 const CarrieraScript := preload("res://scripts/carriera/carriera.gd")
 const Fisico := preload("res://scripts/carriera/fisico.gd")
+const Nazioni := preload("res://scripts/carriera/nazioni.gd")
+const Scelte := preload("res://scripts/menu/rosa_scelte.gd")
 const SCHEDA_ESULTANZA := ["cele", "Esultanza"]
 const SCHEDA_FISICO := ["body", "Fisico"]
 const KIT_LABELS := {"fit": "Maglia", "sleeves": "Maniche", "collar": "Colletto", "pattern": "Motivo", "shorts": "Pantaloncini", "socks": "Calzettoni"}
@@ -79,7 +81,8 @@ func _apri_nuova(club: String, kit: int) -> void:
 	var seme := D.hash32([club, kit, Time.get_ticks_usec()])
 	d = {"club": club, "kit": kit, "crest": D.crest_from_seed(seme), "style": D.normalize_kit_style(null),
 		"look": D.look_casuale(seme), "name": D.random_name(seme), "pos": "A", "ruolo": "ATT", "num": 9, "esultanza": Esultanze.PREDEFINITA,
-		"altezza": Fisico.PREDEFINITO.altezza, "corporatura": Fisico.PREDEFINITO.corporatura}
+		"altezza": Fisico.PREDEFINITO.altezza, "corporatura": Fisico.PREDEFINITO.corporatura,
+		"naz": Nazioni.dal_telefono()} # nazionalità del telefono, si cambia nella scheda Nome (Luis 2026-12-04)
 	mode = "crest"
 	tab = "shape"
 
@@ -481,6 +484,24 @@ func _pannello_nome() -> void:
 	nome.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	corpo.add_child(nome)
+	if d.has("naz"): # nazionalità (solo nella creazione): bandiera e nome, il tocco apre l'elenco
+		_riga("Nazionalità", "")
+		var tn := U.bottone("", "Riga", _apri_nazioni, 52)
+		tn.name = "TastoNazione"
+		tn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var hn := U.hbox(10)
+		hn.set_anchors_preset(Control.PRESET_FULL_RECT)
+		hn.offset_left = 14
+		hn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var bn := MenuBandiera.nodo(str(d.naz), 30, 20)
+		bn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hn.add_child(bn)
+		var ln := U.testo(Lingua.t("%s  ·  cambia") % Lingua.t(str(d.naz)), 16, T.TXT, T.PESO_NERO)
+		ln.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ln.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hn.add_child(ln)
+		tn.add_child(hn)
+		corpo.add_child(tn)
 	var f := U.griglia(6, 6, 8) # 12 ruoli specifici: due righe da sei
 	var ruolo_ora: String = d.get("ruolo", D.Ruoli.PREDEFINITO.get(d.pos, "ATT"))
 	for r: String in RUOLI:
@@ -526,6 +547,29 @@ func _apri_tastiera() -> void:
 		_chiudi_tastiera()
 		ridisegna(), _chiudi_tastiera)
 	add_child(tastiera)
+
+
+## elenco delle nazioni (con bandiera) sopra tutto; la scelta va in d.naz
+var _menu_naz: Control = null
+
+
+func _apri_nazioni() -> void:
+	_chiudi_nazioni()
+	var voci: Array = []
+	for n: String in Nazioni.NAZIONI:
+		voci.append({"id": n, "nome": Lingua.t(n), "spiega": "", "bandiera": n})
+	_menu_naz = Scelte.menu("Nazionalità", voci, str(d.naz), sicura, func(n: String) -> void:
+		d.naz = n
+		_chiudi_nazioni()
+		ridisegna(), _chiudi_nazioni)
+	_menu_naz.name = "MenuNazioni"
+	add_child(_menu_naz)
+
+
+func _chiudi_nazioni() -> void:
+	if _menu_naz != null and is_instance_valid(_menu_naz):
+		_menu_naz.queue_free()
+	_menu_naz = null
 
 
 func _chiudi_tastiera() -> void:
@@ -663,6 +707,7 @@ func _conferma() -> void:
 			var champ: Dictionary = c.addChampion({"name": d.name, "pos": d.pos, "ruolo": d.get("ruolo"), "look": d.look, "num": d.num})
 			c.setEsultanza(champ.id, d.get("esultanza", Esultanze.PREDEFINITA))
 			c.setFisico(champ.id, d.get("altezza"), d.get("corporatura"))
+			c.setNazione(champ.id, d.get("naz"))
 			gioca("allenamento")
 		"crest":
 			c.setCrest(d.crest)

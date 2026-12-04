@@ -127,6 +127,10 @@ static func _voce(voce: Dictionary, on: bool, scegli: Callable) -> Button:
 	m.add_child(h)
 	if voce.has("schema"):
 		h.add_child(_schema(voce.schema, on))
+	elif voce.has("bandiera"):
+		var bd := MenuBandiera.nodo(str(voce.bandiera), 30, 20)
+		bd.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(bd)
 	elif voce.has("zone"):
 		h.add_child(campo_zone(voce.zone.celle, voce.zone.posto, ZONE_PICCOLE))
 	var col := U.vbox(1)

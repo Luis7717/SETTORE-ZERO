@@ -4387,3 +4387,6 @@ msgstr "CAD"
 
 msgid "QS"
 msgstr "CAI"
+
+msgid "Nazionalità"
+msgstr "Nacionalidad"

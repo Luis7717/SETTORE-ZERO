@@ -919,7 +919,7 @@
   **nazione** vera dal nome (`scripts/carriera/nazioni.gd`: 54 nazioni `NAZIONI`; cognomi tipici `DEL_COGNOME`, poi
   la nazione del paese della lista dei nomi `DEL_PAESE`, Silva = Portogallo o Brasile secondo il cognome; nome fuori
   dalle liste, salvataggi coi nomi del web o campione col nome scritto = `RISERVA` Italia; niente campo nuovo, sempre
-  la stessa per lo stesso giocatore). Bandiere disegnate (`scripts/menu/bandiera.gd`, `MenuBandiera`), nel walkout
+  la stessa per lo stesso giocatore). **Il campione** ha la sua (Luis 2026-12-04, "parte in automatico della nazionalità del telefono ma si può cambiare quando si crea il personaggio"): campo nuovo `naz` (vale prima del nome, `Nazioni.di`), predefinito `Nazioni.dal_telefono()` (`OS.get_locale()`: paese, poi lingua, poi Italia), scelta nell'editor (scheda Nome, tasto `TastoNazione` → elenco con le bandiere `MenuNazioni`, `Carriera.setNazione`), tenuto da Ricomincia da capo; i campioni dei salvataggi vecchi restano col nome. Bandiere disegnate (`scripts/menu/bandiera.gd`, `MenuBandiera`), nel walkout
   dei pacchetti, sulla carta della Rosa (in alto a destra), nel pannello e nelle Statistiche. **Carte infinite**:
   `Carriera.rosaInfinita` (falso solo nei confronti col JS = rosa al massimo 24 come il web) toglie `SQUAD_MAX`
   (`rosaPiena()`); la **panchina** sono al massimo `PANCHINA_MAX` 12 convocati (come in Serie A), chiave nuova

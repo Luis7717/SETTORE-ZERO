@@ -4387,3 +4387,6 @@ msgstr "PD"
 
 msgid "QS"
 msgstr "PG"
+
+msgid "Nazionalità"
+msgstr "Nationalité"

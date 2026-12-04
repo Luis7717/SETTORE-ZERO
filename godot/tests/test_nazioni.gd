@@ -108,3 +108,33 @@ func test_niente_campi_nuovi_nel_giocatore() -> bool:
 		eq(Nazioni.di(p), prima[p.id], "%s: stessa nazione dopo il caricamento" % p.name)
 	c.reset()
 	return done()
+
+
+func test_nazione_del_telefono_e_campo_del_campione() -> bool:
+	eq(Nazioni.dal_locale("it_IT"), "Italia", "it_IT")
+	eq(Nazioni.dal_locale("pt_BR"), "Brasile", "pt_BR")
+	eq(Nazioni.dal_locale("en-US"), "Stati Uniti", "en-US")
+	eq(Nazioni.dal_locale("en_GB"), "Inghilterra", "en_GB")
+	eq(Nazioni.dal_locale("ja"), "Giappone", "solo la lingua")
+	eq(Nazioni.dal_locale("zh_CN"), Nazioni.RISERVA, "paese che non c'è: riserva")
+	check(Nazioni.NAZIONI.has(Nazioni.dal_telefono()), "telefono: sempre una nazione")
+	eq(Nazioni.di({"name": "L. Ferrante", "naz": "Senegal"}), "Senegal", "il campo vale prima del nome")
+	eq(Nazioni.di({"name": "L. Ferrante", "naz": "Atlantide"}), Nazioni.dal_nome("L. Ferrante"), "campo non valido: dal nome")
+	return done()
+
+
+func test_ricomincia_tiene_la_nazione_del_campione() -> bool:
+	var c := Carriera.new()
+	c.percorso = "user://test_nazioni_campione.json"
+	c.create("Prova", 1, 77)
+	var ch := c.addChampion({"name": "Mario Rossi", "ruolo": "ATT", "look": {}, "num": 10})
+	check(c.setNazione(ch.id, "Argentina"), "messa")
+	check(not c.setNazione(ch.id, "Atlantide"), "nazione che non c'è: no")
+	c.ricomincia()
+	var nuovo: Variant = null
+	for p: Dictionary in c.s.squad:
+		if p.get("champ", false):
+			nuovo = p
+	eq(Nazioni.di(nuovo), "Argentina", "dopo Ricomincia da capo resta")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(c.percorso))
+	return done()
