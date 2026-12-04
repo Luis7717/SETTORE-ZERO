@@ -405,7 +405,7 @@ func computeChasers() -> void:
 		var bd: float = 1e9
 		for p: R.Player in players:
 			if p.team == tm and not p.off and p.pos != "P" and p.state == "play":
-				var d: float = C.hyp(p.x - b.x, p.y - b.y)
+				var d: float = C.hyp(p.x - b.x, p.y - b.y) + zonaPen(p, b.x, b.y)
 				if d < bd:
 					bd = d
 					bp = p
@@ -438,7 +438,7 @@ func computeChasers() -> void:
 		for p: R.Player in players:
 			if p.team == tm and not p.off and p.pos != "P" and p.state == "play" and runOf(p) == null:
 				cand.append(p)
-		cand = stableSort(cand, func(q: R.Player) -> float: return C.hyp(q.x - c.x, q.y - c.y) - (HUM_PRESS_KEEP if wasT.has(q) else 0.0))
+		cand = stableSort(cand, func(q: R.Player) -> float: return C.hyp(q.x - c.x, q.y - c.y) + zonaPen(q, c.x, c.y) - (HUM_PRESS_KEEP if wasT.has(q) else 0.0))
 		var nPress: int = 2 if deep else 1
 		if stD[tm].pressing:
 			nPress += Stili.PRESS_HUM
@@ -461,7 +461,7 @@ func computeChasers() -> void:
 		var bd: float = 14.0
 		for p: R.Player in players:
 			if p.team == tm and not p.off and p.pos != "P" and p.state == "play" and p != first:
-				var d: float = C.hyp(p.x - qx, p.y - qy)
+				var d: float = C.hyp(p.x - qx, p.y - qy) + zonaPen(p, c.x, c.y)
 				if d < bd:
 					bd = d
 					bp = p
@@ -497,7 +497,7 @@ func _aggrBlocker(c: R.Player, tm: int) -> R.Player:
 			continue
 		if (p.y - c.y) * dir > -0.5: # non è tra il portatore e la porta
 			continue
-		var d: float = C.hyp(p.x - c.x, p.y - c.y)
+		var d: float = C.hyp(p.x - c.x, p.y - c.y) + zonaPen(p, c.x, c.y)
 		if d < bd:
 			bd = d
 			bp = p
@@ -1106,7 +1106,7 @@ func _second(tm: int, first: R.Player) -> R.Player:
 	var bd: float = 1e9
 	for p: R.Player in players:
 		if p.team == tm and p != first and not p.off and p.pos != "P" and p.state == "play":
-			var d: float = C.hyp(p.x - b.x, p.y - b.y)
+			var d: float = C.hyp(p.x - b.x, p.y - b.y) + zonaPen(p, b.x, b.y)
 			if d < bd:
 				bd = d
 				bp = p

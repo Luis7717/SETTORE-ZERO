@@ -21,6 +21,7 @@
 # corse in area e cross verso chi arriva, qualche taglio in fuorigioco, contropiede, fasce, lanci lunghi.
 # Opzione "cervello" (predefinita false, la accende il gioco; anche [bool, bool] per squadra): i compagni senza palla
 # scelgono la meta col cervello (cervello.gd): spazio, linee libere, tagli sul lato cieco, niente corse incontro.
+# Opzione "zone" (predefinita false, la accende il gioco): caselle di movimento di ogni giocatore (zone.gd).
 class_name SimMatch
 extends "parata.gd"
 
@@ -183,6 +184,7 @@ func _init(o: Dictionary) -> void:
 	retroOn = bool(o.get("retropassaggio", false))
 	attaccoOn = bool(o.get("attacco", false))
 	cervelloOpzioni(o) # cervello.gd: movimenti senza palla col cervello
+	zoneOpzioni(o) # zone.gd: caselle di movimento di ogni giocatore
 	if riprese:
 		raccattaPrepara() # raccattapalle dietro le porte (raccatta.gd)
 	roll = wx.roll

@@ -2271,3 +2271,18 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
   passaggio, e i tagli del dito finto contano corse fatte anche per altri motivi (rientri, corse in area di
   `attacco.gd`). Prossimo passo sensato: tagli legati al momento in cui il dito disegna (la linea parte) e
   taglio del terzo uomo dopo il passaggio.
+
+
+## 2026-12-04 — Zone di movimento, rientro dal fuorigioco, visuale in difesa
+- Zone (sim/zone.gd): griglia 5 corsie × 6 fasce come le foto di Luis ("Senza palla"); caselle per ruolo con e senza
+  palla, istruzioni che spostano righe e colonne. Scelte mie: ala senza palla dalla terza fascia in su (33 m), anche
+  nelle due più alte; terzino senza palla nelle prime tre fasce; trequartista senza palla 3 corsie × 2 fasce.
+- Misura ali in difesa (misura_ali, 8 partite col dito): compagni della persona 31,7/42,6/54,2 m → 36/47/64 m (pallone
+  vicino alla nostra area / nostra metà / loro metà); mai negli ultimi 30 m.
+- Equilibrio (misura_cervello, 16 partite, umano simulato): senza zone V/N/P 1/13/2, gol 0,06-0,13, tiri 1,3-5,3;
+  con zone 2/11/3, gol 0,19-0,38, tiri 2,1-4,5, occasioni 0,56 → 1,38, ampiezza 55% → 70%. Pochi gol, campione
+  piccolo: da ricontrollare se Luis sente la difesa più debole.
+- Fuorigioco: misura col tempo vero e il rallenty (misura_fuorigioco): squadra della persona 0,63% dei compagni in
+  fuorigioco, 95% in area, meta quasi sempre già dietro la linea (tornavano camminando, e nel rallenty dell'area di
+  tiro sembrava che restassero lì). Rientro di corsa 1,5 m dietro la linea (rientroFuorigioco), dentro l'opzione zone. Dopo (6 partite): oltre la linea da più di 2 s veri 13% → 1%, in area 95% → 52%; restano solo sconfinamenti brevi.
+- Visuale in difesa: torna dritta piano alzato il dito (CAM_USER_RETURN_DIF 1,2); attacco non toccato.

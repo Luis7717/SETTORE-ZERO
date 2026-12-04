@@ -10,6 +10,7 @@ const CAM_USER_START := 12.0                   # px in orizzontale prima che il 
 const CAM_USER_RETURN := 2.5                   # finito il rallenty l'angolo torna a 0 con questa velocità (1/s, tempo vero)
 const CAM_USER_GRAB := -1.0                    # −1 = si "afferra" il campo (dito verso destra = la visuale guarda più a sinistra)
 const CAM_USER_GOAL_YAW := deg_to_rad(40.0)    # area di tiro: oltre questo angolo la porta avversaria non si tiene più a schermo
+const CAM_USER_RETURN_DIF := 1.2               # in difesa, lasciato il dito, l'angolo torna a 0 più piano (1/s, Luis 2026-12-04)
 const CAM_USER_PASS_HOLD := 4.0                # s veri: lasciato il pallone (passaggio a un compagno), la visuale girata resta
                                                # ancora tanto finché il possesso è nostro, poi torna dritta piano
 
@@ -85,13 +86,16 @@ static func possesso(m: Object, tm: int) -> bool:
 ## la visuale girata resta? same = il pallone ce l'ha ancora chi lo aveva quando si è girata la visuale (restano
 ## anche rallenty e riprese, come prima); dopo = secondi veri da quando quel portatore ha lasciato il pallone: finché
 ## il possesso è nostro (passaggio a un compagno) resta per CAM_USER_PASS_HOLD, così si vede il passaggio dopo
-## dif = la visuale è stata girata in difesa o sul calcio d'inizio: resta finché si difende (anche se gli avversari si
-## passano il pallone) o finché il calcio d'inizio non parte
+## dif = la visuale è stata girata in difesa o sul calcio d'inizio: sul calcio d'inizio resta finché non parte; in
+## difesa no (Luis 2026-12-04: "in fase difensiva la visuale che sposto deve tornare dolcemente dritta"): lasciato il
+## dito torna dritta piano (CAM_USER_RETURN_DIF, ritorno_yaw)
 static func hold_yaw(m: Object, tm: int, same: bool, dopo: float, dif: bool = false) -> bool:
 	if same and (user_cam_on(m, tm) or ball_cam_on(m, tm)):
 		return true
-	if dif and (defense_cam_on(m, tm) or kickoff_cam_on(m)):
+	if dif and kickoff_cam_on(m):
 		return true
+	if dif and defense_cam_on(m, tm):
+		return false
 	return possesso(m, tm) and dopo < CAM_USER_PASS_HOLD
 
 
@@ -109,13 +113,18 @@ static func is_cam_drag(dx: float, dy: float) -> bool:
 
 ## angolo a ogni fotogramma: nel rallenty (o mentre si disegna) resta quello scelto; fuori torna dolcemente a 0
 ## (rdt = tempo vero in secondi), e del tutto: al rallenty dopo si riparte dritti
-static func relax_yaw(yaw: float, hold: bool, rdt: float) -> float:
+static func relax_yaw(yaw: float, hold: bool, rdt: float, ritorno: float = CAM_USER_RETURN) -> float:
 	if not is_finite(yaw): # sicurezza: un angolo NaN resterebbe per sempre (e la telecamera con lui)
 		return 0.0
 	if hold:
 		return clampf(yaw, -CAM_USER_MAX, CAM_USER_MAX)
-	var y := yaw * exp(-CAM_USER_RETURN * maxf(0.0, rdt))
+	var y := yaw * exp(-ritorno * maxf(0.0, rdt))
 	return 0.0 if absf(y) < 1e-3 else y
+
+
+## velocità del ritorno a dritta: più piano se la visuale è stata girata in difesa e si difende ancora
+static func ritorno_yaw(m: Object, tm: int, dif: bool) -> float:
+	return CAM_USER_RETURN_DIF if dif and defense_cam_on(m, tm) else CAM_USER_RETURN
 
 
 ## nell'area di tiro la porta avversaria resta a schermo solo con la visuale poco girata

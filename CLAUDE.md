@@ -349,8 +349,8 @@
   quello della CPU tutto lo schermo; in difesa (gioco in corso, possesso non nostro) il dito che parte **subito di
   lato** gira la visuale, quello **tenuto fermo** (`TENUTO_MS`) muove il controllato come prima e poi segue il dito
   anche di lato (`move_partito` in `gesti.gd`), il dito su un nostro giocatore disegna la linea come prima. Girata
-  lì resta finché si difende anche se gli avversari si passano il pallone (`_yaw_dif` in `vista.gd`, `hold_yaw(...,
-  dif)`), ripreso il pallone torna dritta piano. Test in `tests/test_camuser.gd` e `tests/test_gesti.gd`. Prova:
+  lì, alzato il dito, torna dritta piano (Luis 2026-12-04, `CAM_USER_RETURN_DIF`; prima restava girata finché si
+  difendeva, `_yaw_dif` in `vista.gd`). Test in `tests/test_camuser.gd` e `tests/test_gesti.gd`. Prova:
   `res://scenes/partita.tscn -- --scena=giro|giro_linea`.
 - **Scatto** (fuga, Luis 2026-11-21): si divide il campo in linee parallele alle linee di porta. Avversario a meno di
   4 m **alla pari o dietro** il portatore (non più avanti di 0,5 m verso la porta avversaria, `LEVEL_TOL`) = niente duello:
@@ -546,6 +546,27 @@
   --partite=20 --generazioni=20` (processi in parallelo, scrive `allena.log` e `migliori.json`; i pesi migliori vanno
   riprovati su semi nuovi prima di scriverli). `controllo_gameplay.gd -- --senza-cervello` per confronto. Test
   `tests/test_cervello.gd`.
+- **Zone di movimento** (Luis 2026-12-04, "dai a ogni giocatore dei quadrati (ovviamente invisibili) per cui hanno dei
+  massimi range di movimento... si spostano in base alle istruzioni", con le foto della griglia "Senza palla" di un
+  gioco di calcio; `godot/sim/zone.gd`, tra `istruzioni_gioco.gd` e `parata.gd`, opzione `"zone": true` del Match messa
+  dal gioco tranne lezioni e prove di tiro; spenta = motore identico): campo diviso in 5 corsie × 6 fasce da ~16,7 m
+  (riga 0 = propria area); ogni ruolo ha le sue caselle **senza palla** (`CASELLE_DIF`) e **con la palla**
+  (`CASELLE_ATT`), i quinti della difesa a tre (QD/QS) le loro; le istruzioni spostano le righe o aggiungono/tolgono
+  la colonna verso il centro (`ISTR_ZONA`, Equilibrato = niente). Dopo `assign` la meta va nel punto più vicino delle
+  caselle (`ZONA_MARGINE` 1,5 m dai bordi). Liberi: chi ha il pallone, chi la persona muove col dito o con una linea
+  (finita la linea torna nelle caselle), chi va sul pallone libero, pressatori/copertura/uscita sul portatore, marcature
+  sugli angoli, colpi di testa, portiere. Il pressatore si sceglie tra chi ha il portatore entro `ZONA_PRESSA_M` 6 m
+  dalle sue caselle (`zonaPen` nelle scelte di `computeChasers`, `ZONA_PEN`). Ali: senza palla dalla terza fascia
+  (33 m) in su; misura `-s res://tools/misura_ali.gd -- --partite=8 [--dito] [--zone=0]` (ali dei compagni in difesa:
+  ~36/47/64 m dalla propria porta contro 32/43/54 di prima). Caselle anche senza partita: `caselle_ruolo(r, bx, istr,
+  attacca)` (per un futuro disegno nel menu). **Rientro dal fuorigioco** (Luis: "vanno in area e rimangono lì in
+  fuorigioco"): col pallone di un compagno chi è oltre la linea di `FUORI_OLTRE` 0,3 m torna di corsa `FUORI_RIENTRO`
+  1,5 m dietro (`rientroFuorigioco`; non chi taglia apposta, `_gamble`); misura `-s res://tools/misura_fuorigioco.gd --
+  --partite=6 [--zone=0] [--cpu]` (tempo vero col rallenty, come nel gioco). Test `tests/test_zone.gd`.
+- **Visuale girata in difesa che torna dritta** (Luis 2026-12-04, "in fase difensiva la visuale che sposto deve tornare
+  dolcemente dritta, in fase offensiva è giusta"): in difesa, alzato il dito, la visuale torna dritta piano
+  (`CAM_USER_RETURN_DIF` 1,2, `ritorno_yaw` in `camuser.gd`, `hold_yaw` non la tiene più in difesa); in attacco e sul
+  calcio d'inizio come prima. Test in `tests/test_camuser.gd`.
 - **Portiere della CPU sui tiri** (Luis 2026-12-01, "5 tiri 4 gol", "ho tirato male e segnato comunque", con
   `rifiniture`): reazione più corta e legata ai riflessi (`GK_REACT_R` 0,27 s − `GK_REACT_R_RIF` × `rif`, × (1,15 −
   0,3 × forza della squadra), in `detectShot` di `sim/match.gd`; prima ~0,3 s e un rasoterra da 13 m a 2 m da lui

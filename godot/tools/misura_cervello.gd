@@ -6,7 +6,7 @@
 # come tools/controllo_gameplay.gd), squadra 1 = CPU; con --modo=cpu tutte e due CPU (più veloce).
 #   $G --headless --path godot -s res://tools/misura_cervello.gd -- --partite=10 [--cervello=1] [--seme=1]
 #   opzioni: --tempo=60 (secondi di un tempo) · --modo=dito|cpu · --forza=60 --mia=60 · --pesi=FILE.json (pesi del
-#            cervello, per tools/allena_cervello.gd) · --json=FILE (scrive i totali) · --righe (una riga per partita)
+#            cervello, per tools/allena_cervello.gd) · --zone=1 (caselle di movimento, sim/zone.gd) · --json=FILE (scrive i totali) · --righe (una riga per partita)
 # Formazioni e stili cambiano col seme (stessi semi = stesse squadre con e senza cervello).
 extends SceneTree
 
@@ -111,7 +111,7 @@ func _partita(sd: int, opz: Dictionary, pesi: Dictionary) -> void:
 	var sq := _squadre(sd, opz)
 	var cpu: bool = String(opz.get("modo", "dito")) == "cpu"
 	var extra := {"portaAuto": true, "testa": true, "rifiniture": true, "falli": true, "contatti": true, "attacco": true,
-		"retropassaggio": true, "cervello": opz.get("cervello", "0") == "1"}
+		"retropassaggio": true, "cervello": opz.get("cervello", "0") == "1", "zone": opz.get("zone", "0") == "1"}
 	if not pesi.is_empty():
 		extra["cervelloPesi"] = pesi
 	var meteo: String = ["sereno", "sereno", "nuvoloso", "pioggia", "neve"][sd % 5]

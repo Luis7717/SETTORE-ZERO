@@ -279,7 +279,7 @@ func update_view(dt_game: float, dt_real: float) -> void:
 	var same: bool = b.owner == _yaw_owner
 	_yaw_dopo = 0.0 if (same or cam_drag) else _yaw_dopo + maxf(0.0, dt_real)
 	var hold: bool = CU.hold_yaw(m, me, same, _yaw_dopo, _yaw_dif) or drawing or cam_drag
-	user_yaw = CU.relax_yaw(user_yaw, hold, dt_real)
+	user_yaw = CU.relax_yaw(user_yaw, hold, dt_real, CU.ritorno_yaw(m, me, _yaw_dif))
 	if not replay:
 		cam.aggiorna(m, me, dt_game, dt_real, drawing, cam_drag, user_yaw, _zoom_t, dribbling_cam)
 	_nastri.mostra_corse(m.runs[me] if m.runs != null and not replay else [])

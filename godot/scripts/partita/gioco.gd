@@ -338,7 +338,9 @@ func _crea_partita() -> void:
 		# retropassaggio (Luis 2026-12-01): il portiere non prende in mano il passaggio di piede di un compagno
 		"retropassaggio": true,
 		# cervello dei compagni senza palla (Luis 2026-12-03, sim/cervello.gd): non nelle lezioni e nelle prove di tiro
-		"cervello": tipo() != "allenamento" and tipo() != "prove"}
+		"cervello": tipo() != "allenamento" and tipo() != "prove",
+		# caselle di movimento di ogni giocatore secondo ruolo e istruzioni (Luis 2026-12-04, sim/zone.gd)
+		"zone": tipo() != "allenamento" and tipo() != "prove"}
 	m = SimMatchScript.new(opz_m)
 	if _opzioni.has("rete-prova"): # prova del 1 contro 1 senza rete: l'altro telefono è una partita ombra qui dentro
 		_ombra = SimMatchScript.new(opz_m.duplicate(true))
