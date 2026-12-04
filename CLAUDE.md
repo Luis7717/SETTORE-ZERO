@@ -98,8 +98,11 @@
 - **Rosa in alto** (Godot, Luis 2026-11-24, `scripts/menu/rosa_scelte.gd`): tre tasti uguali **Formazione** /
   **Attacco** / **Difesa** con la scelta attuale; ognuno apre un menu a comparsa (una riga di spiegazione per scelta,
   scelta attuale in giallo, si chiude toccando fuori o con la ×). "Migliori 11" tolto (resta `autoLineup`).
-  **14 formazioni** in `sim/core.gd` (il menu Formazione scorre): le 4 del web (prime, identiche) + 4-5-1, 3-4-3,
-  5-3-2, 4-1-4-1 + (2026-11-26) 4-2-4, 4-3-2-1, 4-2-2-2, 4-3-3 offensivo, 4-3-3 difensivo, 4-1-2-1-2 largo. La CPU
+  **15 formazioni** in `sim/core.gd` (il menu Formazione scorre): le 4 del web (prime, identiche) + 4-5-1, 3-4-3,
+  4-1-4-1 + (2026-11-26) 4-2-4, 4-3-2-1, 4-2-2-2, 4-3-3 offensivo, 4-3-3 difensivo, 4-1-2-1-2 largo + (2026-12-04)
+  3-4-2-1 (tre attaccanti: due mezze punte e la punta, come il 4-3-2-1) e 3-4-1-2. **Niente difesa a 5** (Luis
+  2026-12-04): il 5-3-2 è tolto, nei salvataggi (anche negli slot) diventa 3-5-2 coi titolari rifatti
+  (`C.MODULI_TOLTI`, `completa`, `slotFormazioni`/`caricaSlot`). La CPU
   sorteggia come il JS tra le 4 del web (`aiMatchTeam`), poi metà squadre usa una "cugina" solo Godot
   (`FORMAZIONE_CUGINE`, `formazioneDi`, in partita con `avversarioPartita`). Test: `tests/test_formazioni.gd`.
 - **Calci piazzati e capitano** (Godot, Luis 2026-11-26): nella Rosa, accanto a "Forza squadra", il tasto **Calci
@@ -768,9 +771,12 @@
   dell'estrazione: rarità di ogni carta, almeno un argento/oro/fuoriclasse, assicurato), tasto "Probabilità" in
   ogni riquadro del negozio. Test `tests/test_acquisti.gd`; foto `prova_menu.tscn -- --schermata=pacchetti`
   con arg `{"probabilita": "oro"}` / `{"crediti": true}`.
-- **Linee di pressing viola** (Luis 2026-12-03, "le strisce del pressing falle viola così riprendiamo i colori del
-  logo"): linee di difesa disegnate e assegnate `DIF_COLOR` #b84dff in `scripts/partita/nastri.gd` (prima azzurre
-  come i puntini dell'anteprima, che restano `RUN_COLOR`).
+- **Viola del logo sul colpo di testa** (Luis 2026-12-04, "il viola stona un pochino, rimetterei l'azzurro... non
+  voglio abbandonare l'idea di inserirlo... pensavo ai colpi di testa"): le linee di difesa tornano azzurre
+  (`DIF_COLOR` = `RUN_COLOR`, quella che si disegna bianca come prima; viola solo nella 0.1.12-0.1.13); il viola
+  #b84dff va al fermatempo di testa: cerchio "Di testa!"/"Respingi!" (`cerchio_testa.gd` `COLORE`, quello della
+  parata resta giallo `COLORE_PARA`) e linea disegnata finché c'è il colpo di testa nostro (`nastri.gd`
+  `TESTA_COLOR`, `vista.show_path` con `m.headWin.team == me`).
 - **Lingue** (Luis 2026-12-03, "fallo multilingua non solo inglese e italiano"): italiano, inglese, spagnolo,
   francese, tedesco, portoghese (Brasile), giapponese, coreano, cinese semplificato. I testi nel codice restano in
   italiano e fanno da chiave (gettext): traduzioni in `godot/lingue/<codice>.po`, registrate in `project.godot`

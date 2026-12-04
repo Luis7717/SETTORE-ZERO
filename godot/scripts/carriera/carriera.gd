@@ -289,6 +289,8 @@ func completa(st: Dictionary) -> Dictionary:
 	if not JS.is_integer(st.get("seed")):
 		st["seed"] = Asp.hash32("club", st.club)
 	st.kit = clampi(st.kit, 0, KITS.size() - 1)
+	var modulo_tolto := C.MODULI_TOLTI.has(st.formation)   # 5-3-2 tolto (Luis 2026-12-04) → 3-5-2, titolari da rifare
+	st.formation = C.MODULI_TOLTI.get(st.formation, st.formation)
 	if not FORMATIONS.has(st.formation):
 		st.formation = "4-4-2"
 	var sett: Dictionary = st.get("settings") if st.get("settings") is Dictionary else {}
@@ -326,7 +328,7 @@ func completa(st: Dictionary) -> Dictionary:
 	sett.diff = clampi(int(sett.diff), 0, 2)
 	if not _calendario_valido(st):
 		newSeason(true)
-	if st.lineup.size() != FORMATIONS[st.formation].size():
+	if st.lineup.size() != FORMATIONS[st.formation].size() or modulo_tolto:
 		st.lineup = []
 		autoLineup()
 	else:
@@ -1656,6 +1658,12 @@ func slotFormazioni() -> Array:
 	var out: Array = []
 	for i in SLOT_FORMAZIONI:
 		var x: Variant = v[i] if v is Array and i < (v as Array).size() else null
+		if x is Dictionary and C.MODULI_TOLTI.has(str(x.get("formation", ""))):
+			# modulo tolto: lo slot resta col modulo che lo sostituisce, titolari e istruzioni dei posti da rifare
+			x = (x as Dictionary).duplicate(true)
+			x.formation = C.MODULI_TOLTI[str(x.formation)]
+			x.erase("istr")
+			x["migrato"] = true
 		out.append(x if x is Dictionary and C.FORMATIONS.has(str(x.get("formation", ""))) else null)
 	return out
 
@@ -1696,7 +1704,10 @@ func caricaSlot(k: int) -> bool:
 	var lu: Variant = x.get("lineup")
 	if lu is Array and (lu as Array).size() == 11:
 		s.lineup = (lu as Array).duplicate()
-	fixLineup() # chi non è più in rosa (o è infortunato) → il migliore per quel posto; il campione resta titolare
+	if x.get("migrato", false):
+		autoLineup()   # slot di un modulo tolto: i titolari del vecchio modulo non stanno nei posti nuovi
+	else:
+		fixLineup() # chi non è più in rosa (o è infortunato) → il migliore per quel posto; il campione resta titolare
 	var pz: Variant = x.get("piazzati")
 	if pz is Dictionary:
 		s["piazzati"] = (pz as Dictionary).duplicate()
@@ -1739,7 +1750,7 @@ func setStili(att: Variant, dif: Variant) -> void:
 
 ## formazione della squadra del computer in questa stagione (quella che usa in partita, avversarioPartita):
 ## la formazione del web di aiMatchTeam oppure, per metà delle squadre (dal seme e dalla stagione, senza toccare
-## i numeri casuali dei giocatori), la sua "cugina" solo Godot (C.FORMAZIONE_CUGINA): così escono tutte e 8.
+## i numeri casuali dei giocatori), una delle sue "cugine" solo Godot (C.FORMAZIONE_CUGINE): così escono tutte.
 func formazioneDi(t: Dictionary) -> String:
 	var r := JS.rng32(int(t.get("seed", 0)) + int(s.season) * 977)
 	var fs: Array = C.FORMATIONS_WEB

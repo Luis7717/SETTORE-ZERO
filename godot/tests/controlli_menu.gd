@@ -323,8 +323,8 @@ func test_rosa_menu_formazione_e_stili() -> bool:
 	check(n._velo != null and is_instance_valid(n._velo), "Formazione apre il menu")
 	var voci := _bottoni(n._velo)
 	eq(voci.size(), 1 + C.FORMATIONS.size(), "× più una voce per formazione")
-	voci[1 + C.FORMATIONS.keys().find("5-3-2")].pressed.emit()
-	eq(c.s.formation, "5-3-2", "formazione scelta")
+	voci[1 + C.FORMATIONS.keys().find("3-4-2-1")].pressed.emit()
+	eq(c.s.formation, "3-4-2-1", "formazione scelta")
 	eq(c.s.lineup.size(), 11, "11 titolari")
 	eq(n._menu, "", "menu chiuso dopo la scelta")
 	n._apri_menu("attacco")
@@ -338,7 +338,7 @@ func test_rosa_menu_formazione_e_stili() -> bool:
 	_bottoni(n._velo)[0].pressed.emit()   # ×
 	eq(n._menu, "", "la × chiude")
 	var dati: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SALVA))
-	eq([dati.carriera.formation, dati.carriera.stileAtt, dati.carriera.stileDif], ["5-3-2", "contropiede", "catenaccio"], "salvato su file con le chiavi di sempre")
+	eq([dati.carriera.formation, dati.carriera.stileAtt, dati.carriera.stileDif], ["3-4-2-1", "contropiede", "catenaccio"], "salvato su file con le chiavi di sempre")
 	_finisci(n)
 	return done()
 

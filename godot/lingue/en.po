@@ -924,9 +924,6 @@ msgstr "Keep a clean sheet"
 msgid "Cinque a centrocampo e una punta sola: compatta, si chiude bene."
 msgstr "Five in midfield and a lone striker: compact and hard to break down."
 
-msgid "Cinque dietro con gli esterni che spingono, due punte in avanti."
-msgstr "Five at the back with wing-backs pushing up, two strikers up front."
-
 msgid "Città di"
 msgstr "Città di"
 
@@ -4013,3 +4010,9 @@ msgstr "Test version: no payment, the credits arrive right away. In the App Stor
 
 msgid "almeno un %s: %s"
 msgstr "at least one %s: %s"
+
+msgid "Tre dietro, quattro in mezzo e tre attaccanti: due mezze punte e la punta."
+msgstr "Three at the back, four in midfield and three forwards: two inside forwards and the striker."
+
+msgid "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte."
+msgstr "Three at the back, four in midfield, a playmaker behind the two strikers."

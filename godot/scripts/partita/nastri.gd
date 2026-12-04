@@ -1,7 +1,7 @@
 # Linee a terra della vista (porting di makeRibbon/fillRibbon di src/props.js e di setPath/showRuns/setPreview di
 # src/render.js): la linea che il dito sta disegnando (nastro bianco con la freccia; giallo col mirino nel tiro),
-# l'anello verde sul compagno che riceve, le linee di difesa/corsa già assegnate (viola come la fine della scia del logo, Luis 2026-12-03: "le strisce del
-# pressing falle viola"; resta il tratto da fare),
+# l'anello verde sul compagno che riceve, le linee di difesa/corsa già assegnate (azzurre, resta il tratto da fare;
+# viola provate il 2026-12-03 e tolte il 2026-12-04, Luis: "il viola stona un pochino, rimetterei l'azzurro"),
 # i puntini dell'anteprima del volo con la loro ombra e la linea rossa del fuorigioco.
 # Coordinate del gioco in ingresso; flip = 1 o −1 (la squadra umana attacca sempre "in su" sullo schermo).
 extends Node3D
@@ -12,8 +12,11 @@ const Coord := preload("res://scripts/coord.gd")
 const PATH_MAX := 160          # punti al massimo della linea disegnata
 const RUN_PTS := 64            # punti al massimo di una linea di difesa
 const RUN_COLOR := Color("#7dd3ff")    # puntini dell'anteprima del volo
-const DIF_COLOR := Color("#b84dff")    # linee di difesa (pressing): viola del logo
+const DIF_COLOR := RUN_COLOR           # linee di difesa (pressing) assegnate: azzurre come prima
 const SHOT_COLOR := Color("#ffe14a")
+## viola del logo per il colpo di testa (Luis 2026-12-04, "non voglio abbandonare l'idea... pensavo ai colpi di testa"):
+## la linea disegnata nel fermatempo di testa e il cerchio "Di testa!"/"Respingi!" (cerchio_testa.gd TESTA_COLORE)
+const TESTA_COLOR := Color("#b84dff")
 const RECV_COLOR := Color("#7dffb0")
 const OFFSIDE_COLOR := Color(1.0, 0.353, 0.353, 0.85)
 const PREVIEW_MAX := 80
@@ -153,7 +156,7 @@ static func _vert(im: ImmediateMesh, v: Vector3, u: float) -> void:
 
 ## linea disegnata dal dito. kind: "run" (strada da correre), "pass", "shot" (gialla col mirino, end_h = altezza
 ## del punto in porta), "def" (linea di difesa). recv = Vector2 del compagno che riceve (anello verde) o null.
-func mostra_linea(points: PackedVector2Array, kind: String, end_h: float, recv: Variant) -> void:
+func mostra_linea(points: PackedVector2Array, kind: String, end_h: float, recv: Variant, testa := false) -> void:
 	var n := mini(points.size(), PATH_MAX)
 	if n < 2:
 		nascondi_linea()
@@ -175,7 +178,7 @@ func mostra_linea(points: PackedVector2Array, kind: String, end_h: float, recv: 
 	_path_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	_nastro(_path_mesh, pts, n, func(i: int, nn: int) -> float: return (0.3 + 0.16 * (float(i) / nn)) * minf(1.0, 0.4 + i * 0.2), 0.0 if shot else 1.5)
 	_path_mesh.surface_end()
-	_path_mat.albedo_color = Color(SHOT_COLOR, 0.95) if shot else (Color(DIF_COLOR, 0.95) if kind == "def" else Color(1, 1, 1, 0.95))
+	_path_mat.albedo_color = Color(TESTA_COLOR, 0.95) if testa else (Color(SHOT_COLOR, 0.95) if shot else Color(1, 1, 1, 0.95))
 	_path_mi.visible = true
 	_target.visible = shot
 	if shot:

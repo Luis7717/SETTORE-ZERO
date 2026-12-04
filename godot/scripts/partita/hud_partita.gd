@@ -138,6 +138,7 @@ func _ready() -> void:
 	add_child(_bersaglio)
 	_cerchio_para = CerchioTesta.new()
 	_cerchio_para.testo = TESTO_PARA
+	_cerchio_para.colore = CerchioTesta.COLORE_PARA
 	_cerchio_para.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_cerchio_para)
 	_cerchio_rallenty = CerchioTesta.new()

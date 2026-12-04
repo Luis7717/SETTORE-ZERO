@@ -7,7 +7,8 @@ extends Control
 
 const RAGGIO := 30.0           # raggio del cerchio (punti logici)
 const SPESSORE := 5.0          # spessore dell'arco che resta
-const COLORE := Color("#ffe14a")
+const COLORE := Color("#b84dff")   # viola del logo (Luis 2026-12-04, prima giallo): il cerchio del colpo di testa
+const COLORE_PARA := Color("#ffe14a")   # giallo per la parata (l'HUD lo mette dopo new())
 const FONDO := Color(1, 1, 1, 0.28)   # cerchio intero, sottile, sotto l'arco
 const OMBRA := Color(0, 0, 0, 0.45)
 const PUNTI := 48

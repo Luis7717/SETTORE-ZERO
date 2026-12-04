@@ -19,7 +19,8 @@ const LUIS := {
 	"4-2-3-1": "TS DC DC TD CDC CDC ES COC ED ATT",
 	"4-5-1": "TS DC DC TD ES CC CDC CC ED ATT",
 	"3-4-3": "DC DC DC ES CC CC ED AS ATT AD",
-	"5-3-2": "TS DC DC DC TD CC CDC CC ATT ATT",
+	"3-4-2-1": "DC DC DC ES CC CC ED ATT ATT ATT",
+	"3-4-1-2": "DC DC DC ES CC CC ED COC ATT ATT",
 	"4-1-4-1": "TS DC DC TD CDC ES CC CC ED ATT",
 	"4-2-4": "TS DC DC TD CC CC AS ATT ATT AD",
 	"4-3-2-1": "TS DC DC TD CC CC CC ATT ATT ATT",
@@ -50,7 +51,7 @@ func _gioc(ruolo: String, ruolo2 := "") -> Dictionary:
 
 
 func test_tabella_dei_moduli() -> bool:
-	eq(C.FORMATIONS.size(), 14, "14 moduli")
+	eq(C.FORMATIONS.size(), 15, "15 moduli")
 	for f: String in C.FORMATIONS:
 		check(Ruoli.POSTI.has(f), f + ": ha i ruoli per posto")
 		check(LUIS.has(f), f + ": è nella tabella di Luis")
@@ -265,7 +266,7 @@ func test_cpu_coi_ruoli_e_statistiche_coerenti() -> bool:
 				quanti[r] += 1
 				for k: String in ["acc", "vmax", "cro", "frz", "int", "ctr", "drb", "fin", "lon", "res", "pco", "tes"]:
 					somme[r][k] = float(somme[r].get(k, 0.0)) + (float(p.tes) if k == "tes" else Sotto.valore(p, k)) - float(CarrieraScript.overall(p))
-	eq(moduli.size(), 14, "la CPU usa tutti e 14 i moduli: " + str(moduli.keys()))
+	eq(moduli.size(), 15, "la CPU usa tutti e 15 i moduli: " + str(moduli.keys()))
 	var m := func(r: String, k: String) -> float: return float(somme[r][k]) / float(quanti[r])
 	for r: String in somme:
 		var riga := ""

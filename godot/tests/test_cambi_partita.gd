@@ -253,7 +253,7 @@ func test_campione_sempre_titolare_fuori_partita() -> bool:
 	var i_ch: int = c.s.lineup.find(ch.id)
 	c.swap(ch.id, altro)
 	check(c.s.lineup.find(ch.id) != i_ch and c.s.lineup.has(ch.id), "tra titolari può cambiare posto")
-	c.s.formation = "5-3-2"
+	c.s.formation = "3-4-2-1"
 	c.autoLineup()
 	check(c.s.lineup.has(ch.id), "con un'altra formazione resta titolare")
 	# in partita si può sostituire ...

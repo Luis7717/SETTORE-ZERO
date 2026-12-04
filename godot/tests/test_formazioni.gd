@@ -11,9 +11,9 @@ extends "test_base.gd"
 const CarrieraScript := preload("res://scripts/carriera/carriera.gd")
 const Salv := preload("res://scripts/carriera/salvataggio.gd")
 const DIR := "user://test_formazioni/"
-const NUOVE := ["4-5-1", "3-4-3", "5-3-2", "4-1-4-1", "4-2-4", "4-3-2-1", "4-2-2-2", "4-3-3 offensivo", "4-3-3 difensivo", "4-1-2-1-2 largo"]
+const NUOVE := ["4-5-1", "3-4-3", "3-4-2-1", "3-4-1-2", "4-1-4-1", "4-2-4", "4-3-2-1", "4-2-2-2", "4-3-3 offensivo", "4-3-3 difensivo", "4-1-2-1-2 largo"]
 ## moduli (Luis 2026-11-26) dove il nome non basta: [P, D, C, A] e file di carte nella Rosa
-const GRUPPI_ATTESI := {"4-3-2-1": [1, 4, 3, 3]}
+const GRUPPI_ATTESI := {"4-3-2-1": [1, 4, 3, 3], "3-4-2-1": [1, 3, 4, 3]}
 const FILE_ATTESE := {"4-3-3 offensivo": 5, "4-3-3 difensivo": 5, "4-1-2-1-2 largo": 5}
 const PARTITA_S := 25.0
 
@@ -28,7 +28,9 @@ func _nuova(nome_file: String) -> CarrieraScript:
 
 
 func test_otto_formazioni_coi_ruoli_del_nome() -> bool:
-	eq(C.FORMATIONS.size(), 14, "14 formazioni")
+	eq(C.FORMATIONS.size(), 15, "15 formazioni")
+	for f: String in C.FORMATIONS:   # Luis 2026-12-04: "togli i moduli con 5 difensori"
+		check(int(f.split("-")[0]) < 5, f + ": niente difesa a 5")
 	eq(C.FORMATIONS.keys().slice(0, 4), C.FORMATIONS_WEB, "le 4 del web restano le prime")
 	for f: String in NUOVE:
 		check(C.FORMATIONS.has(f), "c'è " + f)
@@ -94,7 +96,7 @@ func test_cpu_usa_tutte_le_formazioni() -> bool:
 				if sq.players[i].pos != F[i][0]:
 					check(false, "%s: giocatore %d nel ruolo del posto" % [f, i])
 					break
-	eq(viste.size(), 14, "escono tutte e 14: " + str(viste.keys()))
+	eq(viste.size(), 15, "escono tutte e 15: " + str(viste.keys()))
 	c.reset()
 	return done()
 
@@ -136,4 +138,31 @@ func test_partita_breve_con_ogni_formazione() -> bool:
 			check(r.t > 1.0, "%s (squadra %d): la partita va avanti" % [f, squadra])
 			eq(r.fuori, 0, "%s (squadra %d): nessuno lontano dal campo" % [f, squadra])
 			check(r.D < r.C and r.C < r.A, "%s (squadra %d): difesa dietro al centrocampo, dietro all'attacco (D %.1f C %.1f A %.1f)" % [f, squadra, r.D, r.C, r.A])
+	return done()
+
+
+func test_salvataggio_col_5_3_2_passa_al_3_5_2() -> bool:
+	# Luis 2026-12-04, "togli i moduli con 5 difensori": chi aveva il 5-3-2 (anche in uno slot) si ritrova il 3-5-2
+	var c := _nuova("tolto.json")
+	c.s.formation = "5-3-2"
+	c.s["slotFormazioni"] = [{"formation": "5-3-2", "stileAtt": "contropiede", "stileDif": "catenaccio",
+		"lineup": c.s.lineup.duplicate(), "istr": {"3": {"x": 1}}}, null, null, null, null]
+	check(c.save(), "salvato")
+	var c2 := CarrieraScript.new()
+	c2.percorso = c.percorso
+	check(c2.load(), "ricaricato")
+	eq(c2.s.formation, "3-5-2", "5-3-2 → 3-5-2")
+	eq(c2.s.lineup.size(), 11, "11 titolari")
+	var F: Array = C.FORMATIONS["3-5-2"]
+	var gruppi := 0
+	for i in 11:
+		if c2.player(c2.s.lineup[i]).pos == F[i][0]:
+			gruppi += 1
+	check(gruppi >= 9, "titolari rifatti per i posti nuovi (%d su 11 nel loro gruppo)" % gruppi)
+	var sl: Array = c2.slotFormazioni()
+	check(sl[0] != null and sl[0].formation == "3-5-2", "lo slot resta, col 3-5-2")
+	check(c2.caricaSlot(0), "si carica")
+	eq(c2.s.formation, "3-5-2", "slot caricato col 3-5-2")
+	eq(c2.stileDif(), "catenaccio", "stili dello slot")
+	c.reset()
 	return done()

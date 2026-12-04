@@ -341,7 +341,8 @@ func screen_to_goal(p: Vector2, gy: float) -> Vector3:
 func show_path(points: PackedVector2Array, kind: String, end_h: float = 0.0, recv: Variant = null) -> void:
 	if kind == "pass" and recv == null and m != null and points.size() >= 2:
 		recv = _compagno_vicino(points[points.size() - 1])
-	_nastri.mostra_linea(points, kind, end_h, recv if kind == "pass" else null)
+	var testa: bool = m != null and m.headWin != null and m.headWin.team == me   # fermatempo di testa: linea viola
+	_nastri.mostra_linea(points, kind, end_h, recv if kind == "pass" else null, testa)
 
 
 func clear_path() -> void:

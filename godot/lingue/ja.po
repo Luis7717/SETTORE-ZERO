@@ -924,9 +924,6 @@ msgstr "無失点で試合を終える"
 msgid "Cinque a centrocampo e una punta sola: compatta, si chiude bene."
 msgstr "中盤5人で1トップ: コンパクトで守りが堅い。"
 
-msgid "Cinque dietro con gli esterni che spingono, due punte in avanti."
-msgstr "サイドが攻め上がる5バック、前線は2トップ。"
-
 msgid "Città di"
 msgstr "Città di"
 
@@ -4013,3 +4010,9 @@ msgstr "テスト版：支払いはなく、クレジットはすぐに届きま
 
 msgid "almeno un %s: %s"
 msgstr "%s 1枚以上：%s"
+
+msgid "Tre dietro, quattro in mezzo e tre attaccanti: due mezze punte e la punta."
+msgstr "3バック、中盤4人、攻撃3人：2人のシャドーとセンターフォワード。"
+
+msgid "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte."
+msgstr "3バック、中盤4人、2トップの後ろにトップ下。"

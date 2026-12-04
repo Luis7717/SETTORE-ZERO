@@ -936,9 +936,6 @@ msgstr "무실점 경기 1회"
 msgid "Cinque a centrocampo e una punta sola: compatta, si chiude bene."
 msgstr "미드필더 5명과 원톱: 촘촘하고 수비가 탄탄해요."
 
-msgid "Cinque dietro con gli esterni che spingono, due punte in avanti."
-msgstr "윙백이 올라가는 5백, 앞에는 투톱."
-
 msgid "Città di"
 msgstr "Città di"
 
@@ -4012,3 +4009,9 @@ msgstr "테스트 버전: 결제 없이 크레딧이 바로 들어와요. App St
 
 msgid "almeno un %s: %s"
 msgstr "%s 1장 이상: %s"
+
+msgid "Tre dietro, quattro in mezzo e tre attaccanti: due mezze punte e la punta."
+msgstr "수비 3명, 미드필드 4명, 공격 3명: 섀도 스트라이커 둘과 최전방 공격수."
+
+msgid "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte."
+msgstr "수비 3명, 미드필드 4명, 투톱 뒤에 공격형 미드필더."

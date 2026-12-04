@@ -966,9 +966,6 @@ msgstr "Deja la portería a cero en un partido"
 msgid "Cinque a centrocampo e una punta sola: compatta, si chiude bene."
 msgstr "Cinco en el centro del campo y un solo delantero: compacta, se cierra bien."
 
-msgid "Cinque dietro con gli esterni che spingono, due punte in avanti."
-msgstr "Cinco atrás con carrileros que suben, dos delanteros arriba."
-
 msgid "Città di"
 msgstr "Città di"
 
@@ -4013,3 +4010,9 @@ msgstr "Versión de prueba: sin pago, los créditos llegan al instante. En el ju
 
 msgid "almeno un %s: %s"
 msgstr "al menos un %s: %s"
+
+msgid "Tre dietro, quattro in mezzo e tre attaccanti: due mezze punte e la punta."
+msgstr "Tres atrás, cuatro en el medio y tres delanteros: dos mediapuntas y el punta."
+
+msgid "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte."
+msgstr "Tres atrás, cuatro en el medio, un mediapunta detrás de los dos puntas."

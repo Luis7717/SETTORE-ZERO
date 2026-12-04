@@ -34,7 +34,9 @@ const FORMATIONS := {
 	# solo Godot (Luis 2026-11-24): le 4 del web restano le prime, identiche (confronti col JS)
 	"4-5-1": [["P", 0.0, 0.03], ["D", -0.72, 0.2], ["D", -0.24, 0.16], ["D", 0.24, 0.16], ["D", 0.72, 0.2], ["C", -0.84, 0.44], ["C", -0.42, 0.4], ["C", 0.0, 0.36], ["C", 0.42, 0.4], ["C", 0.84, 0.44], ["A", 0.0, 0.67]],
 	"3-4-3": [["P", 0.0, 0.03], ["D", -0.5, 0.19], ["D", 0.0, 0.16], ["D", 0.5, 0.19], ["C", -0.8, 0.43], ["C", -0.26, 0.39], ["C", 0.26, 0.39], ["C", 0.8, 0.43], ["A", -0.7, 0.64], ["A", 0.0, 0.69], ["A", 0.7, 0.64]],
-	"5-3-2": [["P", 0.0, 0.03], ["D", -0.84, 0.24], ["D", -0.44, 0.18], ["D", 0.0, 0.15], ["D", 0.44, 0.18], ["D", 0.84, 0.24], ["C", -0.5, 0.42], ["C", 0.0, 0.38], ["C", 0.5, 0.42], ["A", -0.22, 0.66], ["A", 0.22, 0.66]],
+	# 2026-12-04 (Luis): tolto il 5-3-2 ("togli i moduli con 5 difensori", MODULI_TOLTI), aggiunti 3-4-2-1 e 3-4-1-2
+	"3-4-2-1": [["P", 0.0, 0.03], ["D", -0.5, 0.19], ["D", 0.0, 0.16], ["D", 0.5, 0.19], ["C", -0.8, 0.43], ["C", -0.26, 0.39], ["C", 0.26, 0.39], ["C", 0.8, 0.43], ["A", -0.32, 0.57], ["A", 0.32, 0.57], ["A", 0.0, 0.7]],
+	"3-4-1-2": [["P", 0.0, 0.03], ["D", -0.5, 0.19], ["D", 0.0, 0.16], ["D", 0.5, 0.19], ["C", -0.8, 0.43], ["C", -0.26, 0.38], ["C", 0.26, 0.38], ["C", 0.8, 0.43], ["C", 0.0, 0.53], ["A", -0.22, 0.67], ["A", 0.22, 0.67]],
 	"4-1-4-1": [["P", 0.0, 0.03], ["D", -0.72, 0.2], ["D", -0.24, 0.16], ["D", 0.24, 0.16], ["D", 0.72, 0.2], ["C", 0.0, 0.31], ["C", -0.78, 0.47], ["C", -0.27, 0.45], ["C", 0.27, 0.45], ["C", 0.78, 0.47], ["A", 0.0, 0.69]],
 	# Luis 2026-11-26 (ruoli specifici: il ruolo di ogni posto è in sim/ruoli.gd, POSTI)
 	"4-2-4": [["P", 0.0, 0.03], ["D", -0.72, 0.2], ["D", -0.24, 0.16], ["D", 0.24, 0.16], ["D", 0.72, 0.2], ["C", -0.26, 0.38], ["C", 0.26, 0.38], ["A", -0.76, 0.63], ["A", -0.24, 0.68], ["A", 0.24, 0.68], ["A", 0.76, 0.63]],
@@ -52,13 +54,15 @@ const FORMATIONS_GODOT := {
 ## formazioni del web (src/sim.js): le squadre della CPU tirano a sorte tra queste come il JS (Carriera.aiMatchTeam)
 const FORMATIONS_WEB := ["4-4-2", "4-3-3", "3-5-2", "4-2-3-1"]
 ## per ogni formazione del web la "cugina" solo Godot che la CPU può usare al suo posto (Carriera.formazioneDi)
-const FORMAZIONE_CUGINA := {"4-4-2": "4-5-1", "4-3-3": "3-4-3", "3-5-2": "5-3-2", "4-2-3-1": "4-1-4-1"}
+const FORMAZIONE_CUGINA := {"4-4-2": "4-5-1", "4-3-3": "3-4-3", "3-5-2": "3-4-1-2", "4-2-3-1": "4-1-4-1"}
+## moduli tolti → quello che prende il loro posto nei salvataggi (Carriera.completa, slotFormazioni)
+const MODULI_TOLTI := {"5-3-2": "3-5-2"}
 ## tutte le formazioni solo Godot che la CPU può usare al posto di quella del web (la prima è la cugina di sempre)
 const FORMAZIONE_CUGINE := {
 	"4-4-2": ["4-5-1", "4-2-4", "4-2-2-2"],
 	"4-3-3": ["3-4-3", "4-3-3 offensivo", "4-3-3 difensivo"],
-	"3-5-2": ["5-3-2", "4-1-2-1-2 largo"],
-	"4-2-3-1": ["4-1-4-1", "4-3-2-1"],
+	"3-5-2": ["3-4-1-2", "4-1-2-1-2 largo"],
+	"4-2-3-1": ["4-1-4-1", "4-3-2-1", "3-4-2-1"],
 }
 ## nome breve e una riga di spiegazione per il menu Formazione della Rosa
 const FORMAZIONE_SPIEGA := {
@@ -68,7 +72,8 @@ const FORMAZIONE_SPIEGA := {
 	"4-2-3-1": "Due mediani, due esterni e un trequartista dietro all'unica punta.",
 	"4-5-1": "Cinque a centrocampo e una punta sola: compatta, si chiude bene.",
 	"3-4-3": "Tre difensori e tre attaccanti: tanta gente in avanti, rischiosa.",
-	"5-3-2": "Cinque dietro con gli esterni che spingono, due punte in avanti.",
+	"3-4-2-1": "Tre dietro, quattro in mezzo e tre attaccanti: due mezze punte e la punta.",
+	"3-4-1-2": "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte.",
 	"4-1-4-1": "Un mediano davanti alla difesa, quattro in mezzo, una punta.",
 	"4-2-4": "Due ali e due punte: quattro davanti, solo due in mezzo a coprire.",
 	"4-3-2-1": "Albero di Natale: due mezze punte strette dietro al centravanti.",

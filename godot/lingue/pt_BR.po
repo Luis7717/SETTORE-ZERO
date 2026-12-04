@@ -924,9 +924,6 @@ msgstr "Termine um jogo sem sofrer gol"
 msgid "Cinque a centrocampo e una punta sola: compatta, si chiude bene."
 msgstr "Cinco no meio e um atacante só: compacta, fecha bem."
 
-msgid "Cinque dietro con gli esterni che spingono, due punte in avanti."
-msgstr "Cinco atrás com os alas que apoiam, dois atacantes na frente."
-
 msgid "Città di"
 msgstr "Città di"
 
@@ -4013,3 +4010,9 @@ msgstr "Versão de teste: sem pagamento, os créditos chegam na hora. No jogo da
 
 msgid "almeno un %s: %s"
 msgstr "pelo menos um %s: %s"
+
+msgid "Tre dietro, quattro in mezzo e tre attaccanti: due mezze punte e la punta."
+msgstr "Três atrás, quatro no meio e três atacantes: dois meias-atacantes e o centroavante."
+
+msgid "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte."
+msgstr "Três atrás, quatro no meio, um meia-armador atrás dos dois atacantes."

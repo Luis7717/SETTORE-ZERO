@@ -924,9 +924,6 @@ msgstr "Termine un match sans encaisser de but"
 msgid "Cinque a centrocampo e una punta sola: compatta, si chiude bene."
 msgstr "Cinq au milieu et une seule pointe : compact, bien fermé."
 
-msgid "Cinque dietro con gli esterni che spingono, due punte in avanti."
-msgstr "Cinq derrière avec des pistons qui montent, deux attaquants devant."
-
 msgid "Città di"
 msgstr "Ville de"
 
@@ -4013,3 +4010,9 @@ msgstr "Version d'essai : aucun paiement, les crédits arrivent tout de suite. D
 
 msgid "almeno un %s: %s"
 msgstr "au moins un %s : %s"
+
+msgid "Tre dietro, quattro in mezzo e tre attaccanti: due mezze punte e la punta."
+msgstr "Trois derrière, quatre au milieu et trois attaquants : deux meneurs et l'avant-centre."
+
+msgid "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte."
+msgstr "Trois derrière, quatre au milieu, un meneur derrière les deux attaquants."

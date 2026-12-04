@@ -966,9 +966,6 @@ msgstr "Spiele einmal zu null"
 msgid "Cinque a centrocampo e una punta sola: compatta, si chiude bene."
 msgstr "Fünf im Mittelfeld und nur eine Spitze: kompakt, macht gut dicht."
 
-msgid "Cinque dietro con gli esterni che spingono, due punte in avanti."
-msgstr "Fünferkette mit offensiven Außen, zwei Spitzen vorne."
-
 msgid "Città di"
 msgstr "Città di"
 
@@ -4013,3 +4010,9 @@ msgstr "Testversion: keine Zahlung, die Credits kommen sofort. Im Spiel aus dem 
 
 msgid "almeno un %s: %s"
 msgstr "mindestens ein %s: %s"
+
+msgid "Tre dietro, quattro in mezzo e tre attaccanti: due mezze punte e la punta."
+msgstr "Drei hinten, vier im Mittelfeld und drei Angreifer: zwei hängende Spitzen und der Stürmer."
+
+msgid "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte."
+msgstr "Drei hinten, vier im Mittelfeld, ein Zehner hinter den zwei Stürmern."

@@ -924,9 +924,6 @@ msgstr "一场比赛零封对手"
 msgid "Cinque a centrocampo e una punta sola: compatta, si chiude bene."
 msgstr "五名中场一名前锋：阵型紧凑，防守稳固。"
 
-msgid "Cinque dietro con gli esterni che spingono, due punte in avanti."
-msgstr "五后卫，边翼卫积极前插，前场双前锋。"
-
 msgid "Città di"
 msgstr "Città di"
 
@@ -4013,3 +4010,9 @@ msgstr "测试版：不需要付款，金币立即到账。在 App Store 版游�
 
 msgid "almeno un %s: %s"
 msgstr "至少一张%s：%s"
+
+msgid "Tre dietro, quattro in mezzo e tre attaccanti: due mezze punte e la punta."
+msgstr "三后卫、四中场、三前锋：两名影锋加一名中锋。"
+
+msgid "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte."
+msgstr "三后卫、四中场，一名前腰在两名前锋身后。"
