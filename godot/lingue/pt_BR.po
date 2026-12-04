@@ -324,8 +324,6 @@ msgstr "Justa"
 msgid "Aeroplano"
 msgstr "Aviãozinho"
 
-msgid "Africa"
-msgstr "África"
 
 msgid "Afro"
 msgstr "Black power"
@@ -474,8 +472,6 @@ msgstr "Prata"
 msgid "Arial"
 msgstr "Arial"
 
-msgid "Asia, Oceania e America"
-msgstr "Ásia, Oceania e América"
 
 msgid "Aspetto"
 msgstr "Visual"
@@ -1347,11 +1343,7 @@ msgstr "Heterocromia azul e castanho"
 msgid "Eterocromia verde e nocciola"
 msgstr "Heterocromia verde e mel"
 
-msgid "Europa centrale"
-msgstr "Europa Central"
 
-msgid "Europa dell'Est"
-msgstr "Europa Oriental"
 
 msgid "F. Zanella"
 msgstr "F. Zanella"
@@ -1518,8 +1510,6 @@ msgstr "Fortitudo"
 msgid "Forza %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 msgstr "Força %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 
-msgid "Francia e Belgio"
-msgstr "França e Bélgica"
 
 msgid "Frangia"
 msgstr "Franja"
@@ -1785,8 +1775,6 @@ msgstr "Infiltração na área"
 msgid "Intervallo"
 msgstr "Intervalo"
 
-msgid "Isole britanniche"
-msgstr "Ilhas Britânicas"
 
 msgid "Istruzioni"
 msgstr "Instruções"
@@ -1932,8 +1920,6 @@ msgstr "Telão"
 msgid "Medio"
 msgstr "Médio"
 
-msgid "Mediterraneo e Medio Oriente"
-msgstr "Mediterrâneo e Oriente Médio"
 
 msgid "Menlo"
 msgstr "Menlo"
@@ -2064,8 +2050,6 @@ msgstr "Não é repetido"
 msgid "Nord"
 msgstr "Nord"
 
-msgid "Nord Europa"
-msgstr "Norte da Europa"
 
 msgid "Normale"
 msgstr "Normal"
@@ -2349,8 +2333,6 @@ msgstr "Goleiro clássico"
 msgid "Portiere libero"
 msgstr "Goleiro líbero"
 
-msgid "Portogallo e Brasile"
-msgstr "Portugal e Brasil"
 
 msgid "Possesso"
 msgstr "Posse de bola"
@@ -3051,8 +3033,6 @@ msgstr "Infiltra entre o lateral e o zagueiro adversário."
 msgid "Sud"
 msgstr "Sud"
 
-msgid "Sudamerica"
-msgstr "América do Sul"
 
 msgid "Suola"
 msgstr "Pisada"
@@ -4035,8 +4015,6 @@ msgstr "O goleiro: automático, ou manual se você quiser defender."
 msgid "La lingua del gioco."
 msgstr "O idioma do jogo."
 
-msgid "La panchina: trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
-msgstr "O banco: arraste um reserva para cima de um titular para ele jogar. Deslize para o lado para ver todos."
 
 msgid "La prossima partita ha il bordo giallo. Sopra ci sono i risultati di quelle giocate."
 msgstr "A próxima partida tem a borda amarela. Acima estão os resultados das já jogadas."
@@ -4190,3 +4168,216 @@ msgstr "Tente de novo: aqui você toca em <b>Drible</b>."
 
 msgid "Riprova: qui tocca <b>Scatto</b>."
 msgstr "Tente de novo: aqui você toca em <b>Arrancada</b>."
+
+msgid "Albania"
+msgstr "Albânia"
+
+msgid "Algeria"
+msgstr "Argélia"
+
+msgid "Argentina"
+msgstr "Argentina"
+
+msgid "Australia"
+msgstr "Austrália"
+
+msgid "Austria"
+msgstr "Áustria"
+
+msgid "Belgio"
+msgstr "Bélgica"
+
+msgid "Brasile"
+msgstr "Brasil"
+
+msgid "Bulgaria"
+msgstr "Bulgária"
+
+msgid "Camerun"
+msgstr "Camarões"
+
+msgid "Colombia"
+msgstr "Colômbia"
+
+msgid "Corea del Sud"
+msgstr "Coreia do Sul"
+
+msgid "Costa d'Avorio"
+msgstr "Costa do Marfim"
+
+msgid "Croazia"
+msgstr "Croácia"
+
+msgid "Danimarca"
+msgstr "Dinamarca"
+
+msgid "Egitto"
+msgstr "Egito"
+
+msgid "Finlandia"
+msgstr "Finlândia"
+
+msgid "Francia"
+msgstr "França"
+
+msgid "Georgia"
+msgstr "Geórgia"
+
+msgid "Germania"
+msgstr "Alemanha"
+
+msgid "Ghana"
+msgstr "Gana"
+
+msgid "Giappone"
+msgstr "Japão"
+
+msgid "Guinea"
+msgstr "Guiné"
+
+msgid "Inghilterra"
+msgstr "Inglaterra"
+
+msgid "Irlanda"
+msgstr "Irlanda"
+
+msgid "Kenya"
+msgstr "Quênia"
+
+msgid "Libano"
+msgstr "Líbano"
+
+msgid "Mali"
+msgstr "Mali"
+
+msgid "Marocco"
+msgstr "Marrocos"
+
+msgid "Messico"
+msgstr "México"
+
+msgid "Nigeria"
+msgstr "Nigéria"
+
+msgid "Norvegia"
+msgstr "Noruega"
+
+msgid "Polonia"
+msgstr "Polônia"
+
+msgid "Portogallo"
+msgstr "Portugal"
+
+msgid "RD del Congo"
+msgstr "RD do Congo"
+
+msgid "Repubblica Ceca"
+msgstr "República Tcheca"
+
+msgid "Romania"
+msgstr "Romênia"
+
+msgid "Russia"
+msgstr "Rússia"
+
+msgid "Scozia"
+msgstr "Escócia"
+
+msgid "Senegal"
+msgstr "Senegal"
+
+msgid "Serbia"
+msgstr "Sérvia"
+
+msgid "Sierra Leone"
+msgstr "Serra Leoa"
+
+msgid "Slovenia"
+msgstr "Eslovênia"
+
+msgid "Stati Uniti"
+msgstr "Estados Unidos"
+
+msgid "Svezia"
+msgstr "Suécia"
+
+msgid "Svizzera"
+msgstr "Suíça"
+
+msgid "Tunisia"
+msgstr "Tunísia"
+
+msgid "Turchia"
+msgstr "Turquia"
+
+msgid "Ucraina"
+msgstr "Ucrânia"
+
+msgid "Ungheria"
+msgstr "Hungria"
+
+msgid "Uruguay"
+msgstr "Uruguai"
+
+msgid "Zambia"
+msgstr "Zâmbia"
+
+msgid "%s convocato in panchina"
+msgstr "%s convocado para o banco"
+
+msgid "%s va in tribuna"
+msgstr "%s vai para a arquibancada"
+
+msgid "Dalla tribuna non si entra in campo: prima portalo in panchina"
+msgstr "Da arquibancada não se entra em campo: primeiro leve-o ao banco"
+
+msgid "I convocati: solo loro possono entrare in partita."
+msgstr "Os convocados: só eles podem entrar na partida."
+
+msgid "IN CAMPO"
+msgstr "EM CAMPO"
+
+msgid "In panchina"
+msgstr "Para o banco"
+
+msgid "In tribuna"
+msgstr "Para a arquibancada"
+
+msgid "La panchina: i 12 convocati. Trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
+msgstr "O banco: os 12 convocados. Arraste um reserva sobre um titular para ele jogar. Deslize para o lado para ver todos."
+
+msgid "Nessuno in tribuna: i giocatori nuovi arrivano qui quando la panchina è piena."
+msgstr "Ninguém na arquibancada: os jogadores novos chegam aqui quando o banco está cheio."
+
+msgid "Non convocati: trascinane uno sulla panchina qui sotto."
+msgstr "Não convocados: arraste um para o banco abaixo."
+
+msgid "Pacchetto [b]%s[/b] · rosa [b]%d[/b]"
+msgstr "Pacote [b]%s[/b] · elenco [b]%d[/b]"
+
+msgid "Panchina piena (massimo %d): trascinalo su uno della panchina"
+msgstr "Banco cheio (máximo %d): arraste-o sobre um do banco"
+
+msgid "Questo tasto cambia la vista: Titolari, Panchina e Tribuna, dove stanno tutte le altre carte del club. Trascina uno della tribuna sulla panchina per convocarlo."
+msgstr "Este botão muda a visão: Titulares, Banco e Arquibancada, onde estão todas as outras cartas do clube. Arraste um da arquibancada para o banco para convocá-lo."
+
+msgid "Rosa %d"
+msgstr "Elenco %d"
+
+msgid "TRIBUNA"
+msgstr "ARQUIBANCADA"
+
+msgid "Titolari"
+msgstr "Titulares"
+
+msgid "Trascina uno della panchina su un titolare per il cambio."
+msgstr "Arraste um do banco sobre um titular para a substituição."
+
+msgid "Trascinalo su uno della panchina"
+msgstr "Arraste-o sobre um do banco"
+
+msgid "Tribuna"
+msgstr "Arquibancada"
+
+msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d[/b]"
+msgstr "[color=#4aeb9f][b]%s[/b][/color] · elenco [b]%d[/b]"

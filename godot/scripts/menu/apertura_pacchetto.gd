@@ -5,8 +5,8 @@
 #   3. un giocatore alla volta, dal più forte (Pacchetti.apri li dà già in ordine), con la regia della sua rarità:
 #      bronzo  = la carta si gira in fretta;
 #      argento = raggi d'argento, la carta si gira, riflesso;
-#      oro     = "walkout": schermo scuro, raggi dorati che girano, tre indizi uno dopo l'altro (da dove arriva,
-#                ruolo, valutazione che sale), poi la carta cade dall'alto con onda d'urto e scintille;
+#      oro     = "walkout": schermo scuro, raggi dorati che girano, tre indizi uno dopo l'altro (nazionalità con
+#                la bandierina, ruolo, valutazione che sale), poi la carta cade dall'alto con onda d'urto e scintille;
 #      fuoriclasse = come l'oro ma più lungo, viola e oro, fuochi d'artificio, battito degli indizi, scritta
 #                FUORICLASSE, la carta gira su se stessa due volte, scossa dello schermo.
 #      Dentro ogni rarità gli indizi durano di più col giocatore più forte (_piano).
@@ -38,6 +38,7 @@ const PACCHETTO := {
 ## secondi dello scuotimento del pacchetto secondo il giocatore migliore
 const SCUOTI := {"bronzo": 0.7, "argento": 1.1, "oro": 1.9, "fuoriclasse": 3.0}
 const LARGHEZZA_CARTA := 210.0
+const BANDIERA_W := 42.0         # px: bandierina della nazione sotto il primo indizio
 const MAX_SCINTILLE := 450
 
 var giocatori: Array = []
@@ -53,7 +54,7 @@ var _t := 0.0
 var _i := 0
 var _piano := {}
 var _carta: MenuCartaFut = null
-var _scritte: Array = []         # Label degli indizi
+var _scritte: Array = []         # Label degli indizi (e la bandierina della nazione)
 var _testo_sotto: Label = null   # rarità e "2 / 3" sotto la carta
 var _hint: Label = null
 var _lampo: ColorRect = null
@@ -240,13 +241,13 @@ func _passo_rivela(dt: float) -> void:
 		_lampo.color.a = 0.5
 		_vibra(60)
 	# battito delle scritte del fuoriclasse e valutazione che sale
-	for l: Label in _scritte:
+	for l: Control in _scritte:
 		if r == "fuoriclasse":
 			l.scale = Vector2.ONE * (1.0 + 0.06 * maxf(0.0, sin(_t * 7.5)))
 		if l.has_meta("sale"):
 			var da: int = l.get_meta("da")
 			var u := clampf((_t - float(l.get_meta("t0"))) / (float(_piano.get("durata", 1.0)) * 0.8), 0.0, 1.0)
-			l.text = str(roundi(lerpf(da, int(l.get_meta("sale")), u)))
+			(l as Label).text = str(roundi(lerpf(da, int(l.get_meta("sale")), u)))
 	# fuochi d'artificio del fuoriclasse
 	if r == "fuoriclasse":
 		_fuochi_t -= dt
@@ -353,7 +354,7 @@ func _scritta(t: String, dim: float, col: Color, peso: int) -> Label:
 	return l
 
 
-func _pop(l: Label, durata: float) -> void:
+func _pop(l: Control, durata: float) -> void:
 	l.scale = Vector2.ONE * 0.3
 	l.modulate.a = 0.0
 	var tw := l.create_tween().set_parallel(true)
@@ -366,13 +367,21 @@ func _mostra_indizio(k: int, p: Dictionary, r: String) -> void:
 	var col: Color = LUCE[r].lerp(Color.WHITE, 0.35)
 	match k:
 		0:
-			var z := Pk.zona(p)
+			# nazionalità (Luis 2026-12-04: "invece che dire Europa dell'est dagli una nazionalità") con la bandierina
+			var naz := Pk.nazione(p)
 			var t1 := _scritta("ARRIVA DA", 13, T.DIM, T.PESO_NERO)
 			t1.position.y = c.y - 150.0
-			var t2 := _scritta(z if z != "" else "?", 26, col, 900)
+			var t2 := _scritta(Lingua.t(naz), 26, col, 900)
 			t2.position.y = c.y - 128.0
+			t2.name = "TestoNazione"
 			_pop(t2, 0.4)
-			_scritte.append_array([t1, t2])
+			var b := MenuBandiera.nodo(naz, BANDIERA_W, BANDIERA_W * 2.0 / 3.0)
+			b.position = Vector2(c.x - BANDIERA_W / 2.0, c.y - 84.0)
+			b.pivot_offset = b.size / 2.0
+			b.z_index = 3
+			add_child(b)
+			_pop(b, 0.45)
+			_scritte.append_array([t1, t2, b])
 		1:
 			var t3 := _scritta(D.ruolo_nome(D.ruolo_di(p)).to_upper(), 30, col, 900)
 			t3.position.y = c.y - 40.0
@@ -391,7 +400,7 @@ func _mostra_indizio(k: int, p: Dictionary, r: String) -> void:
 
 
 func _togli_scritte() -> void:
-	for l: Label in _scritte:
+	for l: Control in _scritte:
 		if is_instance_valid(l):
 			l.queue_free()
 	_scritte.clear()

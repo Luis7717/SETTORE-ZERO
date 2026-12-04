@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
-#: rosa.gd:678
+#: rosa.gd:964
 msgid "  (C)"
 msgstr ""
 
@@ -14,11 +14,11 @@ msgstr ""
 msgid "  ·  Record %d"
 msgstr ""
 
-#: rosa.gd:832
+#: rosa.gd:1119
 msgid "  · capitano"
 msgstr ""
 
-#: rosa.gd:840
+#: rosa.gd:1133
 msgid " (fuori ruolo)"
 msgstr ""
 
@@ -26,23 +26,23 @@ msgstr ""
 msgid " (nuovo)"
 msgstr ""
 
-#: rosa.gd:653
+#: rosa.gd:939
 msgid " (prende il posto di quella salvata)"
 msgstr ""
 
-#: gioco.gd:304
+#: gioco.gd:305
 msgid " + Meteo.testo(meteo))"
 msgstr ""
 
-#: carriera.gd:180
+#: carriera.gd:187
 msgid " M€"
 msgstr ""
 
-#: carriera.gd:181
+#: carriera.gd:188
 msgid " k€"
 msgstr ""
 
-#: rosa.gd:841
+#: rosa.gd:1134
 msgid " · %d anni"
 msgstr ""
 
@@ -54,23 +54,23 @@ msgstr ""
 msgid " · %d pres. %d gol"
 msgstr ""
 
-#: statistiche_giocatore.gd:102
+#: statistiche_giocatore.gd:103
 msgid " · 2ª scelta %s"
 msgstr ""
 
-#: rosa.gd:836
+#: rosa.gd:1129
 msgid " · INFORTUNATO (%d)"
 msgstr ""
 
-#: pacchetti.gd:246
+#: pacchetti.gd:255
 msgid " · [color=#ff7079]piena: scarta qualcuno[/color]"
 msgstr ""
 
-#: app.gd:305, gioco.gd:1122
+#: app.gd:305, gioco.gd:1123
 msgid " · abbandonata"
 msgstr ""
 
-#: rosa.gd:838
+#: rosa.gd:1131
 msgid " · energia %d%%"
 msgstr ""
 
@@ -78,11 +78,11 @@ msgstr ""
 msgid " · forza %d"
 msgstr ""
 
-#: rosa.gd:840
+#: rosa.gd:1133
 msgid " · in campo %s%s"
 msgstr ""
 
-#: carta_giocatore.gd:96
+#: carta_giocatore.gd:102
 msgid " · infortunato (%d)"
 msgstr ""
 
@@ -90,7 +90,7 @@ msgstr ""
 msgid " · media %s"
 msgstr ""
 
-#: mercato.gd:303, rosa.gd:843
+#: mercato.gd:303, rosa.gd:1136
 msgid " · n. %d"
 msgstr ""
 
@@ -102,7 +102,7 @@ msgstr ""
 msgid "%2d %-6s %2d pt  %2d-%-2d  %dV %dN %dP"
 msgstr ""
 
-#: apertura_pacchetto.gd:502
+#: apertura_pacchetto.gd:511
 msgid "%d GIOCATORI"
 msgstr ""
 
@@ -130,11 +130,11 @@ msgstr ""
 msgid "%s  ·  tocca per saltare"
 msgstr ""
 
-#: rosa.gd:712
+#: rosa.gd:998
 msgid "%s (non è in campo: per ora automatico)"
 msgstr ""
 
-#: pacchetti.gd:158
+#: pacchetti.gd:163
 msgid "%s (valutazione %d-%d):"
 msgstr ""
 
@@ -142,19 +142,27 @@ msgstr ""
 msgid "%s arriva in rosa!"
 msgstr ""
 
+#: rosa.gd:541
+msgid "%s convocato in panchina"
+msgstr ""
+
 #: menu_dati.gd:119
 msgid "%s crediti"
 msgstr ""
 
-#: pacchetti.gd:317
+#: pacchetti.gd:326
 msgid "%s potenziato: %d → %d"
+msgstr ""
+
+#: rosa.gd:550
+msgid "%s va in tribuna"
 msgstr ""
 
 #: mercato.gd:286
 msgid "%s venduto!"
 msgstr ""
 
-#: mercato.gd:140, pacchetti.gd:274
+#: mercato.gd:140, pacchetti.gd:283
 msgid "%s · %d anni"
 msgstr ""
 
@@ -166,23 +174,23 @@ msgstr ""
 msgid "%s · Stagione %d · [color=#ffd93d][b]%d°[/b][/color] posto"
 msgstr ""
 
-#: rosa.gd:355, cambi_partita.gd:149
+#: rosa.gd:611, cambi_partita.gd:150
 msgid "%s è espulso: non si può cambiare"
 msgstr ""
 
-#: rosa.gd:355, cambi_partita.gd:156
+#: rosa.gd:611, cambi_partita.gd:157
 msgid "%s è già uscito: non può rientrare"
 msgstr ""
 
-#: rosa.gd:398
+#: rosa.gd:663
 msgid "%s è il tuo campione: resta sempre in campo"
 msgstr ""
 
-#: rosa.gd:402
+#: rosa.gd:667
 msgid "%s è infortunato: non può giocare (ancora %d)"
 msgstr ""
 
-#: statistiche_giocatore.gd:102
+#: statistiche_giocatore.gd:103
 msgid "%s%s · %d anni"
 msgstr ""
 
@@ -202,7 +210,7 @@ msgstr ""
 msgid "%s: %s contro %s"
 msgstr ""
 
-#: pacchetti.gd:317
+#: pacchetti.gd:326
 msgid "%s: doppione segnato"
 msgstr ""
 
@@ -214,19 +222,19 @@ msgstr ""
 msgid "%s: tipo %s contro %s (%s / %s)"
 msgstr ""
 
-#: pacchetti.gd:288
+#: pacchetti.gd:297
 msgid "+%d valutazione"
 msgstr ""
 
-#: pacchetti.gd:194
+#: pacchetti.gd:199
 msgid "+%d%% di crediti in più"
 msgstr ""
 
-#: pacchetti.gd:219
+#: pacchetti.gd:224
 msgid "+%s: grazie!"
 msgstr ""
 
-#: rosa.gd:651
+#: rosa.gd:937
 msgid ", con titolari, istruzioni e calci piazzati."
 msgstr ""
 
@@ -322,7 +330,7 @@ msgstr ""
 msgid "<b>%s</b>: prima chi ha questo ruolo, poi chi lo ha come seconda scelta, poi i ruoli compatibili."
 msgstr ""
 
-#: allenamento.gd:77
+#: allenamento.gd:78
 msgid "<b>Curva la linea</b> che finisce in porta: il pallone gira attorno al portiere e <b>si alza</b>, ed entra all'altezza dove finisce la linea. Più curvi, più gira."
 msgstr ""
 
@@ -362,15 +370,15 @@ msgstr ""
 msgid "AC"
 msgstr ""
 
-#: match.gd:392
+#: match.gd:395
 msgid "ACD"
 msgstr ""
 
-#: sigla, carriera.gd:117, carriera.gd:157
+#: sigla, carriera.gd:124, carriera.gd:164
 msgid "AD"
 msgstr ""
 
-#: app.gd:61, app.gd:62, allenamento.gd:151
+#: app.gd:61, app.gd:62, allenamento.gd:152
 msgid "ALL"
 msgstr ""
 
@@ -386,11 +394,11 @@ msgstr ""
 msgid "AMI"
 msgstr ""
 
-#: apertura_pacchetto.gd:370
+#: apertura_pacchetto.gd:372
 msgid "ARRIVA DA"
 msgstr ""
 
-#: sigla, carriera.gd:117, obiettivi.gd:81
+#: sigla, carriera.gd:124, obiettivi.gd:81
 msgid "AS"
 msgstr ""
 
@@ -398,7 +406,7 @@ msgstr ""
 msgid "ASDFGHJKL'"
 msgstr ""
 
-#: sigla, carriera.gd:51, carriera.gd:117
+#: sigla, carriera.gd:51, carriera.gd:124
 msgid "ATT"
 msgstr ""
 
@@ -418,7 +426,7 @@ msgstr ""
 msgid "Aa"
 msgstr ""
 
-#: gioco.gd:939
+#: gioco.gd:940
 msgid "Abbandona (sconfitta 0–3)"
 msgstr ""
 
@@ -462,10 +470,6 @@ msgstr ""
 msgid "Aeroplano"
 msgstr ""
 
-#: nomi_calciatori.gd:163
-msgid "Africa"
-msgstr ""
-
 #: aspetto.gd:26
 msgid "Afro"
 msgstr ""
@@ -486,7 +490,7 @@ msgstr ""
 msgid "Al volo e in girata"
 msgstr ""
 
-#: gioco.gd:685
+#: gioco.gd:686
 msgid "Al volo!"
 msgstr ""
 
@@ -498,8 +502,16 @@ msgstr ""
 msgid "Ala sinistra"
 msgstr ""
 
+#: nazioni.gd:19
+msgid "Albania"
+msgstr ""
+
 #: core.gd:79
 msgid "Albero di Natale: due mezze punte strette dietro al centravanti."
+msgstr ""
+
+#: nazioni.gd:20
+msgid "Algeria"
 msgstr ""
 
 #: stili.gd:32
@@ -514,7 +526,7 @@ msgstr ""
 msgid "Allenamento"
 msgstr ""
 
-#: gioco.gd:1841
+#: gioco.gd:1843
 msgid "Allenamento finito!"
 msgstr ""
 
@@ -578,7 +590,7 @@ msgstr ""
 msgid "Amichevole: nessun effetto sulla carriera"
 msgstr ""
 
-#: gioco.gd:861
+#: gioco.gd:862
 msgid "Ammonito"
 msgstr ""
 
@@ -586,7 +598,7 @@ msgstr ""
 msgid "Ammonito {n} per il fallo su {o}."
 msgstr ""
 
-#: dopo_partita.gd:170, gioco.gd:1138
+#: dopo_partita.gd:170, gioco.gd:1139
 msgid "Ammonizioni"
 msgstr ""
 
@@ -606,7 +618,7 @@ msgstr ""
 msgid "Anello"
 msgstr ""
 
-#: dopo_partita.gd:75, statistiche.gd:89, gioco.gd:1130
+#: dopo_partita.gd:75, statistiche.gd:89, gioco.gd:1131
 msgid "Angoli"
 msgstr ""
 
@@ -614,7 +626,7 @@ msgstr ""
 msgid "Angolino!"
 msgstr ""
 
-#: rosa.gd:37
+#: rosa.gd:46
 msgid "Angolo destro"
 msgstr ""
 
@@ -622,7 +634,7 @@ msgstr ""
 msgid "Angolo per {s}."
 msgstr ""
 
-#: rosa.gd:37
+#: rosa.gd:46
 msgid "Angolo sinistro"
 msgstr ""
 
@@ -630,7 +642,7 @@ msgstr ""
 msgid "Animazioni"
 msgstr ""
 
-#: nuova_carriera.gd:88, rosa.gd:973, uno_contro_uno.gd:63
+#: nuova_carriera.gd:88, rosa.gd:1272, uno_contro_uno.gd:63
 msgid "Annulla"
 msgstr ""
 
@@ -654,7 +666,7 @@ msgstr ""
 msgid "Apri il primo pacchetto"
 msgstr ""
 
-#: pacchetti.gd:99
+#: pacchetti.gd:104
 msgid "Apri · %s"
 msgstr ""
 
@@ -674,6 +686,10 @@ msgstr ""
 msgid "Area di tiro"
 msgstr ""
 
+#: nazioni.gd:17
+msgid "Argentina"
+msgstr ""
+
 #: aspetto.gd:23, pacchetti.gd:39, pacchetti.gd:60
 msgid "Argento"
 msgstr ""
@@ -682,11 +698,7 @@ msgstr ""
 msgid "Arial"
 msgstr ""
 
-#: nomi_calciatori.gd:164
-msgid "Asia, Oceania e America"
-msgstr ""
-
-#: editor.gd:26, rosa.gd:892
+#: editor.gd:26, rosa.gd:1185
 msgid "Aspetto"
 msgstr ""
 
@@ -694,11 +706,11 @@ msgstr ""
 msgid "Aspetto salvato"
 msgstr ""
 
-#: pacchetti.gd:96
+#: pacchetti.gd:101
 msgid "Assicurato da %d+ al prossimo!"
 msgstr ""
 
-#: pacchetti.gd:96
+#: pacchetti.gd:101
 msgid "Assicurato da %d+ fra %d pacchetti"
 msgstr ""
 
@@ -726,7 +738,7 @@ msgstr ""
 msgid "Attaccante"
 msgstr ""
 
-#: rosa.gd:580
+#: rosa.gd:866
 msgid "Attacco"
 msgstr ""
 
@@ -758,7 +770,15 @@ msgstr ""
 msgid "Aurora Portosole"
 msgstr ""
 
-#: gioco.gd:757, match.gd:957
+#: nazioni.gd:22
+msgid "Australia"
+msgstr ""
+
+#: nazioni.gd:18
+msgid "Austria"
+msgstr ""
+
+#: gioco.gd:758, match.gd:960
 msgid "Autogol"
 msgstr ""
 
@@ -770,15 +790,15 @@ msgstr ""
 msgid "Automatica (telefono)"
 msgstr ""
 
-#: impostazioni.gd:26, rosa.gd:674
+#: impostazioni.gd:26, rosa.gd:960
 msgid "Automatico"
 msgstr ""
 
-#: rosa.gd:710
+#: rosa.gd:996
 msgid "Automatico: batte il migliore in campo."
 msgstr ""
 
-#: rosa.gd:710
+#: rosa.gd:996
 msgid "Automatico: batte il più vicino al pallone."
 msgstr ""
 
@@ -814,7 +834,7 @@ msgstr ""
 msgid "Avversario medio"
 msgstr ""
 
-#: allenamento.gd:89
+#: allenamento.gd:90
 msgid "Avvicinati al difensore e tocca Dribbling."
 msgstr ""
 
@@ -874,16 +894,20 @@ msgstr ""
 msgid "Basso"
 msgstr ""
 
-#: rosa.gd:674
+#: rosa.gd:960
 msgid "Batte il migliore in campo, come sempre."
 msgstr ""
 
-#: rosa.gd:674
+#: rosa.gd:960
 msgid "Batte il più vicino al pallone, come sempre."
 msgstr ""
 
 #: cronaca.gd:43
 msgid "Bel contrasto di {n}."
+msgstr ""
+
+#: nazioni.gd:18
+msgid "Belgio"
 msgstr ""
 
 #: pacchetti.gd:56
@@ -946,6 +970,10 @@ msgstr ""
 msgid "Braccia conserte"
 msgstr ""
 
+#: nazioni.gd:17
+msgid "Brasile"
+msgstr ""
+
 #: allenamento.gd:28
 msgid "Bravo!"
 msgstr ""
@@ -956,6 +984,10 @@ msgstr ""
 
 #: aspetto.gd:18
 msgid "Bruna"
+msgstr ""
+
+#: nazioni.gd:20
+msgid "Bulgaria"
 msgstr ""
 
 #: tema_menu.gd:101, tema_menu.gd:154
@@ -990,7 +1022,7 @@ msgstr ""
 msgid "CASA"
 msgstr ""
 
-#: sigla, carriera.gd:117, carriera.gd:117
+#: sigla, carriera.gd:124, carriera.gd:124
 msgid "CC"
 msgstr ""
 
@@ -998,7 +1030,7 @@ msgstr ""
 msgid "CD"
 msgstr ""
 
-#: sigla, carriera.gd:117, pacchetti.gd:80
+#: sigla, carriera.gd:124, pacchetti.gd:80
 msgid "CDC"
 msgstr ""
 
@@ -1010,7 +1042,7 @@ msgstr ""
 msgid "CHAMPIONS · TURNO %d DI 7"
 msgstr ""
 
-#: sigla, carriera.gd:117, obiettivi.gd:204
+#: sigla, carriera.gd:124, obiettivi.gd:204
 msgid "COC"
 msgstr ""
 
@@ -1030,15 +1062,15 @@ msgstr ""
 msgid "CUR"
 msgstr ""
 
-#: apertura_pacchetto.gd:493, segnaposto.gd:42
+#: apertura_pacchetto.gd:502, segnaposto.gd:42
 msgid "CURVE"
 msgstr ""
 
-#: rosa.gd:638
+#: rosa.gd:924
 msgid "Calci piazzati"
 msgstr ""
 
-#: rosa.gd:592
+#: rosa.gd:878
 msgid "Calci piazzati  ▾"
 msgstr ""
 
@@ -1046,7 +1078,7 @@ msgstr ""
 msgid "Calcio alla bandierina"
 msgstr ""
 
-#: gioco.gd:829
+#: gioco.gd:830
 msgid "Calcio d'angolo"
 msgstr ""
 
@@ -1070,11 +1102,11 @@ msgstr ""
 msgid "Calzettoni"
 msgstr ""
 
-#: rosa.gd:98
+#: rosa.gd:127
 msgid "Cambi %d/%d"
 msgstr ""
 
-#: rosa.gd:169
+#: rosa.gd:230
 msgid "Cambi: %d/%d"
 msgstr ""
 
@@ -1086,7 +1118,11 @@ msgstr ""
 msgid "Cambio: "
 msgstr ""
 
-#: gioco.gd:1182
+#: nazioni.gd:21
+msgid "Camerun"
+msgstr ""
+
+#: gioco.gd:1183
 msgid "Campionato"
 msgstr ""
 
@@ -1118,7 +1154,7 @@ msgstr ""
 msgid "Capelli"
 msgstr ""
 
-#: gioco.gd:253
+#: gioco.gd:254
 msgid "Capitano"
 msgstr ""
 
@@ -1134,11 +1170,11 @@ msgstr ""
 msgid "Carta"
 msgstr ""
 
-#: pacchetti.gd:157
+#: pacchetti.gd:162
 msgid "Carta %d"
 msgstr ""
 
-#: pacchetti.gd:157
+#: pacchetti.gd:162
 msgid "Carte %d-%d"
 msgstr ""
 
@@ -1206,7 +1242,7 @@ msgstr ""
 msgid "Centrocampista"
 msgstr ""
 
-#: rosa.gd:907
+#: rosa.gd:1200
 msgid "Cerca acquirenti"
 msgstr ""
 
@@ -1286,7 +1322,7 @@ msgstr ""
 msgid "Chip"
 msgstr ""
 
-#: rosa.gd:850, rosa_scelte.gd:65, statistiche_giocatore.gd:106
+#: rosa.gd:1143, rosa_scelte.gd:65, statistiche_giocatore.gd:108
 msgid "Chiudi"
 msgstr ""
 
@@ -1338,7 +1374,7 @@ msgstr ""
 msgid "Col pallone il tuo giocatore <b>corre da solo</b>: tu <b>disegni dal pallone</b> e ogni linea è un calcio. Se la linea <b>finisce dentro la porta</b> è un tiro, altrimenti è un <b>passaggio</b> (a un compagno o nello spazio). Linea dritta = rasoterra; linea <b>curva</b> = palla alta a effetto, che gira dal lato della curva."
 msgstr ""
 
-#: allenamento.gd:59
+#: allenamento.gd:60
 msgid "Col pallone il tuo giocatore corre da solo: tu <b>disegni dalla palla</b>. Una linea <b>dritta</b> fino a un compagno è un passaggio <b>rasoterra</b>, forte quanto basta per arrivare dove finisce la linea. Funziona in ogni zona del campo. Segui la linea tratteggiata."
 msgstr ""
 
@@ -1378,6 +1414,10 @@ msgstr ""
 msgid "Colletto"
 msgstr ""
 
+#: nazioni.gd:17
+msgid "Colombia"
+msgstr ""
+
 #: editor.gd:424
 msgid "Colore"
 msgstr ""
@@ -1410,7 +1450,7 @@ msgstr ""
 msgid "Colpo di testa"
 msgstr ""
 
-#: gioco.gd:685
+#: gioco.gd:686
 msgid "Colpo di testa!"
 msgstr ""
 
@@ -1438,11 +1478,11 @@ msgstr ""
 msgid "Compra"
 msgstr ""
 
-#: pacchetti.gd:178
+#: pacchetti.gd:183
 msgid "Compra crediti ▴"
 msgstr ""
 
-#: pacchetti.gd:178
+#: pacchetti.gd:183
 msgid "Compra crediti ▾"
 msgstr ""
 
@@ -1462,11 +1502,11 @@ msgstr ""
 msgid "Conduzione palla"
 msgstr ""
 
-#: pacchetti.gd:198
+#: pacchetti.gd:203
 msgid "Conferma %s"
 msgstr ""
 
-#: pacchetti.gd:293, rosa.gd:910
+#: pacchetti.gd:302, rosa.gd:1203
 msgid "Conferma +%d"
 msgstr ""
 
@@ -1474,7 +1514,7 @@ msgstr ""
 msgid "Conferma e allenati"
 msgstr ""
 
-#: pacchetti.gd:255
+#: pacchetti.gd:264
 msgid "Conferma: scarta tutti +%d"
 msgstr ""
 
@@ -1482,7 +1522,7 @@ msgstr ""
 msgid "Consolas"
 msgstr ""
 
-#: gioco.gd:1123
+#: gioco.gd:1124
 msgid "Continua"
 msgstr ""
 
@@ -1512,6 +1552,10 @@ msgstr ""
 
 #: istruzioni.gd:89
 msgid "Copertura della profondità"
+msgstr ""
+
+#: nazioni.gd:22
+msgid "Corea del Sud"
 msgstr ""
 
 #: effetti.gd:206
@@ -1550,6 +1594,10 @@ msgstr ""
 msgid "Corto o lungo secondo chi è libero."
 msgstr ""
 
+#: nazioni.gd:21
+msgid "Costa d'Avorio"
+msgstr ""
+
 #: istruzioni.gd:25
 msgid "Costruzione dal basso"
 msgstr ""
@@ -1578,6 +1626,10 @@ msgstr ""
 msgid "Cresta"
 msgstr ""
 
+#: nazioni.gd:19
+msgid "Croazia"
+msgstr ""
+
 #: stemma_dati.gd:34
 msgid "Croce"
 msgstr ""
@@ -1598,11 +1650,11 @@ msgstr ""
 msgid "D. Sartori"
 msgstr ""
 
-#: carriera.gd:157, core.gd:90
+#: carriera.gd:164, core.gd:90
 msgid "DA"
 msgstr ""
 
-#: sigla, carriera.gd:117, carriera.gd:117
+#: sigla, carriera.gd:124, carriera.gd:124
 msgid "DC"
 msgstr ""
 
@@ -1614,7 +1666,7 @@ msgstr ""
 msgid "DERBY"
 msgstr ""
 
-#: gioco.gd:303
+#: gioco.gd:304
 msgid "DERBY!"
 msgstr ""
 
@@ -1622,7 +1674,7 @@ msgstr ""
 msgid "DIF"
 msgstr ""
 
-#: gioco.gd:1108
+#: gioco.gd:1109
 msgid "DIVERSE"
 msgstr ""
 
@@ -1632,6 +1684,14 @@ msgstr ""
 
 #: fisico.gd:156, carta_fut.gd:27, carta_fut.gd:28
 msgid "DRI"
+msgstr ""
+
+#: rosa.gd:654
+msgid "Dalla tribuna non si entra in campo: prima portalo in panchina"
+msgstr ""
+
+#: nazioni.gd:19
+msgid "Danimarca"
 msgstr ""
 
 #: aspetto.gd:36
@@ -1670,7 +1730,7 @@ msgstr ""
 msgid "Difensori in linea, alti, che salgono insieme: fuorigioco."
 msgstr ""
 
-#: come_si_gioca.gd:11, rosa.gd:580, sottostat.gd:29
+#: come_si_gioca.gd:11, rosa.gd:866, sottostat.gd:29
 msgid "Difesa"
 msgstr ""
 
@@ -1702,7 +1762,7 @@ msgstr ""
 msgid "Disegna una linea che finisce in porta. Angolini = più punti."
 msgstr ""
 
-#: allenamento.gd:82
+#: allenamento.gd:83
 msgid "Disegna una linea dal tuo giocatore fino all'avversario."
 msgstr ""
 
@@ -1730,15 +1790,15 @@ msgstr ""
 msgid "Doppio passo inverso"
 msgstr ""
 
-#: pacchetti.gd:291
+#: pacchetti.gd:300
 msgid "Doppione al massimo (+5)"
 msgstr ""
 
-#: pacchetti.gd:288
+#: pacchetti.gd:297
 msgid "Doppione: %s"
 msgstr ""
 
-#: allenamento.gd:88, bot_allenamento.gd:56, gioco.gd:750
+#: allenamento.gd:89, bot_allenamento.gd:56, gioco.gd:751
 msgid "Dribbling"
 msgstr ""
 
@@ -1746,7 +1806,7 @@ msgstr ""
 msgid "Dribbling di {n}, {o} resta lì."
 msgstr ""
 
-#: gioco.gd:708
+#: gioco.gd:709
 msgid "Dribbling fallito"
 msgstr ""
 
@@ -1786,7 +1846,7 @@ msgstr ""
 msgid "E. Ronchi"
 msgstr ""
 
-#: sigla, carriera.gd:117, obiettivi.gd:81
+#: sigla, carriera.gd:124, obiettivi.gd:81
 msgid "ED"
 msgstr ""
 
@@ -1794,7 +1854,7 @@ msgstr ""
 msgid "ENTRA"
 msgstr ""
 
-#: sigla, carriera.gd:117, obiettivi.gd:81
+#: sigla, carriera.gd:124, obiettivi.gd:81
 msgid "ES"
 msgstr ""
 
@@ -1802,7 +1862,7 @@ msgstr ""
 msgid "ESCE"
 msgstr ""
 
-#: carta_giocatore.gd:238
+#: carta_giocatore.gd:249
 msgid "ESPULSO"
 msgstr ""
 
@@ -1812,6 +1872,10 @@ msgstr ""
 
 #: sottostat.gd:23
 msgid "Effetto"
+msgstr ""
+
+#: nazioni.gd:21
+msgid "Egitto"
 msgstr ""
 
 #: vista_finta.gd:25, giochetti.gd:16, skill.gd:38
@@ -1878,19 +1942,19 @@ msgstr ""
 msgid "Esci"
 msgstr ""
 
-#: gioco.gd:937
+#: gioco.gd:938
 msgid "Esci dall'allenamento"
 msgstr ""
 
-#: gioco.gd:935
+#: gioco.gd:936
 msgid "Esci dall'amichevole"
 msgstr ""
 
-#: gioco.gd:927
+#: gioco.gd:928
 msgid "Esci dalla sfida"
 msgstr ""
 
-#: dopo_partita.gd:170, gioco.gd:1138
+#: dopo_partita.gd:170, gioco.gd:1139
 msgid "Espulsioni"
 msgstr ""
 
@@ -1898,11 +1962,11 @@ msgstr ""
 msgid "Espulso {n}! {s} in dieci."
 msgstr ""
 
-#: gioco.gd:859
+#: gioco.gd:860
 msgid "Espulso!"
 msgstr ""
 
-#: rosa.gd:875
+#: rosa.gd:1168
 msgid "Espulso: non si può cambiare"
 msgstr ""
 
@@ -1926,19 +1990,11 @@ msgstr ""
 msgid "Eterocromia verde e nocciola"
 msgstr ""
 
-#: nomi_calciatori.gd:162
-msgid "Europa centrale"
-msgstr ""
-
-#: nomi_calciatori.gd:163
-msgid "Europa dell'Est"
-msgstr ""
-
 #: squadre_prova.gd:14
 msgid "F. Zanella"
 msgstr ""
 
-#: carriera.gd:284, editor.gd:56, nuova_carriera.gd:9
+#: carriera.gd:291, editor.gd:56, nuova_carriera.gd:9
 msgid "FC Tiro a Giro"
 msgstr ""
 
@@ -1958,11 +2014,11 @@ msgstr ""
 msgid "FPS %d · peggiore %.1f ms\n%s\ndisegni %d · 3D %d×%d"
 msgstr ""
 
-#: gioco.gd:1148
+#: gioco.gd:1149
 msgid "FPS medi %.1f · %s\n"
 msgstr ""
 
-#: apertura_pacchetto.gd:235
+#: apertura_pacchetto.gd:236
 msgid "FUORICLASSE"
 msgstr ""
 
@@ -2014,11 +2070,11 @@ msgstr ""
 msgid "Fai segnare il tuo campione"
 msgstr ""
 
-#: dopo_partita.gd:76, statistiche.gd:90, gioco.gd:1131
+#: dopo_partita.gd:76, statistiche.gd:90, gioco.gd:1132
 msgid "Falli"
 msgstr ""
 
-#: gioco.gd:857
+#: gioco.gd:858
 msgid "Fallo"
 msgstr ""
 
@@ -2046,7 +2102,7 @@ msgstr ""
 msgid "Fatto"
 msgstr ""
 
-#: guida.gd:80
+#: guida.gd:81
 msgid "Fatto! Premi ‹ per tornare indietro."
 msgstr ""
 
@@ -2082,8 +2138,12 @@ msgstr ""
 msgid "Fine stagione: %d° posto · %s · premio %s"
 msgstr ""
 
-#: pacchetti.gd:223, pacchetti.gd:103
+#: pacchetti.gd:223, pacchetti.gd:108
 msgid "Finisci prima il pacchetto aperto"
+msgstr ""
+
+#: nazioni.gd:19
+msgid "Finlandia"
 msgstr ""
 
 #: skill.gd:25
@@ -2130,15 +2190,15 @@ msgstr ""
 msgid "Forma"
 msgstr ""
 
-#: rosa.gd:580, rosa.gd:681
+#: rosa.gd:866, rosa.gd:967
 msgid "Formazione"
 msgstr ""
 
-#: rosa.gd:645, rosa.gd:648
+#: rosa.gd:931, rosa.gd:934
 msgid "Formazione %d"
 msgstr ""
 
-#: rosa.gd:731
+#: rosa.gd:1017
 msgid "Formazione %d: %s"
 msgstr ""
 
@@ -2146,11 +2206,11 @@ msgstr ""
 msgid "Formazione e titolari"
 msgstr ""
 
-#: rosa.gd:642
+#: rosa.gd:928
 msgid "Formazioni salvate"
 msgstr ""
 
-#: rosa.gd:599
+#: rosa.gd:885
 msgid "Formazioni salvate  ▾"
 msgstr ""
 
@@ -2162,12 +2222,12 @@ msgstr ""
 msgid "Forza"
 msgstr ""
 
-#: rosa.gd:968
+#: rosa.gd:1267
 msgid "Forza %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 msgstr ""
 
-#: nomi_calciatori.gd:162
-msgid "Francia e Belgio"
+#: nazioni.gd:18
+msgid "Francia"
 msgstr ""
 
 #: aspetto.gd:26
@@ -2190,7 +2250,7 @@ msgstr ""
 msgid "Fuoriclasse"
 msgstr ""
 
-#: gioco.gd:728, nastri.gd:66, stili.gd:19
+#: gioco.gd:729, nastri.gd:66, stili.gd:19
 msgid "Fuorigioco"
 msgstr ""
 
@@ -2210,12 +2270,24 @@ msgstr ""
 msgid "GOL di {n} al {m}'!"
 msgstr ""
 
-#: gioco.gd:763, hud_partita.gd:661
+#: gioco.gd:764, hud_partita.gd:661
 msgid "GOL!"
 msgstr ""
 
 #: prove_tiro_hud.gd:47
 msgid "GOL! +%d · %s"
+msgstr ""
+
+#: nazioni.gd:20
+msgid "Georgia"
+msgstr ""
+
+#: nazioni.gd:18
+msgid "Germania"
+msgstr ""
+
+#: nazioni.gd:21
+msgid "Ghana"
 msgstr ""
 
 #: aspetto.gd:38
@@ -2224,6 +2296,10 @@ msgstr ""
 
 #: cronaca.gd:47
 msgid "Giallo a {n}: entrata in ritardo."
+msgstr ""
+
+#: nazioni.gd:22
+msgid "Giappone"
 msgstr ""
 
 #: stemma_dati.gd:58
@@ -2258,15 +2334,15 @@ msgstr ""
 msgid "Gioca: giornata %d %s %s"
 msgstr ""
 
-#: carriera.gd:343
+#: carriera.gd:351
 msgid "Giocatore"
 msgstr ""
 
-#: carriera.gd:855, mercato_squadre.gd:192, mercato_squadre.gd:216
+#: carriera.gd:1022, mercato_squadre.gd:192, mercato_squadre.gd:216
 msgid "Giocatore non più disponibile"
 msgstr ""
 
-#: carriera.gd:891, pacchetti.gd:323, pacchetti.gd:344
+#: carriera.gd:959, carriera.gd:1059, pacchetti.gd:323
 msgid "Giocatore non trovato"
 msgstr ""
 
@@ -2306,7 +2382,7 @@ msgstr ""
 msgid "Già al massimo: si può solo scartare"
 msgstr ""
 
-#: rosa.gd:875
+#: rosa.gd:1168
 msgid "Già uscito: non rientra"
 msgstr ""
 
@@ -2318,7 +2394,7 @@ msgstr ""
 msgid "Gol %d su %d · Angolini %d"
 msgstr ""
 
-#: gioco.gd:766
+#: gioco.gd:767
 msgid "Gol subito"
 msgstr ""
 
@@ -2338,7 +2414,7 @@ msgstr ""
 msgid "Grandi"
 msgstr ""
 
-#: pacchetti.gd:98
+#: pacchetti.gd:103
 msgid "Gratis"
 msgstr ""
 
@@ -2358,6 +2434,10 @@ msgstr ""
 msgid "Guarda un video"
 msgstr ""
 
+#: nazioni.gd:21
+msgid "Guinea"
+msgstr ""
+
 #: tema_menu.gd:231
 msgid "HScrollBar"
 msgstr ""
@@ -2366,7 +2446,7 @@ msgstr ""
 msgid "Hai chiuso al <b>%d° posto</b> in %s."
 msgstr ""
 
-#: cambi_partita.gd:160
+#: cambi_partita.gd:161
 msgid "Hai già fatto %d cambi"
 msgstr ""
 
@@ -2374,7 +2454,7 @@ msgstr ""
 msgid "Hai già fatto un'offerta oggi: riprova alla prossima giornata"
 msgstr ""
 
-#: allenamento.gd:96
+#: allenamento.gd:97
 msgid "Hai un avversario alle spalle: tocca Scatto."
 msgstr ""
 
@@ -2390,7 +2470,7 @@ msgstr ""
 msgid "Ho capito, vai al menu"
 msgstr ""
 
-#: guida.gd:57
+#: guida.gd:58
 msgid "I colori: verde promozione, rosso retrocessione, giallo l'obiettivo della dirigenza."
 msgstr ""
 
@@ -2398,7 +2478,11 @@ msgstr ""
 msgid "I comandi"
 msgstr ""
 
-#: guida.gd:52
+#: rosa.gd:453
+msgid "I convocati: solo loro possono entrare in partita."
+msgstr ""
+
+#: guida.gd:53
 msgid "I traguardi valgono per tutta la carriera: ogni gradino dà più crediti."
 msgstr ""
 
@@ -2408,6 +2492,10 @@ msgstr ""
 
 #: hud_partita.gd:268
 msgid "II"
+msgstr ""
+
+#: rosa.gd:211
+msgid "IN CAMPO"
 msgstr ""
 
 #: hub.gd:159
@@ -2422,7 +2510,7 @@ msgstr ""
 msgid "Il campione entra in rosa come un giovane forte della Terza Divisione (%s), con l'aspetto che hai scelto."
 msgstr ""
 
-#: pacchetti.gd:76
+#: pacchetti.gd:81
 msgid "Il mercato per ora è chiuso: i giocatori nuovi arrivano dai pacchetti. Quelli che non servono si scartano per crediti, di più per i più forti."
 msgstr ""
 
@@ -2442,7 +2530,7 @@ msgstr ""
 msgid "Il portiere para da solo, secondo la sua bravura e quella di chi tira. Nelle Impostazioni puoi provare il portiere <b>Manuale</b>: quando tirano il tempo si ferma per 3 secondi, un <b>bersaglio rosso</b> sulla porta mostra dove arriva la palla e <b>tiri una linea dal portiere al punto</b> dove tuffarti. Un tiro forte nell'angolo lontano può restare imprendibile."
 msgstr ""
 
-#: guida.gd:76
+#: guida.gd:77
 msgid "Il portiere: automatico, oppure manuale se vuoi parare tu."
 msgstr ""
 
@@ -2458,7 +2546,7 @@ msgstr ""
 msgid "Il tuo campione fa una tripletta"
 msgstr ""
 
-#: carriera.gd:893
+#: carriera.gd:1061
 msgid "Il tuo campione non si vende"
 msgstr ""
 
@@ -2482,7 +2570,7 @@ msgstr ""
 msgid "In attesa dell'amico..."
 msgstr ""
 
-#: gioco.gd:603
+#: gioco.gd:604
 msgid "In attesa dell'avversario..."
 msgstr ""
 
@@ -2490,7 +2578,7 @@ msgstr ""
 msgid "In difesa <b>disegna una linea dai tuoi giocatori</b> (tutti tranne il portiere): corrono lungo la strada che tracci, per chiudere l’avversario o tagliare la linea del passaggio. Ogni difensore intercetta in un piccolo raggio: più largo se è bravo in difesa, più stretto se chi passa è bravo nei passaggi. Tocca un compagno per comandarlo."
 msgstr ""
 
-#: allenamento.gd:83
+#: allenamento.gd:84
 msgid "In difesa <b>disegna una linea dai tuoi giocatori</b> (tutti tranne il portiere): corrono lungo la strada che tracci. Mandali addosso all'avversario o sulla linea del passaggio per intercettarlo: ogni difensore prende la palla dentro un piccolo raggio, più largo se è bravo in difesa e più stretto se chi passa è bravo nei passaggi."
 msgstr ""
 
@@ -2506,23 +2594,31 @@ msgstr ""
 msgid "In ginocchio"
 msgstr ""
 
+#: rosa.gd:1209
+msgid "In panchina"
+msgstr ""
+
 #: editor.gd:548
 msgid "In partita: %s. Alto = più forte di testa (e il portiere copre di più), meno agile; basso = più agile nel dribbling, meno forte di testa e nei contrasti; robusto = più forte nei contrasti, meno veloce; snello = più veloce e resistente, meno forte."
 msgstr ""
 
-#: dopo_partita.gd:73, gioco.gd:1129
+#: dopo_partita.gd:73, gioco.gd:1130
 msgid "In porta"
 msgstr ""
 
-#: pacchetti.gd:167
+#: rosa.gd:1209
+msgid "In tribuna"
+msgstr ""
+
+#: pacchetti.gd:172
 msgid "In un pacchetto: %s"
 msgstr ""
 
-#: rosa.gd:907
+#: rosa.gd:1200
 msgid "In vendita · togli"
 msgstr ""
 
-#: rosa.gd:571
+#: rosa.gd:857
 msgid "In vendita: dopo la prossima partita arriva un'offerta"
 msgstr ""
 
@@ -2554,6 +2650,10 @@ msgstr ""
 msgid "Indirizzo non valido"
 msgstr ""
 
+#: nazioni.gd:18
+msgid "Inghilterra"
+msgstr ""
+
 #: istruzioni.gd:74
 msgid "Inserimento in area"
 msgstr ""
@@ -2562,23 +2662,23 @@ msgstr ""
 msgid "Intercetti"
 msgstr ""
 
-#: gioco.gd:954, hud_partita.gd:827
+#: gioco.gd:955, hud_partita.gd:827
 msgid "Intervallo"
 msgstr ""
 
-#: nomi_calciatori.gd:163
-msgid "Isole britanniche"
+#: nazioni.gd:18
+msgid "Irlanda"
 msgstr ""
 
-#: rosa.gd:788
+#: rosa.gd:1074
 msgid "Istruzioni"
 msgstr ""
 
-#: rosa.gd:659
+#: rosa.gd:945
 msgid "Istruzioni del posto · %s"
 msgstr ""
 
-#: nomi_calciatori.gd:162
+#: nazioni.gd:17
 msgid "Italia"
 msgstr ""
 
@@ -2588,6 +2688,10 @@ msgstr ""
 
 #: squadre_prova.gd:20
 msgid "K. Mensah"
+msgstr ""
+
+#: nazioni.gd:22
+msgid "Kenya"
 msgstr ""
 
 #: nuova_carriera.gd:68, tema_menu.gd:183
@@ -2610,7 +2714,7 @@ msgstr ""
 msgid "L'arbitro indica il dischetto: rigore per {z}!"
 msgstr ""
 
-#: gioco.gd:1257
+#: gioco.gd:1258
 msgid "L'avversario ha lasciato la sfida"
 msgstr ""
 
@@ -2626,19 +2730,19 @@ msgstr ""
 msgid "La dirigenza è delusa, obiettivo mancato: %s."
 msgstr ""
 
-#: guida.gd:73
+#: guida.gd:74
 msgid "La lingua del gioco."
 msgstr ""
 
 #: guida.gd:42
-msgid "La panchina: trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
+msgid "La panchina: i 12 convocati. Trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
 msgstr ""
 
 #: classifica.gd:65
 msgid "La prima vince il titolo, le prime tre giocano la Champions la stagione dopo. "
 msgstr ""
 
-#: guida.gd:60
+#: guida.gd:61
 msgid "La prossima partita ha il bordo giallo. Sopra ci sono i risultati di quelle giocate."
 msgstr ""
 
@@ -2650,7 +2754,7 @@ msgstr ""
 msgid "La tua rosa"
 msgstr ""
 
-#: guida.gd:56
+#: guida.gd:57
 msgid "La tua squadra è evidenziata. Le prime salgono di divisione, le ultime scendono."
 msgstr ""
 
@@ -2686,23 +2790,27 @@ msgstr ""
 msgid "Leone"
 msgstr ""
 
+#: nazioni.gd:21
+msgid "Libano"
+msgstr ""
+
 #: stili.gd:189
 msgid "Libertas"
 msgstr ""
 
-#: allenamento.gd:76
+#: allenamento.gd:77
 msgid "Linea <b>curva</b> che finisce in porta: tiro a giro."
 msgstr ""
 
-#: allenamento.gd:64
+#: allenamento.gd:65
 msgid "Linea <b>curva</b> dalla palla al compagno: la palla si alza e scavalca il difensore."
 msgstr ""
 
-#: allenamento.gd:70
+#: allenamento.gd:71
 msgid "Linea <b>dritta</b> che finisce dentro la porta: tiro rasoterra."
 msgstr ""
 
-#: allenamento.gd:58
+#: allenamento.gd:59
 msgid "Linea <b>dritta</b> dalla palla al compagno: rasoterra."
 msgstr ""
 
@@ -2750,12 +2858,16 @@ msgstr ""
 msgid "MERCATO"
 msgstr ""
 
-#: carriera.gd:302, carriera.gd:429, dopo_partita.gd:125
+#: carriera.gd:309, carriera.gd:439, dopo_partita.gd:125
 msgid "MIA"
 msgstr ""
 
 #: editor.gd:19
 msgid "Maglia"
+msgstr ""
+
+#: nazioni.gd:21
+msgid "Mali"
 msgstr ""
 
 #: esultanze.gd:16
@@ -2782,6 +2894,10 @@ msgstr ""
 msgid "Marcatura stretta"
 msgstr ""
 
+#: nazioni.gd:20
+msgid "Marocco"
+msgstr ""
+
 #: aspetto.gd:30
 msgid "Marrone"
 msgstr ""
@@ -2806,10 +2922,6 @@ msgstr ""
 msgid "Medio"
 msgstr ""
 
-#: nomi_calciatori.gd:163
-msgid "Mediterraneo e Medio Oriente"
-msgstr ""
-
 #: segnaposto.gd:127
 msgid "Menlo"
 msgstr ""
@@ -2818,7 +2930,11 @@ msgstr ""
 msgid "Mercato"
 msgstr ""
 
-#: gioco.gd:383
+#: nazioni.gd:17
+msgid "Messico"
+msgstr ""
+
+#: gioco.gd:384
 msgid "Meteo"
 msgstr ""
 
@@ -2946,6 +3062,10 @@ msgstr ""
 msgid "Nessuno"
 msgstr ""
 
+#: rosa.gd:267, rosa.gd:522
+msgid "Nessuno in tribuna: i giocatori nuovi arrivano qui quando la panchina è piena."
+msgstr ""
+
 #: meteo.gd:30
 msgid "Neve"
 msgstr ""
@@ -2958,6 +3078,10 @@ msgstr ""
 msgid "Niente tiro"
 msgstr ""
 
+#: nazioni.gd:21
+msgid "Nigeria"
+msgstr ""
+
 #: aspetto.gd:30
 msgid "Nocciola"
 msgstr ""
@@ -2966,12 +3090,16 @@ msgstr ""
 msgid "Nome"
 msgstr ""
 
-#: gioco.gd:462
+#: gioco.gd:463, gioco.gd:1853
 msgid "Nomi"
 msgstr ""
 
 #: impostazioni.gd:27
 msgid "Nomi sopra i giocatori"
+msgstr ""
+
+#: rosa.gd:487
+msgid "Non convocati: trascinane uno sulla panchina qui sotto."
 msgstr ""
 
 #: rete_lan.gd:75
@@ -2990,12 +3118,12 @@ msgstr ""
 msgid "Nord"
 msgstr ""
 
-#: nomi_calciatori.gd:163
-msgid "Nord Europa"
-msgstr ""
-
 #: fisico.gd:21, impostazioni.gd:25
 msgid "Normale"
+msgstr ""
+
+#: nazioni.gd:19
+msgid "Norvegia"
 msgstr ""
 
 #: meteo.gd:31
@@ -3010,7 +3138,7 @@ msgstr ""
 msgid "Numero di maglia"
 msgstr ""
 
-#: carriera.gd:1161
+#: carriera.gd:1329
 msgid "Nuova %d"
 msgstr ""
 
@@ -3018,7 +3146,7 @@ msgstr ""
 msgid "Nuova carriera"
 msgstr ""
 
-#: gioco.gd:1123, hud_partita.gd:864
+#: gioco.gd:1124, hud_partita.gd:864
 msgid "Nuova partita"
 msgstr ""
 
@@ -3070,7 +3198,7 @@ msgstr ""
 msgid "Offerta accettata: %s arriva in rosa!"
 msgstr ""
 
-#: mercato_squadre.gd:377
+#: mercato_squadre.gd:378
 msgid "Offerta non più valida"
 msgstr ""
 
@@ -3102,19 +3230,19 @@ msgstr ""
 msgid "Oggi %d/%d fatti · ★ %d traguardi"
 msgstr ""
 
-#: pacchetti.gd:170
+#: pacchetti.gd:175
 msgid "Ogni %d pacchetti di questo tipo uno ha un giocatore assicurato da %d a %d."
 msgstr ""
 
-#: pacchetti.gd:157
+#: pacchetti.gd:162
 msgid "Ogni carta"
 msgstr ""
 
-#: guida.gd:51
+#: guida.gd:52
 msgid "Ogni giorno tre obiettivi nuovi: completali giocando per avere crediti."
 msgstr ""
 
-#: guida.gd:45
+#: guida.gd:46
 msgid "Ogni pacchetto ha giocatori nuovi: più costa, più sono forti. Ogni 10 dello stesso tipo, uno forte è assicurato."
 msgstr ""
 
@@ -3122,7 +3250,7 @@ msgstr ""
 msgid "Ognuno segue da vicino il suo avversario per tutto il campo."
 msgstr ""
 
-#: nomi_calciatori.gd:163
+#: nazioni.gd:18
 msgid "Olanda"
 msgstr ""
 
@@ -3146,7 +3274,7 @@ msgstr ""
 msgid "Opzione"
 msgstr ""
 
-#: gioco.gd:1841
+#: gioco.gd:1843
 msgid "Ora sei pronto per il campionato"
 msgstr ""
 
@@ -3178,11 +3306,11 @@ msgstr ""
 msgid "P. Valsecchi"
 msgstr ""
 
-#: carriera.gd:705, carriera.gd:705, cambi_partita.gd:26
+#: carriera.gd:717, carriera.gd:717, cambi_partita.gd:27
 msgid "PADC"
 msgstr ""
 
-#: rosa.gd:165
+#: rosa.gd:207, rosa.gd:451, rosa.gd:453
 msgid "PANCHINA"
 msgstr ""
 
@@ -3194,7 +3322,7 @@ msgstr ""
 msgid "PAS"
 msgstr ""
 
-#: carriera.gd:344, rosa_logica.gd:22
+#: carriera.gd:352, rosa_logica.gd:22
 msgid "PDCA"
 msgstr ""
 
@@ -3206,7 +3334,7 @@ msgstr ""
 msgid "PP"
 msgstr ""
 
-#: pacchetti.gd:150
+#: pacchetti.gd:155
 msgid "PROBABILITÀ"
 msgstr ""
 
@@ -3230,8 +3358,12 @@ msgstr ""
 msgid "Pacchetti"
 msgstr ""
 
-#: pacchetti.gd:245
+#: pacchetti.gd:254
 msgid "Pacchetto [b]%s[/b] · rosa [b]%d/%d[/b]%s"
+msgstr ""
+
+#: pacchetti.gd:252
+msgid "Pacchetto [b]%s[/b] · rosa [b]%d[/b]"
 msgstr ""
 
 #: pacchetti.gd:221
@@ -3254,12 +3386,16 @@ msgstr ""
 msgid "Palo di {n}!"
 msgstr ""
 
-#: cronaca.gd:35, gioco.gd:737, prove_tiro.gd:320
+#: cronaca.gd:35, gioco.gd:738, prove_tiro.gd:320
 msgid "Palo!"
 msgstr ""
 
-#: rosa.gd:282, rosa.gd:839
+#: rosa.gd:60, rosa.gd:360, rosa.gd:1132
 msgid "Panchina"
+msgstr ""
+
+#: carriera.gd:964
+msgid "Panchina piena (massimo %d): trascinalo su uno della panchina"
 msgstr ""
 
 #: mercato.gd:296, tema_menu.gd:201
@@ -3286,11 +3422,11 @@ msgstr ""
 msgid "Parata di {o}!"
 msgstr ""
 
-#: gioco.gd:734
+#: gioco.gd:735
 msgid "Parata!"
 msgstr ""
 
-#: statistiche.gd:93, gioco.gd:1131
+#: statistiche.gd:93, gioco.gd:1132
 msgid "Parate"
 msgstr ""
 
@@ -3298,7 +3434,7 @@ msgstr ""
 msgid "Parato, respinto o fuori"
 msgstr ""
 
-#: gioco.gd:1127
+#: gioco.gd:1128
 msgid "Pareggio"
 msgstr ""
 
@@ -3326,7 +3462,7 @@ msgstr ""
 msgid "Passaggi riusciti"
 msgstr ""
 
-#: allenamento.gd:63, bot_allenamento.gd:35
+#: allenamento.gd:64, bot_allenamento.gd:34
 msgid "Passaggio a effetto"
 msgstr ""
 
@@ -3338,7 +3474,7 @@ msgstr ""
 msgid "Passaggio lungo"
 msgstr ""
 
-#: allenamento.gd:57, bot_allenamento.gd:35
+#: allenamento.gd:58, bot_allenamento.gd:34
 msgid "Passaggio rasoterra"
 msgstr ""
 
@@ -3390,6 +3526,10 @@ msgstr ""
 msgid "Polo"
 msgstr ""
 
+#: nazioni.gd:19
+msgid "Polonia"
+msgstr ""
+
 #: meteo.gd:31, meteo.gd:144
 msgid "Pomeriggio"
 msgstr ""
@@ -3410,11 +3550,11 @@ msgstr ""
 msgid "Portiere libero"
 msgstr ""
 
-#: nomi_calciatori.gd:162
-msgid "Portogallo e Brasile"
+#: nazioni.gd:17
+msgid "Portogallo"
 msgstr ""
 
-#: dopo_partita.gd:74, statistiche.gd:85, gioco.gd:1130
+#: dopo_partita.gd:74, statistiche.gd:85, gioco.gd:1131
 msgid "Possesso"
 msgstr ""
 
@@ -3426,7 +3566,7 @@ msgstr ""
 msgid "Potenza di tiro"
 msgstr ""
 
-#: pacchetti.gd:289
+#: pacchetti.gd:298
 msgid "Potenzia"
 msgstr ""
 
@@ -3526,11 +3666,11 @@ msgstr ""
 msgid "Pro"
 msgstr ""
 
-#: pacchetti.gd:106
+#: pacchetti.gd:111
 msgid "Probabilità ▴"
 msgstr ""
 
-#: pacchetti.gd:106
+#: pacchetti.gd:111
 msgid "Probabilità ▾"
 msgstr ""
 
@@ -3554,7 +3694,7 @@ msgstr ""
 msgid "Protegge palla spalle alla porta e scarica sui compagni."
 msgstr ""
 
-#: gioco.gd:251
+#: gioco.gd:252
 msgid "Prova"
 msgstr ""
 
@@ -3574,11 +3714,11 @@ msgstr ""
 msgid "Punizioni"
 msgstr ""
 
-#: rosa.gd:37
+#: rosa.gd:46
 msgid "Punizioni lontane"
 msgstr ""
 
-#: rosa.gd:37
+#: rosa.gd:46
 msgid "Punizioni vicine"
 msgstr ""
 
@@ -3606,7 +3746,7 @@ msgstr ""
 msgid "Quando abbiamo palla scende tra i due centrali e fa partire l'azione."
 msgstr ""
 
-#: allenamento.gd:90
+#: allenamento.gd:91
 msgid "Quando arrivi addosso a un difensore la visuale si abbassa e il tempo rallenta: puoi <b>passare</b> a un compagno libero oppure toccare <b>Dribbling</b> in basso: il tuo giocatore punta il difensore e lo salta quando gli arriva vicino."
 msgstr ""
 
@@ -3622,7 +3762,7 @@ msgstr ""
 msgid "Quando attacchiamo si alza fino a metà campo."
 msgstr ""
 
-#: allenamento.gd:104
+#: allenamento.gd:105
 msgid "Quando l'avversario tira la visuale va dietro la tua porta e il tempo <b>si ferma per 3 secondi</b>: il <b>bersaglio rosso</b> sulla porta mostra dove arriva la palla, più o meno. <b>Tira una linea dal portiere al punto della porta</b> dove vuoi tuffarti: alzato il dito il tempo riparte e il portiere va lì. Un tiro forte nell'angolo lontano può restare imprendibile; senza linea il portiere fa da solo, ma in ritardo."
 msgstr ""
 
@@ -3650,15 +3790,15 @@ msgstr ""
 msgid "Quando ti avvicini a un difensore la visuale si abbassa e il tempo rallenta: <b>disegna fino a un compagno</b> (uno qualunque) per passare, oppure tocca <b>Dribbling</b> per saltarlo. Se invece un avversario ti arriva <b>alla pari o alle spalle</b> il tempo rallenta e compare <b>Scatto</b>: il tuo giocatore si stacca e prosegue dritto (oppure passi disegnando fino a un compagno). Trascinando il dito di lato sul campo giri la visuale."
 msgstr ""
 
-#: allenamento.gd:103
+#: allenamento.gd:104
 msgid "Quando tira, il tempo si ferma: linea dal portiere al bersaglio."
 msgstr ""
 
-#: guida.gd:74
+#: guida.gd:75
 msgid "Quanto dura ogni tempo della partita."
 msgstr ""
 
-#: guida.gd:75
+#: guida.gd:76
 msgid "Quanto sono forti gli avversari."
 msgstr ""
 
@@ -3670,7 +3810,11 @@ msgstr ""
 msgid "Quercia"
 msgstr ""
 
-#: guida.gd:48
+#: guida.gd:43
+msgid "Questo tasto cambia la vista: Titolari, Panchina e Tribuna, dove stanno tutte le altre carte del club. Trascina uno della tribuna sulla panchina per convocarlo."
+msgstr ""
+
+#: guida.gd:49
 msgid "Qui compri altri crediti (per ora è una prova: non si paga niente)."
 msgstr ""
 
@@ -3678,11 +3822,11 @@ msgstr ""
 msgid "Qui guardi un video breve per avere crediti in più, due volte al giorno."
 msgstr ""
 
-#: guida.gd:77
+#: guida.gd:78
 msgid "Qui rivedi questa guida quando vuoi."
 msgstr ""
 
-#: guida.gd:55
+#: guida.gd:56
 msgid "Qui scegli la divisione da guardare."
 msgstr ""
 
@@ -3694,6 +3838,10 @@ msgstr ""
 msgid "RAM libera %.0f MB"
 msgstr ""
 
+#: nazioni.gd:21
+msgid "RD del Congo"
+msgstr ""
+
 #: allenamento_libero.gd:52
 msgid "RECORD"
 msgstr ""
@@ -3702,7 +3850,7 @@ msgstr ""
 msgid "RES"
 msgstr ""
 
-#: gioco.gd:836
+#: gioco.gd:837
 msgid "RIGORE!"
 msgstr ""
 
@@ -3742,7 +3890,7 @@ msgstr ""
 msgid "Recupera 6 palloni (contrasti e intercetti)"
 msgstr ""
 
-#: allenamento.gd:81, bot_allenamento.gd:53
+#: allenamento.gd:82, bot_allenamento.gd:53
 msgid "Recupera palla"
 msgstr ""
 
@@ -3752,6 +3900,10 @@ msgstr ""
 
 #: istruzioni.gd:60
 msgid "Regista basso"
+msgstr ""
+
+#: nazioni.gd:19
+msgid "Repubblica Ceca"
 msgstr ""
 
 #: sottostat.gd:26
@@ -3766,7 +3918,7 @@ msgstr ""
 msgid "Respinta"
 msgstr ""
 
-#: gioco.gd:681
+#: gioco.gd:682
 msgid "Respinta!"
 msgstr ""
 
@@ -3830,7 +3982,7 @@ msgstr ""
 msgid "Retrocessione"
 msgstr ""
 
-#: gioco.gd:726
+#: gioco.gd:727
 msgid "Retropassaggio: solo coi piedi"
 msgstr ""
 
@@ -3882,7 +4034,7 @@ msgstr ""
 msgid "Rigori"
 msgstr ""
 
-#: rosa.gd:37
+#: rosa.gd:46
 msgid "Rigorista"
 msgstr ""
 
@@ -3914,67 +4066,67 @@ msgstr ""
 msgid "Riprova"
 msgstr ""
 
-#: allenamento.gd:49
+#: allenamento.gd:50
 msgid "Riprova: <b>tira la linea</b> dal portiere al bersaglio rosso."
 msgstr ""
 
-#: allenamento.gd:45
+#: allenamento.gd:46
 msgid "Riprova: dribbling <b>fallito</b>."
 msgstr ""
 
-#: allenamento.gd:41
+#: allenamento.gd:42
 msgid "Riprova: finisci la linea <b>dentro la porta</b>."
 msgstr ""
 
-#: allenamento.gd:40
+#: allenamento.gd:41
 msgid "Riprova: finisci la linea <b>sul compagno</b>, non in porta."
 msgstr ""
 
-#: allenamento.gd:48
+#: allenamento.gd:49
 msgid "Riprova: gol. <b>Tira la linea</b> dal portiere al bersaglio."
 msgstr ""
 
-#: allenamento.gd:42
+#: allenamento.gd:43
 msgid "Riprova: il passaggio <b>non è arrivato</b> al compagno."
 msgstr ""
 
-#: allenamento.gd:37
+#: allenamento.gd:38
 msgid "Riprova: il passaggio è rimasto <b>basso</b>. <b>Curva di più</b> la linea."
 msgstr ""
 
-#: allenamento.gd:35
+#: allenamento.gd:36
 msgid "Riprova: la linea era <b>curva</b>. Falla <b>dritta</b>."
 msgstr ""
 
-#: allenamento.gd:38
+#: allenamento.gd:39
 msgid "Riprova: la linea era <b>curva</b>. Per il tiro rasoterra falla <b>dritta</b>."
 msgstr ""
 
-#: allenamento.gd:39
+#: allenamento.gd:40
 msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per il tiro a giro."
 msgstr ""
 
-#: allenamento.gd:36
+#: allenamento.gd:37
 msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per scavalcare il difensore."
 msgstr ""
 
-#: allenamento.gd:44
+#: allenamento.gd:45
 msgid "Riprova: palla <b>fuori</b>."
 msgstr ""
 
-#: allenamento.gd:43
+#: allenamento.gd:44
 msgid "Riprova: palla <b>persa</b>."
 msgstr ""
 
-#: allenamento.gd:46
+#: allenamento.gd:47
 msgid "Riprova: qui tocca <b>Dribbling</b>."
 msgstr ""
 
-#: allenamento.gd:47
+#: allenamento.gd:48
 msgid "Riprova: qui tocca <b>Scatto</b>."
 msgstr ""
 
-#: rosa.gd:947, tema_menu.gd:213
+#: rosa.gd:1246, tema_menu.gd:213
 msgid "Riquadro"
 msgstr ""
 
@@ -4002,6 +4154,10 @@ msgstr ""
 msgid "Robusto"
 msgstr ""
 
+#: nazioni.gd:20
+msgid "Romania"
+msgstr ""
+
 #: stemma_dati.gd:18
 msgid "Rombo"
 msgstr ""
@@ -4010,15 +4166,19 @@ msgstr ""
 msgid "Rombo largo: mediano, due esterni, trequartista e due punte."
 msgstr ""
 
-#: hub.gd:88, rosa.gd:74
+#: hub.gd:88, rosa.gd:102
 msgid "Rosa"
 msgstr ""
 
-#: rosa.gd:171
+#: rosa.gd:232
+msgid "Rosa %d"
+msgstr ""
+
+#: rosa.gd:234
 msgid "Rosa %d/24"
 msgstr ""
 
-#: carriera.gd:858, mercato_squadre.gd:226
+#: carriera.gd:1025, mercato_squadre.gd:226
 msgid "Rosa al completo (massimo 24)"
 msgstr ""
 
@@ -4026,7 +4186,7 @@ msgstr ""
 msgid "Rosa confetto"
 msgstr ""
 
-#: rosa.gd:87, hud_partita.gd:812, hud_partita.gd:832
+#: rosa.gd:116, hud_partita.gd:812, hud_partita.gd:832
 msgid "Rosa e tattica"
 msgstr ""
 
@@ -4078,6 +4238,10 @@ msgstr ""
 msgid "Ruota"
 msgstr ""
 
+#: nazioni.gd:20
+msgid "Russia"
+msgstr ""
+
 #: squadre_prova.gd:14
 msgid "S. Galvani"
 msgstr ""
@@ -4118,7 +4282,7 @@ msgstr ""
 msgid "Sale vicino alle punte ed entra in area sui cross e sui tiri."
 msgstr ""
 
-#: apertura_pacchetto.gd:100, come_si_gioca.gd:62, velo_guida.gd:70
+#: apertura_pacchetto.gd:101, come_si_gioca.gd:62, velo_guida.gd:70
 msgid "Salta"
 msgstr ""
 
@@ -4142,11 +4306,11 @@ msgstr ""
 msgid "Salva"
 msgstr ""
 
-#: rosa.gd:652
+#: rosa.gd:938
 msgid "Salva qui la squadra di adesso"
 msgstr ""
 
-#: rosa.gd:733
+#: rosa.gd:1019
 msgid "Salvata nella formazione %d"
 msgstr ""
 
@@ -4170,7 +4334,7 @@ msgstr ""
 msgid "Scacchi"
 msgstr ""
 
-#: rosa.gd:976
+#: rosa.gd:1275
 msgid "Scambia"
 msgstr ""
 
@@ -4182,35 +4346,35 @@ msgstr ""
 msgid "Scarpe del campione"
 msgstr ""
 
-#: pacchetti.gd:293, rosa.gd:910
+#: pacchetti.gd:302, rosa.gd:1203
 msgid "Scarta +%d"
 msgstr ""
 
-#: pacchetti.gd:255
+#: pacchetti.gd:264
 msgid "Scarta tutti +%d"
 msgstr ""
 
-#: pacchetti.gd:364
+#: pacchetti.gd:373
 msgid "Scartati: +%d crediti"
 msgstr ""
 
-#: pacchetti.gd:327, rosa.gd:563
+#: pacchetti.gd:336, rosa.gd:849
 msgid "Scartato: +%d crediti"
 msgstr ""
 
-#: allenamento.gd:95, bot_allenamento.gd:61, hud_partita.gd:535
+#: allenamento.gd:96, bot_allenamento.gd:61, hud_partita.gd:535
 msgid "Scatto"
 msgstr ""
 
-#: gioco.gd:702
+#: gioco.gd:703
 msgid "Scatto!"
 msgstr ""
 
-#: guida.gd:63
+#: guida.gd:64
 msgid "Scegli l'avversario: le palline dicono quanto è forte. Non conta per il campionato."
 msgstr ""
 
-#: guida.gd:66
+#: guida.gd:67
 msgid "Scegli una prova: tiri, punizioni o rigori. Fai più punti che puoi per battere il record."
 msgstr ""
 
@@ -4226,8 +4390,12 @@ msgstr ""
 msgid "Scia"
 msgstr ""
 
-#: gioco.gd:1127, hud_partita.gd:844
+#: gioco.gd:1128, hud_partita.gd:844
 msgid "Sconfitta"
+msgstr ""
+
+#: nazioni.gd:18
+msgid "Scozia"
 msgstr ""
 
 #: stemma_dati.gd:23
@@ -4254,11 +4422,11 @@ msgstr ""
 msgid "Se ha spazio sale col pallone fino a centrocampo."
 msgstr ""
 
-#: allenamento.gd:65
+#: allenamento.gd:66
 msgid "Se in mezzo c'è un avversario <b>curva la linea</b>: la palla gira dal lato della curva e <b>si alza</b>, scavalcando chi sta in mezzo. Più curvi, più va alta. Una linea appena storta resta un passaggio rasoterra."
 msgstr ""
 
-#: allenamento.gd:97
+#: allenamento.gd:98
 msgid "Se un avversario ti arriva <b>alla pari o alle spalle</b> il tempo rallenta e in basso compare <b>Scatto</b>: toccalo e il tuo giocatore si stacca e prosegue dritto. Puoi anche <b>passare</b> disegnando fino a un compagno. Con l'avversario davanti, invece, si dribbla o si passa."
 msgstr ""
 
@@ -4330,19 +4498,27 @@ msgstr ""
 msgid "Sempre sul filo del fuorigioco, scatta alle spalle dei difensori."
 msgstr ""
 
+#: nazioni.gd:21
+msgid "Senegal"
+msgstr ""
+
 #: aspetto.gd:46
 msgid "Senza maniche"
+msgstr ""
+
+#: nazioni.gd:19
+msgid "Serbia"
 msgstr ""
 
 #: meteo.gd:30, meteo.gd:144
 msgid "Sereno"
 msgstr ""
 
-#: carriera.gd:902
+#: carriera.gd:1070
 msgid "Serve almeno un portiere"
 msgstr ""
 
-#: carriera.gd:895
+#: carriera.gd:1063
 msgid "Servono almeno 14 giocatori in rosa"
 msgstr ""
 
@@ -4378,7 +4554,7 @@ msgstr ""
 msgid "Si tira coi gesti della partita: linea che finisce in porta, curvala per l'effetto. Gol = %d punti, vicino al palo +%d, sotto la traversa +%d."
 msgstr ""
 
-#: gioco.gd:694
+#: gioco.gd:695
 msgid "Si torna alla punizione"
 msgstr ""
 
@@ -4390,8 +4566,16 @@ msgstr ""
 msgid "Sicuro? Tocca di nuovo per cancellare tutto"
 msgstr ""
 
+#: nazioni.gd:22
+msgid "Sierra Leone"
+msgstr ""
+
 #: editor.gd:21
 msgid "Simbolo"
+msgstr ""
+
+#: nazioni.gd:19
+msgid "Slovenia"
 msgstr ""
 
 #: fisico.gd:21
@@ -4402,7 +4586,7 @@ msgstr ""
 msgid "Soldi"
 msgstr ""
 
-#: carriera.gd:860, mercato_squadre.gd:228
+#: carriera.gd:1027, mercato_squadre.gd:228
 msgid "Soldi insufficienti"
 msgstr ""
 
@@ -4434,11 +4618,11 @@ msgstr ""
 msgid "Sovrapposizione"
 msgstr ""
 
-#: nomi_calciatori.gd:162
+#: nazioni.gd:17
 msgid "Spagna"
 msgstr ""
 
-#: allenamento.gd:145
+#: allenamento.gd:146
 msgid "Sparring %d"
 msgstr ""
 
@@ -4458,7 +4642,7 @@ msgstr ""
 msgid "Spiga"
 msgstr ""
 
-#: gioco.gd:683
+#: gioco.gd:684
 msgid "Sponda!"
 msgstr ""
 
@@ -4470,7 +4654,7 @@ msgstr ""
 msgid "Squadra"
 msgstr ""
 
-#: carriera.gd:308, carriera.gd:325
+#: carriera.gd:315, carriera.gd:332
 msgid "Squadra "
 msgstr ""
 
@@ -4498,11 +4682,15 @@ msgstr ""
 msgid "Stagione finita"
 msgstr ""
 
-#: mercato.gd:312, statistiche_giocatore.gd:115, tema_menu.gd:209
+#: mercato.gd:312, statistiche_giocatore.gd:130, tema_menu.gd:209
 msgid "Stat"
 msgstr ""
 
-#: mercato.gd:100, rosa.gd:890, statistiche.gd:31
+#: nazioni.gd:22
+msgid "Stati Uniti"
+msgstr ""
+
+#: mercato.gd:100, rosa.gd:1183, statistiche.gd:31
 msgid "Statistiche"
 msgstr ""
 
@@ -4526,11 +4714,11 @@ msgstr ""
 msgid "Stile della divisa"
 msgstr ""
 
-#: rosa.gd:687
+#: rosa.gd:973
 msgid "Stile difensivo"
 msgstr ""
 
-#: rosa.gd:687
+#: rosa.gd:973
 msgid "Stile offensivo"
 msgstr ""
 
@@ -4554,10 +4742,6 @@ msgstr ""
 msgid "Sud"
 msgstr ""
 
-#: nomi_calciatori.gd:162
-msgid "Sudamerica"
-msgstr ""
-
 #: skill.gd:26
 msgid "Suola"
 msgstr ""
@@ -4568,6 +4752,14 @@ msgstr ""
 
 #: skill.gd:24
 msgid "Suola indietro e via"
+msgstr ""
+
+#: nazioni.gd:18
+msgid "Svezia"
+msgstr ""
+
+#: nazioni.gd:18
+msgid "Svizzera"
 msgstr ""
 
 #: squadre_prova.gd:14
@@ -4586,7 +4778,7 @@ msgstr ""
 msgid "TAG|%d|%s"
 msgstr ""
 
-#: sigla, carriera.gd:117, carriera.gd:117
+#: sigla, carriera.gd:124, carriera.gd:124
 msgid "TD"
 msgstr ""
 
@@ -4602,7 +4794,11 @@ msgstr ""
 msgid "TORNA AL RISULTATO"
 msgstr ""
 
-#: sigla, carriera.gd:117, obiettivi.gd:80
+#: rosa.gd:218, rosa.gd:487
+msgid "TRIBUNA"
+msgstr ""
+
+#: sigla, carriera.gd:124, obiettivi.gd:80
 msgid "TS"
 msgstr ""
 
@@ -4662,11 +4858,11 @@ msgstr ""
 msgid "Tiene il suo posto dietro le punte."
 msgstr ""
 
-#: pacchetti.gd:279
+#: pacchetti.gd:288
 msgid "Tieni"
 msgstr ""
 
-#: pacchetti.gd:248
+#: pacchetti.gd:257
 msgid "Tieni tutti"
 msgstr ""
 
@@ -4682,7 +4878,7 @@ msgstr ""
 msgid "Tira il tuo campione: [color=#ffd93d][b]%s[/b][/color] · Tiro %d"
 msgstr ""
 
-#: dopo_partita.gd:72, statistiche.gd:86, gioco.gd:1129
+#: dopo_partita.gd:72, statistiche.gd:86, gioco.gd:1130
 msgid "Tiri"
 msgstr ""
 
@@ -4702,7 +4898,7 @@ msgstr ""
 msgid "Tiro"
 msgstr ""
 
-#: allenamento.gd:75, bot_allenamento.gd:44
+#: allenamento.gd:76, bot_allenamento.gd:43
 msgid "Tiro a giro"
 msgstr ""
 
@@ -4710,8 +4906,12 @@ msgstr ""
 msgid "Tiro di {n}: fuori di poco."
 msgstr ""
 
-#: allenamento.gd:69, bot_allenamento.gd:44
+#: allenamento.gd:70, bot_allenamento.gd:43
 msgid "Tiro rasoterra"
+msgstr ""
+
+#: rosa.gd:60
+msgid "Titolari"
 msgstr ""
 
 #: classifica.gd:54
@@ -4722,15 +4922,15 @@ msgstr ""
 msgid "Tocca di nuovo per confermare"
 msgstr ""
 
-#: apertura_pacchetto.gd:99
+#: apertura_pacchetto.gd:100
 msgid "Tocca per aprire"
 msgstr ""
 
-#: apertura_pacchetto.gd:275
+#: apertura_pacchetto.gd:276
 msgid "Tocca per continuare"
 msgstr ""
 
-#: apertura_pacchetto.gd:275
+#: apertura_pacchetto.gd:276
 msgid "Tocca per finire"
 msgstr ""
 
@@ -4746,11 +4946,11 @@ msgstr ""
 msgid "Tocca un giocatore per vedere le sue statistiche. Ai titolari dai le Istruzioni: come deve giocare nel suo posto."
 msgstr ""
 
-#: rosa.gd:612
+#: rosa.gd:898
 msgid "Tocca un giocatore per vederlo, trascinalo su un altro per scambiarli."
 msgstr ""
 
-#: rosa.gd:571
+#: rosa.gd:857
 msgid "Tolto dalla vendita"
 msgstr ""
 
@@ -4762,7 +4962,7 @@ msgstr ""
 msgid "Tondo"
 msgstr ""
 
-#: rosa.gd:202
+#: rosa.gd:280
 msgid "Torna alla partita"
 msgstr ""
 
@@ -4794,16 +4994,24 @@ msgstr ""
 msgid "Tramonto"
 msgstr ""
 
-#: rosa.gd:610
+#: rosa.gd:451
+msgid "Trascina uno della panchina su un titolare per il cambio."
+msgstr ""
+
+#: rosa.gd:896
 msgid "Trascina uno della panchina su un titolare per il cambio: restano %d cambi su %d."
 msgstr ""
 
-#: rosa.gd:875
+#: rosa.gd:1168
 msgid "Trascinalo su un altro per scambiarli"
 msgstr ""
 
-#: rosa.gd:390
+#: rosa.gd:650
 msgid "Trascinalo su un giocatore in campo"
+msgstr ""
+
+#: rosa.gd:650
+msgid "Trascinalo su uno della panchina"
 msgstr ""
 
 #: core.gd:70
@@ -4834,6 +5042,10 @@ msgstr ""
 msgid "Trequartista"
 msgstr ""
 
+#: rosa.gd:60, rosa.gd:360, rosa.gd:489
+msgid "Tribuna"
+msgstr ""
+
 #: skill.gd:33
 msgid "Triplo elastico"
 msgstr ""
@@ -4846,8 +5058,16 @@ msgstr ""
 msgid "Tuffo"
 msgstr ""
 
+#: nazioni.gd:20
+msgid "Tunisia"
+msgstr ""
+
 #: skill.gd:39
 msgid "Tunnel"
+msgstr ""
+
+#: nazioni.gd:20
+msgid "Turchia"
 msgstr ""
 
 #: mercato.gd:16
@@ -4862,7 +5082,7 @@ msgstr ""
 msgid "Tutti gli obiettivi di oggi"
 msgstr ""
 
-#: pacchetti.gd:350
+#: pacchetti.gd:359
 msgid "Tutti presi"
 msgstr ""
 
@@ -4870,8 +5090,12 @@ msgstr ""
 msgid "Tutto pronto! Premi GIOCA per la prima partita di campionato."
 msgstr ""
 
-#: carta_giocatore.gd:238
+#: carta_giocatore.gd:249
 msgid "USCITO"
+msgstr ""
+
+#: nazioni.gd:20
+msgid "Ucraina"
 msgstr ""
 
 #: hub.gd:236
@@ -4898,12 +5122,16 @@ msgstr ""
 msgid "Un po' largo e un po' dentro, secondo l'azione."
 msgstr ""
 
-#: allenamento.gd:71
+#: allenamento.gd:72
 msgid "Una linea che <b>finisce dentro la porta</b> è un tiro. Se è <b>dritta</b> il tiro è <b>rasoterra</b>, forte e teso verso il punto dove l'hai finita."
 msgstr ""
 
 #: nuova_carriera.gd:89
 msgid "Una nuova carriera sostituisce quella salvata."
+msgstr ""
+
+#: nazioni.gd:20
+msgid "Ungheria"
 msgstr ""
 
 #: stili.gd:183
@@ -4914,7 +5142,11 @@ msgstr ""
 msgid "Uno va sul portatore, gli altri tengono la posizione."
 msgstr ""
 
-#: rosa.gd:651
+#: nazioni.gd:17
+msgid "Uruguay"
+msgstr ""
+
+#: rosa.gd:937
 msgid "Usa questa formazione"
 msgstr ""
 
@@ -4954,11 +5186,11 @@ msgstr ""
 msgid "Va addosso ai difensori quando impostano."
 msgstr ""
 
-#: statistiche_giocatore.gd:156
+#: statistiche_giocatore.gd:171
 msgid "Valore"
 msgstr ""
 
-#: gioco.gd:691, gioco.gd:848, gioco.gd:851
+#: gioco.gd:692, gioco.gd:849, gioco.gd:852
 msgid "Vantaggio!"
 msgstr ""
 
@@ -4990,7 +5222,7 @@ msgstr ""
 msgid "Versione %s"
 msgstr ""
 
-#: pacchetti.gd:181
+#: pacchetti.gd:186
 msgid "Versione di prova: nessun pagamento, i crediti arrivano subito. Nel gioco sull'App Store qui si pagherà davvero."
 msgstr ""
 
@@ -5078,7 +5310,7 @@ msgstr ""
 msgid "Viso"
 msgstr ""
 
-#: gioco.gd:1127, hud_partita.gd:844
+#: gioco.gd:1128, hud_partita.gd:844
 msgid "Vittoria!"
 msgstr ""
 
@@ -5086,7 +5318,7 @@ msgstr ""
 msgid "Voto da 4 a 10: base 6, più per gol, assist, dribbling, contrasti e parate, meno per gol subiti e palle perse; il risultato conta un po'."
 msgstr ""
 
-#: rosa.gd:645
+#: rosa.gd:931
 msgid "Vuota: tocca per salvarci la squadra di adesso."
 msgstr ""
 
@@ -5106,11 +5338,15 @@ msgstr ""
 msgid "ZXCVBNM.-"
 msgstr ""
 
-#: carriera.gd:440, carriera.gd:1162
+#: nazioni.gd:22
+msgid "Zambia"
+msgstr ""
+
+#: carriera.gd:450, carriera.gd:1330
 msgid "[^A-Za-z]"
 msgstr ""
 
-#: carriera.gd:429
+#: carriera.gd:439
 msgid "[^A-Za-zÀ-ú]"
 msgstr ""
 
@@ -5146,8 +5382,12 @@ msgstr ""
 msgid "[center]forza [color=#eef3fb][b]%d[/b][/color][/center]"
 msgstr ""
 
-#: pacchetti.gd:68
+#: pacchetti.gd:72
 msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d/%d[/b]"
+msgstr ""
+
+#: pacchetti.gd:70
+msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d[/b]"
 msgstr ""
 
 #: dopo_partita.gd:324
@@ -5206,7 +5446,7 @@ msgstr ""
 msgid "[font_size=11][color=#ffe14a][b]%s · TENTATIVO %d DI %d[/b][/color][/font_size]\n"
 msgstr ""
 
-#: rosa.gd:585
+#: rosa.gd:871
 msgid "[font_size=13]Forza squadra [/font_size][font_size=20][color=#ffd93d][b]%d[/b][/color][/font_size]"
 msgstr ""
 
@@ -5214,11 +5454,11 @@ msgstr ""
 msgid "^.*\\.\\s*"
 msgstr ""
 
-#: gioco.gd:1897
+#: gioco.gd:1914
 msgid "allenamento: %s · lezione %d di %d · prove riuscite %d · per lezione %s"
 msgstr ""
 
-#: pacchetti.gd:165
+#: pacchetti.gd:170
 msgid "almeno un %s: %s"
 msgstr ""
 
@@ -5226,7 +5466,7 @@ msgstr ""
 msgid "ancora %d giornate"
 msgstr ""
 
-#: pacchetti.gd:288
+#: pacchetti.gd:297
 msgid "ancora %d per salire"
 msgstr ""
 
@@ -5262,7 +5502,7 @@ msgstr ""
 msgid "fatto ✓"
 msgstr ""
 
-#: gioco.gd:1151
+#: gioco.gd:1152
 msgid "fine partita %s %d - %d %s · tempo di gioco %.0f s · %s"
 msgstr ""
 
@@ -5278,7 +5518,7 @@ msgstr ""
 msgid "gioca:prove"
 msgstr ""
 
-#: duel.gd:251, duel.gd:331, match.gd:289
+#: duel.gd:259, duel.gd:339, match.gd:292
 msgid "gioco fermo"
 msgstr ""
 
@@ -5298,15 +5538,15 @@ msgstr ""
 msgid "in casa con"
 msgstr ""
 
-#: gioco.gd:1152, gioco.gd:1898, prove_tiro_regia.gd:131
+#: gioco.gd:1153, gioco.gd:1915, prove_tiro_regia.gd:131
 msgid "in corso"
 msgstr ""
 
-#: rosa.gd:208, rosa.gd:654, rosa.gd:736
+#: rosa.gd:286, rosa.gd:940, rosa.gd:1022
 msgid "istr:"
 msgstr ""
 
-#: rosa.gd:207, rosa.gd:788
+#: rosa.gd:285, rosa.gd:1074
 msgid "istr:%d"
 msgstr ""
 
@@ -5322,7 +5562,7 @@ msgstr ""
 msgid "menu provvisorio · schermata \"%s\""
 msgstr ""
 
-#: apertura_pacchetto.gd:108, apertura_pacchetto.gd:140, apertura_pacchetto.gd:361
+#: apertura_pacchetto.gd:109, apertura_pacchetto.gd:141, apertura_pacchetto.gd:362
 msgid "modulate:a"
 msgstr ""
 
@@ -5334,7 +5574,7 @@ msgstr ""
 msgid "nessun effetto"
 msgstr ""
 
-#: gioco.gd:1150
+#: gioco.gd:1151
 msgid "nomi sopra i giocatori (%s): %.3f ms a fotogramma\n"
 msgstr ""
 
@@ -5342,7 +5582,7 @@ msgstr ""
 msgid "non ha giocato"
 msgstr ""
 
-#: statistiche.gd:259, duel.gd:253, duel.gd:333
+#: statistiche.gd:259, duel.gd:261, duel.gd:341
 msgid "palla persa"
 msgstr ""
 
@@ -5350,7 +5590,7 @@ msgstr ""
 msgid "palle perse"
 msgstr ""
 
-#: rosa.gd:669, rosa.gd:721, rosa.gd:745
+#: rosa.gd:955, rosa.gd:1007, rosa.gd:1031
 msgid "piazzati:"
 msgstr ""
 
@@ -5370,11 +5610,11 @@ msgstr ""
 msgid "prove: niente"
 msgstr ""
 
-#: gioco.gd:1107
+#: gioco.gd:1108
 msgid "rete-prova: turni %d/%d, risultato %s / %s, %s, desync %s"
 msgstr ""
 
-#: rosa.gd:646, rosa.gd:724, rosa.gd:726
+#: rosa.gd:932, rosa.gd:1010, rosa.gd:1012
 msgid "slot:"
 msgstr ""
 
@@ -5386,7 +5626,7 @@ msgstr ""
 msgid "style."
 msgstr ""
 
-#: carriera.gd:432, carriera.gd:1155, carriera.gd:1159
+#: carriera.gd:442, carriera.gd:1323, carriera.gd:1327
 msgid "t%d"
 msgstr ""
 
@@ -5462,7 +5702,7 @@ msgstr ""
 msgid "{s} guadagna un calcio d'angolo."
 msgstr ""
 
-#: guida.gd:46
+#: guida.gd:47
 msgid "«Apri» lo compra coi crediti. Se trovi un giocatore che hai già, lui diventa più forte."
 msgstr ""
 
@@ -5478,7 +5718,7 @@ msgstr ""
 msgid "«Come si gioca» ti rispiega i comandi della partita quando vuoi."
 msgstr ""
 
-#: guida.gd:69
+#: guida.gd:70
 msgid "«Crea la sfida»: il tuo amico la trova sulla stessa rete Wi-Fi."
 msgstr ""
 
@@ -5486,7 +5726,7 @@ msgstr ""
 msgid "«Difesa»: come difende: pressing, catenaccio, a uomo o fuorigioco."
 msgstr ""
 
-#: guida.gd:70
+#: guida.gd:71
 msgid "«Entra in una sfida»: entri in quella creata dal tuo amico."
 msgstr ""
 
@@ -5498,7 +5738,7 @@ msgstr ""
 msgid "«Formazioni salvate»: salva fino a 5 formazioni con tattica e istruzioni, e ricaricale con un tocco."
 msgstr ""
 
-#: guida.gd:47
+#: guida.gd:48
 msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
 msgstr ""
 
@@ -5534,7 +5774,7 @@ msgstr ""
 msgid "● REPLAY"
 msgstr ""
 
-#: pacchetti.gd:276
+#: pacchetti.gd:285
 msgid "★ ASSICURATO"
 msgstr ""
 

@@ -3,8 +3,8 @@
 #
 # Crediti = i soldi della carriera (s.money, Luis: "soldi = crediti"): partite, premi e obiettivi danno crediti
 # come prima, più il bonus dell'accesso giornaliero (accesso()). Si compra un pacchetto, si apre subito
-# (animazione in scripts/menu/apertura_pacchetto.gd) e per ogni giocatore uscito si sceglie Tieni (entra in rosa,
-# al massimo Carriera.SQUAD_MAX), Potenzia (doppione di uno che ho già) o Scarta (crediti secondo la valutazione,
+# (animazione in scripts/menu/apertura_pacchetto.gd) e per ogni giocatore uscito si sceglie Tieni (entra in rosa:
+# senza limite, in panchina se c'è posto o in tribuna, Carriera.rosaInfinita), Potenzia (doppione di uno che ho già) o Scarta (crediti secondo la valutazione,
 # scarto()). Anche quelli della rosa si possono solo scartare (Rosa → Scarta): stesse regole della vecchia vendita
 # (mai il campione, almeno 14 in rosa e un portiere: Carriera.motivoNonVendibile).
 #
@@ -26,7 +26,7 @@ extends RefCounted
 const JS := preload("res://scripts/carriera/js.gd")
 const Asp := preload("res://scripts/carriera/aspetto.gd")
 const Sotto := preload("res://sim/sottostat.gd")
-const NomiCalciatori := preload("res://scripts/carriera/nomi_calciatori.gd")
+const Nazioni := preload("res://scripts/carriera/nazioni.gd")
 
 ## il mercato con le squadre resta nel codice ma non si vede (Luis 2026-12-01): niente casella nell'hub, niente
 ## offerte dopo le partite, nella Rosa "Scarta" al posto di "Cerca acquirenti"
@@ -344,13 +344,14 @@ static func tieni(c: RefCounted, k: int) -> String:
 		return "Giocatore non trovato"
 	if gemello(c, l[k]) != null:
 		return "Ce l'hai già: il doppione lo potenzia"
-	if c.s.squad.size() >= c.SQUAD_MAX:
+	if c.rosaPiena(): # solo come il web: nel gioco la rosa non ha limite (Carriera.rosaInfinita)
 		return Lingua.t("Rosa piena (massimo %d): scarta qualcuno") % c.SQUAD_MAX
 	var p: Dictionary = l[k]
 	p.erase("assicurato")
 	p.id = int(c.s.nextId)
 	c.s.nextId = int(c.s.nextId) + 1
 	c.s.squad.append(p)
+	c.nuovoInRosa(p.id) # in panchina se c'è posto, sennò in tribuna
 	_togli(c.s, k)
 	c.ensureNums()
 	c.fixLineup()
@@ -462,6 +463,7 @@ static func _porta_a(c: RefCounted, p: Dictionary, ovr: int) -> void:
 
 
 # ---------------------------------------------------------------- per l'animazione
-## provenienza per l'indizio dell'animazione (zona del cognome)
-static func zona(p: Dictionary) -> String:
-	return NomiCalciatori.zona(str(p.get("name", "")))
+## nazionalità per il primo indizio dell'animazione (Luis 2026-12-04: "invece che dire Europa dell'est dagli una
+## nazionalità", scripts/carriera/nazioni.gd)
+static func nazione(p: Dictionary) -> String:
+	return Nazioni.di(p)

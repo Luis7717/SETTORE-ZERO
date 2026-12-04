@@ -16,6 +16,14 @@
 # in basso "Torna alla partita" (segnale `chiusa`). Regole dei cambi in scripts/partita/cambi_partita.gd: al massimo 5
 # sostituzioni, chi è uscito resta in panchina segnato "USCITO", l'espulso non si tocca; formazione nuova = gli stessi
 # 11 nei posti nuovi. Tutto si salva nella carriera come fuori partita.
+# Carte infinite (Luis 2026-12-04: "rendili infiniti, poi quando si è in rosa in basso a sinistra del campo ci deve
+# essere un pulsante che fa lo switch tra rosa, panchina e inventario"): il tasto in basso a sinistra del campo
+# (TastoVista) cambia la vista: Titolari (il campo), Panchina (i Carriera.PANCHINA_MAX convocati, posti vuoti
+# tratteggiati) e Tribuna (tutte le altre carte del club, una griglia che scorre). Sotto c'è sempre la lista con cui
+# si scambia: la panchina coi titolari e con la tribuna, la tribuna con la panchina. Trascinando una carta su
+# un'altra si scambiano, trascinandola nel vuoto dell'altra lista si sposta (convocata o mandata in tribuna); nel
+# pannello del giocatore anche i tasti "In panchina" / "In tribuna". In partita solo Titolari e Panchina (sotto, i
+# titolari): dalla tribuna non entra nessuno. Bandierina della nazione sulle carte e nel pannello (nazioni.gd).
 extends MenuSchermata
 
 signal chiusa
@@ -29,6 +37,7 @@ const Scelte := preload("res://scripts/menu/rosa_scelte.gd")
 const Mercato := preload("res://scripts/carriera/mercato_squadre.gd")
 const Pacchetti := preload("res://scripts/carriera/pacchetti.gd")
 const StatG := preload("res://scripts/menu/statistiche_giocatore.gd")
+const Nazioni := preload("res://scripts/carriera/nazioni.gd")
 const Istr := preload("res://sim/istruzioni.gd")
 const ZoneS := preload("res://sim/zone.gd")
 const ALTEZZA_SOPRA := 162.0       # .sqtop (150 nel web; 162 perché "Formazioni salvate" si veda intero, Luis 2026-12-02)
@@ -47,6 +56,18 @@ const Z_MENU := 50                # menu a comparsa sopra tutte le carte
 const FANTASMA_K := 1.12          # la copia della carta presa è un po' più grande ...
 const FANTASMA_SU := 18.0         # ... e sta tanti px sopra il dito, che non la copra
 const PRESA_ALFA := 0.35          # la carta presa resta al suo posto, sbiadita
+## viste del tasto in basso a sinistra del campo (Luis 2026-12-04), nell'ordine in cui si passano
+const VISTE := ["titolari", "panchina", "tribuna"]
+const VISTE_NOMI := {"titolari": "Titolari", "panchina": "Panchina", "tribuna": "Tribuna"}
+const TASTO_VISTA_H := 36.0
+const TASTO_VISTA_MARGINE := 8.0  # px dal bordo del campo
+const SPAZIO_TASTO := 52.0        # px in fondo al campo lasciati al tasto nelle viste Panchina e Tribuna
+const GRIGLIA_SOPRA := 44.0       # px in alto per il titolo della vista Panchina / Tribuna
+const GRIGLIA_COLONNE := 4
+const GRIGLIA_GAP := 8.0
+const GRIGLIA_SCALA_MAX := 1.15   # carte della panchina al massimo così grandi
+const TRIBUNA_SCALA := 1.1        # carte della tribuna
+const POSTO_VUOTO := Color(1, 1, 1, 0.2)
 
 var sel: Variant = null
 var tgt: Variant = null
@@ -69,6 +90,13 @@ var _carte_panchina: Array = []    # carte della panchina (per trovare quella so
 var _fantasma: Control = null      # copia della carta presa che segue il dito
 var _presa: Control = null         # carta presa (resta al suo posto, sbiadita)
 var _sotto: Control = null         # carta sotto il dito mentre si trascina
+var vista := "titolari"            # "titolari" (campo), "panchina" (convocati) o "tribuna" (tutti gli altri)
+var _carte_griglia: Array = []     # carte della vista Panchina o Tribuna (al posto del campo)
+var _griglia: ScrollContainer = null  # la tribuna che scorre (vista Tribuna)
+var _scorri_griglia := 0
+var _posti_panchina: Array = []    # Rect2 dei posti della panchina nella vista Panchina (anche quelli vuoti)
+var _tasto_v: Button = null        # tasto della vista, in basso a sinistra del campo
+var _striscia := ""                # cosa c'è nella lista in basso: "panchina", "tribuna" o "titolari"
 
 
 func prepara() -> void:
@@ -79,6 +107,7 @@ func prepara() -> void:
 		tgt = arg.get("tgt")
 		_stat_aperte = bool(arg.get("statistiche", false))
 		_menu = str(arg.get("menu", "attacco" if arg.get("stili", false) else ""))
+		vista = str(arg.get("vista", vista)) # prove: {"vista": "panchina" | "tribuna"}
 		if not MENU.has(_menu.get_slice(":", 0).get_slice("/", 0)): # "piazzati:rig" = già dentro la scelta del rigorista
 			_menu = ""
 		in_partita = bool(arg.get("in_partita", false)) and arg.get("cambi") is Object
@@ -133,7 +162,9 @@ func costruisci() -> void:
 	sopra.add_child(pannello)
 	corpo.add_child(sopra)
 
-	# campo
+	# campo (o la panchina, o la tribuna: tasto della vista in basso a sinistra)
+	if not _viste().has(vista):
+		vista = "titolari"
 	var fm := MarginContainer.new()
 	fm.add_theme_constant_override("margin_left", -10)
 	fm.add_theme_constant_override("margin_right", -10)
@@ -147,27 +178,59 @@ func costruisci() -> void:
 	fm.add_child(_campo)
 	corpo.add_child(fm)
 	_carte_campo = []
-	for i in s.lineup.size():
-		var p: Variant = c.player(s.lineup[i])
-		if p == null:
-			_carte_campo.append(null)
-			continue
-		var carta := _carta(p, F[i][0], sp, F)
-		_campo.add_child(carta)
-		_carte_campo.append(carta)
-	for i in range(_carte_campo.size() - 1, -1, -1):   # guida: la carta della punta (in alto nel campo)
-		if _carte_campo[i] != null:
-			(_carte_campo[i] as Control).set_meta("guida", "carta")
-			break
+	_carte_griglia = []
+	_griglia = null
+	match vista:
+		"panchina":
+			_costruisci_panchina(c, sp, F)
+		"tribuna":
+			_costruisci_tribuna(c, sp, F)
+		_:
+			for i in s.lineup.size():
+				var p: Variant = c.player(s.lineup[i])
+				if p == null:
+					_carte_campo.append(null)
+					continue
+				var carta := _carta(p, F[i][0], sp, F)
+				_campo.add_child(carta)
+				_carte_campo.append(carta)
+			for i in range(_carte_campo.size() - 1, -1, -1):   # guida: la carta della punta (in alto nel campo)
+				if _carte_campo[i] != null:
+					(_carte_campo[i] as Control).set_meta("guida", "carta")
+					break
+	_tasto_v = null
+	if _viste().size() > 1:
+		_tasto_v = _tasto_vista()
+		_campo.add_child(_tasto_v)
 
-	# panchina
-	var bench: Array = Rosa.bench_order(c.bench())
+	# lista in basso: quella con cui si scambia (panchina coi titolari e con la tribuna, tribuna con la panchina)
+	var sotto: Array = []
+	var nome_sotto := "PANCHINA"
+	var conta := ""
+	if vista == "panchina" and in_partita:
+		_striscia = "titolari"
+		nome_sotto = "IN CAMPO"
+		for i in s.lineup.size():
+			if c.player(s.lineup[i]) != null:
+				sotto.append(i)
+		conta = str(sotto.size())
+	elif vista == "panchina":
+		_striscia = "tribuna"
+		nome_sotto = "TRIBUNA"
+		sotto = Rosa.bench_order(c.tribuna())
+		conta = str(sotto.size())
+	else:
+		_striscia = "panchina"
+		sotto = Rosa.bench_order(c.bench())
+		conta = "%d/%d" % [sotto.size(), c.PANCHINA_MAX] if c.rosaInfinita else str(sotto.size())
 	var lbl := U.hbox(6)
-	lbl.add_child(U.testo("PANCHINA", 11.5, T.DIM, T.PESO_NERO))
-	lbl.add_child(U.testo(str(bench.size()), 11.5, T.TXT, T.PESO_NERO))
+	lbl.add_child(U.testo(nome_sotto, 11.5, T.DIM, T.PESO_NERO))
+	lbl.add_child(U.testo(conta, 11.5, T.TXT, T.PESO_NERO))
 	lbl.add_child(U.riempi())
 	if in_partita:
 		lbl.add_child(U.testo(Lingua.t("Cambi: %d/%d") % [cambi.restano(), cambi.MAX_CAMBI], 11.5, T.GOLD, T.PESO_FORTE))
+	elif c.rosaInfinita: # carte infinite: la rosa non ha un massimo
+		lbl.add_child(U.testo(Lingua.t("Rosa %d") % s.squad.size(), 11.5, T.DIM, T.PESO_FORTE))
 	else:
 		lbl.add_child(U.testo(Lingua.t("Rosa %d/24") % s.squad.size(), 11.5, T.DIM, T.PESO_FORTE))
 	corpo.add_child(lbl)
@@ -176,6 +239,7 @@ func costruisci() -> void:
 	bm.add_theme_constant_override("margin_right", -16)
 	bm.mouse_filter = Control.MOUSE_FILTER_PASS
 	_panchina = ScrollContainer.new()
+	_panchina.name = "StrisciaSotto"
 	_panchina.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_panchina.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_panchina.custom_minimum_size.y = Carta.H + 10
@@ -185,20 +249,34 @@ func costruisci() -> void:
 	var riga := U.hbox(6)
 	riga.add_child(U.spazio(0, 10))
 	_carte_panchina = []
-	for p: Dictionary in bench:
+	for x: Variant in sotto:
 		var box := Control.new()
 		box.custom_minimum_size = Vector2(Carta.W, Carta.H + 8)
 		box.mouse_filter = Control.MOUSE_FILTER_PASS
-		var carta := _carta(p, "", sp, F)
+		var carta: MenuCarta
+		if _striscia == "titolari": # in partita, vista Panchina: sotto ci sono i titolari col ruolo del loro posto
+			carta = _carta(c.player(s.lineup[int(x)]), F[int(x)][0], sp, F)
+		else:
+			carta = _carta(x, "", sp, F)
 		carta.position = Vector2(0, 3)
+		carta.in_panchina = true
+		carta.set_meta("clip", _panchina)
 		_carte_panchina.append(carta)
 		box.add_child(carta)
 		riga.add_child(box)
+	if sotto.is_empty() and _striscia == "tribuna":
+		var vuota := U.testo("Nessuno in tribuna: i giocatori nuovi arrivano qui quando la panchina è piena.", 11.5, T.DIM, T.PESO_MEDIO)
+		vuota.custom_minimum_size = Vector2(320, Carta.H)
+		vuota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		vuota.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		riga.add_child(vuota)
 	riga.add_child(U.spazio(0, 10))
 	_panchina.add_child(riga)
 	bm.add_child(_panchina)
 	corpo.add_child(bm)
 	_rimetti_panchina.call_deferred(_scorri_panchina)
+	if _griglia != null:
+		_rimetti_griglia.call_deferred(_scorri_griglia)
 	if in_partita:
 		var torna := U.bottone("Torna alla partita", "BtnVai", _torna_alla_partita, TASTO_TORNA)
 		torna.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -251,7 +329,7 @@ func _carta(p: Dictionary, slot_pos: String, sp: Variant, F: Array) -> MenuCarta
 	carta.in_partita(_stato_partita(p.id))
 	carta.toccata.connect(_tocca_carta)
 	carta.trascinabile = true
-	carta.in_panchina = slot_pos == ""
+	carta.set_meta("slot", slot_pos)
 	carta.presa.connect(_prendi)
 	carta.trascinata.connect(_trascina)
 	carta.lasciata.connect(_lascia)
@@ -280,12 +358,20 @@ func _posto(p: Dictionary, F: Array) -> Dictionary:
 	var i: int = stato().lineup.find(p.id)
 	if i >= 0:
 		return {"role": F[i][0], "o": D.overall_as(p, F[i][0]), "where": D.pos_name(F[i][0])}
-	return {"role": D.ruolo_di(p), "o": D.overall(p), "where": "Panchina"}
+	return {"role": D.ruolo_di(p), "o": D.overall(p), "where": "Tribuna" if carriera().inTribuna(p.id) else "Panchina"}
 
 
 func _disponi_carte() -> void:
 	var s := stato()
 	if s.is_empty() or _campo == null:
+		return
+	if _tasto_v != null and is_instance_valid(_tasto_v):
+		_tasto_v.reset_size()
+		_tasto_v.position = Vector2(TASTO_VISTA_MARGINE, _campo.size.y - _tasto_v.size.y - TASTO_VISTA_MARGINE)
+	if vista == "panchina":
+		_disponi_panchina()
+		return
+	if vista == "tribuna":
 		return
 	var L := Rosa.field_layout(C.schema(s.formation), _campo.size.x, _campo.size.y)
 	for i in _carte_campo.size():
@@ -303,6 +389,168 @@ func _rimetti_panchina(x: int) -> void:
 		await get_tree().process_frame
 		if is_instance_valid(_panchina):
 			_panchina.scroll_horizontal = x
+
+
+func _rimetti_griglia(y: int) -> void:
+	if _griglia != null and is_instance_valid(_griglia):
+		await get_tree().process_frame
+		if is_instance_valid(_griglia):
+			_griglia.scroll_vertical = y
+
+
+# ---------------------------------------------------------------- viste: titolari, panchina, tribuna (Luis 2026-12-04)
+## viste del tasto: in partita solo Titolari e Panchina (dalla tribuna non entra nessuno); come il web solo il campo
+func _viste() -> Array:
+	if in_partita:
+		return ["titolari", "panchina"]
+	return VISTE if carriera() != null and carriera().rosaInfinita else ["titolari"]
+
+
+## tasto in basso a sinistra del campo: la vista di adesso; toccato passa alla dopo
+func _tasto_vista() -> Button:
+	var b := U.bottone("⇄  " + Lingua.t(VISTE_NOMI[vista]), "BtnFantasma", _cambia_vista, TASTO_VISTA_H)
+	b.name = "TastoVista"
+	b.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING # largo quanto il testo (col taglio sarebbe largo 0)
+	b.set_meta("guida", "vista")
+	b.z_index = 3 # sopra le carte
+	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_override("font", T.font(T.PESO_NERO))
+	var fondo := T.stile(Color(0.04, 0.07, 0.12, 0.92), 18, T.GOLD, 1, Vector4(14, 0, 14, 0))
+	for st: String in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(st, fondo)
+	for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(k, T.GOLD)
+	return b
+
+
+func _cambia_vista() -> void:
+	var v := _viste()
+	vista = v[(v.find(vista) + 1) % v.size()]
+	_scorri_panchina = 0
+	_scorri_griglia = 0
+	ridisegna()
+
+
+## titolo in alto nelle viste Panchina e Tribuna: nome, quanti e una riga di spiegazione
+func _titolo_griglia(nome: String, conta: String, spiega: String) -> void:
+	var v := U.vbox(0)
+	v.name = "TitoloVista"
+	v.position = Vector2(14, 6)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var h := U.hbox(6)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(U.testo(nome, 13, T.GOLD, T.PESO_NERO))
+	h.add_child(U.testo(conta, 13, T.TXT, T.PESO_NERO))
+	v.add_child(h)
+	v.add_child(U.testo(spiega, 11, T.DIM, T.PESO_MEDIO))
+	_campo.add_child(v)
+
+
+## vista Panchina: le carte dei convocati nei posti della panchina (disposti in _disponi_panchina)
+func _costruisci_panchina(c: Object, sp: Variant, F: Array) -> void:
+	var pan: Array = Rosa.bench_order(c.bench())
+	if in_partita:
+		_titolo_griglia("PANCHINA", str(pan.size()), "Trascina uno della panchina su un titolare per il cambio.")
+	else:
+		_titolo_griglia("PANCHINA", "%d/%d" % [pan.size(), c.PANCHINA_MAX], "I convocati: solo loro possono entrare in partita.")
+	for p: Dictionary in pan:
+		var carta := _carta(p, "", sp, F)
+		_campo.add_child(carta)
+		_carte_griglia.append(carta)
+
+
+func _disponi_panchina() -> void:
+	var c := carriera()
+	var n := _carte_griglia.size() if in_partita else maxi(c.PANCHINA_MAX, _carte_griglia.size())
+	n = maxi(n, 1)
+	var cols := GRIGLIA_COLONNE
+	var righe := int(ceil(float(n) / cols))
+	var w := _campo.size.x
+	var h := _campo.size.y
+	var sc := minf(GRIGLIA_SCALA_MAX, (w - 24.0 - GRIGLIA_GAP * (cols - 1)) / cols / Carta.W)
+	sc = minf(sc, (h - GRIGLIA_SOPRA - SPAZIO_TASTO - GRIGLIA_GAP * (righe - 1)) / righe / Carta.H)
+	sc = maxf(sc, 0.5)
+	var cw := Carta.W * sc
+	var ch := Carta.H * sc
+	var x0 := (w - (cw * cols + GRIGLIA_GAP * (cols - 1))) / 2.0
+	_posti_panchina = []
+	for i in n:
+		_posti_panchina.append(Rect2(x0 + (i % cols) * (cw + GRIGLIA_GAP), GRIGLIA_SOPRA + (i / cols) * (ch + GRIGLIA_GAP), cw, ch))
+	for k in _carte_griglia.size():
+		var carta: Control = _carte_griglia[k]
+		carta.position = (_posti_panchina[k] as Rect2).position
+		carta.scale = Vector2.ONE * sc
+	_campo.queue_redraw()
+
+
+## vista Tribuna: tutte le altre carte del club in una griglia che scorre in su e in giù
+func _costruisci_tribuna(c: Object, sp: Variant, F: Array) -> void:
+	var trib: Array = Rosa.bench_order(c.tribuna())
+	_titolo_griglia("TRIBUNA", str(trib.size()), "Non convocati: trascinane uno sulla panchina qui sotto.")
+	_griglia = ScrollContainer.new()
+	_griglia.name = "Tribuna"
+	_griglia.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_griglia.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	_griglia.scroll_deadzone = 6
+	_griglia.mouse_filter = Control.MOUSE_FILTER_PASS
+	_griglia.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_griglia.offset_top = GRIGLIA_SOPRA - 4.0
+	var m := MarginContainer.new()
+	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	m.mouse_filter = Control.MOUSE_FILTER_PASS
+	m.add_theme_constant_override("margin_top", 4)
+	m.add_theme_constant_override("margin_bottom", int(SPAZIO_TASTO))
+	var g := GridContainer.new()
+	g.columns = GRIGLIA_COLONNE
+	g.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	g.mouse_filter = Control.MOUSE_FILTER_PASS
+	g.add_theme_constant_override("h_separation", int(GRIGLIA_GAP))
+	g.add_theme_constant_override("v_separation", int(GRIGLIA_GAP))
+	for p: Dictionary in trib:
+		var box := Control.new()
+		box.custom_minimum_size = Vector2(Carta.W, Carta.H) * TRIBUNA_SCALA
+		box.mouse_filter = Control.MOUSE_FILTER_PASS
+		var carta := _carta(p, "", sp, F)
+		carta.scale = Vector2.ONE * TRIBUNA_SCALA
+		carta.in_griglia = true
+		carta.set_meta("clip", _griglia)
+		box.add_child(carta)
+		g.add_child(box)
+		_carte_griglia.append(carta)
+	m.add_child(g)
+	_griglia.add_child(m)
+	_campo.add_child(_griglia)
+	if trib.is_empty():
+		var vuota := U.paragrafo("Nessuno in tribuna: i giocatori nuovi arrivano qui quando la panchina è piena.", 12.5)
+		vuota.set_anchors_preset(Control.PRESET_FULL_RECT)
+		vuota.offset_left = 36
+		vuota.offset_right = -36
+		vuota.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		vuota.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		vuota.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_campo.add_child(vuota)
+
+
+## tasto "In panchina" o trascinata nel vuoto della panchina: dalla tribuna ai convocati
+func _convoca(id: Variant) -> void:
+	var c := carriera()
+	var err: String = c.convoca(id)
+	if err != "":
+		toast(err)
+		_aggiorna()
+		return
+	just = [id]
+	toast(Lingua.t("%s convocato in panchina") % str(c.player(id).name))
+	_aggiorna()
+
+
+## tasto "In tribuna" o trascinata nel vuoto della tribuna: tolto dai convocati
+func _in_tribuna(id: Variant) -> void:
+	var c := carriera()
+	if c.mandaInTribuna(id):
+		just = [id]
+		toast(Lingua.t("%s va in tribuna") % str(c.player(id).name))
+	_aggiorna()
 
 
 # campo: strisce, sfumatura verde scura, righe bianche leggere (.field e .fl del web)
@@ -331,6 +579,15 @@ func _disegna_campo() -> void:
 	var bx := r.position.x + r.size.x * 0.24
 	_campo.draw_polyline(PackedVector2Array([Vector2(bx, r.position.y), Vector2(bx, r.position.y + bh), Vector2(bx + bw, r.position.y + bh), Vector2(bx + bw, r.position.y)]), RIGA_CAMPO, 1.5, true)
 	_campo.draw_polyline(PackedVector2Array([Vector2(bx, r.end.y), Vector2(bx, r.end.y - bh), Vector2(bx + bw, r.end.y - bh), Vector2(bx + bw, r.end.y)]), RIGA_CAMPO, 1.5, true)
+	if vista == "panchina": # posti liberi della panchina: riquadro tenue con un + (ci si trascina uno della tribuna)
+		for k in range(_carte_griglia.size(), _posti_panchina.size()):
+			var pr: Rect2 = _posti_panchina[k]
+			var vuoto := T.stile(Color(0, 0, 0, 0.18), 12, POSTO_VUOTO, 1, Vector4.ZERO)
+			_campo.draw_style_box(vuoto, pr)
+			var c := pr.get_center()
+			var l := minf(pr.size.x, pr.size.y) * 0.14
+			_campo.draw_line(c - Vector2(l, 0), c + Vector2(l, 0), POSTO_VUOTO, 2.0, true)
+			_campo.draw_line(c - Vector2(0, l), c + Vector2(0, l), POSTO_VUOTO, 2.0, true)
 
 
 # ---------------------------------------------------------------- tocchi
@@ -387,8 +644,17 @@ func _scambia_con(a: Variant, b: Variant) -> bool:
 		return false
 	if _vietato_toast(a) or _vietato_toast(b):
 		return false
-	if not Rosa.can_swap(s.lineup, a, b):
-		toast("Trascinalo su un giocatore in campo")
+	if not s.lineup.has(a) and not s.lineup.has(b): # due riserve: panchina ⇄ tribuna (fuori partita)
+		if not in_partita and c.scambiaRiserve(a, b):
+			just = [a, b]
+			_aggiorna()
+			return true
+		toast("Trascinalo su uno della panchina" if c.inTribuna(a) and c.inTribuna(b) else "Trascinalo su un giocatore in campo")
+		_aggiorna()
+		return false
+	if c.inTribuna(a) or c.inTribuna(b): # dalla tribuna non si entra in campo: prima la panchina
+		toast("Dalla tribuna non si entra in campo: prima portalo in panchina")
+		_aggiorna()
 		return false
 	if in_partita:
 		var err: String = cambi.errore_scambio(s.lineup, a, b, func(x: Variant) -> String: return str(c.player(x).name))
@@ -427,7 +693,7 @@ func _prendi(id: Variant, pos: Vector2) -> void:
 		U.al_tocco.call()
 	var F: Array = C.schema_ruoli(stato().formation)
 	var f := Carta.new()
-	f.imposta(p, carta.ruolo if not carta.in_panchina else "", carta.faccia_svg, null)
+	f.imposta(p, str(carta.get_meta("slot", "")), carta.faccia_svg, null)
 	f.ritratto = carta.ritratto
 	f.fisico(carta.forma, carta.infortunio)
 	f.segna(true, false, false)
@@ -463,9 +729,15 @@ func _trascina(_id: Variant, pos: Vector2) -> void:
 
 func _lascia(id: Variant, pos: Vector2) -> void:
 	var t := _carta_sotto(pos)
+	var dove := _zona(pos)
 	_lascia_fantasma()
+	var c := carriera()
 	if t != null:
 		_scambia_con(id, t.id)
+	elif dove == "panchina" and c.inTribuna(id) and not in_partita: # nel vuoto della panchina: convocato
+		_convoca(id)
+	elif dove == "tribuna" and c.inPanchina(id) and not in_partita: # nel vuoto della tribuna: non convocato
+		_in_tribuna(id)
 	else:
 		_aggiorna() # niente sotto il dito: tutto torna com'era
 
@@ -482,7 +754,7 @@ func _lascia_fantasma() -> void:
 
 func _tutte_le_carte() -> Array:
 	var out: Array = []
-	for k: Variant in _carte_campo + _carte_panchina:
+	for k: Variant in _carte_campo + _carte_griglia + _carte_panchina:
 		if k != null and is_instance_valid(k):
 			out.append(k)
 	return out
@@ -495,19 +767,34 @@ func _carta_di(id: Variant) -> Control:
 	return null
 
 
-## carta sotto il punto pos dello schermo (non quella presa); in panchina solo dentro la parte che si vede
+## carta sotto il punto pos dello schermo (non quella presa); nelle liste che scorrono (panchina in basso, tribuna)
+## solo dentro la parte che si vede
 func _carta_sotto(pos: Vector2) -> Control:
 	for k: Control in _tutte_le_carte():
 		if k == _presa or not k.get_global_rect().has_point(pos):
 			continue
-		if k.in_panchina and (_panchina == null or not _panchina.get_global_rect().has_point(pos)):
+		var clip: Variant = k.get_meta("clip") if k.has_meta("clip") else null
+		if clip != null and (not is_instance_valid(clip) or not (clip as Control).get_global_rect().has_point(pos)):
 			continue
 		return k
 	return null
 
 
+## dove cade il dito lasciando una carta nel vuoto: "panchina", "tribuna" o "" (nelle viste Panchina e Tribuna il
+## campo è una lista e la striscia in basso l'altra)
+func _zona(pos: Vector2) -> String:
+	var nel_campo := _campo != null and is_instance_valid(_campo) and _campo.get_global_rect().has_point(pos)
+	var nella_striscia := _panchina != null and is_instance_valid(_panchina) and _panchina.get_global_rect().has_point(pos)
+	if vista == "panchina":
+		return "panchina" if nel_campo else ("tribuna" if nella_striscia and _striscia == "tribuna" else "")
+	if vista == "tribuna":
+		return "tribuna" if nel_campo else ("panchina" if nella_striscia else "")
+	return ""
+
+
 func _aggiorna() -> void:
 	_scorri_panchina = _panchina.scroll_horizontal if _panchina != null and is_instance_valid(_panchina) else 0
+	_scorri_griglia = _griglia.scroll_vertical if _griglia != null and is_instance_valid(_griglia) else 0
 	ridisegna()
 
 
@@ -872,14 +1159,21 @@ func _pannello_giocatore(p: Dictionary, F: Array) -> Control:
 	testa.add_child(MenuFaccia.nuovo(D.look_of(p), _colori[0], _colori[1], 40, _k1))
 	var nm := U.vbox(2)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	nm.add_child(U.corto(str(p.name) + ("  · capitano" if p.get("champ", false) else ""), 16, T.TXT, T.PESO_NERO))
+	var riga_nome := U.hbox(6) # nome e, a destra, la nazionalità con la bandierina (Luis 2026-12-04)
+	riga_nome.add_child(U.corto(str(p.name) + ("  · capitano" if p.get("champ", false) else ""), 16, T.TXT, T.PESO_NERO))
+	var naz := Nazioni.di(p)
+	riga_nome.add_child(MenuBandiera.nodo(naz, 18, 12))
+	var tn_naz := U.testo(Lingua.t(naz), 11.5, T.DIM, T.PESO_FORTE)
+	tn_naz.name = "TestoNazione"
+	riga_nome.add_child(tn_naz)
+	nm.add_child(riga_nome)
 	var fis := Fisico.di(p)
 	var info := D.ruolo_testo(p) + " · " + Fisico.testo(fis)
 	if c.infortunio(p.id) > 0:
 		info += Lingua.t(" · INFORTUNATO (%d)") % c.infortunio(p.id)
 	else: # sempre scritta (Luis 2026-11-25: "non capisco se si sono rigenerate")
 		info += Lingua.t(" · energia %d%%") % (cambi.energia(p.id) if in_partita else c.forma_di(p.id))
-	if at.where != D.pos_name(D.ruolo_di(p)) and at.where != "Panchina":
+	if at.where != D.pos_name(D.ruolo_di(p)) and at.where != "Panchina" and at.where != "Tribuna":
 		info += Lingua.t(" · in campo %s%s") % [at.where, Lingua.t(" (fuori ruolo)") if D.fuori_ruolo(p, str(at.role)) else ""]
 	info += Lingua.t(" · %d anni") % int(p.age)
 	if p.get("num") != null:
@@ -952,11 +1246,18 @@ func _pannello_giocatore(p: Dictionary, F: Array) -> Control:
 		var cr := Pacchetti.scarto(c, p)
 		vendi = U.bottone(Lingua.t("Conferma +%d") % cr if _scarta_id == p.id else Lingua.t("Scarta +%d") % cr, "BtnFantasma", _scarta.bind(int(p.id)), 44)
 	vendi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stat.custom_minimum_size.x = TASTO_STAT if ti == null else TASTO_STRETTO
+	# riserve (carte infinite, Luis 2026-12-04): dalla panchina alla tribuna e viceversa
+	var terzo: Control = ti
+	if terzo == null and c.rosaInfinita and not stato().lineup.has(p.id):
+		var in_pan: bool = c.inPanchina(p.id)
+		terzo = U.bottone("In tribuna" if in_pan else "In panchina", "BtnFantasma", (_in_tribuna if in_pan else _convoca).bind(p.id), 44)
+		terzo.name = "TastoRiserve"
+		terzo.custom_minimum_size.x = TASTO_STRETTO # come Istruzioni: col taglio del testo sarebbe largo 0
+	stat.custom_minimum_size.x = TASTO_STAT if terzo == null else TASTO_STRETTO
 	bt.add_child(vendi)
-	if ti != null:
-		bt.add_child(ti)
-		for b: Button in [vendi, ti, stat]: # tre tasti in una riga: carattere più piccolo e meno margine
+	if terzo != null:
+		bt.add_child(terzo)
+		for b: Button in [vendi, terzo, stat]: # tre tasti in una riga: carattere più piccolo e meno margine
 			_tasto_stretto(b)
 	bt.add_child(stat)
 	v.add_child(bt)
@@ -1036,7 +1337,7 @@ func _lato(p: Dictionary, at: Dictionary, destra: bool) -> Control:
 	nv.add_child(n)
 	var col: Color = MenuTema.STAT[D.ovr_cls(at.o)]
 	var pallino := "[color=#cfe0ff]●[/color]" if destra else "[color=#ffd93d]●[/color]"
-	var riga := U.bb(Lingua.t("%s%s %s [color=#%s][b]%d[/b][/color]%s") % ["[right]" if destra else "", pallino, at.where, col.to_html(false), int(at.o), "[/right]" if destra else ""], 11, T.DIM)
+	var riga := U.bb(Lingua.t("%s%s %s [color=#%s][b]%d[/b][/color]%s") % ["[right]" if destra else "", pallino, Lingua.t(str(at.where)), col.to_html(false), int(at.o), "[/right]" if destra else ""], 11, T.DIM)
 	riga.autowrap_mode = TextServer.AUTOWRAP_OFF
 	nv.add_child(riga)
 	if destra:

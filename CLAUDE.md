@@ -859,10 +859,10 @@
   10 × 1,12^(valutazione − 50) crediti (molto meno del prezzo medio). Salvataggio: chiave nuova `s.pacchetti`
   {aperti, benvenuto, attesa: {tipo, giocatori}} (il pacchetto aperto e non finito resta). Menu
   `scripts/menu/pacchetti.gd` (casella Pacchetti nell'hub al posto del Mercato): negozio, poi carte con Tieni
-  (rosa al massimo 24) / Scarta (due tocchi), Tieni tutti / Scarta tutti; carta grande `carta_fut.gd`
+  (rosa senza massimo, vedi Carte infinite) / Scarta (due tocchi), Tieni tutti / Scarta tutti; carta grande `carta_fut.gd`
   (`MenuCartaFut`); animazione `apertura_pacchetto.gd` (pacchetto che si scuote col bagliore del migliore, poi un
-  giocatore alla volta: bronzo gira, argento raggi e riflesso, oro walkout con tre indizi — zona del cognome
-  `NomiCalciatori.zona`, ruolo, valutazione — e carta che cade, fuoriclasse più lungo viola e oro con fuochi e
+  giocatore alla volta: bronzo gira, argento raggi e riflesso, oro walkout con tre indizi — nazione con la
+  bandierina (`Nazioni.di`), ruolo, valutazione — e carta che cade, fuoriclasse più lungo viola e oro con fuochi e
   scritta FUORICLASSE; un tocco salta alla carta, "Salta" alla fine). Nella Rosa "Scarta +N" al posto di "Cerca
   acquirenti". Mercato con le squadre nascosto con `Pacchetti.MERCATO_VISIBILE` false (niente offerte dopo le
   partite; codice e schermata `mercato` restano). Test `tests/test_pacchetti.gd`, controllo
@@ -875,6 +875,25 @@
   in rosa ma la **potenzia** (`DOPPI_LIVELLI`: 1 doppione +1, 3 +3, 6 +5 valutazione, `potenzia`, `stato_carta`), al
   massimo si scarta. **Bonus giornaliero** (`accesso`): 60 crediti +15 per giorno di fila, al massimo 150, stato in
   `s.pacchetti.accesso`, riga nell'hub. Equilibrio: `tools/bilancio_crediti.gd` (righe in DECISIONI.md).
+- **Nazionalità e carte infinite** (Luis 2026-12-04, "invece che dire Europa dell'est nelle buste dagli una
+  nazionalità. Anche in rosa", "rendili infiniti... un pulsante che fa lo switch tra rosa, panchina e inventario"):
+  **nazione** vera dal nome (`scripts/carriera/nazioni.gd`: 54 nazioni `NAZIONI`; cognomi tipici `DEL_COGNOME`, poi
+  la nazione del paese della lista dei nomi `DEL_PAESE`, Silva = Portogallo o Brasile secondo il cognome; nome fuori
+  dalle liste, salvataggi coi nomi del web o campione col nome scritto = `RISERVA` Italia; niente campo nuovo, sempre
+  la stessa per lo stesso giocatore). Bandiere disegnate (`scripts/menu/bandiera.gd`, `MenuBandiera`), nel walkout
+  dei pacchetti, sulla carta della Rosa (in alto a destra), nel pannello e nelle Statistiche. **Carte infinite**:
+  `Carriera.rosaInfinita` (falso solo nei confronti col JS = rosa al massimo 24 come il web) toglie `SQUAD_MAX`
+  (`rosaPiena()`); la **panchina** sono al massimo `PANCHINA_MAX` 12 convocati (come in Serie A), chiave nuova
+  `s.panchina` (id; salvataggi vecchi: un portiere di riserva e i migliori, `_panchina_predefinita`), gli altri in
+  **Tribuna** (`tribuna()`). `bench()` = la panchina: in partita (`squadraPartita`, cambi della pausa) entrano solo
+  loro; chi esce dal campo prende il posto in panchina di chi entra (`_panchina_dopo`), i nuovi (pacchetti, mercato,
+  `nuovoInRosa`) vanno in panchina se c'è posto, sennò in tribuna; `convoca`, `mandaInTribuna`, `scambiaRiserve`;
+  `CambiPartita` fotografa anche la panchina. Nella Rosa il tasto **TastoVista** in basso a sinistra del campo
+  (meta guida "vista") passa tra Titolari / Panchina (posti vuoti col +) / Tribuna (griglia che scorre, carte prese
+  tirandole di lato, `in_griglia`); sotto c'è sempre l'altra lista; trascinando carta su carta si scambiano, nel
+  vuoto dell'altra lista si sposta; tasto "In panchina" / "In tribuna" nel pannello. Nella pausa solo Titolari e
+  Panchina. Test `tests/test_nazioni.gd`, `tests/test_rosa_infinita.gd`, controllo
+  `test_rosa_tasto_vista_panchina_e_tribuna`.
 - **Obiettivi** (Luis 2026-12-02, "obiettivi giornalieri che ti danno crediti", "obiettivi per tutto il gioco, dai
   più bassi ai più alti... tipo fai 3 assist con il tuo COC"; logica `scripts/carriera/obiettivi.gd`, schermata
   `scripts/menu/obiettivi.gd`, casella larga nell'hub sopra le otto): **3 giornalieri** al giorno (data del telefono)

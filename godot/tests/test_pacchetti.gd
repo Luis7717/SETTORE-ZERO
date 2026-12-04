@@ -138,8 +138,10 @@ func test_tieni_e_scarta() -> bool:
 	return done()
 
 
-func test_rosa_piena() -> bool:
+# rosa piena solo come il web (rosaInfinita falso): nel gioco le carte sono infinite (test_rosa_infinita.gd)
+func test_rosa_piena_come_il_web() -> bool:
 	var c := _nuova("piena.json")
+	c.rosaInfinita = false
 	c.s.money = 99999
 	var giri := 0
 	while c.s.squad.size() < CarrieraScript.SQUAD_MAX and giri < 30:
@@ -194,7 +196,8 @@ func test_salvataggio_vecchio_e_mercato_nascosto() -> bool:
 	check(not Pacchetti.MERCATO_VISIBILE, "mercato nascosto")
 	var res := c.dopoPartita(c.finishMatch(1, 0, []), {"gol_a": 1, "gol_b": 0, "me": 0})
 	eq(res.get("offerte"), [], "niente offerte dopo la partita")
-	eq(Pacchetti.zona({"name": "L. Ferrante"}), "Italia", "zona dal cognome")
+	eq(Pacchetti.nazione({"name": "L. Ferrante"}), "Italia", "nazione dal cognome")
+	eq(Pacchetti.nazione({"name": "J. Kowalski"}), "Polonia", "non più la zona (Europa dell'Est)")
 	c.reset()
 	return done()
 

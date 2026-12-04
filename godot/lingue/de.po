@@ -345,8 +345,6 @@ msgstr "Eng"
 msgid "Aeroplano"
 msgstr "Flugzeug"
 
-msgid "Africa"
-msgstr "Afrika"
 
 msgid "Afro"
 msgstr "Afro"
@@ -510,8 +508,6 @@ msgstr "Silber"
 msgid "Arial"
 msgstr "Arial"
 
-msgid "Asia, Oceania e America"
-msgstr "Asien, Ozeanien und Amerika"
 
 msgid "Aspetto"
 msgstr "Aussehen"
@@ -1425,11 +1421,7 @@ msgstr "Zweifarbig hellblau/braun"
 msgid "Eterocromia verde e nocciola"
 msgstr "Zweifarbig grün/hasel"
 
-msgid "Europa centrale"
-msgstr "Mitteleuropa"
 
-msgid "Europa dell'Est"
-msgstr "Osteuropa"
 
 msgid "F. Zanella"
 msgstr "F. Zanella"
@@ -1602,8 +1594,6 @@ msgstr "Stärke"
 msgid "Forza %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 msgstr "Stärke %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 
-msgid "Francia e Belgio"
-msgstr "Frankreich und Belgien"
 
 msgid "Frangia"
 msgstr "Pony"
@@ -1890,8 +1880,6 @@ msgstr "Abfangen"
 msgid "Intervallo"
 msgstr "Halbzeit"
 
-msgid "Isole britanniche"
-msgstr "Britische Inseln"
 
 msgid "Istruzioni"
 msgstr "Anweisungen"
@@ -2058,8 +2046,6 @@ msgstr "Defensives Mittelfeld"
 msgid "Medio"
 msgstr "Mittel"
 
-msgid "Mediterraneo e Medio Oriente"
-msgstr "Mittelmeer und Nahost"
 
 msgid "Menlo"
 msgstr "Menlo"
@@ -2196,8 +2182,6 @@ msgstr "Kein Duplikat"
 msgid "Nord"
 msgstr "Nord"
 
-msgid "Nord Europa"
-msgstr "Nordeuropa"
 
 msgid "Normale"
 msgstr "Normal"
@@ -2493,8 +2477,6 @@ msgstr "Klassischer TW"
 msgid "Portiere libero"
 msgstr "Mitspielender TW"
 
-msgid "Portogallo e Brasile"
-msgstr "Portugal und Brasilien"
 
 msgid "Possesso"
 msgstr "Ballbesitz"
@@ -3243,8 +3225,6 @@ msgstr "Stößt zwischen AV und IV des Gegners."
 msgid "Sud"
 msgstr "Sud"
 
-msgid "Sudamerica"
-msgstr "Südamerika"
 
 msgid "Suola"
 msgstr "Sohle"
@@ -4035,8 +4015,6 @@ msgstr "Der Torwart: automatisch oder manuell, wenn du selbst halten willst."
 msgid "La lingua del gioco."
 msgstr "Die Sprache des Spiels."
 
-msgid "La panchina: trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
-msgstr "Die Bank: Zieh einen Ersatzspieler auf einen Stammspieler, damit er spielt. Wisch zur Seite, um alle zu sehen."
 
 msgid "La prossima partita ha il bordo giallo. Sopra ci sono i risultati di quelle giocate."
 msgstr "Das nächste Spiel hat einen gelben Rand. Darüber stehen die Ergebnisse der gespielten Spiele."
@@ -4190,3 +4168,216 @@ msgstr "Nochmal: Hier tippst du auf <b>Dribbling</b>."
 
 msgid "Riprova: qui tocca <b>Scatto</b>."
 msgstr "Nochmal: Hier tippst du auf <b>Sprint</b>."
+
+msgid "Albania"
+msgstr "Albanien"
+
+msgid "Algeria"
+msgstr "Algerien"
+
+msgid "Argentina"
+msgstr "Argentinien"
+
+msgid "Australia"
+msgstr "Australien"
+
+msgid "Austria"
+msgstr "Österreich"
+
+msgid "Belgio"
+msgstr "Belgien"
+
+msgid "Brasile"
+msgstr "Brasilien"
+
+msgid "Bulgaria"
+msgstr "Bulgarien"
+
+msgid "Camerun"
+msgstr "Kamerun"
+
+msgid "Colombia"
+msgstr "Kolumbien"
+
+msgid "Corea del Sud"
+msgstr "Südkorea"
+
+msgid "Costa d'Avorio"
+msgstr "Elfenbeinküste"
+
+msgid "Croazia"
+msgstr "Kroatien"
+
+msgid "Danimarca"
+msgstr "Dänemark"
+
+msgid "Egitto"
+msgstr "Ägypten"
+
+msgid "Finlandia"
+msgstr "Finnland"
+
+msgid "Francia"
+msgstr "Frankreich"
+
+msgid "Georgia"
+msgstr "Georgien"
+
+msgid "Germania"
+msgstr "Deutschland"
+
+msgid "Ghana"
+msgstr "Ghana"
+
+msgid "Giappone"
+msgstr "Japan"
+
+msgid "Guinea"
+msgstr "Guinea"
+
+msgid "Inghilterra"
+msgstr "England"
+
+msgid "Irlanda"
+msgstr "Irland"
+
+msgid "Kenya"
+msgstr "Kenia"
+
+msgid "Libano"
+msgstr "Libanon"
+
+msgid "Mali"
+msgstr "Mali"
+
+msgid "Marocco"
+msgstr "Marokko"
+
+msgid "Messico"
+msgstr "Mexiko"
+
+msgid "Nigeria"
+msgstr "Nigeria"
+
+msgid "Norvegia"
+msgstr "Norwegen"
+
+msgid "Polonia"
+msgstr "Polen"
+
+msgid "Portogallo"
+msgstr "Portugal"
+
+msgid "RD del Congo"
+msgstr "DR Kongo"
+
+msgid "Repubblica Ceca"
+msgstr "Tschechien"
+
+msgid "Romania"
+msgstr "Rumänien"
+
+msgid "Russia"
+msgstr "Russland"
+
+msgid "Scozia"
+msgstr "Schottland"
+
+msgid "Senegal"
+msgstr "Senegal"
+
+msgid "Serbia"
+msgstr "Serbien"
+
+msgid "Sierra Leone"
+msgstr "Sierra Leone"
+
+msgid "Slovenia"
+msgstr "Slowenien"
+
+msgid "Stati Uniti"
+msgstr "USA"
+
+msgid "Svezia"
+msgstr "Schweden"
+
+msgid "Svizzera"
+msgstr "Schweiz"
+
+msgid "Tunisia"
+msgstr "Tunesien"
+
+msgid "Turchia"
+msgstr "Türkei"
+
+msgid "Ucraina"
+msgstr "Ukraine"
+
+msgid "Ungheria"
+msgstr "Ungarn"
+
+msgid "Uruguay"
+msgstr "Uruguay"
+
+msgid "Zambia"
+msgstr "Sambia"
+
+msgid "%s convocato in panchina"
+msgstr "%s auf die Bank berufen"
+
+msgid "%s va in tribuna"
+msgstr "%s geht auf die Tribüne"
+
+msgid "Dalla tribuna non si entra in campo: prima portalo in panchina"
+msgstr "Von der Tribüne kommt keiner aufs Feld: erst auf die Bank setzen"
+
+msgid "I convocati: solo loro possono entrare in partita."
+msgstr "Der Kader: nur sie können im Spiel eingewechselt werden."
+
+msgid "IN CAMPO"
+msgstr "AUF DEM FELD"
+
+msgid "In panchina"
+msgstr "Auf die Bank"
+
+msgid "In tribuna"
+msgstr "Auf die Tribüne"
+
+msgid "La panchina: i 12 convocati. Trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
+msgstr "Die Bank: die 12 Nominierten. Zieh einen Ersatzspieler auf einen Stammspieler, damit er spielt. Wische zur Seite, um alle zu sehen."
+
+msgid "Nessuno in tribuna: i giocatori nuovi arrivano qui quando la panchina è piena."
+msgstr "Niemand auf der Tribüne: neue Spieler landen hier, wenn die Bank voll ist."
+
+msgid "Non convocati: trascinane uno sulla panchina qui sotto."
+msgstr "Nicht nominiert: zieh einen auf die Bank unten."
+
+msgid "Pacchetto [b]%s[/b] · rosa [b]%d[/b]"
+msgstr "Paket [b]%s[/b] · Kader [b]%d[/b]"
+
+msgid "Panchina piena (massimo %d): trascinalo su uno della panchina"
+msgstr "Bank voll (höchstens %d): zieh ihn auf einen Spieler der Bank"
+
+msgid "Questo tasto cambia la vista: Titolari, Panchina e Tribuna, dove stanno tutte le altre carte del club. Trascina uno della tribuna sulla panchina per convocarlo."
+msgstr "Diese Taste wechselt die Ansicht: Startelf, Bank und Tribüne, wo alle anderen Karten des Vereins sind. Zieh einen von der Tribüne auf die Bank, um ihn zu nominieren."
+
+msgid "Rosa %d"
+msgstr "Kader %d"
+
+msgid "TRIBUNA"
+msgstr "TRIBÜNE"
+
+msgid "Titolari"
+msgstr "Startelf"
+
+msgid "Trascina uno della panchina su un titolare per il cambio."
+msgstr "Zieh einen Bankspieler auf einen Stammspieler für den Wechsel."
+
+msgid "Trascinalo su uno della panchina"
+msgstr "Zieh ihn auf einen Spieler der Bank"
+
+msgid "Tribuna"
+msgstr "Tribüne"
+
+msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d[/b]"
+msgstr "[color=#4aeb9f][b]%s[/b][/color] · Kader [b]%d[/b]"

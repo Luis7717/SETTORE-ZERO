@@ -5,7 +5,8 @@
 # sugli infortunati e barretta dell'energia in basso, sempre (verde, gialla, rossa; in partita quella del motore).
 # In partita (Rosa e tattica dalla pausa, in_partita()): "USCITO" su chi è già uscito (grigia, non rientra) ed
 # "ESPULSO" col cartellino rosso sull'espulso.
-# Disegnata tutta in _draw (un nodo per carta: la Rosa ne ha fino a 24 e si ridisegna a ogni tocco).
+# Bandierina della nazione (Luis 2026-12-04, nazioni.gd / bandiera.gd) a destra del ritratto.
+# Disegnata tutta in _draw (un nodo per carta: la Rosa ne mostra decine e si ridisegna a ogni tocco).
 # Un tocco (dito giù e su senza spostarsi) manda `toccata`. Trascinando (Luis 2026-12-02: "al posto di sostituire i
 # giocatori toccando uno e poi l'altro vorrei si facesse trascinandoli") la carta si prende: `presa`, poi `trascinata`
 # a ogni movimento e `lasciata` quando il dito si alza (posizioni sullo schermo); la Rosa sposta una copia sotto il dito
@@ -16,6 +17,7 @@ extends Control
 
 const T := preload("res://scripts/menu/tema_menu.gd")
 const D := preload("res://scripts/menu/menu_dati.gd")
+const Nazioni := preload("res://scripts/carriera/nazioni.gd")
 
 signal toccata(id: Variant)
 signal presa(id: Variant, pos: Vector2)
@@ -35,6 +37,7 @@ const FONDO_SEL_B := Color("#1a2846")
 const ARANCIO := Color("#ffbf70")
 const LAMPO := 1.0               # s: lampo giallo dopo lo scambio (fcJust)
 const PULSA := 1.1               # s: respiro del bordo del confronto (fcTgt)
+const BANDIERA := Rect2(49, 22, 11, 7.5)   # bandierina della nazione, a destra del ritratto (Luis 2026-12-04)
 
 var id: Variant = null
 var ovr := 50
@@ -54,6 +57,8 @@ var stato_partita := ""          # in partita: "uscito", "espulso" o ""
 var capitano := false            # il campione è il capitano: "C" gialla accanto al ritratto (Luis 2026-11-26)
 var trascinabile := false        # la Rosa la fa prendere col dito (presa / trascinata / lasciata)
 var in_panchina := false         # in panchina: di lato scorre la panchina, si prende solo tirando su o giù
+var in_griglia := false          # nella tribuna (lista che scorre in su e in giù): si prende tirandola di lato
+var nazione := ""                # nazionalità (scripts/carriera/nazioni.gd): bandierina accanto al ritratto
 
 var _t := 0.0
 var _giu := Vector2.INF
@@ -81,9 +86,10 @@ func imposta(p: Dictionary, slot_pos: String, faccia: String, d: Variant) -> voi
 	ruolo_vero = vero if slot_pos != "" and D.fuori_ruolo(p, slot_pos) else ""
 	nome = MenuRosa.short_name(p.get("name", ""))
 	capitano = bool(p.get("champ", false))
+	nazione = Nazioni.di(p)
 	faccia_svg = faccia
 	delta = d
-	tooltip_text = "%s, %s %d" % [str(p.get("name", "")), D.pos_name(ruolo), ovr]
+	tooltip_text = "%s, %s %d, %s" % [str(p.get("name", "")), D.pos_name(ruolo), ovr, Lingua.t(nazione)]
 	set_process(appena or confronto)
 	queue_redraw()
 
@@ -146,14 +152,17 @@ func _gui_input(ev: InputEvent) -> void:
 			var d: Vector2 = ev.position - _giu
 			if d.length() > TOCCO_MAX:
 				_giu = Vector2.INF
-				if prende(d, trascinabile, in_panchina):
+				if prende(d, trascinabile, in_panchina, in_griglia):
 					_tira = true
 					accept_event()
 					presa.emit(id, get_global_transform() * ev.position)
 
 
-## uno spostamento d del dito (oltre TOCCO_MAX) prende la carta? In panchina solo se va più su/giù che di lato
-static func prende(d: Vector2, trascinabile_: bool, panchina: bool) -> bool:
+## uno spostamento d del dito (oltre TOCCO_MAX) prende la carta? In panchina (che scorre di lato) solo se va più
+## su/giù che di lato; nella griglia della tribuna (che scorre in su e in giù) solo se va più di lato
+static func prende(d: Vector2, trascinabile_: bool, panchina: bool, griglia := false) -> bool:
+	if griglia:
+		return trascinabile_ and absf(d.x) > absf(d.y)
 	return trascinabile_ and (not panchina or absf(d.y) > absf(d.x))
 
 
@@ -202,6 +211,8 @@ func _draw() -> void:
 		var tx := MenuSvg.texture(faccia_svg, 30.0 * MenuSvg.scala_schermo() / 40.0)
 		if tx != null:
 			draw_texture_rect(tx, Rect2((W - 30.0) / 2.0, 20, 30, 30), false)
+	if nazione != "":
+		MenuBandiera.disegna(self, BANDIERA, nazione)
 	if capitano: # fascia da capitano: C gialla sull'angolo del ritratto
 		draw_circle(Vector2(47, 46), 6.5, Color("#101b30"), true, -1.0, true)
 		draw_circle(Vector2(47, 46), 5.5, T.GOLD, true, -1.0, true)

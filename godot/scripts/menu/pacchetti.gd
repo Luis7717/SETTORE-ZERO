@@ -1,6 +1,6 @@
 # Pacchetti (Luis 2026-12-01: "metti il mercato da parte... coi crediti si aprono i pacchetti coi giocatori"; logica
 # in scripts/carriera/pacchetti.gd). Al posto del Mercato nell'hub.
-# - Negozio: crediti e rosa (N/24), un riquadro per pacchetto (disegno, nome, cosa c'è dentro, "Apri · N crediti").
+# - Negozio: crediti e rosa (quanti giocatori: nessun massimo), un riquadro per pacchetto (disegno, nome, cosa c'è dentro, "Apri · N crediti").
 #   Il benvenuto (gratis) c'è finché non si apre. Apri = animazione (apertura_pacchetto.gd) sopra la schermata.
 # - Dopo l'apertura (o riaprendo la schermata con un pacchetto non finito): le carte uscite, ognuna con Tieni
 #   (entra in rosa) e Scarta (+crediti, secondo il livello; un secondo tocco conferma). "Tieni tutti" / "Scarta
@@ -65,7 +65,12 @@ func costruisci() -> void:
 		_costruisci_scelta(s)
 		return
 	_conferma = -1
-	var info := U.bb(Lingua.t("[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d/%d[/b]") % [D.fmt_money(float(s.money)), s.squad.size(), carriera().SQUAD_MAX], 14, T.DIM)
+	var testo_info: String
+	if carriera().rosaInfinita: # carte infinite (Luis 2026-12-04): la rosa non ha un massimo
+		testo_info = Lingua.t("[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d[/b]") % [D.fmt_money(float(s.money)), s.squad.size()]
+	else:
+		testo_info = Lingua.t("[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d/%d[/b]") % [D.fmt_money(float(s.money)), s.squad.size(), carriera().SQUAD_MAX]
+	var info := U.bb(testo_info, 14, T.DIM)
 	corpo.add_child(info)
 	var nc := _negozio_crediti()
 	nc.set_meta("guida", "crediti")
@@ -240,15 +245,19 @@ func _apri(tipo: String) -> void:
 func _costruisci_scelta(s: Dictionary) -> void:
 	var c := carriera()
 	var lista := Pk.in_attesa(s)
-	var piena: bool = s.squad.size() >= c.SQUAD_MAX
+	var piena: bool = c.rosaPiena()
 	var tipo := Pk.tipo_in_attesa(s)
-	corpo.add_child(U.bb(Lingua.t("Pacchetto [b]%s[/b] · rosa [b]%d/%d[/b]%s") % [str(Pk.TIPI.get(tipo, {}).get("nome", "")), s.squad.size(), c.SQUAD_MAX,
-		" · [color=#ff7079]piena: scarta qualcuno[/color]" if piena else ""], 14, T.DIM))
+	var nome_tipo := str(Pk.TIPI.get(tipo, {}).get("nome", ""))
+	if c.rosaInfinita: # carte infinite: chi si tiene va in panchina se c'è posto, sennò in tribuna
+		corpo.add_child(U.bb(Lingua.t("Pacchetto [b]%s[/b] · rosa [b]%d[/b]") % [nome_tipo, s.squad.size()], 14, T.DIM))
+	else:
+		corpo.add_child(U.bb(Lingua.t("Pacchetto [b]%s[/b] · rosa [b]%d/%d[/b]%s") % [nome_tipo, s.squad.size(), c.SQUAD_MAX,
+			" · [color=#ff7079]piena: scarta qualcuno[/color]" if piena else ""], 14, T.DIM))
 	var tutti := U.hbox(8)
 	var tt := U.bottone("Tieni tutti", "", _tieni_tutti, 42)
 	tt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var nuovi := lista.filter(func(q: Dictionary) -> bool: return Pk.stato_carta(c, q) == "nuovo").size()
-	tt.disabled = nuovi == 0 or s.squad.size() + nuovi > c.SQUAD_MAX
+	tt.disabled = nuovi == 0 or (not c.rosaInfinita and s.squad.size() + nuovi > c.SQUAD_MAX)
 	var tot := 0
 	for p: Dictionary in lista:
 		tot += Pk.scarto(c, p)

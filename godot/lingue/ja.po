@@ -324,8 +324,6 @@ msgstr "タイト"
 msgid "Aeroplano"
 msgstr "飛行機"
 
-msgid "Africa"
-msgstr "アフリカ"
 
 msgid "Afro"
 msgstr "アフロ"
@@ -474,8 +472,6 @@ msgstr "シルバー"
 msgid "Arial"
 msgstr "Arial"
 
-msgid "Asia, Oceania e America"
-msgstr "アジア・オセアニア・アメリカ"
 
 msgid "Aspetto"
 msgstr "外見"
@@ -1347,11 +1343,7 @@ msgstr "オッドアイ 水色と茶"
 msgid "Eterocromia verde e nocciola"
 msgstr "オッドアイ 緑とヘーゼル"
 
-msgid "Europa centrale"
-msgstr "中央ヨーロッパ"
 
-msgid "Europa dell'Est"
-msgstr "東ヨーロッパ"
 
 msgid "F. Zanella"
 msgstr "F. Zanella"
@@ -1518,8 +1510,6 @@ msgstr "Fortitudo"
 msgid "Forza %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 msgstr "戦力 %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 
-msgid "Francia e Belgio"
-msgstr "フランス・ベルギー"
 
 msgid "Frangia"
 msgstr "前髪"
@@ -1785,8 +1775,6 @@ msgstr "エリアへの侵入"
 msgid "Intervallo"
 msgstr "ハーフタイム"
 
-msgid "Isole britanniche"
-msgstr "イギリス諸島"
 
 msgid "Istruzioni"
 msgstr "指示"
@@ -1932,8 +1920,6 @@ msgstr "Maxischermo"
 msgid "Medio"
 msgstr "普通"
 
-msgid "Mediterraneo e Medio Oriente"
-msgstr "地中海・中東"
 
 msgid "Menlo"
 msgstr "Menlo"
@@ -2064,8 +2050,6 @@ msgstr "重複ではありません"
 msgid "Nord"
 msgstr "Nord"
 
-msgid "Nord Europa"
-msgstr "北ヨーロッパ"
 
 msgid "Normale"
 msgstr "普通"
@@ -2349,8 +2333,6 @@ msgstr "クラシックGK"
 msgid "Portiere libero"
 msgstr "スイーパーGK"
 
-msgid "Portogallo e Brasile"
-msgstr "ポルトガル・ブラジル"
 
 msgid "Possesso"
 msgstr "ポゼッション"
@@ -3051,8 +3033,6 @@ msgstr "相手のSBとCBの間に絞る。"
 msgid "Sud"
 msgstr "Sud"
 
-msgid "Sudamerica"
-msgstr "南米"
 
 msgid "Suola"
 msgstr "足裏"
@@ -4035,8 +4015,6 @@ msgstr "ゴールキーパー：自動、または自分でセーブしたいな
 msgid "La lingua del gioco."
 msgstr "ゲームの言語。"
 
-msgid "La panchina: trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
-msgstr "ベンチ：控え選手を先発選手の上にドラッグすると出場する。横にスクロールすると全員見られる。"
 
 msgid "La prossima partita ha il bordo giallo. Sopra ci sono i risultati di quelle giocate."
 msgstr "次の試合は黄色の枠。その上は終わった試合の結果。"
@@ -4190,3 +4168,216 @@ msgstr "もう一度：ここは<b>ドリブル</b>をタップ。"
 
 msgid "Riprova: qui tocca <b>Scatto</b>."
 msgstr "もう一度：ここは<b>ダッシュ</b>をタップ。"
+
+msgid "Albania"
+msgstr "アルバニア"
+
+msgid "Algeria"
+msgstr "アルジェリア"
+
+msgid "Argentina"
+msgstr "アルゼンチン"
+
+msgid "Australia"
+msgstr "オーストラリア"
+
+msgid "Austria"
+msgstr "オーストリア"
+
+msgid "Belgio"
+msgstr "ベルギー"
+
+msgid "Brasile"
+msgstr "ブラジル"
+
+msgid "Bulgaria"
+msgstr "ブルガリア"
+
+msgid "Camerun"
+msgstr "カメルーン"
+
+msgid "Colombia"
+msgstr "コロンビア"
+
+msgid "Corea del Sud"
+msgstr "韓国"
+
+msgid "Costa d'Avorio"
+msgstr "コートジボワール"
+
+msgid "Croazia"
+msgstr "クロアチア"
+
+msgid "Danimarca"
+msgstr "デンマーク"
+
+msgid "Egitto"
+msgstr "エジプト"
+
+msgid "Finlandia"
+msgstr "フィンランド"
+
+msgid "Francia"
+msgstr "フランス"
+
+msgid "Georgia"
+msgstr "ジョージア"
+
+msgid "Germania"
+msgstr "ドイツ"
+
+msgid "Ghana"
+msgstr "ガーナ"
+
+msgid "Giappone"
+msgstr "日本"
+
+msgid "Guinea"
+msgstr "ギニア"
+
+msgid "Inghilterra"
+msgstr "イングランド"
+
+msgid "Irlanda"
+msgstr "アイルランド"
+
+msgid "Kenya"
+msgstr "ケニア"
+
+msgid "Libano"
+msgstr "レバノン"
+
+msgid "Mali"
+msgstr "マリ"
+
+msgid "Marocco"
+msgstr "モロッコ"
+
+msgid "Messico"
+msgstr "メキシコ"
+
+msgid "Nigeria"
+msgstr "ナイジェリア"
+
+msgid "Norvegia"
+msgstr "ノルウェー"
+
+msgid "Polonia"
+msgstr "ポーランド"
+
+msgid "Portogallo"
+msgstr "ポルトガル"
+
+msgid "RD del Congo"
+msgstr "コンゴ民主共和国"
+
+msgid "Repubblica Ceca"
+msgstr "チェコ"
+
+msgid "Romania"
+msgstr "ルーマニア"
+
+msgid "Russia"
+msgstr "ロシア"
+
+msgid "Scozia"
+msgstr "スコットランド"
+
+msgid "Senegal"
+msgstr "セネガル"
+
+msgid "Serbia"
+msgstr "セルビア"
+
+msgid "Sierra Leone"
+msgstr "シエラレオネ"
+
+msgid "Slovenia"
+msgstr "スロベニア"
+
+msgid "Stati Uniti"
+msgstr "アメリカ"
+
+msgid "Svezia"
+msgstr "スウェーデン"
+
+msgid "Svizzera"
+msgstr "スイス"
+
+msgid "Tunisia"
+msgstr "チュニジア"
+
+msgid "Turchia"
+msgstr "トルコ"
+
+msgid "Ucraina"
+msgstr "ウクライナ"
+
+msgid "Ungheria"
+msgstr "ハンガリー"
+
+msgid "Uruguay"
+msgstr "ウルグアイ"
+
+msgid "Zambia"
+msgstr "ザンビア"
+
+msgid "%s convocato in panchina"
+msgstr "%s をベンチ入りさせた"
+
+msgid "%s va in tribuna"
+msgstr "%s はスタンドへ"
+
+msgid "Dalla tribuna non si entra in campo: prima portalo in panchina"
+msgstr "スタンドからは出場できません。先にベンチへ"
+
+msgid "I convocati: solo loro possono entrare in partita."
+msgstr "ベンチ入りメンバー：試合に出られるのは彼らだけ。"
+
+msgid "IN CAMPO"
+msgstr "出場中"
+
+msgid "In panchina"
+msgstr "ベンチへ"
+
+msgid "In tribuna"
+msgstr "スタンドへ"
+
+msgid "La panchina: i 12 convocati. Trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
+msgstr "ベンチ：12人のベンチ入りメンバー。控えを先発の上にドラッグすると出場します。横にスクロールで全員表示。"
+
+msgid "Nessuno in tribuna: i giocatori nuovi arrivano qui quando la panchina è piena."
+msgstr "スタンドには誰もいません。ベンチが満員のとき新しい選手はここに来ます。"
+
+msgid "Non convocati: trascinane uno sulla panchina qui sotto."
+msgstr "ベンチ外：下のベンチにドラッグしてください。"
+
+msgid "Pacchetto [b]%s[/b] · rosa [b]%d[/b]"
+msgstr "パック [b]%s[/b] · チーム [b]%d[/b]"
+
+msgid "Panchina piena (massimo %d): trascinalo su uno della panchina"
+msgstr "ベンチが満員（最大%d人）：ベンチの選手の上にドラッグ"
+
+msgid "Questo tasto cambia la vista: Titolari, Panchina e Tribuna, dove stanno tutte le altre carte del club. Trascina uno della tribuna sulla panchina per convocarlo."
+msgstr "このボタンで表示を切り替え：先発、ベンチ、そしてクラブの他のカードが全部あるスタンド。スタンドの選手をベンチにドラッグするとベンチ入り。"
+
+msgid "Rosa %d"
+msgstr "チーム %d"
+
+msgid "TRIBUNA"
+msgstr "スタンド"
+
+msgid "Titolari"
+msgstr "先発"
+
+msgid "Trascina uno della panchina su un titolare per il cambio."
+msgstr "ベンチの選手を先発の上にドラッグして交代。"
+
+msgid "Trascinalo su uno della panchina"
+msgstr "ベンチの選手の上にドラッグ"
+
+msgid "Tribuna"
+msgstr "スタンド"
+
+msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d[/b]"
+msgstr "[color=#4aeb9f][b]%s[/b][/color] · チーム [b]%d[/b]"
