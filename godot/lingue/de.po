@@ -4016,3 +4016,132 @@ msgstr "Drei hinten, vier im Mittelfeld und drei Angreifer: zwei hängende Spitz
 
 msgid "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte."
 msgstr "Drei hinten, vier im Mittelfeld, ein Zehner hinter den zwei Stürmern."
+
+msgid "Avanti  ›"
+msgstr "Weiter  ›"
+
+msgid "Fatto! Premi ‹ per tornare indietro."
+msgstr "Fertig! Tippe auf ‹, um zurückzugehen."
+
+msgid "I colori: verde promozione, rosso retrocessione, giallo l'obiettivo della dirigenza."
+msgstr "Die Farben: Grün Aufstieg, Rot Abstieg, Gelb das Ziel des Vorstands."
+
+msgid "I traguardi valgono per tutta la carriera: ogni gradino dà più crediti."
+msgstr "Meilensteine gelten für die ganze Karriere: Jede Stufe bringt mehr Credits."
+
+msgid "Il portiere: automatico, oppure manuale se vuoi parare tu."
+msgstr "Der Torwart: automatisch oder manuell, wenn du selbst halten willst."
+
+msgid "La lingua del gioco."
+msgstr "Die Sprache des Spiels."
+
+msgid "La panchina: trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
+msgstr "Die Bank: Zieh einen Ersatzspieler auf einen Stammspieler, damit er spielt. Wisch zur Seite, um alle zu sehen."
+
+msgid "La prossima partita ha il bordo giallo. Sopra ci sono i risultati di quelle giocate."
+msgstr "Das nächste Spiel hat einen gelben Rand. Darüber stehen die Ergebnisse der gespielten Spiele."
+
+msgid "La tua squadra è evidenziata. Le prime salgono di divisione, le ultime scendono."
+msgstr "Dein Team ist hervorgehoben. Die Ersten steigen auf, die Letzten steigen ab."
+
+msgid "Ogni giorno tre obiettivi nuovi: completali giocando per avere crediti."
+msgstr "Jeden Tag drei neue Ziele: Erfülle sie beim Spielen, um Credits zu bekommen."
+
+msgid "Ogni pacchetto ha giocatori nuovi: più costa, più sono forti. Ogni 10 dello stesso tipo, uno forte è assicurato."
+msgstr "Jedes Pack hat neue Spieler: Je teurer, desto stärker. Alle 10 Packs derselben Art ist ein starker Spieler garantiert."
+
+msgid "Per scambiare due giocatori trascina una carta sopra l'altra."
+msgstr "Um zwei Spieler zu tauschen, zieh eine Karte auf die andere."
+
+msgid "Premi «1 contro 1»: sfida un amico sulla stessa rete Wi-Fi."
+msgstr "Tippe auf „1 gegen 1“: Fordere einen Freund im selben WLAN heraus."
+
+msgid "Premi «Allenamento libero»: tiri, punizioni e rigori per battere il tuo record."
+msgstr "Tippe auf „Freies Training“: Schüsse, Freistöße und Elfmeter, um deinen Rekord zu brechen."
+
+msgid "Premi «Amichevole»: una partita di prova che non conta per il campionato."
+msgstr "Tippe auf „Testspiel“: ein Probespiel, das nicht für die Liga zählt."
+
+msgid "Premi «Calendario»: le partite giocate e quelle che arrivano."
+msgstr "Tippe auf „Spielplan“: die gespielten und die kommenden Spiele."
+
+msgid "Premi «Classifica»: la tua posizione e chi sale o scende di divisione."
+msgstr "Tippe auf „Tabelle“: deine Platzierung und wer auf- oder absteigt."
+
+msgid "Premi «Impostazioni»: durata delle partite, difficoltà, lingua e altro."
+msgstr "Tippe auf „Einstellungen“: Spieldauer, Schwierigkeit, Sprache und mehr."
+
+msgid "Premi «Obiettivi»: sfide di ogni giorno e traguardi che danno crediti."
+msgstr "Tippe auf „Ziele“: tägliche Aufgaben und Meilensteine, die Credits bringen."
+
+msgid "Premi «Pacchetti»: coi crediti apri pacchetti con giocatori nuovi. Il primo è gratis!"
+msgstr "Tippe auf „Packs“: Mit Credits öffnest du Packs mit neuen Spielern. Das erste ist gratis!"
+
+msgid "Premi «Rosa»: qui scegli titolari, modulo e tattica della tua squadra."
+msgstr "Tippe auf „Kader“: Hier wählst du Stammspieler, Formation und Taktik deines Teams."
+
+msgid "Quanto dura ogni tempo della partita."
+msgstr "Wie lange jede Halbzeit dauert."
+
+msgid "Quanto sono forti gli avversari."
+msgstr "Wie stark die Gegner sind."
+
+msgid "Qui compri altri crediti (per ora è una prova: non si paga niente)."
+msgstr "Hier kaufst du weitere Credits (im Moment ein Test: Du zahlst nichts)."
+
+msgid "Qui guardi un video breve per avere crediti in più, due volte al giorno."
+msgstr "Hier schaust du ein kurzes Video für extra Credits, zweimal am Tag."
+
+msgid "Qui rivedi questa guida quando vuoi."
+msgstr "Hier siehst du diese Anleitung jederzeit wieder."
+
+msgid "Qui scegli la divisione da guardare."
+msgstr "Hier wählst du die Liga, die du sehen willst."
+
+msgid "Rivedi la guida"
+msgstr "Anleitung wiederholen"
+
+msgid "Salta la guida"
+msgstr "Anleitung überspringen"
+
+msgid "Scegli l'avversario: le palline dicono quanto è forte. Non conta per il campionato."
+msgstr "Wähl den Gegner: Die Punkte zeigen, wie stark er ist. Zählt nicht für die Liga."
+
+msgid "Scegli una prova: tiri, punizioni o rigori. Fai più punti che puoi per battere il record."
+msgstr "Wähl eine Übung: Schüsse, Freistöße oder Elfmeter. Hol so viele Punkte wie möglich, um den Rekord zu brechen."
+
+msgid "Tocca un giocatore per vedere le sue statistiche. Ai titolari dai le Istruzioni: come deve giocare nel suo posto."
+msgstr "Tippe auf einen Spieler, um seine Werte zu sehen. Gib Stammspielern Anweisungen: wie er auf seiner Position spielen soll."
+
+msgid "Tutto pronto! Premi GIOCA per la prima partita di campionato."
+msgstr "Alles bereit! Tippe auf SPIELEN für dein erstes Ligaspiel."
+
+msgid "«Apri» lo compra coi crediti. Se trovi un giocatore che hai già, lui diventa più forte."
+msgstr "„Öffnen“ kauft es mit Credits. Ziehst du einen Spieler, den du schon hast, wird er stärker."
+
+msgid "«Attacco»: come gioca la squadra col pallone: contropiede, possesso, fasce o lanci lunghi."
+msgstr "„Angriff“: wie das Team mit Ball spielt: Konter, Ballbesitz, über die Flügel oder lange Bälle."
+
+msgid "«Calci piazzati»: scegli chi batte rigori, punizioni e angoli."
+msgstr "„Standards“: Wähl, wer Elfmeter, Freistöße und Ecken schießt."
+
+msgid "«Come si gioca» ti rispiega i comandi della partita quando vuoi."
+msgstr "„So wird gespielt“ erklärt dir die Steuerung im Spiel jederzeit noch einmal."
+
+msgid "«Crea la sfida»: il tuo amico la trova sulla stessa rete Wi-Fi."
+msgstr "„Duell erstellen“: Dein Freund findet es im selben WLAN."
+
+msgid "«Difesa»: come difende: pressing, catenaccio, a uomo o fuorigioco."
+msgstr "„Abwehr“: wie das Team verteidigt: Pressing, Catenaccio, Manndeckung oder Abseitsfalle."
+
+msgid "«Entra in una sfida»: entri in quella creata dal tuo amico."
+msgstr "„Duell beitreten“: Du trittst dem Duell deines Freundes bei."
+
+msgid "«Formazione»: scegli il modulo. Gli stessi giocatori cambiano posto."
+msgstr "„Formation“: Wähl das System. Dieselben Spieler wechseln die Position."
+
+msgid "«Formazioni salvate»: salva fino a 5 formazioni con tattica e istruzioni, e ricaricale con un tocco."
+msgstr "„Meine Formationen“: Speichere bis zu 5 Formationen mit Taktik und Anweisungen und lade sie mit einem Tipp."
+
+msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
+msgstr "„Wahrscheinlichkeiten“ zeigt, wie leicht man jede Kartenart findet."

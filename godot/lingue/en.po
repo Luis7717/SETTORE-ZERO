@@ -4016,3 +4016,132 @@ msgstr "Three at the back, four in midfield and three forwards: two inside forwa
 
 msgid "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte."
 msgstr "Three at the back, four in midfield, a playmaker behind the two strikers."
+
+msgid "Avanti  ›"
+msgstr "Next  ›"
+
+msgid "Fatto! Premi ‹ per tornare indietro."
+msgstr "Done! Press ‹ to go back."
+
+msgid "I colori: verde promozione, rosso retrocessione, giallo l'obiettivo della dirigenza."
+msgstr "The colours: green promotion, red relegation, yellow the board's objective."
+
+msgid "I traguardi valgono per tutta la carriera: ogni gradino dà più crediti."
+msgstr "Milestones count for your whole career: every step gives more credits."
+
+msgid "Il portiere: automatico, oppure manuale se vuoi parare tu."
+msgstr "The goalkeeper: automatic, or manual if you want to save shots yourself."
+
+msgid "La lingua del gioco."
+msgstr "The game's language."
+
+msgid "La panchina: trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
+msgstr "The bench: drag a substitute onto a starter to put him in. Scroll sideways to see them all."
+
+msgid "La prossima partita ha il bordo giallo. Sopra ci sono i risultati di quelle giocate."
+msgstr "The next match has a yellow border. Above it are the results of the ones already played."
+
+msgid "La tua squadra è evidenziata. Le prime salgono di divisione, le ultime scendono."
+msgstr "Your team is highlighted. The top teams go up a division, the bottom ones go down."
+
+msgid "Ogni giorno tre obiettivi nuovi: completali giocando per avere crediti."
+msgstr "Three new objectives every day: complete them by playing to earn credits."
+
+msgid "Ogni pacchetto ha giocatori nuovi: più costa, più sono forti. Ogni 10 dello stesso tipo, uno forte è assicurato."
+msgstr "Every pack has new players: the more it costs, the stronger they are. Every 10 of the same kind, a strong one is guaranteed."
+
+msgid "Per scambiare due giocatori trascina una carta sopra l'altra."
+msgstr "To swap two players, drag one card onto the other."
+
+msgid "Premi «1 contro 1»: sfida un amico sulla stessa rete Wi-Fi."
+msgstr "Press “1 vs 1”: challenge a friend on the same Wi-Fi network."
+
+msgid "Premi «Allenamento libero»: tiri, punizioni e rigori per battere il tuo record."
+msgstr "Press “Free training”: shots, free kicks and penalties to beat your record."
+
+msgid "Premi «Amichevole»: una partita di prova che non conta per il campionato."
+msgstr "Press “Friendly”: a practice match that doesn't count for the league."
+
+msgid "Premi «Calendario»: le partite giocate e quelle che arrivano."
+msgstr "Press “Fixtures”: the matches played and the ones coming up."
+
+msgid "Premi «Classifica»: la tua posizione e chi sale o scende di divisione."
+msgstr "Press “Table”: your position and who goes up or down a division."
+
+msgid "Premi «Impostazioni»: durata delle partite, difficoltà, lingua e altro."
+msgstr "Press “Settings”: match length, difficulty, language and more."
+
+msgid "Premi «Obiettivi»: sfide di ogni giorno e traguardi che danno crediti."
+msgstr "Press “Objectives”: daily challenges and milestones that give credits."
+
+msgid "Premi «Pacchetti»: coi crediti apri pacchetti con giocatori nuovi. Il primo è gratis!"
+msgstr "Press “Packs”: open packs of new players with your credits. The first one is free!"
+
+msgid "Premi «Rosa»: qui scegli titolari, modulo e tattica della tua squadra."
+msgstr "Press “Squad”: here you choose starters, formation and tactics for your team."
+
+msgid "Quanto dura ogni tempo della partita."
+msgstr "How long each half of the match lasts."
+
+msgid "Quanto sono forti gli avversari."
+msgstr "How strong the opponents are."
+
+msgid "Qui compri altri crediti (per ora è una prova: non si paga niente)."
+msgstr "Here you buy more credits (for now it's a test: you pay nothing)."
+
+msgid "Qui guardi un video breve per avere crediti in più, due volte al giorno."
+msgstr "Here you watch a short video for extra credits, twice a day."
+
+msgid "Qui rivedi questa guida quando vuoi."
+msgstr "Here you can see this guide again whenever you like."
+
+msgid "Qui scegli la divisione da guardare."
+msgstr "Here you choose which division to look at."
+
+msgid "Rivedi la guida"
+msgstr "See the guide again"
+
+msgid "Salta la guida"
+msgstr "Skip the guide"
+
+msgid "Scegli l'avversario: le palline dicono quanto è forte. Non conta per il campionato."
+msgstr "Choose the opponent: the dots show how strong it is. It doesn't count for the league."
+
+msgid "Scegli una prova: tiri, punizioni o rigori. Fai più punti che puoi per battere il record."
+msgstr "Choose a challenge: shots, free kicks or penalties. Score as many points as you can to beat the record."
+
+msgid "Tocca un giocatore per vedere le sue statistiche. Ai titolari dai le Istruzioni: come deve giocare nel suo posto."
+msgstr "Tap a player to see his stats. Give starters Instructions: how he should play in his position."
+
+msgid "Tutto pronto! Premi GIOCA per la prima partita di campionato."
+msgstr "All set! Press PLAY for your first league match."
+
+msgid "«Apri» lo compra coi crediti. Se trovi un giocatore che hai già, lui diventa più forte."
+msgstr "“Open” buys it with credits. If you find a player you already have, he gets stronger."
+
+msgid "«Attacco»: come gioca la squadra col pallone: contropiede, possesso, fasce o lanci lunghi."
+msgstr "“Attack”: how the team plays with the ball: counter-attack, possession, wings or long balls."
+
+msgid "«Calci piazzati»: scegli chi batte rigori, punizioni e angoli."
+msgstr "“Set pieces”: choose who takes penalties, free kicks and corners."
+
+msgid "«Come si gioca» ti rispiega i comandi della partita quando vuoi."
+msgstr "“How to play” explains the match controls again whenever you like."
+
+msgid "«Crea la sfida»: il tuo amico la trova sulla stessa rete Wi-Fi."
+msgstr "“Create a challenge”: your friend finds it on the same Wi-Fi network."
+
+msgid "«Difesa»: come difende: pressing, catenaccio, a uomo o fuorigioco."
+msgstr "“Defense”: how the team defends: pressing, catenaccio, man-marking or offside trap."
+
+msgid "«Entra in una sfida»: entri in quella creata dal tuo amico."
+msgstr "“Join a challenge”: you join the one your friend created."
+
+msgid "«Formazione»: scegli il modulo. Gli stessi giocatori cambiano posto."
+msgstr "“Formation”: choose the system. The same players change position."
+
+msgid "«Formazioni salvate»: salva fino a 5 formazioni con tattica e istruzioni, e ricaricale con un tocco."
+msgstr "“Saved formations”: save up to 5 formations with tactics and instructions, and reload them with one tap."
+
+msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
+msgstr "“Odds” shows how easy it is to find each type of card."

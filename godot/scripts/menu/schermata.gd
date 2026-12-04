@@ -13,6 +13,10 @@ const T := preload("res://scripts/menu/tema_menu.gd")
 const U := preload("res://scripts/menu/ui.gd")
 const D := preload("res://scripts/menu/menu_dati.gd")
 const FisicoSfondo := preload("res://scripts/carriera/fisico.gd")   # (Fisico c'è già in rosa, editor e mercato)
+const GuidaMenu := preload("res://scripts/menu/guida.gd")
+const VeloGuidaMenu := preload("res://scripts/menu/velo_guida.gd")
+const GUIDA_ATTESA := 0.55        # s: la guida parte quando gli elementi sono entrati (_entra)
+const GUIDA_SCORRI := 0.15        # s: dopo aver fatto scorrere fino al bersaglio
 # shader caricati con load() quando servono, non con preload in una costante: una costante tiene lo shader vivo
 # finché vive lo script, cioè fino a dopo lo spegnimento della grafica ("DummyShader leaked" sul Mac della build)
 const SHADER_SFONDO_PATH := "res://shaders/sfondo_menu.gdshader"
@@ -66,6 +70,7 @@ var corpo: VBoxContainer
 var _flash: PanelContainer
 var _costruita := false
 var _arg_dato := false
+var _guida_in_corso := false
 
 
 func _init() -> void:
@@ -102,6 +107,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_area_cambiata)
 	mostra(true)
 	ultima = self
+	_avvia_guida.call_deferred()
 
 
 ## da ridefinire: impostazioni prima di costruire (titolo, ferma, con_testata, indietro)
@@ -388,6 +394,7 @@ func _costruisci_testata() -> void:
 	if indietro != "":
 		var b := U.bottone("‹", "Indietro", func() -> void: torna_indietro(), 46)
 		b.custom_minimum_size.x = 46
+		b.set_meta("guida", "indietro")
 		riga.add_child(b)
 	var t := U.corto(titolo, 21, T.TXT, T.PESO_NERO)
 	riga.add_child(t)
@@ -482,3 +489,118 @@ func _entra() -> void:
 		var ritardo := minf(i * ENTRATA_PASSO, ENTRATA_MAX)
 		tw.tween_property(n, "modulate:a", 1.0, ENTRATA).set_delay(ritardo)
 		tw.tween_property(n, "position:y", y, ENTRATA).set_delay(ritardo).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+# ---------------------------------------------------------------- guida dei menu (guida.gd, velo_guida.gd)
+## nome della schermata per la guida (chiave di GuidaMenu.PASSI, "hub" = casa); "" = niente guida adesso (le
+## schermate lo ridefiniscono: Rosa nella pausa, Pacchetti con un pacchetto da finire...)
+func nome_guida() -> String:
+	var sc: Script = get_script()
+	return sc.resource_path.get_file().get_basename() if sc != null else ""
+
+
+## nodo visibile col meta "guida" = k dentro la schermata, o null
+func trova_guida(k: String) -> Control:
+	return _cerca_guida(self, k) if k != "" else null
+
+
+static func _cerca_guida(n: Node, k: String) -> Control:
+	for c in n.get_children():
+		if c is Control and c.has_meta("guida") and str(c.get_meta("guida")) == k and not c.is_queued_for_deletion() 				and (c as Control).is_visible_in_tree():
+			return c
+		var r := _cerca_guida(c, k)
+		if r != null:
+			return r
+	return null
+
+
+## attesa legata alla schermata: se la schermata se ne va, chi aspetta non riparte più (niente codice su nodi liberati)
+func _aspetta(s: float) -> void:
+	var t := Timer.new()
+	t.one_shot = true
+	t.wait_time = s
+	add_child(t)
+	t.start()
+	await t.timeout
+	t.queue_free()
+
+
+func _avvia_guida() -> void:
+	if not GuidaMenu.abilitata or _guida_in_corso or not is_inside_tree():
+		return
+	var nome := nome_guida()
+	if nome == "" or not GuidaMenu.attiva(stato()):
+		return
+	_guida_in_corso = true
+	await _aspetta(GUIDA_ATTESA)
+	if nome == "hub":
+		await _guida_casa()
+	else:
+		await _guida_schermata(nome)
+	_guida_in_corso = false
+
+
+## casa: una voce alla volta; quella da toccare si apre (la sua schermata ha la sua guida), le altre con "Avanti"
+func _guida_casa() -> void:
+	var s := stato()
+	while GuidaMenu.attiva(s):
+		var i := GuidaMenu.voce_hub(s)
+		if i < 0:
+			return
+		var voce: Array = GuidaMenu.HUB[i]
+		var come: String = await passo_guida(str(voce[0]), str(voce[1]), bool(voce[2]))
+		if come == "salta":
+			GuidaMenu.salta(s)
+			salva()
+			return
+		GuidaMenu.avanza_hub(s)
+		salva()
+		if come == "toccato":
+			var b := trova_guida(str(voce[0]))
+			if b is BaseButton:
+				(b as BaseButton).pressed.emit()
+			return
+
+
+## schermata: i suoi passi la prima volta, poi ‹ da toccare (vista = finita)
+func _guida_schermata(nome: String) -> void:
+	var s := stato()
+	for p: Array in GuidaMenu.passi(s, nome):
+		var ultimo := str(p[0]) == str(GuidaMenu.INDIETRO[0])
+		var come: String = await passo_guida(str(p[0]), str(p[1]), ultimo)
+		if come == "salta":
+			GuidaMenu.salta(s)
+			salva()
+			return
+		if ultimo:
+			GuidaMenu.segna_vista(s, nome)
+			salva()
+			if come == "toccato":
+				torna_indietro()
+
+
+## un passo: velo col rettangolo giallo sul bersaglio k (fatto scorrere finché si vede) e la scritta.
+## Ritorna "toccato" (bersaglio toccato), "avanti", "salta" o "manca" (bersaglio che non c'è: passo saltato)
+func passo_guida(k: String, testo: String, tocca: bool) -> String:
+	var b := trova_guida(k)
+	if k != "" and b == null:
+		return "manca"
+	if b != null and scorri != null and scorri.is_ancestor_of(b):
+		# scorre finché il bersaglio sta a metà della parte visibile (non appena dentro il bordo)
+		var r := b.get_global_rect()
+		var vista := scorri.get_global_rect()
+		scorri.scroll_vertical = int(scorri.scroll_vertical + r.get_center().y - vista.get_center().y)
+		await _aspetta(GUIDA_SCORRI)
+	var v := VeloGuidaMenu.new()
+	var cache: Array = [b]
+	v.trova = func() -> Control:
+		if cache[0] == null or not is_instance_valid(cache[0]) or (cache[0] as Node).is_queued_for_deletion():
+			cache[0] = trova_guida(k)
+		return cache[0]
+	v.testo = testo
+	v.tocca = tocca
+	v.sicura = sicura
+	v.name = "VeloGuida"
+	add_child(v)
+	var come: String = await v.finito
+	return come

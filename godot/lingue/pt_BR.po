@@ -4016,3 +4016,132 @@ msgstr "Três atrás, quatro no meio e três atacantes: dois meias-atacantes e o
 
 msgid "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte."
 msgstr "Três atrás, quatro no meio, um meia-armador atrás dos dois atacantes."
+
+msgid "Avanti  ›"
+msgstr "Próximo  ›"
+
+msgid "Fatto! Premi ‹ per tornare indietro."
+msgstr "Pronto! Toque em ‹ para voltar."
+
+msgid "I colori: verde promozione, rosso retrocessione, giallo l'obiettivo della dirigenza."
+msgstr "As cores: verde acesso, vermelho rebaixamento, amarelo a meta da diretoria."
+
+msgid "I traguardi valgono per tutta la carriera: ogni gradino dà più crediti."
+msgstr "As conquistas valem para a carreira toda: cada degrau dá mais créditos."
+
+msgid "Il portiere: automatico, oppure manuale se vuoi parare tu."
+msgstr "O goleiro: automático, ou manual se você quiser defender."
+
+msgid "La lingua del gioco."
+msgstr "O idioma do jogo."
+
+msgid "La panchina: trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
+msgstr "O banco: arraste um reserva para cima de um titular para ele jogar. Deslize para o lado para ver todos."
+
+msgid "La prossima partita ha il bordo giallo. Sopra ci sono i risultati di quelle giocate."
+msgstr "A próxima partida tem a borda amarela. Acima estão os resultados das já jogadas."
+
+msgid "La tua squadra è evidenziata. Le prime salgono di divisione, le ultime scendono."
+msgstr "Seu time está destacado. Os primeiros sobem de divisão, os últimos caem."
+
+msgid "Ogni giorno tre obiettivi nuovi: completali giocando per avere crediti."
+msgstr "Todo dia três objetivos novos: complete-os jogando para ganhar créditos."
+
+msgid "Ogni pacchetto ha giocatori nuovi: più costa, più sono forti. Ogni 10 dello stesso tipo, uno forte è assicurato."
+msgstr "Cada pacote tem jogadores novos: quanto mais caro, mais fortes. A cada 10 do mesmo tipo, um forte é garantido."
+
+msgid "Per scambiare due giocatori trascina una carta sopra l'altra."
+msgstr "Para trocar dois jogadores, arraste uma carta para cima da outra."
+
+msgid "Premi «1 contro 1»: sfida un amico sulla stessa rete Wi-Fi."
+msgstr "Toque em «1 contra 1»: desafie um amigo na mesma rede Wi-Fi."
+
+msgid "Premi «Allenamento libero»: tiri, punizioni e rigori per battere il tuo record."
+msgstr "Toque em «Treino livre»: chutes, faltas e pênaltis para bater seu recorde."
+
+msgid "Premi «Amichevole»: una partita di prova che non conta per il campionato."
+msgstr "Toque em «Amistoso»: uma partida de teste que não conta para o campeonato."
+
+msgid "Premi «Calendario»: le partite giocate e quelle che arrivano."
+msgstr "Toque em «Calendário»: as partidas jogadas e as próximas."
+
+msgid "Premi «Classifica»: la tua posizione e chi sale o scende di divisione."
+msgstr "Toque em «Classificação»: sua posição e quem sobe ou cai de divisão."
+
+msgid "Premi «Impostazioni»: durata delle partite, difficoltà, lingua e altro."
+msgstr "Toque em «Configurações»: duração das partidas, dificuldade, idioma e mais."
+
+msgid "Premi «Obiettivi»: sfide di ogni giorno e traguardi che danno crediti."
+msgstr "Toque em «Objetivos»: desafios diários e conquistas que dão créditos."
+
+msgid "Premi «Pacchetti»: coi crediti apri pacchetti con giocatori nuovi. Il primo è gratis!"
+msgstr "Toque em «Pacotes»: com os créditos você abre pacotes com jogadores novos. O primeiro é grátis!"
+
+msgid "Premi «Rosa»: qui scegli titolari, modulo e tattica della tua squadra."
+msgstr "Toque em «Elenco»: aqui você escolhe titulares, formação e tática do seu time."
+
+msgid "Quanto dura ogni tempo della partita."
+msgstr "Quanto dura cada tempo da partida."
+
+msgid "Quanto sono forti gli avversari."
+msgstr "Quão fortes são os adversários."
+
+msgid "Qui compri altri crediti (per ora è una prova: non si paga niente)."
+msgstr "Aqui você compra mais créditos (por enquanto é um teste: não se paga nada)."
+
+msgid "Qui guardi un video breve per avere crediti in più, due volte al giorno."
+msgstr "Aqui você assiste a um vídeo curto para ganhar créditos extras, duas vezes por dia."
+
+msgid "Qui rivedi questa guida quando vuoi."
+msgstr "Aqui você revê este guia quando quiser."
+
+msgid "Qui scegli la divisione da guardare."
+msgstr "Aqui você escolhe a divisão para ver."
+
+msgid "Rivedi la guida"
+msgstr "Rever o guia"
+
+msgid "Salta la guida"
+msgstr "Pular o guia"
+
+msgid "Scegli l'avversario: le palline dicono quanto è forte. Non conta per il campionato."
+msgstr "Escolha o adversário: as bolinhas dizem o quanto ele é forte. Não conta para o campeonato."
+
+msgid "Scegli una prova: tiri, punizioni o rigori. Fai più punti che puoi per battere il record."
+msgstr "Escolha uma prova: chutes, faltas ou pênaltis. Faça o máximo de pontos para bater o recorde."
+
+msgid "Tocca un giocatore per vedere le sue statistiche. Ai titolari dai le Istruzioni: come deve giocare nel suo posto."
+msgstr "Toque em um jogador para ver as estatísticas dele. Dê Instruções aos titulares: como ele deve jogar na posição."
+
+msgid "Tutto pronto! Premi GIOCA per la prima partita di campionato."
+msgstr "Tudo pronto! Toque em JOGAR para a primeira partida do campeonato."
+
+msgid "«Apri» lo compra coi crediti. Se trovi un giocatore che hai già, lui diventa più forte."
+msgstr "«Abrir» compra com créditos. Se você tirar um jogador que já tem, ele fica mais forte."
+
+msgid "«Attacco»: come gioca la squadra col pallone: contropiede, possesso, fasce o lanci lunghi."
+msgstr "«Ataque»: como o time joga com a bola: contra-ataque, posse, pelas pontas ou bolas longas."
+
+msgid "«Calci piazzati»: scegli chi batte rigori, punizioni e angoli."
+msgstr "«Bola parada»: escolha quem cobra pênaltis, faltas e escanteios."
+
+msgid "«Come si gioca» ti rispiega i comandi della partita quando vuoi."
+msgstr "«Como jogar» explica de novo os comandos da partida quando você quiser."
+
+msgid "«Crea la sfida»: il tuo amico la trova sulla stessa rete Wi-Fi."
+msgstr "«Criar desafio»: seu amigo o encontra na mesma rede Wi-Fi."
+
+msgid "«Difesa»: come difende: pressing, catenaccio, a uomo o fuorigioco."
+msgstr "«Defesa»: como o time defende: pressão, retranca, marcação individual ou linha de impedimento."
+
+msgid "«Entra in una sfida»: entri in quella creata dal tuo amico."
+msgstr "«Entrar num desafio»: você entra no desafio criado pelo seu amigo."
+
+msgid "«Formazione»: scegli il modulo. Gli stessi giocatori cambiano posto."
+msgstr "«Formação»: escolha o esquema. Os mesmos jogadores mudam de posição."
+
+msgid "«Formazioni salvate»: salva fino a 5 formazioni con tattica e istruzioni, e ricaricale con un tocco."
+msgstr "«Formações salvas»: salve até 5 formações com tática e instruções, e carregue-as com um toque."
+
+msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
+msgstr "«Probabilidades» mostra o quão fácil é encontrar cada tipo de carta."

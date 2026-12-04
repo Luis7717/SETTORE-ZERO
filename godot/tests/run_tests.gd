@@ -9,6 +9,7 @@ const H := preload("harness.gd")
 
 
 func _init() -> void:
+	(load("res://scripts/menu/guida.gd") as GDScript).set("abilitata", false) # guida dei menu spenta nei test
 	Lingua.forzata = "it" # i test controllano i testi italiani, qualunque sia la lingua del PC
 	TranslationServer.set_locale("it")
 	var args := OS.get_cmdline_user_args()

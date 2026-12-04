@@ -26,7 +26,10 @@ func costruisci() -> void:
 		corpo.add_child(U.bb(Lingua.t("Tira il tuo campione: [color=#ffd93d][b]%s[/b][/color] · Tiro %d") % [
 			U.esc(champ.get("name", "")), int(champ.get("tir", 0))], 14, T.DIM))
 	for prova: String in ProveTiro.PROVE:
-		corpo.add_child(_carta_prova(prova, RecordProve.record(s, prova)))
+		var cp := _carta_prova(prova, RecordProve.record(s, prova))
+		if prova == ProveTiro.PROVE[0]:
+			cp.set_meta("guida", "prova")
+		corpo.add_child(cp)
 
 
 func _carta_prova(prova: String, record: int) -> Control:

@@ -49,6 +49,14 @@ func prepara() -> void:
 		arg = null
 
 
+var _primo_riquadro := false   # guida dei menu: segni solo sul primo pacchetto
+
+
+## guida dei menu: non con un pacchetto aperto da finire
+func nome_guida() -> String:
+	return "" if stato().is_empty() or not Pk.in_attesa(stato()).is_empty() else super()
+
+
 func costruisci() -> void:
 	var s := stato()
 	if s.is_empty():
@@ -59,7 +67,10 @@ func costruisci() -> void:
 	_conferma = -1
 	var info := U.bb(Lingua.t("[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d/%d[/b]") % [D.fmt_money(float(s.money)), s.squad.size(), carriera().SQUAD_MAX], 14, T.DIM)
 	corpo.add_child(info)
-	corpo.add_child(_negozio_crediti())
+	var nc := _negozio_crediti()
+	nc.set_meta("guida", "crediti")
+	corpo.add_child(nc)
+	_primo_riquadro = true
 	for tipo: String in Pk.in_vendita(s):
 		corpo.add_child(_riquadro(tipo))
 	corpo.add_child(U.paragrafo("Il mercato per ora è chiuso: i giocatori nuovi arrivano dai pacchetti. Quelli che non servono si scartano per crediti, di più per i più forti.", 12.5, T.DIM, T.PESO_MEDIO))
@@ -86,12 +97,17 @@ func _riquadro(tipo: String) -> Control:
 	var motivo := Pk.motivo(carriera(), tipo)
 	var prezzo := "Gratis" if int(info.prezzo) == 0 else D.fmt_money(float(info.prezzo))
 	var b := U.bottone(Lingua.t("Apri · %s") % prezzo, "" if motivo == "" else "BtnFantasma", _apri.bind(tipo), 44)
+	b.set_meta("guida", "apri" if _primo_riquadro else "")
 	b.disabled = motivo != ""
 	v.add_child(b)
 	if motivo != "" and motivo != "Finisci prima il pacchetto aperto":
 		v.add_child(U.testo(motivo, 11.5, T.BAD, T.PESO_MEDIO))
 	var aperto := bool(_prob.get(tipo, false))
-	v.add_child(U.bottone("Probabilità ▴" if aperto else "Probabilità ▾", "BtnFantasma", _apri_prob.bind(tipo), 34))
+	var pb := U.bottone("Probabilità ▴" if aperto else "Probabilità ▾", "BtnFantasma", _apri_prob.bind(tipo), 34)
+	pb.set_meta("guida", "probabilita" if _primo_riquadro else "")
+	carta.set_meta("guida", "pacchetto" if _primo_riquadro else "")
+	_primo_riquadro = false
+	v.add_child(pb)
 	riga.add_child(v)
 	if not aperto:
 		carta.add_child(riga)

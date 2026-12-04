@@ -5,6 +5,7 @@
 #   $G --path godot res://tests/prova_menu.tscn -- --fps=hub        FPS mentre si scorre su e giù col dito finto
 # Carriera: quella vera (Carriera) caricata da tests/fixtures/carriera_menu.json, una carriera del web con
 # 3 giornate giocate (godot/tools/dati_menu_web.mjs); salva in user://prova_menu.json, mai sul salvataggio vero.
+# --guida: con la guida dei menu (scripts/menu/guida.gd), che sennò qui è spenta.
 # Opzioni: --senza-carriera, --tacca=47,34 (area sicura di un iPhone con la tacca), --lingua=en (predefinita it):
 # con una lingua diversa dall'italiano --tutte scrive anche i testi a schermo rimasti in italiano (NON TRADOTTO).
 extends Node
@@ -85,6 +86,8 @@ func _ready() -> void:
 		get_tree().quit(2))
 	Lingua.forzata = str(_args.get("lingua", "it"))
 	Lingua.applica("")
+	# guida dei menu (guida.gd): spenta, sennò il velo prende i tocchi finti; --guida la accende (foto della guida)
+	(load("res://scripts/menu/guida.gd") as GDScript).set("abilitata", _args.has("guida"))
 	_carriera_nuova()
 	await get_tree().process_frame
 	if _args.has("controlli"):

@@ -4016,3 +4016,132 @@ msgstr "三后卫、四中场、三前锋：两名影锋加一名中锋。"
 
 msgid "Tre dietro, quattro in mezzo, un trequartista dietro alle due punte."
 msgstr "三后卫、四中场，一名前腰在两名前锋身后。"
+
+msgid "Avanti  ›"
+msgstr "下一步  ›"
+
+msgid "Fatto! Premi ‹ per tornare indietro."
+msgstr "完成！按 ‹ 返回。"
+
+msgid "I colori: verde promozione, rosso retrocessione, giallo l'obiettivo della dirigenza."
+msgstr "颜色：绿色升级，红色降级，黄色是管理层的目标。"
+
+msgid "I traguardi valgono per tutta la carriera: ogni gradino dà più crediti."
+msgstr "里程碑计入整个生涯：每一级奖励更多积分。"
+
+msgid "Il portiere: automatico, oppure manuale se vuoi parare tu."
+msgstr "守门员：自动，或者你想自己扑救就选手动。"
+
+msgid "La lingua del gioco."
+msgstr "游戏语言。"
+
+msgid "La panchina: trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
+msgstr "替补席：把替补拖到首发球员上让他上场。左右滑动查看所有人。"
+
+msgid "La prossima partita ha il bordo giallo. Sopra ci sono i risultati di quelle giocate."
+msgstr "下一场比赛有黄色边框。上面是已经踢完的比赛结果。"
+
+msgid "La tua squadra è evidenziata. Le prime salgono di divisione, le ultime scendono."
+msgstr "你的球队会高亮显示。前几名升级，最后几名降级。"
+
+msgid "Ogni giorno tre obiettivi nuovi: completali giocando per avere crediti."
+msgstr "每天三个新目标：踢比赛完成它们来获得积分。"
+
+msgid "Ogni pacchetto ha giocatori nuovi: più costa, più sono forti. Ogni 10 dello stesso tipo, uno forte è assicurato."
+msgstr "每个卡包都有新球员：越贵越强。同类卡包每开10个，必出一名强力球员。"
+
+msgid "Per scambiare due giocatori trascina una carta sopra l'altra."
+msgstr "想交换两名球员，就把一张卡拖到另一张上。"
+
+msgid "Premi «1 contro 1»: sfida un amico sulla stessa rete Wi-Fi."
+msgstr "点击“1对1”：和同一Wi-Fi下的朋友对战。"
+
+msgid "Premi «Allenamento libero»: tiri, punizioni e rigori per battere il tuo record."
+msgstr "点击“自由训练”：射门、任意球和点球，挑战你的纪录。"
+
+msgid "Premi «Amichevole»: una partita di prova che non conta per il campionato."
+msgstr "点击“友谊赛”：不计入联赛的练习赛。"
+
+msgid "Premi «Calendario»: le partite giocate e quelle che arrivano."
+msgstr "点击“赛程”：已踢和即将进行的比赛。"
+
+msgid "Premi «Classifica»: la tua posizione e chi sale o scende di divisione."
+msgstr "点击“积分榜”：你的排名和升降级的球队。"
+
+msgid "Premi «Impostazioni»: durata delle partite, difficoltà, lingua e altro."
+msgstr "点击“设置”：比赛时长、难度、语言等。"
+
+msgid "Premi «Obiettivi»: sfide di ogni giorno e traguardi che danno crediti."
+msgstr "点击“目标”：每日挑战和奖励积分的里程碑。"
+
+msgid "Premi «Pacchetti»: coi crediti apri pacchetti con giocatori nuovi. Il primo è gratis!"
+msgstr "点击“卡包”：用积分开新球员卡包。第一个免费！"
+
+msgid "Premi «Rosa»: qui scegli titolari, modulo e tattica della tua squadra."
+msgstr "点击“阵容”：在这里选择首发、阵型和战术。"
+
+msgid "Quanto dura ogni tempo della partita."
+msgstr "每个半场的时长。"
+
+msgid "Quanto sono forti gli avversari."
+msgstr "对手有多强。"
+
+msgid "Qui compri altri crediti (per ora è una prova: non si paga niente)."
+msgstr "在这里购买更多积分（目前是测试：不用付钱）。"
+
+msgid "Qui guardi un video breve per avere crediti in più, due volte al giorno."
+msgstr "在这里看一段短视频获得额外积分，每天两次。"
+
+msgid "Qui rivedi questa guida quando vuoi."
+msgstr "在这里随时重看这份指南。"
+
+msgid "Qui scegli la divisione da guardare."
+msgstr "在这里选择要查看的级别。"
+
+msgid "Rivedi la guida"
+msgstr "重看指南"
+
+msgid "Salta la guida"
+msgstr "跳过指南"
+
+msgid "Scegli l'avversario: le palline dicono quanto è forte. Non conta per il campionato."
+msgstr "选择对手：圆点表示强度。不计入联赛。"
+
+msgid "Scegli una prova: tiri, punizioni o rigori. Fai più punti che puoi per battere il record."
+msgstr "选择一个项目：射门、任意球或点球。尽量多得分来打破纪录。"
+
+msgid "Tocca un giocatore per vedere le sue statistiche. Ai titolari dai le Istruzioni: come deve giocare nel suo posto."
+msgstr "点击球员查看他的数据。可以给首发球员下达指令：他在位置上该怎么踢。"
+
+msgid "Tutto pronto! Premi GIOCA per la prima partita di campionato."
+msgstr "一切就绪！点击“开始”进行第一场联赛。"
+
+msgid "«Apri» lo compra coi crediti. Se trovi un giocatore che hai già, lui diventa più forte."
+msgstr "“开启”用积分购买。抽到已有的球员，他会变得更强。"
+
+msgid "«Attacco»: come gioca la squadra col pallone: contropiede, possesso, fasce o lanci lunghi."
+msgstr "“进攻”：球队持球时的打法：反击、控球、边路或长传。"
+
+msgid "«Calci piazzati»: scegli chi batte rigori, punizioni e angoli."
+msgstr "“定位球”：选择谁罚点球、任意球和角球。"
+
+msgid "«Come si gioca» ti rispiega i comandi della partita quando vuoi."
+msgstr "“玩法说明”随时为你再讲一遍比赛操作。"
+
+msgid "«Crea la sfida»: il tuo amico la trova sulla stessa rete Wi-Fi."
+msgstr "“创建对战”：你的朋友能在同一Wi-Fi下找到它。"
+
+msgid "«Difesa»: come difende: pressing, catenaccio, a uomo o fuorigioco."
+msgstr "“防守”：球队的防守方式：逼抢、链式防守、人盯人或造越位。"
+
+msgid "«Entra in una sfida»: entri in quella creata dal tuo amico."
+msgstr "“加入对战”：加入朋友创建的对战。"
+
+msgid "«Formazione»: scegli il modulo. Gli stessi giocatori cambiano posto."
+msgstr "“阵型”：选择阵型。同样的球员换到不同位置。"
+
+msgid "«Formazioni salvate»: salva fino a 5 formazioni con tattica e istruzioni, e ricaricale con un tocco."
+msgstr "“已保存阵型”：最多保存5套阵型，连同战术和指令，点一下即可载入。"
+
+msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
+msgstr "“概率”显示每种卡片有多容易抽到。"

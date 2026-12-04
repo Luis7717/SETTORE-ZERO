@@ -835,6 +835,22 @@
   e nella carta "Obiettivi completati" del dopo partita; i pacchetti aperti si controllano entrando nell'hub
   (`controlla`). Salvataggio: chiave nuova `s.obiettivi` {giorno, oggi, fatti, tutti, totali, presi}. Test
   `tests/test_obiettivi.gd`, controllo `test_obiettivi_hub_schermata_e_dopo_partita`.
+- **Guida dei menu** (Luis 2026-12-04, "la prima volta che si fanno le cose metti un tutorial... per ogni cosa da
+  cliccare cerchiala in giallo, la scritta in alto, se le cose cerchiate sono in alto in basso"): dopo il tutorial
+  della partita, nella casa la guida indica una voce alla volta (`scripts/menu/guida.gd` `HUB`: Rosa, Pacchetti,
+  Obiettivi, Classifica, Calendario, Amichevole, Allenamento libero, 1 contro 1, Impostazioni da toccare; Come si gioca
+  e video con "Avanti"; GIOCA per ultimo); toccata la voce si entra e la prima volta parte la guida di quella
+  schermata (`PASSI`, poi il tasto ‹ da toccare). Velo `velo_guida.gd`: intorno al bersaglio tutto leggermente
+  sfocato, spento e più scuro (`shaders/velo_guida.gdshader`: mipmap dello schermo, `sfoca`, `grigio`, `luce`),
+  rettangolo giallo ad angoli smussati che respira, riquadro della scritta in alto o in basso (`scegli_in_basso`),
+  "Salta la guida" e "Avanti". **Si fa solo la cosa spiegata** (Luis: "non si può cliccare altrove"): passi da
+  leggere solo con "Avanti", quelli da fare solo toccando dentro il giallo; un tocco altrove fa saltellare la scritta. Aggancio in
+  `schermata.gd` (`_avvia_guida` dopo l'entrata, `nome_guida()` ridefinibile: niente nella Rosa della pausa, in
+  Pacchetti con un pacchetto da finire, in 1 contro 1 fuori dalla scelta; bersagli = nodi col meta `"guida"`,
+  `trova_guida`; scorre finché il bersaglio sta a metà). Stato nella chiave nuova `s.guida` {hub, viste, spenta}
+  (anche i salvataggi vecchi la vedono una volta; Ricomincia da capo la tiene); Impostazioni → **Rivedi la guida**.
+  Spenta in `run_tests.gd` e `prova_menu.gd` (`GuidaMenu.abilitata`; `--guida` la accende per le foto). Test
+  `tests/test_guida_menu.gd`, controlli `test_guida_*` (ogni passo trova il suo bersaglio, velo e tocchi).
 - **Ritratti 3D nei menu** (Luis 2026-12-02, "un'immagine a 45 gradi del modello in game al posto delle facce
   semplici"): `scripts/menu/ritratti.gd` (nodo `Ritratti` sulla radice) fotografa il modello della partita (Figura)
   fermo, girato di `ANGOLO` 45°, testa e spalle (`CAM`), con la maglia della squadra e lo stile della divisa, in una

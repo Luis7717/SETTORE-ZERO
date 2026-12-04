@@ -98,6 +98,11 @@ func _pillola_cambi() -> void:
 	pillola = Lingua.t("Cambi %d/%d") % [cambi.restano(), cambi.MAX_CAMBI]
 
 
+## guida dei menu: non nella Rosa della pausa
+func nome_guida() -> String:
+	return "" if in_partita else super()
+
+
 func costruisci() -> void:
 	var c := carriera()
 	var s := stato()
@@ -136,6 +141,7 @@ func costruisci() -> void:
 	_campo = Control.new()
 	_campo.mouse_filter = Control.MOUSE_FILTER_PASS
 	_campo.draw.connect(_disegna_campo)
+	_campo.set_meta("guida", "campo")
 	_campo.resized.connect(_disponi_carte)
 	fm.add_child(_campo)
 	corpo.add_child(fm)
@@ -148,6 +154,10 @@ func costruisci() -> void:
 		var carta := _carta(p, F[i][0], sp, F)
 		_campo.add_child(carta)
 		_carte_campo.append(carta)
+	for i in range(_carte_campo.size() - 1, -1, -1):   # guida: la carta della punta (in alto nel campo)
+		if _carte_campo[i] != null:
+			(_carte_campo[i] as Control).set_meta("guida", "carta")
+			break
 
 	# panchina
 	var bench: Array = Rosa.bench_order(c.bench())
@@ -170,6 +180,7 @@ func costruisci() -> void:
 	_panchina.custom_minimum_size.y = Carta.H + 10
 	_panchina.scroll_deadzone = 6
 	_panchina.mouse_filter = Control.MOUSE_FILTER_PASS
+	_panchina.set_meta("guida", "panchina")
 	var riga := U.hbox(6)
 	riga.add_child(U.spazio(0, 10))
 	_carte_panchina = []
@@ -566,9 +577,10 @@ func _controlli() -> Control:
 	var c := carriera()
 	var v := U.vbox(10)
 	var g := U.griglia(3, 6, 6)
-	g.add_child(Scelte.tasto("Formazione", str(s.formation), _apri_menu.bind("formazione")))
-	g.add_child(Scelte.tasto("Attacco", Stili.CORTI[c.stileAtt()], _apri_menu.bind("attacco")))
-	g.add_child(Scelte.tasto("Difesa", Stili.CORTI[c.stileDif()], _apri_menu.bind("difesa")))
+	for t: Array in [["Formazione", str(s.formation), "formazione"], ["Attacco", Stili.CORTI[c.stileAtt()], "attacco"], ["Difesa", Stili.CORTI[c.stileDif()], "difesa"]]:
+		var tb := Scelte.tasto(t[0], t[1], _apri_menu.bind(t[2]))
+		tb.set_meta("guida", t[2])   # guida dei menu (guida.gd)
+		g.add_child(tb)
 	v.add_child(g)
 	var forza := U.bb(Lingua.t("[font_size=13]Forza squadra [/font_size][font_size=20][color=#ffd93d][b]%d[/b][/color][/font_size]") % int(c.myRating()), 13, T.DIM)
 	forza.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -580,11 +592,13 @@ func _controlli() -> Control:
 	var pz := U.bottone("Calci piazzati  ▾", "BtnFantasma", _apri_menu.bind("piazzati"), 32)
 	pz.add_theme_font_size_override("font_size", 13)
 	pz.custom_minimum_size.x = 150
+	pz.set_meta("guida", "piazzati")
 	riga_forza.add_child(pz)
 	v.add_child(riga_forza)
 	if not in_partita: # 5 formazioni salvate con tattiche e istruzioni (Luis 2026-11-28)
 		var sl := U.bottone("Formazioni salvate  ▾", "BtnFantasma", _apri_menu.bind("slot"), 32)
 		sl.name = "TastoSlot"
+		sl.set_meta("guida", "slot")
 		# scritta gialla e marcata, ben leggibile (Luis 2026-12-02)
 		sl.add_theme_font_size_override("font_size", 14)
 		sl.add_theme_font_override("font", T.font(T.PESO_NERO))

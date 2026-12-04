@@ -808,3 +808,92 @@ func test_dopo_partita_apre_le_statistiche_e_torna_indietro() -> bool:
 		"senza tabellino (vecchio esito) niente tasto")
 	_finisci(n2)
 	return done()
+
+
+# guida dei menu (scripts/menu/guida.gd, Luis 2026-12-04): ogni passo della casa e delle schermate trova il suo
+# bersaglio (meta "guida") nella schermata vera; i passi che possono mancare per davvero sono in GUIDA_FACOLTATIVI
+const Guida := preload("res://scripts/menu/guida.gd")
+const VeloGuida := preload("res://scripts/menu/velo_guida.gd")
+const GUIDA_FACOLTATIVI := {}
+
+func test_guida_ogni_passo_trova_il_suo_bersaglio() -> bool:
+	var c := _carriera()
+	_inizia(c)
+	var hub := _apri("hub")
+	for v: Array in Guida.HUB:
+		check(hub.trova_guida(str(v[0])) != null, "casa: c'è %s" % v[0])
+	_finisci(hub)
+	for nome: String in Guida.PASSI:
+		_inizia(c)
+		var n := _apri(nome)
+		for p: Array in Guida.passi(c.s, nome):
+			if GUIDA_FACOLTATIVI.has(str(p[0])):
+				continue
+			var b := n.trova_guida(str(p[0]))
+			check(b != null, "%s: c'è %s" % [nome, p[0]])
+		eq(n.nome_guida(), nome, "%s: nome della guida" % nome)
+		_finisci(n)
+	_inizia(c)
+	var cambi = load("res://scripts/partita/cambi_partita.gd").new()
+	var r := _apri("rosa", {"in_partita": true, "cambi": cambi, "carriera": c})
+	eq(r.nome_guida(), "", "Rosa della pausa: niente guida")
+	_finisci(r)
+	return done()
+
+
+func test_guida_velo_cerchia_il_bersaglio_e_prende_il_tocco() -> bool:
+	# Arrange: un tasto in alto (scritta in basso) e uno in basso (scritta in alto)
+	var radice := Control.new()
+	radice.size = Vector2(390, 844)
+	_root().add_child(radice)
+	var premuto := [0]
+	var alto := Button.new()
+	alto.position = Vector2(20, 60)
+	alto.size = Vector2(150, 50)
+	alto.pressed.connect(func() -> void: premuto[0] += 1)
+	radice.add_child(alto)
+	var esiti: Array = []
+	# Act: passo da toccare sul tasto in alto
+	var v := VeloGuida.new()
+	v.trova = func() -> Control: return alto
+	v.testo = "Premi qui"
+	v.tocca = true
+	v.finito.connect(func(come: String) -> void: esiti.append(come))
+	radice.add_child(v)
+	# Assert
+	check(v.buco.encloses(alto.get_global_rect()), "il rettangolo giallo contiene il tasto")
+	check(v.in_basso, "tasto in alto: scritta in basso")
+	check(v.find_children("Avanti", "", true, false).is_empty(), "passo da toccare: niente Avanti")
+	v._gui_input(_su(Vector2(300, 600)))
+	check(esiti.is_empty(), "tocco fuori dal giallo: non succede niente")
+	v._gui_input(_su(alto.get_global_rect().get_center()))
+	eq(esiti, ["toccato"], "tocco sul tasto cerchiato")
+	eq(premuto[0], 0, "il velo non preme da solo il tasto (lo fa la schermata)")
+	# passo informativo su un tasto in basso: scritta in alto, si va avanti solo con Avanti (Luis 2026-12-04)
+	alto.position = Vector2(20, 700)
+	var esiti2: Array = []
+	var v2 := VeloGuida.new()
+	v2.trova = func() -> Control: return alto
+	v2.testo = "Guarda qui"
+	v2.finito.connect(func(come: String) -> void: esiti2.append(come))
+	radice.add_child(v2)
+	check(not v2.in_basso, "tasto in basso: scritta in alto")
+	check(not v2.find_children("Avanti", "", true, false).is_empty(), "passo informativo: c'è Avanti")
+	v2._gui_input(_su(Vector2(200, 400)))
+	v2._gui_input(_su(alto.get_global_rect().get_center()))
+	check(esiti2.is_empty(), "tocco fuori o sul bersaglio di un passo da leggere: non va avanti")
+	var avanti: Button = v2.find_children("Avanti", "", true, false)[0]
+	avanti.pressed.emit()
+	eq(esiti2, ["avanti"], "Avanti va avanti")
+	check((v2.get_child(0) as ColorRect).material is ShaderMaterial, "intorno sfocato (shader)")
+	radice.get_parent().remove_child(radice)
+	radice.free()
+	return done()
+
+
+func _su(p: Vector2) -> InputEventMouseButton:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = false
+	e.position = p
+	return e

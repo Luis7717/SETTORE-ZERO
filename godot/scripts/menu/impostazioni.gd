@@ -42,6 +42,13 @@ func costruisci() -> void:
 	corpo.add_child(g)
 
 	corpo.add_child(U.sezione("Carriera"))
+	# rivedere la guida dei menu (Luis 2026-12-04): tutto da capo, si riparte dalla casa
+	var rg := U.bottone("Rivedi la guida", "", func() -> void:
+		GuidaMenu.ricomincia(stato())
+		salva()
+		vai("hub"), 48)
+	rg.set_meta("guida", "rivedi")
+	corpo.add_child(rg)
 	# ricomincia da capo con la stessa squadra e lo stesso campione (Luis 2026-12-01)
 	var rc := U.bottone("Ricomincia da capo", "", Callable())
 	rc.pressed.connect(func() -> void:
@@ -84,6 +91,7 @@ func _opzioni(st: Dictionary, nome: String, chiave: String, valori: Array, prede
 	for v: Array in valori:
 		var on := str(attuale) == str(v[0])
 		chips.add_child(U.chip(v[1], on, _imposta.bind(chiave, v[0])))
+	chips.set_meta("guida", chiave)   # guida dei menu (guida.gd)
 	corpo.add_child(chips)
 
 

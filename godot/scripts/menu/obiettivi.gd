@@ -16,14 +16,18 @@ func costruisci() -> void:
 	if s.is_empty():
 		return
 	Ob.controlla(carriera()) # pacchetti aperti: i traguardi che non vengono dalle partite
-	corpo.add_child(U.sezione("Oggi"))
+	var oggi := U.sezione("Oggi")
+	oggi.set_meta("guida", "oggi")
+	corpo.add_child(oggi)
 	var gg := Ob.giornalieri(s)
 	var fatti := 0
 	for g: Dictionary in gg:
 		corpo.add_child(_riga(str(g.testo), int(g.fatto), int(g.quanti), int(g.crediti), bool(g.completato), ""))
 		fatti += 1 if g.completato else 0
 	corpo.add_child(U.paragrafo(Lingua.t("Tutti e tre: +%s in più · %d/%d fatti · cambiano a mezzanotte. Contano le partite della carriera (campionato, Champions, amichevoli).") % [D.fmt_money(Ob.BONUS_TUTTI), fatti, gg.size()], 12.5, T.DIM, T.PESO_MEDIO))
-	corpo.add_child(U.sezione("Traguardi"))
+	var trg := U.sezione("Traguardi")
+	trg.set_meta("guida", "traguardi")
+	corpo.add_child(trg)
 	for t: Dictionary in Ob.traguardi(s):
 		var finita := int(t.soglia) == 0
 		var stelle := "★ %d/%d" % [int(t.fatti), int(t.quante)]

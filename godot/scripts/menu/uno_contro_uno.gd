@@ -40,6 +40,11 @@ func _exit_tree() -> void:
 			_rete.chiudi()
 
 
+## guida dei menu: solo nella scelta iniziale (non mentre si crea o si cerca una sfida)
+func nome_guida() -> String:
+	return super() if _fase == "scelta" and not stato().is_empty() else ""
+
+
 func costruisci() -> void:
 	if stato().is_empty():
 		corpo.add_child(U.paragrafo("Prima crea la tua squadra.", 15))
@@ -63,8 +68,12 @@ func _scelta() -> void:
 	var v := U.vbox(10)
 	carta.add_child(v)
 	v.add_child(U.paragrafo("Sfida un amico vicino: tutti e due sulla stessa rete Wi-Fi, ognuno con la sua squadra.", 15, T.TXT, T.PESO_MEDIO))
-	v.add_child(U.bottone("Crea la sfida", "BtnGrande", _crea, 56))
-	v.add_child(U.bottone("Entra in una sfida", "", _entra_menu, 50))
+	var crea := U.bottone("Crea la sfida", "BtnGrande", _crea, 56)
+	crea.set_meta("guida", "crea")
+	v.add_child(crea)
+	var entra := U.bottone("Entra in una sfida", "", _entra_menu, 50)
+	entra.set_meta("guida", "entra")
+	v.add_child(entra)
 	corpo.add_child(carta)
 	corpo.add_child(U.paragrafo("Chi crea la sfida gioca in casa e sceglie la durata (quella delle sue Impostazioni). Su iPhone, la prima volta, permetti l'accesso alla rete locale.", 12.5, T.DIM, T.PESO_MEDIO))
 

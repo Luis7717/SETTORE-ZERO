@@ -555,6 +555,8 @@ func ricomincia() -> void:
 	s.crest = prima.get("crest", s.crest)
 	s.kitStyle = prima.get("kitStyle", s.kitStyle)
 	s["tutDone"] = true # il tutorial non si rifà
+	if prima.get("guida") is Dictionary:
+		s["guida"] = (prima.guida as Dictionary).duplicate(true) # neanche la guida dei menu (scripts/menu/guida.gd)
 	if prima.get("settings") is Dictionary:
 		s.settings = (prima.settings as Dictionary).duplicate(true)
 	if ch is Dictionary:

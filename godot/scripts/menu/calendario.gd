@@ -26,7 +26,10 @@ func costruisci() -> void:
 		var home: bool = m[0] == "me"
 		var opp: Dictionary = c.team(m[1] if home else m[0])
 		var r: Variant = res[i] if i < res.size() else null
-		righe.add_child(_riga(i, home, opp, r, i == int(s.day)))
+		var rg := _riga(i, home, opp, r, i == int(s.day))
+		if i == int(s.day):
+			rg.set_meta("guida", "adesso")
+		righe.add_child(rg)
 	corpo.add_child(righe)
 
 

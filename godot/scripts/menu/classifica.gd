@@ -31,6 +31,7 @@ func costruisci() -> void:
 	var ch: Variant = Champions.stato(stato())
 	if ch != null:
 		chips.add_child(U.chip("Champions", d == CHAMPIONS, _scheda.bind(CHAMPIONS)))
+	chips.set_meta("guida", "divisioni")
 	corpo.add_child(chips)
 	if d == CHAMPIONS and ch != null:
 		_champions(ch)
@@ -45,9 +46,11 @@ func costruisci() -> void:
 		tab.add_child(_riga(righe[i], i, d))
 		if i + 1 == posto_ob and i < righe.size() - 1:
 			tab.add_child(_linea_obiettivo())
+	tab.set_meta("guida", "tabella")
 	corpo.add_child(tab)
 
 	var leg := U.hbox(14)
+	leg.set_meta("guida", "legenda")
 	leg.add_child(_voce(T.GOOD, "Promozione" if d > 0 else "Titolo"))
 	if d < 2:
 		leg.add_child(_voce(T.BAD, "Retrocessione"))

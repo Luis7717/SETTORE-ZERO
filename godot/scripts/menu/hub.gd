@@ -189,6 +189,7 @@ func _carta_prossima(nm: Dictionary, me: Dictionary, k1: Color) -> Control:
 	var gioca_btn := U.bottone("GIOCA", "BtnGrande", func() -> void: gioca("campionato"))
 	U.contenuto_centrato(gioca_btn, MenuDisegno.nuovo(I.play(), Vector2(24, 24), Vector2(22, 22)), "GIOCA", 18, T.INK, T.PESO_NERO)
 	_pulsa(gioca_btn)
+	gioca_btn.set_meta("guida", "gioca")
 	v.add_child(gioca_btn)
 	return carta
 
@@ -244,6 +245,7 @@ func _ultima(last: Dictionary, club: String) -> Control:
 func _casella(icona: String, titolo_t: String, sotto: String, dove: String, k1: Color) -> Control:
 	var b := U.bottone("", "Tile", func() -> void: vai(dove), 88)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.set_meta("guida", dove)   # guida dei menu (guida.gd HUB)
 	var ic := U.pannello_stile(T.stile(T.mix(k1, 38, Color("#1c2b49")), 11, Color(1, 1, 1, 0.11), 1, Vector4.ZERO))
 	ic.custom_minimum_size = Vector2(34, 34)
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -289,6 +291,7 @@ func _tasto_video(s: Dictionary) -> Control:
 	var resto := VideoPremioScript.rimasti(s)
 	var b := U.bottone("", "Tile", func() -> void: _guarda_video(), 64)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.set_meta("guida", "video")
 	b.disabled = resto <= 0
 	var h := U.hbox(12)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -14,6 +14,8 @@ func costruisci() -> void:
 	corpo.add_child(U.paragrafo("Partita di prova: non conta per il campionato e non cambia i crediti.", 13.5))
 	for a: Array in AVVERSARI:
 		var b := U.bottone("", "", gioca.bind("amichevole", a[0]), 56)
+		if a == AVVERSARI[0]:
+			b.set_meta("guida", "avversari")
 		var h := U.hbox(8)
 		h.set_anchors_preset(Control.PRESET_FULL_RECT)
 		h.offset_left = 18
