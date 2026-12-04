@@ -6,7 +6,8 @@
 # scripts/partita/allenamento_hud.gd.
 #
 # ui = oggetto con due metodi (come { text, card } del web):
-#   text(titolo: String, testo: String, prova: int, prove: int, bene: bool)   riquadro in alto ("" = nascosto)
+#   text(titolo: String, testo: String, prova: int, prove: int, bene: bool, male: bool)   riquadro in alto ("" =
+#       nascosto); male = sbagliato, "Riprova" (rosso)
 #   card(lezione: Dictionary o null, indice: int, totale: int)               scheda della meccanica; null = fine
 # I testi hanno <b>...</b> come nel web (l'interfaccia li fa gialli).
 extends RefCounted
@@ -25,6 +26,28 @@ const GUIDA_PANCIA_TIRO := 0.2 # ... e nei tiri, più lunghi (così resta sullo 
 const DRIB_DEF_DIF := 15.0    # lezione Dribbling: difesa del difensore, così il dribbling riesce quasi sempre (è una lezione)
 const HALF_LEN := 99999.0     # in allenamento il tempo non finisce mai
 const BRAVO := "Bravo!"
+# Errori (Luis 2026-12-04, "se si sbaglia fai ricominciare quel pezzo del tutorial; al momento va avanti all'infinito
+# finché non lo si fa o la palla esce"): un tentativo sbagliato (calcio del tipo sbagliato, passaggio che non arriva,
+# dribbling fallito, palla persa o fuori, tiro preso senza la linea) mostra perché per ERRORE_PAUSA e rifà la prova.
+const FOCO_TESTA := 2.0       # sfocatura: un giocatore resta nitido dai piedi a tanto sopra (m)
+const ERRORE_PAUSA := 1.8     # secondi di "Riprova" prima di rimettere a posto la stessa prova
+const DOPO_CALCIO := 4.0      # secondi dopo il passaggio giusto per vederlo arrivare a un compagno
+const DOPO_TIRO_CPU := 3.0    # lezione Portiere: secondi dopo il tiro per la parata con la linea
+const SBAGLIO_DRITTA := "Riprova: la linea era <b>curva</b>. Falla <b>dritta</b>."
+const SBAGLIO_CURVA := "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per scavalcare il difensore."
+const SBAGLIO_BASSO := "Riprova: il passaggio è rimasto <b>basso</b>. <b>Curva di più</b> la linea."
+const SBAGLIO_TIRO_DRITTO := "Riprova: la linea era <b>curva</b>. Per il tiro rasoterra falla <b>dritta</b>."
+const SBAGLIO_TIRO_CURVO := "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per il tiro a giro."
+const SBAGLIO_NON_PASSAGGIO := "Riprova: finisci la linea <b>sul compagno</b>, non in porta."
+const SBAGLIO_NON_TIRO := "Riprova: finisci la linea <b>dentro la porta</b>."
+const SBAGLIO_NON_ARRIVA := "Riprova: il passaggio <b>non è arrivato</b> al compagno."
+const SBAGLIO_PERSA := "Riprova: palla <b>persa</b>."
+const SBAGLIO_FUORI := "Riprova: palla <b>fuori</b>."
+const SBAGLIO_DRIBBLING := "Riprova: dribbling <b>fallito</b>."
+const SBAGLIO_TOCCA_DRIBBLING := "Riprova: qui tocca <b>Dribbling</b>."
+const SBAGLIO_TOCCA_SCATTO := "Riprova: qui tocca <b>Scatto</b>."
+const SBAGLIO_GOL := "Riprova: gol. <b>Tira la linea</b> dal portiere al bersaglio."
+const SBAGLIO_SENZA_LINEA := "Riprova: <b>tira la linea</b> dal portiere al bersaglio rosso."
 
 # Ogni lezione: titolo, testi, chi resta fermo (freeze), `needs` = metodo del motore senza il quale si salta.
 # Situazioni (setup), riuscita (check sugli eventi, poll sullo stato) sono i metodi _setup_*, _check_*, _poll_* sotto.
@@ -91,6 +114,8 @@ var li := -1                   # lezione attuale
 var k := 0                     # prova attuale (0..REPS-1)
 var t := 0.0                   # secondi di gioco dall'inizio della prova
 var done := 0.0                # > 0: "Bravo!" in corso, secondi che mancano alla prova dopo
+var errore := 0.0              # > 0: "Riprova" in corso, secondi che mancano alla stessa prova da capo
+var calcio_t := -1.0           # t del passaggio giusto (o del tiro della CPU nella lezione Portiere), -1 = non ancora
 var st := {}                   # stato della prova: {c portatore, o avversario, x0, y0, k}
 var card := false              # scheda della meccanica aperta (partita ferma)
 var finished := false
@@ -191,6 +216,8 @@ func reset() -> void:
 	var L := lesson()
 	t = 0.0
 	done = 0.0
+	errore = 0.0
+	calcio_t = -1.0
 	m.phase = "play"
 	m.restart = null
 	m.move = [null, null]
@@ -213,6 +240,7 @@ func reset() -> void:
 		p.protect = 0.0
 		p.beat = 0.0
 		p.burst = 0.0
+		p.dopoScatto = 0.0
 	m.duel = null
 	m.duelCd = [0.0, 0.0]
 	m.duelCdP = [null, null]
@@ -229,7 +257,7 @@ func reset() -> void:
 	st = call("_setup_" + String(L.id), k)
 	m.events.clear()
 	var hint: Array = L.get("hint", [])
-	ui.text(L.title, hint[k] if not hint.is_empty() else String(L.short), k, REPS, false)
+	ui.text(L.title, hint[k] if not hint.is_empty() else String(L.short), k, REPS, false, false)
 
 
 func frozen(p: R.Player) -> bool:
@@ -262,6 +290,11 @@ func after(dt: float) -> void:
 	if finished or card:
 		return
 	var L := lesson()
+	if errore > 0.0:
+		errore -= dt
+		if errore <= 0.0:
+			reset() # stessa prova da capo (k non cambia)
+		return
 	if done > 0.0:
 		done -= dt
 		if done <= 0.0:
@@ -284,13 +317,72 @@ func after(dt: float) -> void:
 	if ok:
 		done = DONE_PAUSE
 		riuscite[L.title] = int(riuscite.get(L.title, 0)) + 1
-		ui.text(L.title, BRAVO, k + 1, REPS, true)
+		ui.text(L.title, BRAVO, k + 1, REPS, true, false)
 		return
-	# pallone uscito, gol o tempo scaduto: si rimette a posto la stessa prova
-	var c: R.Player = st.get("c")
-	var lost: bool = c != null and m.ball.owner != null and m.ball.owner.team == 1
-	if m.phase != "play" or t > STEP_TIMEOUT or lost:
+	var motivo := _sbaglio(L)
+	if motivo != "":
+		errore = ERRORE_PAUSA
+		ui.text(L.title, motivo, k, REPS, false, true)
+		return
+	# nessun tentativo per troppo tempo: si rimette a posto la stessa prova
+	if t > STEP_TIMEOUT:
 		reset()
+
+
+## tentativo sbagliato in questo fotogramma: il perché (testo da mostrare) o ""
+func _sbaglio(L: Dictionary) -> String:
+	var id := String(L.id)
+	for e: Dictionary in m.events:
+		var mio: bool = e.has("p") and e.p is R.Player and (e.p as R.Player).team == 0
+		if e.type == "kick" and mio and id != "portiere":
+			var mot := _calcio_sbagliato(id, e)
+			if mot != "":
+				return mot
+			calcio_t = t
+		elif e.type == "dribble" and mio and id == "dribbling" and not e.ok:
+			return SBAGLIO_DRIBBLING
+		elif e.type == "kick" and id == "portiere" and not mio and e.kind == "shot":
+			calcio_t = t
+	if m.phase != "play":
+		return SBAGLIO_GOL if id == "portiere" else SBAGLIO_FUORI
+	if id == "portiere":
+		return SBAGLIO_SENZA_LINEA if calcio_t >= 0.0 and t - calcio_t > DOPO_TIRO_CPU else ""
+	var c: R.Player = st.get("c")
+	if c != null and m.ball.owner != null and m.ball.owner.team == 1:
+		return SBAGLIO_NON_ARRIVA if calcio_t >= 0.0 else SBAGLIO_PERSA
+	if calcio_t >= 0.0 and t - calcio_t > DOPO_CALCIO:
+		return SBAGLIO_NON_ARRIVA
+	return ""
+
+
+## nostro calcio nella lezione id: il perché se è del tipo sbagliato, "" se è quello giusto
+func _calcio_sbagliato(id: String, e: Dictionary) -> String:
+	var tiro: bool = e.kind == "shot"
+	var curvo: bool = e.get("curvo", false)
+	match id:
+		"passaggio":
+			if tiro:
+				return SBAGLIO_NON_PASSAGGIO
+			return SBAGLIO_DRITTA if curvo else ""
+		"passaggio_alto":
+			if tiro:
+				return SBAGLIO_NON_PASSAGGIO
+			if not curvo:
+				return SBAGLIO_CURVA
+			return "" if e.kind == "loft" else SBAGLIO_BASSO
+		"tiro":
+			if not tiro:
+				return SBAGLIO_NON_TIRO
+			return SBAGLIO_TIRO_DRITTO if curvo else ""
+		"tiro_giro":
+			if not tiro:
+				return SBAGLIO_NON_TIRO
+			return "" if curvo else SBAGLIO_TIRO_CURVO
+		"dribbling":
+			return SBAGLIO_TOCCA_DRIBBLING
+		"scatto":
+			return SBAGLIO_TOCCA_SCATTO
+	return ""
 
 
 # ------------------------------------------------ le lezioni: situazioni (indice kk della prova) e riuscita
@@ -316,7 +408,10 @@ func _check_passaggio(e: Dictionary) -> bool:
 
 
 func _setup_passaggio_alto(kk: int) -> Dictionary:
-	var c := carrier(7, [0.0, -6.0, 4.0][kk], [0.0, -4.0, 6.0][kk])
+	# portatore più indietro (Luis 2026-12-04, "troppo difficile fare il passaggio giusto sopra il difensore"): 27-30 m
+	# dal compagno, oltre CURVE_GROUND_M (20 m), così il tratto curvo va sempre alto; più vicino, con la curva che
+	# girava libera intorno al difensore, restava rasoterra a effetto (sim/match.gd, rifiniture) e la lezione non valeva
+	var c := carrier(7, [0.0, -6.0, 4.0][kk], [-10.0, -14.0, -6.0][kk])
 	clear_opp()
 	var mate: Array = [[4.0, 20.0], [-14.0, 14.0], [16.0, 18.0]][kk]
 	put(m.players[9], mate[0], mate[1])
@@ -383,6 +478,40 @@ func guida() -> Array:
 	return punti
 
 
+## punti del campo (x, y, altezza) da tenere nitidi nella sfocatura (foco_allenamento.gd, Luis 2026-12-04: "anche in
+## questi tutorial metterei il focus su quello che bisogna fare sfocando leggermente il resto"): chi fa la prova, il
+## compagno, l'avversario o la porta. Vuoto = niente sfocatura (scheda, "Bravo!", "Riprova", fine).
+func punti_foco() -> Array:
+	if finished or card or done > 0.0 or errore > 0.0 or li < 0:
+		return []
+	var id: String = lesson().id
+	var chi: Array = []        # giocatori (si prende dai piedi alla testa)
+	var porte: Array = []      # y della linea della porta
+	for k_ in ["c", "mate", "o"]:
+		if st.get(k_) is R.Player:
+			chi.append(st[k_])
+	match id:
+		"tiro", "tiro_giro":
+			porte.append(C.HL)
+		"recupera":
+			if m.ctrl[0] != null:
+				chi.append(m.ctrl[0])
+		"portiere":
+			chi.append(m.gk(0))
+			porte.append(-C.HL)
+	var out: Array = []
+	for p: R.Player in chi:
+		out.append(Vector3(p.x, p.y, 0.0))
+		out.append(Vector3(p.x, p.y, FOCO_TESTA))
+	if m.ball.owner == null:
+		out.append(Vector3(m.ball.x, m.ball.y, m.ball.h))
+	for y: float in porte:
+		for x: float in [-C.GW / 2.0, C.GW / 2.0]:
+			out.append(Vector3(x, y, 0.0))
+			out.append(Vector3(x, y, C.GH))
+	return out
+
+
 func _setup_recupera(kk: int) -> Dictionary:
 	var o: R.Player = m.players[20]
 	put(o, [0.0, -14.0, 12.0][kk], [6.0, 10.0, 2.0][kk])
@@ -392,7 +521,7 @@ func _setup_recupera(kk: int) -> Dictionary:
 	m.ball.kick = null
 	m.att = 1
 	var me: R.Player = m.players[7]
-	put(me, o.x + 1.0, o.y - 8.0)
+	put(me, o.x + 1.0, o.y - 6.0) # entro la linea di difesa più corta (match.gd RUN_MAX_LEN_RIF 7 m)
 	m.ctrl[0] = me
 	return {"o": o}
 

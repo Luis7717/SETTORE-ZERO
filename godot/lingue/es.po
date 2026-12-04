@@ -4145,3 +4145,48 @@ msgstr "«Formaciones guardadas»: guarda hasta 5 formaciones con táctica e ins
 
 msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
 msgstr "«Probabilidades» muestra lo fácil que es encontrar cada tipo de carta."
+
+msgid "Riprova: <b>tira la linea</b> dal portiere al bersaglio rosso."
+msgstr "Reintenta: <b>traza la línea</b> del portero al objetivo rojo."
+
+msgid "Riprova: dribbling <b>fallito</b>."
+msgstr "Reintenta: regate <b>fallido</b>."
+
+msgid "Riprova: finisci la linea <b>dentro la porta</b>."
+msgstr "Reintenta: termina la línea <b>dentro de la portería</b>."
+
+msgid "Riprova: finisci la linea <b>sul compagno</b>, non in porta."
+msgstr "Reintenta: termina la línea <b>en tu compañero</b>, no en la portería."
+
+msgid "Riprova: gol. <b>Tira la linea</b> dal portiere al bersaglio."
+msgstr "Reintenta: gol. <b>Traza la línea</b> del portero al objetivo."
+
+msgid "Riprova: il passaggio <b>non è arrivato</b> al compagno."
+msgstr "Reintenta: el pase <b>no llegó</b> al compañero."
+
+msgid "Riprova: il passaggio è rimasto <b>basso</b>. <b>Curva di più</b> la linea."
+msgstr "Reintenta: el pase se quedó <b>bajo</b>. <b>Curva más</b> la línea."
+
+msgid "Riprova: la linea era <b>curva</b>. Falla <b>dritta</b>."
+msgstr "Reintenta: la línea era <b>curva</b>. Hazla <b>recta</b>."
+
+msgid "Riprova: la linea era <b>curva</b>. Per il tiro rasoterra falla <b>dritta</b>."
+msgstr "Reintenta: la línea era <b>curva</b>. Para el tiro raso hazla <b>recta</b>."
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per il tiro a giro."
+msgstr "Reintenta: la línea era <b>recta</b>. <b>Cúrvala</b> para el tiro con efecto."
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per scavalcare il difensore."
+msgstr "Reintenta: la línea era <b>recta</b>. <b>Cúrvala</b> para superar al defensa."
+
+msgid "Riprova: palla <b>fuori</b>."
+msgstr "Reintenta: balón <b>fuera</b>."
+
+msgid "Riprova: palla <b>persa</b>."
+msgstr "Reintenta: balón <b>perdido</b>."
+
+msgid "Riprova: qui tocca <b>Dribbling</b>."
+msgstr "Reintenta: aquí toca <b>Regate</b>."
+
+msgid "Riprova: qui tocca <b>Scatto</b>."
+msgstr "Reintenta: aquí toca <b>Sprint</b>."

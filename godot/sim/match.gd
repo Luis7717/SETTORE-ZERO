@@ -91,6 +91,9 @@ const PATH_SPRINT := 6.0 # scatta finché davanti resta più strada di così (m)
 const PATH_TTL := 20.0   # durata massima di una strada disegnata (s)
 const PATH_LOOK := 3.0   # il giocatore punta a un punto della strada almeno così avanti: un punto troppo vicino lo frenava e lo scatto non si vedeva (m)
 const RUN_MAX_LEN := 14.0 # lunghezza massima di una linea di difesa, misurata dal giocatore: il resto si taglia (m)
+# Luis 2026-12-04 ("riduci della metà la distanza di questa freccia, voglio che possano fare meno strada"): con le
+# rifiniture la linea di difesa è lunga al massimo la metà (runMaxLen); senza resta RUN_MAX_LEN come il JS
+const RUN_MAX_LEN_RIF := 7.0
 const SPRINT_DIST := 6.0 # dito più lontano di così dal giocatore controllato (m) = scatto
 # Fischio di fine tempo (Luis 2026-11-25, solo con "rifiniture"): a tempo scaduto, col pallone in gioco nell'ultimo
 # quarto di campo (entro FISCHIO_ZONA dalla linea di fondo di una delle due porte) si lascia finire l'azione. Il fischio
@@ -1296,12 +1299,17 @@ func followPath(p: R.Player, mv: R.Move) -> void:
 		move[tm] = null
 
 
+## lunghezza massima della linea di difesa (m): RUN_MAX_LEN_RIF con le rifiniture, RUN_MAX_LEN senza
+func runMaxLen() -> float:
+	return RUN_MAX_LEN_RIF if rifiniture else RUN_MAX_LEN
+
+
 # Difesa: linea disegnata da un proprio giocatore senza palla, che corre lungo quella strada.
 # Tutti i giocatori di movimento possono avere la loro linea (il portiere no); una nuova linea dello stesso giocatore sostituisce la sua.
 func userRun(tm: int, p: R.Player, pts: Array) -> bool:
 	if p == null or p.team != tm or p.off or p.pos == "P" or ball.owner == p or phase != "play" or pts.is_empty():
 		return false
-	pts = clipLen(p.x, p.y, pts, RUN_MAX_LEN)
+	pts = clipLen(p.x, p.y, pts, runMaxLen())
 	var path := _cleanPath(pts)
 	if path.is_empty():
 		return false

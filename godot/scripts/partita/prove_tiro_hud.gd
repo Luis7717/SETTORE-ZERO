@@ -8,8 +8,7 @@ signal riprova
 signal esci
 
 const ProveTiro := preload("res://scripts/partita/prove_tiro.gd")
-const ROSSO := Color("#ff6b6b")
-const FONDO_MALE := Color(0.165, 0.051, 0.063, 0.9)
+# ROSSO e FONDO_MALE vengono da allenamento_hud.gd
 const AIUTI := {
 	"tiri": "Disegna una linea che finisce in porta. Angolini = più punti.",
 	"punizioni": "Linea dal pallone in porta, curvala per scavalcare la barriera.",

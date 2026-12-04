@@ -4145,3 +4145,48 @@ msgstr "“Saved formations”: save up to 5 formations with tactics and instruc
 
 msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
 msgstr "“Odds” shows how easy it is to find each type of card."
+
+msgid "Riprova: <b>tira la linea</b> dal portiere al bersaglio rosso."
+msgstr "Try again: <b>draw the line</b> from the goalkeeper to the red target."
+
+msgid "Riprova: dribbling <b>fallito</b>."
+msgstr "Try again: dribble <b>failed</b>."
+
+msgid "Riprova: finisci la linea <b>dentro la porta</b>."
+msgstr "Try again: end the line <b>inside the goal</b>."
+
+msgid "Riprova: finisci la linea <b>sul compagno</b>, non in porta."
+msgstr "Try again: end the line <b>on your teammate</b>, not in the goal."
+
+msgid "Riprova: gol. <b>Tira la linea</b> dal portiere al bersaglio."
+msgstr "Try again: goal. <b>Draw the line</b> from the goalkeeper to the target."
+
+msgid "Riprova: il passaggio <b>non è arrivato</b> al compagno."
+msgstr "Try again: the pass <b>didn't reach</b> your teammate."
+
+msgid "Riprova: il passaggio è rimasto <b>basso</b>. <b>Curva di più</b> la linea."
+msgstr "Try again: the pass stayed <b>low</b>. <b>Curve</b> the line <b>more</b>."
+
+msgid "Riprova: la linea era <b>curva</b>. Falla <b>dritta</b>."
+msgstr "Try again: the line was <b>curved</b>. Make it <b>straight</b>."
+
+msgid "Riprova: la linea era <b>curva</b>. Per il tiro rasoterra falla <b>dritta</b>."
+msgstr "Try again: the line was <b>curved</b>. For the low shot make it <b>straight</b>."
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per il tiro a giro."
+msgstr "Try again: the line was <b>straight</b>. <b>Curve it</b> for the curled shot."
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per scavalcare il difensore."
+msgstr "Try again: the line was <b>straight</b>. <b>Curve it</b> to go over the defender."
+
+msgid "Riprova: palla <b>fuori</b>."
+msgstr "Try again: ball <b>out</b>."
+
+msgid "Riprova: palla <b>persa</b>."
+msgstr "Try again: ball <b>lost</b>."
+
+msgid "Riprova: qui tocca <b>Dribbling</b>."
+msgstr "Try again: here you tap <b>Dribble</b>."
+
+msgid "Riprova: qui tocca <b>Scatto</b>."
+msgstr "Try again: here you tap <b>Sprint</b>."

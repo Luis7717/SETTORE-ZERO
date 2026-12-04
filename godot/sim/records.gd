@@ -92,6 +92,7 @@ class Player:
 	var beatBy: Player = null # ... da chi
 	var burst: float = 0.0 # Scatto riuscito: tempo che resta di corsa più veloce (s)
 	var slancio: float = 0.0 # dopo il dribbling riuscito della persona: tempo che resta senza rallentare (s)
+	var dopoScatto: float = 0.0 # dopo lo Scatto della persona: tempo che resta di corsa svelta (s, duel.gd SCATTO_SLANCIO)
 	var wear: Dictionary = {"dri": 1.0, "tes": 1.0}
 	var wall: Variant = null  # {x, y} in barriera, altrimenti null
 	var yellow: int = 0

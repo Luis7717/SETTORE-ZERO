@@ -1216,6 +1216,9 @@ func humanCarrierAuto(p: R.Player) -> void:
 	p.sprint = bool(autoSpr[tm])
 	if rifiniture and p.burst > 0.0:
 		p.spdF = maxf(p.spdF, AUTO_SPD) # slancio dello Scatto o del dribbling: non rallenta finché dura
+	elif rifiniture and p.dopoScatto > 0.0:
+		# dopo lo Scatto (duel.gd SCATTO_SLANCIO): di corsa, andatura che scende piano verso quella normale
+		p.spdF = maxf(p.spdF, lerpf(AUTO_SPD, SCATTO_DOPO_SPD, clampf(p.dopoScatto / SCATTO_SLANCIO, 0.0, 1.0)))
 	elif rifiniture and p.slancio > 0.0 and nearOpp(p.x, p.y, tm) >= PRESS_NEAR:
 		p.spdF = maxf(p.spdF, AUTO_SPD) # dopo il dribbling riuscito non aspetta i compagni (duel.gd DRIB_SLANCIO)
 
@@ -1256,7 +1259,7 @@ func _autoDecide(p: R.Player) -> void:
 			ahead += 1
 	if ahead < AUTO_MATES and not sa.contro:
 		spd = minf(spd, AUTO_SPD_WAIT)
-	var pressed: bool = press < PRESS_NEAR
+	var pressed: bool = press < PRESS_NEAR and not (rifiniture and p.dopoScatto > 0.0) # dopo lo Scatto tira dritto
 	if pressed:
 		spd = AUTO_SPD_SHIELD # protegge palla: va dove c'è spazio, anche di lato o indietro
 	spd = istrAutoSpd(p, spd, pressed)

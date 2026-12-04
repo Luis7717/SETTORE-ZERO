@@ -52,6 +52,14 @@ const BURST_SIDE := 0.6    # ... con tanto di lato per metro in avanti (~31°), 
 # automatica secondo lo stile; e la fuga non si riapre per BURST_FLEE_CD s di partita (prima tornava dopo FLEE_CD,
 # quando il portatore fermo sulla meta veniva ripreso, e il rallenty lo lasciava lì).
 const BURST_FLEE_CD := 3.5
+# Luis 2026-12-04: "dopo uno scatto il giocatore viene facilmente raggiunto di nuovo dagli avversari, ci sta che lo
+# raggiungano ma non così in fretta... fallo continuare ad una velocità leggermente superiore". Finito lo scatto la
+# guida automatica tornava subito all'andatura normale (AUTO_SPD) e, con l'avversario di nuovo vicino, a quella di chi
+# protegge palla (AUTO_SPD_SHIELD, anche di lato o indietro): veniva ripreso in un attimo. Ora per BURST_T +
+# SCATTO_SLANCIO s (p.dopoScatto, solo portaAuto e rifiniture) dopo lo scatto corre con l'andatura che scende piano
+# da SCATTO_DOPO_SPD (piena, senza scatto) ad AUTO_SPD e senza mettersi a proteggere palla (ai.gd humanCarrierAuto)
+const SCATTO_SLANCIO := 2.5
+const SCATTO_DOPO_SPD := 1.0
 # Avversario davanti ma decentrato (Luis 2026-12-01: "se il difensore non mi sbarra la strada vorrei avere lo scatto per
 # passarlo", con "rifiniture"): poco più avanti (fino a SCATTO_AVANTI per linee) e fuori dalla linea di corsa di almeno
 # SCATTO_LATO (anche dove sarà fra SCATTO_ANTICIPO s, se si sposta per chiudere) = fuga con lo Scatto, non duello.
@@ -397,6 +405,7 @@ func burst(p: R.Player, o: R.Player) -> void:
 		move[tm] = mv
 	if auto:
 		p.aiT = 0.0 # la guida automatica, ripresa, sceglie subito una direzione nuova (non quella di prima dello scatto)
+		p.dopoScatto = BURST_T + SCATTO_SLANCIO
 	if rifiniture and ball.owner == p:
 		allungo(p, o, rx, ry)
 	ev("burst", {"p": p, "o": o})

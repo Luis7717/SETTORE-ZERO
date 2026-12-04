@@ -9,7 +9,6 @@
 extends "res://scripts/partita/bot_dito.gd"
 
 const DRIB_ATTESA := 0.5      # s veri di duello (o di fuga) prima di toccare il tasto (come una persona)
-const PANCIA := 0.3           # linee curve: pancia pari a tanta parte della lunghezza sullo schermo
 const PORTA_H := 1.0          # altezza a cui finisce la linea del tiro (m)
 const PROFONDITA_MIN := 0.05  # m davanti alla telecamera sotto cui un punto non si proietta
 
@@ -18,7 +17,7 @@ var _duello_ms := 0
 
 func _decidi(g, now: int) -> void:
 	var t = g.allenamento
-	if t == null or t.card or t.finished or t.done > 0.0:
+	if t == null or t.card or t.finished or t.done > 0.0 or t.errore > 0.0: # "Riprova": aspetta la prova da capo
 		return
 	var m = g.m
 	var c: R.Player = m.ctrl[0]
@@ -38,7 +37,7 @@ func _decidi(g, now: int) -> void:
 				var a := _sch(g, b.x, b.y, 0.3)
 				var z := _sch(g, q.x, q.y, 0.0)
 				if t.lesson().id == "passaggio_alto":
-					_curva(g, now, a, z, PANCIA, "curvo")
+					_segui_guida(g, now, a, t.guida(), "curvo") # come una persona: sopra la linea guida
 				else:
 					_linea(g, now, a, z, "passaggio")
 		"Tiro rasoterra", "Tiro a giro":
@@ -47,7 +46,8 @@ func _decidi(g, now: int) -> void:
 				var a := _sch(g, b.x, b.y, 0.3)
 				var z := _sch(g, porta.x, porta.y, porta.z)
 				if t.lesson().id == "tiro_giro":
-					_curva(g, now, a, z, PANCIA, "tiro", porta)
+					var gd: Array = t.guida()
+					_segui_guida(g, now, a, gd, "tiro", gd[-1] if not gd.is_empty() else null)
 				else:
 					_linea(g, now, a, z, "tiro", porta)
 		"Recupera palla":
@@ -82,3 +82,26 @@ func _sch(g, x: float, y: float, h: float) -> Vector3:
 		if vicino.z > -PROFONDITA_MIN:
 			return Vector3(-1.0, -1.0, 0.0)
 	return super(g, x, y, h)
+
+
+## linea disegnata sopra la guida dell'allenamento (punti del campo di allenamento.guida()), partendo dal pallone a:
+## col compagno a 27-30 m una curva fatta sullo schermo (pancia 30%) in prospettiva restava quasi dritta sul campo
+func _segui_guida(g, now: int, a: Vector3, guida: Array, tipo: String, fine_mondo: Variant = null) -> void:
+	var punti: Array[Vector2] = []
+	for w: Vector3 in guida.slice(1):
+		var s := _sch(g, w.x, w.y, w.z)
+		if not _dentro(g, s):
+			conti.saltati += 1
+			return
+		punti.append(Vector2(s.x, s.y))
+	if punti.is_empty() or not _dentro(g, a):
+		conti.saltati += 1
+		return
+	_fine_mondo = fine_mondo
+	g.gesti.down(Vector2(a.x, a.y), now, 0)
+	_gesto.clear()
+	for i in punti.size():
+		var u0: Vector2 = Vector2(a.x, a.y) if i == 0 else punti[i - 1]
+		_gesto.append(u0.lerp(punti[i], 0.5))
+		_gesto.append(punti[i])
+	conti[tipo] += 1

@@ -4145,3 +4145,48 @@ msgstr "„Meine Formationen“: Speichere bis zu 5 Formationen mit Taktik und A
 
 msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
 msgstr "„Wahrscheinlichkeiten“ zeigt, wie leicht man jede Kartenart findet."
+
+msgid "Riprova: <b>tira la linea</b> dal portiere al bersaglio rosso."
+msgstr "Nochmal: <b>Zieh die Linie</b> vom Torwart zum roten Ziel."
+
+msgid "Riprova: dribbling <b>fallito</b>."
+msgstr "Nochmal: Dribbling <b>misslungen</b>."
+
+msgid "Riprova: finisci la linea <b>dentro la porta</b>."
+msgstr "Nochmal: Lass die Linie <b>im Tor</b> enden."
+
+msgid "Riprova: finisci la linea <b>sul compagno</b>, non in porta."
+msgstr "Nochmal: Lass die Linie <b>beim Mitspieler</b> enden, nicht im Tor."
+
+msgid "Riprova: gol. <b>Tira la linea</b> dal portiere al bersaglio."
+msgstr "Nochmal: Tor. <b>Zieh die Linie</b> vom Torwart zum Ziel."
+
+msgid "Riprova: il passaggio <b>non è arrivato</b> al compagno."
+msgstr "Nochmal: Der Pass ist <b>nicht angekommen</b>."
+
+msgid "Riprova: il passaggio è rimasto <b>basso</b>. <b>Curva di più</b> la linea."
+msgstr "Nochmal: Der Pass blieb <b>flach</b>. <b>Krümme</b> die Linie <b>stärker</b>."
+
+msgid "Riprova: la linea era <b>curva</b>. Falla <b>dritta</b>."
+msgstr "Nochmal: Die Linie war <b>gekrümmt</b>. Zieh sie <b>gerade</b>."
+
+msgid "Riprova: la linea era <b>curva</b>. Per il tiro rasoterra falla <b>dritta</b>."
+msgstr "Nochmal: Die Linie war <b>gekrümmt</b>. Für den Flachschuss zieh sie <b>gerade</b>."
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per il tiro a giro."
+msgstr "Nochmal: Die Linie war <b>gerade</b>. <b>Krümme sie</b> für den Schlenzer."
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per scavalcare il difensore."
+msgstr "Nochmal: Die Linie war <b>gerade</b>. <b>Krümme sie</b>, um über den Verteidiger zu spielen."
+
+msgid "Riprova: palla <b>fuori</b>."
+msgstr "Nochmal: Ball im <b>Aus</b>."
+
+msgid "Riprova: palla <b>persa</b>."
+msgstr "Nochmal: Ball <b>verloren</b>."
+
+msgid "Riprova: qui tocca <b>Dribbling</b>."
+msgstr "Nochmal: Hier tippst du auf <b>Dribbling</b>."
+
+msgid "Riprova: qui tocca <b>Scatto</b>."
+msgstr "Nochmal: Hier tippst du auf <b>Sprint</b>."

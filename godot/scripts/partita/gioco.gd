@@ -90,6 +90,7 @@ const HudFase1 := preload("res://scripts/hud.gd")
 const Allenamento := preload("res://scripts/partita/allenamento.gd")
 const AllenamentoHud := preload("res://scripts/partita/allenamento_hud.gd")
 const BotAllenamento := preload("res://scripts/partita/bot_allenamento.gd")
+const FocoAllenamento := preload("res://scripts/partita/foco_allenamento.gd")
 const ProveRegia := preload("res://scripts/partita/prove_tiro_regia.gd")
 const Tagli := preload("res://scripts/tagli_campo.gd")
 const ContaGiocatori := preload("res://scripts/partita/conta_giocatori.gd")
@@ -1829,6 +1830,7 @@ func _sposta(p: R.Player, x: float, y: float) -> void:
 # allenamento.gd (before/after attorno ai passi del motore), il riquadro e le schede in allenamento_hud.gd.
 var allenamento: Allenamento = null
 var _all_hud: AllenamentoHud = null
+var foco: Control = null       # sfocatura dell'allenamento guidato (foco_allenamento.gd)
 var prove: Node = null        # allenamento libero (tipo "prove"): scripts/partita/prove_tiro_regia.gd
 
 
@@ -1842,7 +1844,22 @@ func _avvia_allenamento() -> void:
 	# creato per ultimo: la sua prima scheda ferma la partita
 	allenamento = Allenamento.new(m, _all_hud)
 	_all_hud.collega(vista, allenamento) # linea guida di passaggi e tiri
+	_crea_foco.call_deferred()
 	_vai_alla_lezione.call_deferred()
+
+
+## sfocatura intorno a quello che bisogna fare (foco_allenamento.gd), nello strato dei nomi sopra di loro
+func _crea_foco() -> void:
+	var livello := get_node_or_null("Nomi") as CanvasLayer
+	if livello == null:
+		livello = CanvasLayer.new()
+		livello.layer = NOMI_LIVELLO
+		add_child(livello)
+	foco = FocoAllenamento.new()
+	foco.vista = vista
+	foco.allenamento = allenamento
+	foco.guida = _all_hud.guida
+	livello.add_child(foco)
 
 
 # scheda aperta: partita ferma (come showLesson del web); chiusa: si riprende con _prova_allenamento

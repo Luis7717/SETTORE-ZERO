@@ -6,11 +6,11 @@ msgstr ""
 msgid "  (C)"
 msgstr ""
 
-#: prove_tiro_hud.gd:45
+#: prove_tiro_hud.gd:44
 msgid "  ·  Nessun record"
 msgstr ""
 
-#: prove_tiro_hud.gd:45
+#: prove_tiro_hud.gd:44
 msgid "  ·  Record %d"
 msgstr ""
 
@@ -314,7 +314,7 @@ msgstr ""
 msgid ":partita"
 msgstr ""
 
-#: ui.gd:132, allenamento_hud.gd:150
+#: ui.gd:132, allenamento_hud.gd:155
 msgid "<b>"
 msgstr ""
 
@@ -322,7 +322,7 @@ msgstr ""
 msgid "<b>%s</b>: prima chi ha questo ruolo, poi chi lo ha come seconda scelta, poi i ruoli compatibili."
 msgstr ""
 
-#: allenamento.gd:55
+#: allenamento.gd:77
 msgid "<b>Curva la linea</b> che finisce in porta: il pallone gira attorno al portiere e <b>si alza</b>, ed entra all'altezza dove finisce la linea. Più curvi, più gira."
 msgstr ""
 
@@ -370,15 +370,15 @@ msgstr ""
 msgid "AD"
 msgstr ""
 
-#: app.gd:61, app.gd:62, allenamento.gd:127
+#: app.gd:61, app.gd:62, allenamento.gd:151
 msgid "ALL"
 msgstr ""
 
-#: prove_tiro_hud.gd:82
+#: prove_tiro_hud.gd:81
 msgid "ALLENAMENTO LIBERO"
 msgstr ""
 
-#: allenamento_hud.gd:92
+#: allenamento_hud.gd:97
 msgid "ALLENAMENTO · %d DI %d"
 msgstr ""
 
@@ -610,7 +610,7 @@ msgstr ""
 msgid "Angoli"
 msgstr ""
 
-#: prove_tiro.gd:119, prove_tiro_hud.gd:103
+#: prove_tiro.gd:119, prove_tiro_hud.gd:102
 msgid "Angolino!"
 msgstr ""
 
@@ -786,11 +786,11 @@ msgstr ""
 msgid "Autorete: regalo per {s}!"
 msgstr ""
 
-#: editor.gd:580, velo_guida.gd:59
+#: editor.gd:580, velo_guida.gd:78
 msgid "Avanti"
 msgstr ""
 
-#: velo_guida.gd:58
+#: velo_guida.gd:77
 msgid "Avanti  ›"
 msgstr ""
 
@@ -814,7 +814,7 @@ msgstr ""
 msgid "Avversario medio"
 msgstr ""
 
-#: allenamento.gd:67
+#: allenamento.gd:89
 msgid "Avvicinati al difensore e tocca Dribbling."
 msgstr ""
 
@@ -946,7 +946,7 @@ msgstr ""
 msgid "Braccia conserte"
 msgstr ""
 
-#: allenamento.gd:27
+#: allenamento.gd:28
 msgid "Bravo!"
 msgstr ""
 
@@ -1338,7 +1338,7 @@ msgstr ""
 msgid "Col pallone il tuo giocatore <b>corre da solo</b>: tu <b>disegni dal pallone</b> e ogni linea è un calcio. Se la linea <b>finisce dentro la porta</b> è un tiro, altrimenti è un <b>passaggio</b> (a un compagno o nello spazio). Linea dritta = rasoterra; linea <b>curva</b> = palla alta a effetto, che gira dal lato della curva."
 msgstr ""
 
-#: allenamento.gd:37
+#: allenamento.gd:59
 msgid "Col pallone il tuo giocatore corre da solo: tu <b>disegni dalla palla</b>. Una linea <b>dritta</b> fino a un compagno è un passaggio <b>rasoterra</b>, forte quanto basta per arrivare dove finisce la linea. Funziona in ogni zona del campo. Segui la linea tratteggiata."
 msgstr ""
 
@@ -1698,11 +1698,11 @@ msgstr ""
 msgid "Disegna la giocata. Vinci il campionato."
 msgstr ""
 
-#: prove_tiro_hud.gd:14
+#: prove_tiro_hud.gd:13
 msgid "Disegna una linea che finisce in porta. Angolini = più punti."
 msgstr ""
 
-#: allenamento.gd:60
+#: allenamento.gd:82
 msgid "Disegna una linea dal tuo giocatore fino all'avversario."
 msgstr ""
 
@@ -1738,7 +1738,7 @@ msgstr ""
 msgid "Doppione: %s"
 msgstr ""
 
-#: allenamento.gd:66, bot_allenamento.gd:56, gioco.gd:750
+#: allenamento.gd:88, bot_allenamento.gd:56, gioco.gd:750
 msgid "Dribbling"
 msgstr ""
 
@@ -1874,7 +1874,7 @@ msgstr ""
 msgid "Esce un po' quando la squadra sale."
 msgstr ""
 
-#: prove_tiro_hud.gd:116
+#: prove_tiro_hud.gd:115
 msgid "Esci"
 msgstr ""
 
@@ -2214,7 +2214,7 @@ msgstr ""
 msgid "GOL!"
 msgstr ""
 
-#: prove_tiro_hud.gd:48
+#: prove_tiro_hud.gd:47
 msgid "GOL! +%d · %s"
 msgstr ""
 
@@ -2314,7 +2314,7 @@ msgstr ""
 msgid "Gol"
 msgstr ""
 
-#: prove_tiro_hud.gd:105
+#: prove_tiro_hud.gd:104
 msgid "Gol %d su %d · Angolini %d"
 msgstr ""
 
@@ -2374,7 +2374,7 @@ msgstr ""
 msgid "Hai già fatto un'offerta oggi: riprova alla prossima giornata"
 msgstr ""
 
-#: allenamento.gd:74
+#: allenamento.gd:96
 msgid "Hai un avversario alle spalle: tocca Scatto."
 msgstr ""
 
@@ -2490,7 +2490,7 @@ msgstr ""
 msgid "In difesa <b>disegna una linea dai tuoi giocatori</b> (tutti tranne il portiere): corrono lungo la strada che tracci, per chiudere l’avversario o tagliare la linea del passaggio. Ogni difensore intercetta in un piccolo raggio: più largo se è bravo in difesa, più stretto se chi passa è bravo nei passaggi. Tocca un compagno per comandarlo."
 msgstr ""
 
-#: allenamento.gd:61
+#: allenamento.gd:83
 msgid "In difesa <b>disegna una linea dai tuoi giocatori</b> (tutti tranne il portiere): corrono lungo la strada che tracci. Mandali addosso all'avversario o sulla linea del passaggio per intercettarlo: ogni difensore prende la palla dentro un piccolo raggio, più largo se è bravo in difesa e più stretto se chi passa è bravo nei passaggi."
 msgstr ""
 
@@ -2690,27 +2690,27 @@ msgstr ""
 msgid "Libertas"
 msgstr ""
 
-#: allenamento.gd:54
+#: allenamento.gd:76
 msgid "Linea <b>curva</b> che finisce in porta: tiro a giro."
 msgstr ""
 
-#: allenamento.gd:42
+#: allenamento.gd:64
 msgid "Linea <b>curva</b> dalla palla al compagno: la palla si alza e scavalca il difensore."
 msgstr ""
 
-#: allenamento.gd:48
+#: allenamento.gd:70
 msgid "Linea <b>dritta</b> che finisce dentro la porta: tiro rasoterra."
 msgstr ""
 
-#: allenamento.gd:36
+#: allenamento.gd:58
 msgid "Linea <b>dritta</b> dalla palla al compagno: rasoterra."
 msgstr ""
 
-#: prove_tiro_hud.gd:16
+#: prove_tiro_hud.gd:15
 msgid "Linea dal pallone all'angolo che vuoi. Il portiere si tuffa."
 msgstr ""
 
-#: prove_tiro_hud.gd:15
+#: prove_tiro_hud.gd:14
 msgid "Linea dal pallone in porta, curvala per scavalcare la barriera."
 msgstr ""
 
@@ -2918,7 +2918,7 @@ msgstr ""
 msgid "Nessun dato sui giocatori per questa partita."
 msgstr ""
 
-#: prove_tiro_hud.gd:101
+#: prove_tiro_hud.gd:100
 msgid "Nessun record"
 msgstr ""
 
@@ -3022,7 +3022,7 @@ msgstr ""
 msgid "Nuova partita"
 msgstr ""
 
-#: prove_tiro_hud.gd:101
+#: prove_tiro_hud.gd:100
 msgid "Nuovo record!"
 msgstr ""
 
@@ -3326,7 +3326,7 @@ msgstr ""
 msgid "Passaggi riusciti"
 msgstr ""
 
-#: allenamento.gd:41, bot_allenamento.gd:35
+#: allenamento.gd:63, bot_allenamento.gd:35
 msgid "Passaggio a effetto"
 msgstr ""
 
@@ -3338,7 +3338,7 @@ msgstr ""
 msgid "Passaggio lungo"
 msgstr ""
 
-#: allenamento.gd:35, bot_allenamento.gd:35
+#: allenamento.gd:57, bot_allenamento.gd:35
 msgid "Passaggio rasoterra"
 msgstr ""
 
@@ -3590,7 +3590,7 @@ msgstr ""
 msgid "Punta la porta"
 msgstr ""
 
-#: prove_tiro_hud.gd:44
+#: prove_tiro_hud.gd:43
 msgid "Punti [color=#ffe14a][b]%d[/b][/color]"
 msgstr ""
 
@@ -3606,7 +3606,7 @@ msgstr ""
 msgid "Quando abbiamo palla scende tra i due centrali e fa partire l'azione."
 msgstr ""
 
-#: allenamento.gd:68
+#: allenamento.gd:90
 msgid "Quando arrivi addosso a un difensore la visuale si abbassa e il tempo rallenta: puoi <b>passare</b> a un compagno libero oppure toccare <b>Dribbling</b> in basso: il tuo giocatore punta il difensore e lo salta quando gli arriva vicino."
 msgstr ""
 
@@ -3622,7 +3622,7 @@ msgstr ""
 msgid "Quando attacchiamo si alza fino a metà campo."
 msgstr ""
 
-#: allenamento.gd:82
+#: allenamento.gd:104
 msgid "Quando l'avversario tira la visuale va dietro la tua porta e il tempo <b>si ferma per 3 secondi</b>: il <b>bersaglio rosso</b> sulla porta mostra dove arriva la palla, più o meno. <b>Tira una linea dal portiere al punto della porta</b> dove vuoi tuffarti: alzato il dito il tempo riparte e il portiere va lì. Un tiro forte nell'angolo lontano può restare imprendibile; senza linea il portiere fa da solo, ma in ritardo."
 msgstr ""
 
@@ -3650,7 +3650,7 @@ msgstr ""
 msgid "Quando ti avvicini a un difensore la visuale si abbassa e il tempo rallenta: <b>disegna fino a un compagno</b> (uno qualunque) per passare, oppure tocca <b>Dribbling</b> per saltarlo. Se invece un avversario ti arriva <b>alla pari o alle spalle</b> il tempo rallenta e compare <b>Scatto</b>: il tuo giocatore si stacca e prosegue dritto (oppure passi disegnando fino a un compagno). Trascinando il dito di lato sul campo giri la visuale."
 msgstr ""
 
-#: allenamento.gd:81
+#: allenamento.gd:103
 msgid "Quando tira, il tempo si ferma: linea dal portiere al bersaglio."
 msgstr ""
 
@@ -3730,7 +3730,7 @@ msgstr ""
 msgid "Real"
 msgstr ""
 
-#: prove_tiro_hud.gd:101
+#: prove_tiro_hud.gd:100
 msgid "Record: %d"
 msgstr ""
 
@@ -3742,7 +3742,7 @@ msgstr ""
 msgid "Recupera 6 palloni (contrasti e intercetti)"
 msgstr ""
 
-#: allenamento.gd:59, bot_allenamento.gd:53
+#: allenamento.gd:81, bot_allenamento.gd:53
 msgid "Recupera palla"
 msgstr ""
 
@@ -3910,8 +3910,68 @@ msgstr ""
 msgid "Riprendi"
 msgstr ""
 
-#: prove_tiro_hud.gd:115
+#: prove_tiro_hud.gd:114
 msgid "Riprova"
+msgstr ""
+
+#: allenamento.gd:49
+msgid "Riprova: <b>tira la linea</b> dal portiere al bersaglio rosso."
+msgstr ""
+
+#: allenamento.gd:45
+msgid "Riprova: dribbling <b>fallito</b>."
+msgstr ""
+
+#: allenamento.gd:41
+msgid "Riprova: finisci la linea <b>dentro la porta</b>."
+msgstr ""
+
+#: allenamento.gd:40
+msgid "Riprova: finisci la linea <b>sul compagno</b>, non in porta."
+msgstr ""
+
+#: allenamento.gd:48
+msgid "Riprova: gol. <b>Tira la linea</b> dal portiere al bersaglio."
+msgstr ""
+
+#: allenamento.gd:42
+msgid "Riprova: il passaggio <b>non è arrivato</b> al compagno."
+msgstr ""
+
+#: allenamento.gd:37
+msgid "Riprova: il passaggio è rimasto <b>basso</b>. <b>Curva di più</b> la linea."
+msgstr ""
+
+#: allenamento.gd:35
+msgid "Riprova: la linea era <b>curva</b>. Falla <b>dritta</b>."
+msgstr ""
+
+#: allenamento.gd:38
+msgid "Riprova: la linea era <b>curva</b>. Per il tiro rasoterra falla <b>dritta</b>."
+msgstr ""
+
+#: allenamento.gd:39
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per il tiro a giro."
+msgstr ""
+
+#: allenamento.gd:36
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per scavalcare il difensore."
+msgstr ""
+
+#: allenamento.gd:44
+msgid "Riprova: palla <b>fuori</b>."
+msgstr ""
+
+#: allenamento.gd:43
+msgid "Riprova: palla <b>persa</b>."
+msgstr ""
+
+#: allenamento.gd:46
+msgid "Riprova: qui tocca <b>Dribbling</b>."
+msgstr ""
+
+#: allenamento.gd:47
+msgid "Riprova: qui tocca <b>Scatto</b>."
 msgstr ""
 
 #: rosa.gd:947, tema_menu.gd:213
@@ -4058,15 +4118,15 @@ msgstr ""
 msgid "Sale vicino alle punte ed entra in area sui cross e sui tiri."
 msgstr ""
 
-#: apertura_pacchetto.gd:100, come_si_gioca.gd:62, velo_guida.gd:51
+#: apertura_pacchetto.gd:100, come_si_gioca.gd:62, velo_guida.gd:70
 msgid "Salta"
 msgstr ""
 
-#: allenamento_hud.gd:112
+#: allenamento_hud.gd:117
 msgid "Salta l'allenamento"
 msgstr ""
 
-#: velo_guida.gd:50
+#: velo_guida.gd:69
 msgid "Salta la guida"
 msgstr ""
 
@@ -4138,7 +4198,7 @@ msgstr ""
 msgid "Scartato: +%d crediti"
 msgstr ""
 
-#: allenamento.gd:73, bot_allenamento.gd:61, hud_partita.gd:535
+#: allenamento.gd:95, bot_allenamento.gd:61, hud_partita.gd:535
 msgid "Scatto"
 msgstr ""
 
@@ -4194,11 +4254,11 @@ msgstr ""
 msgid "Se ha spazio sale col pallone fino a centrocampo."
 msgstr ""
 
-#: allenamento.gd:43
+#: allenamento.gd:65
 msgid "Se in mezzo c'è un avversario <b>curva la linea</b>: la palla gira dal lato della curva e <b>si alza</b>, scavalcando chi sta in mezzo. Più curvi, più va alta. Una linea appena storta resta un passaggio rasoterra."
 msgstr ""
 
-#: allenamento.gd:75
+#: allenamento.gd:97
 msgid "Se un avversario ti arriva <b>alla pari o alle spalle</b> il tempo rallenta e in basso compare <b>Scatto</b>: toccalo e il tuo giocatore si stacca e prosegue dritto. Puoi anche <b>passare</b> disegnando fino a un compagno. Con l'avversario davanti, invece, si dribbla o si passa."
 msgstr ""
 
@@ -4378,7 +4438,7 @@ msgstr ""
 msgid "Spagna"
 msgstr ""
 
-#: allenamento.gd:121
+#: allenamento.gd:145
 msgid "Sparring %d"
 msgstr ""
 
@@ -4642,7 +4702,7 @@ msgstr ""
 msgid "Tiro"
 msgstr ""
 
-#: allenamento.gd:53, bot_allenamento.gd:44
+#: allenamento.gd:75, bot_allenamento.gd:44
 msgid "Tiro a giro"
 msgstr ""
 
@@ -4650,7 +4710,7 @@ msgstr ""
 msgid "Tiro di {n}: fuori di poco."
 msgstr ""
 
-#: allenamento.gd:47, bot_allenamento.gd:44
+#: allenamento.gd:69, bot_allenamento.gd:44
 msgid "Tiro rasoterra"
 msgstr ""
 
@@ -4838,7 +4898,7 @@ msgstr ""
 msgid "Un po' largo e un po' dentro, secondo l'azione."
 msgstr ""
 
-#: allenamento.gd:49
+#: allenamento.gd:71
 msgid "Una linea che <b>finisce dentro la porta</b> è un tiro. Se è <b>dritta</b> il tiro è <b>rasoterra</b>, forte e teso verso il punto dove l'hai finita."
 msgstr ""
 
@@ -5138,11 +5198,11 @@ msgstr ""
 msgid "[color=%s]in crescita[/color]"
 msgstr ""
 
-#: allenamento_hud.gd:74
+#: allenamento_hud.gd:79
 msgid "[font_size=11][color=#ffe14a][b]%s · PROVA %d DI %d[/b][/color][/font_size]\n"
 msgstr ""
 
-#: prove_tiro_hud.gd:42
+#: prove_tiro_hud.gd:41
 msgid "[font_size=11][color=#ffe14a][b]%s · TENTATIVO %d DI %d[/b][/color][/font_size]\n"
 msgstr ""
 

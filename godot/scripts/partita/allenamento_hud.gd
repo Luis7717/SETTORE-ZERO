@@ -13,6 +13,8 @@ const GIALLO := Color("#ffe14a")
 const VERDE := Color("#5ee08f")
 const FONDO := Color(0.039, 0.063, 0.125, 0.9)          # #0a1020e6
 const FONDO_BENE := Color(0.051, 0.165, 0.102, 0.9)     # #0d2a1ae6
+const FONDO_MALE := Color(0.165, 0.051, 0.063, 0.9)     # "Riprova" (allenamento.gd ERRORE_PAUSA; anche prove_tiro_hud)
+const ROSSO := Color("#ff6b6b")
 const SPAZIO_MAPPA := 96.0     # il riquadro lascia libera la minimappa a destra (come #tut del web)
 const SOTTO_PUNTEGGIO := 60.0  # punti sotto il bordo dell'area sicura
 const MARGINE := 12.0
@@ -25,7 +27,7 @@ var _testo: RichTextLabel
 var _scheda: ColorRect
 var _box: VBoxContainer
 var _sicura := Rect2()
-var _ultimo := ["", "", 0, 0, false]
+var _ultimo := ["", "", 0, 0, false, false]
 var guida: Control       # linea guida di passaggi e tiri (guida_allenamento.gd), sotto riquadro e scheda
 
 
@@ -61,14 +63,17 @@ func _ready() -> void:
 	_disponi()
 
 
-## riquadro in alto: titolo della lezione, prova `prova+1` di `prove`, testo; bene = "Bravo!" (verde). testo "" = via
-func text(titolo: String, testo: String, prova: int, prove: int, bene: bool) -> void:
-	_ultimo = [titolo, testo, prova, prove, bene]
+## riquadro in alto: titolo della lezione, prova `prova+1` di `prove`, testo; bene = "Bravo!" (verde), male =
+## "Riprova" (rosso). testo "" = via
+func text(titolo: String, testo: String, prova: int, prove: int, bene: bool, male := false) -> void:
+	_ultimo = [titolo, testo, prova, prove, bene, male]
 	if testo == "":
 		_riquadro.visible = false
 		return
 	_riquadro.visible = true
-	_riquadro.add_theme_stylebox_override("panel", _stile(FONDO_BENE if bene else FONDO, 14, VERDE if bene else Color(GIALLO, 0.4)))
+	var fondo := FONDO_BENE if bene else (FONDO_MALE if male else FONDO)
+	var bordo := VERDE if bene else (ROSSO if male else Color(GIALLO, 0.4))
+	_riquadro.add_theme_stylebox_override("panel", _stile(fondo, 14, bordo))
 	var bb := ""
 	if titolo != "":
 		bb = Lingua.t("[font_size=11][color=#ffe14a][b]%s · PROVA %d DI %d[/b][/color][/font_size]\n") % [titolo.to_upper(), mini(prova + 1, prove), prove]

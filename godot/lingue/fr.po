@@ -4145,3 +4145,48 @@ msgstr "« Formations enregistrées » : enregistre jusqu'à 5 formations avec t
 
 msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
 msgstr "« Probabilités » montre à quel point il est facile de trouver chaque type de carte."
+
+msgid "Riprova: <b>tira la linea</b> dal portiere al bersaglio rosso."
+msgstr "Réessaie : <b>trace la ligne</b> du gardien à la cible rouge."
+
+msgid "Riprova: dribbling <b>fallito</b>."
+msgstr "Réessaie : dribble <b>raté</b>."
+
+msgid "Riprova: finisci la linea <b>dentro la porta</b>."
+msgstr "Réessaie : finis la ligne <b>dans le but</b>."
+
+msgid "Riprova: finisci la linea <b>sul compagno</b>, non in porta."
+msgstr "Réessaie : finis la ligne <b>sur ton coéquipier</b>, pas dans le but."
+
+msgid "Riprova: gol. <b>Tira la linea</b> dal portiere al bersaglio."
+msgstr "Réessaie : but. <b>Trace la ligne</b> du gardien à la cible."
+
+msgid "Riprova: il passaggio <b>non è arrivato</b> al compagno."
+msgstr "Réessaie : la passe <b>n'est pas arrivée</b> à ton coéquipier."
+
+msgid "Riprova: il passaggio è rimasto <b>basso</b>. <b>Curva di più</b> la linea."
+msgstr "Réessaie : la passe est restée <b>basse</b>. <b>Courbe davantage</b> la ligne."
+
+msgid "Riprova: la linea era <b>curva</b>. Falla <b>dritta</b>."
+msgstr "Réessaie : la ligne était <b>courbe</b>. Fais-la <b>droite</b>."
+
+msgid "Riprova: la linea era <b>curva</b>. Per il tiro rasoterra falla <b>dritta</b>."
+msgstr "Réessaie : la ligne était <b>courbe</b>. Pour le tir à ras de terre, fais-la <b>droite</b>."
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per il tiro a giro."
+msgstr "Réessaie : la ligne était <b>droite</b>. <b>Courbe-la</b> pour le tir enroulé."
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per scavalcare il difensore."
+msgstr "Réessaie : la ligne était <b>droite</b>. <b>Courbe-la</b> pour passer au-dessus du défenseur."
+
+msgid "Riprova: palla <b>fuori</b>."
+msgstr "Réessaie : ballon <b>sorti</b>."
+
+msgid "Riprova: palla <b>persa</b>."
+msgstr "Réessaie : ballon <b>perdu</b>."
+
+msgid "Riprova: qui tocca <b>Dribbling</b>."
+msgstr "Réessaie : ici, touche <b>Dribble</b>."
+
+msgid "Riprova: qui tocca <b>Scatto</b>."
+msgstr "Réessaie : ici, touche <b>Sprint</b>."

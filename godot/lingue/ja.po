@@ -4145,3 +4145,48 @@ msgstr "「保存したフォーメーション」：戦術と指示ごと最大
 
 msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
 msgstr "「排出確率」で、それぞれのカードがどれくらい出やすいかがわかる。"
+
+msgid "Riprova: <b>tira la linea</b> dal portiere al bersaglio rosso."
+msgstr "もう一度：キーパーから赤い的まで<b>線を引こう</b>。"
+
+msgid "Riprova: dribbling <b>fallito</b>."
+msgstr "もう一度：ドリブル<b>失敗</b>。"
+
+msgid "Riprova: finisci la linea <b>dentro la porta</b>."
+msgstr "もう一度：線を<b>ゴールの中</b>で終わらせよう。"
+
+msgid "Riprova: finisci la linea <b>sul compagno</b>, non in porta."
+msgstr "もう一度：線はゴールではなく<b>味方</b>で終わらせよう。"
+
+msgid "Riprova: gol. <b>Tira la linea</b> dal portiere al bersaglio."
+msgstr "もう一度：ゴールされた。キーパーから的まで<b>線を引こう</b>。"
+
+msgid "Riprova: il passaggio <b>non è arrivato</b> al compagno."
+msgstr "もう一度：パスが味方に<b>届かなかった</b>。"
+
+msgid "Riprova: il passaggio è rimasto <b>basso</b>. <b>Curva di più</b> la linea."
+msgstr "もう一度：パスが<b>低い</b>ままだった。線を<b>もっと曲げよう</b>。"
+
+msgid "Riprova: la linea era <b>curva</b>. Falla <b>dritta</b>."
+msgstr "もう一度：線が<b>曲がっていた</b>。<b>まっすぐ</b>引こう。"
+
+msgid "Riprova: la linea era <b>curva</b>. Per il tiro rasoterra falla <b>dritta</b>."
+msgstr "もう一度：線が<b>曲がっていた</b>。グラウンダーのシュートは<b>まっすぐ</b>引こう。"
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per il tiro a giro."
+msgstr "もう一度：線が<b>まっすぐ</b>だった。カーブシュートは線を<b>曲げよう</b>。"
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per scavalcare il difensore."
+msgstr "もう一度：線が<b>まっすぐ</b>だった。ディフェンダーを越えるには線を<b>曲げよう</b>。"
+
+msgid "Riprova: palla <b>fuori</b>."
+msgstr "もう一度：ボールが<b>外に出た</b>。"
+
+msgid "Riprova: palla <b>persa</b>."
+msgstr "もう一度：ボールを<b>奪われた</b>。"
+
+msgid "Riprova: qui tocca <b>Dribbling</b>."
+msgstr "もう一度：ここは<b>ドリブル</b>をタップ。"
+
+msgid "Riprova: qui tocca <b>Scatto</b>."
+msgstr "もう一度：ここは<b>ダッシュ</b>をタップ。"

@@ -64,6 +64,28 @@ func test_linea_tagliata_alla_lunghezza_massima() -> bool:
 	return done()
 
 
+# Luis 2026-12-04: "riduci della metà la distanza di questa freccia, voglio che possano fare meno strada"
+func test_con_le_rifiniture_la_linea_di_difesa_e_lunga_la_meta() -> bool:
+	var m := newM()
+	m.rifiniture = true
+	m.phase = "play"
+	m.restart = null
+	m.ball.owner = m.players[18]
+	var d: R.Player = m.players[3]
+	m.place(d, -20, -20)
+	var pts: Array = []
+	for k in range(1, 41):
+		pts.append({"x": -20.0 + k, "y": -20.0})
+	check(m.userRun(0, d, pts), "linea accettata")
+	var l := pathLen(d.x, d.y, m.runOf(d).path)
+	near(l, SimMatchScript.RUN_MAX_LEN_RIF, 0.01, "lunghezza della linea con le rifiniture")
+	near(SimMatchScript.RUN_MAX_LEN_RIF, SimMatchScript.RUN_MAX_LEN / 2.0, 0.001, "metà di prima")
+	eq(m.runMaxLen(), SimMatchScript.RUN_MAX_LEN_RIF, "runMaxLen")
+	m.rifiniture = false
+	eq(m.runMaxLen(), SimMatchScript.RUN_MAX_LEN, "senza rifiniture come il JS")
+	return done()
+
+
 func test_clipLen() -> bool:
 	var corta := [{"x": 3.0, "y": 0.0}, {"x": 3.0, "y": 4.0}]
 	eq(str(SimMatchScript.clipLen(0, 0, corta, 14)), str(corta), "linea corta intatta")

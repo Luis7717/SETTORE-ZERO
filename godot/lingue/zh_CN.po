@@ -4145,3 +4145,48 @@ msgstr "“已保存阵型”：最多保存5套阵型，连同战术和指令�
 
 msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
 msgstr "“概率”显示每种卡片有多容易抽到。"
+
+msgid "Riprova: <b>tira la linea</b> dal portiere al bersaglio rosso."
+msgstr "再试一次：从守门员向红色目标<b>画线</b>。"
+
+msgid "Riprova: dribbling <b>fallito</b>."
+msgstr "再试一次：盘带<b>失败</b>。"
+
+msgid "Riprova: finisci la linea <b>dentro la porta</b>."
+msgstr "再试一次：把线画到<b>球门里</b>。"
+
+msgid "Riprova: finisci la linea <b>sul compagno</b>, non in porta."
+msgstr "再试一次：把线画到<b>队友</b>身上，不是球门。"
+
+msgid "Riprova: gol. <b>Tira la linea</b> dal portiere al bersaglio."
+msgstr "再试一次：丢球了。从守门员向目标<b>画线</b>。"
+
+msgid "Riprova: il passaggio <b>non è arrivato</b> al compagno."
+msgstr "再试一次：传球<b>没有到</b>队友脚下。"
+
+msgid "Riprova: il passaggio è rimasto <b>basso</b>. <b>Curva di più</b> la linea."
+msgstr "再试一次：传球太<b>低</b>了。把线<b>画得更弯</b>。"
+
+msgid "Riprova: la linea era <b>curva</b>. Falla <b>dritta</b>."
+msgstr "再试一次：线是<b>弯</b>的。画<b>直</b>一点。"
+
+msgid "Riprova: la linea era <b>curva</b>. Per il tiro rasoterra falla <b>dritta</b>."
+msgstr "再试一次：线是<b>弯</b>的。贴地射门要画<b>直线</b>。"
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per il tiro a giro."
+msgstr "再试一次：线是<b>直</b>的。弧线球要把线<b>画弯</b>。"
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per scavalcare il difensore."
+msgstr "再试一次：线是<b>直</b>的。把线<b>画弯</b>才能越过防守球员。"
+
+msgid "Riprova: palla <b>fuori</b>."
+msgstr "再试一次：球<b>出界</b>了。"
+
+msgid "Riprova: palla <b>persa</b>."
+msgstr "再试一次：球<b>丢了</b>。"
+
+msgid "Riprova: qui tocca <b>Dribbling</b>."
+msgstr "再试一次：这里点<b>盘带</b>。"
+
+msgid "Riprova: qui tocca <b>Scatto</b>."
+msgstr "再试一次：这里点<b>冲刺</b>。"

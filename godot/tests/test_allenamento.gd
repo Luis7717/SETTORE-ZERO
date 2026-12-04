@@ -5,16 +5,17 @@ extends "test_base.gd"
 
 const Allenamento := preload("res://scripts/partita/allenamento.gd")
 const REPS := Allenamento.REPS
+const FocoAllenamento := preload("res://scripts/partita/foco_allenamento.gd")
 
 
 ## interfaccia finta che registra quello che l'allenamento mostra
 class Registro:
 	extends RefCounted
-	var texts: Array = []      # [titolo, testo, prova, prove, bene]
+	var texts: Array = []      # [titolo, testo, prova, prove, bene, male]
 	var cards: Array = []      # titolo della lezione, o null alla fine
 
-	func text(titolo: String, testo: String, prova: int, prove: int, bene: bool) -> void:
-		texts.append([titolo, testo, prova, prove, bene])
+	func text(titolo: String, testo: String, prova: int, prove: int, bene: bool, male := false) -> void:
+		texts.append([titolo, testo, prova, prove, bene, male])
 
 	func card(lezione: Variant, _i: int, _n: int) -> void:
 		cards.append(lezione.title if lezione != null else null)
@@ -50,7 +51,9 @@ func comanda(m: SimMatchScript, t: Allenamento) -> void:
 		"Tiro rasoterra", "Tiro a giro":
 			if c != null and b.owner == c:
 				var giro: bool = t.lesson().id == "tiro_giro"
-				m.userKick(0, {"type": "shot", "tx": 2.0, "ty": 50.0, "th": 1.2 if giro else 0.5, "curve": 4.0 if giro else 0.0, "tratto": true})
+				# curva come la guida (un quarto della lunghezza): 4 m fissi erano una linea dritta da 28 m
+				var curva := 0.25 * Vector2(2.0 - b.x, 50.0 - b.y).length() if giro else 0.0
+				m.userKick(0, {"type": "shot", "tx": 2.0, "ty": 50.0, "th": 1.2 if giro else 0.5, "curve": curva, "tratto": true})
 		"Recupera palla": # linea dal proprio giocatore fino al portatore avversario
 			if c != null and b.owner != null and b.owner.team == 1 and m.runOf(c) == null:
 				m.userRun(0, c, [{"x": (c.x + b.x) / 2.0, "y": (c.y + b.y) / 2.0}, {"x": b.x, "y": b.y}])
@@ -279,4 +282,157 @@ func test_dribbling_si_supera_e_il_difensore_saltato_non_si_attacca() -> bool:
 	eq(sticky, 0, "fotogrammi col difensore saltato attaccato al portatore")
 	note("dribbling: %d tentativi per %d prove superate" % [attempts, SEEDS * REPS])
 	H.disposeAll()
+	return done()
+
+
+# Luis 2026-12-04: "se si sbaglia fai ricominciare quel pezzo del tutorial" (prima andava avanti finché non riusciva
+# o la palla usciva): il calcio sbagliato mostra perché ("Riprova", rosso) e poi la stessa prova riparte da capo
+func test_calcio_sbagliato_riprova_e_rifa_la_stessa_prova() -> bool:
+	var m := nuova_partita()
+	var r := Registro.new()
+	var t := Allenamento.new(m, r)
+	a_lezione(t, "Passaggio a effetto")
+	t.go()
+	t.k = 1
+	t.reset()
+	var portatore: R.Player = m.ball.owner
+	var x0 := portatore.x
+	var y0 := portatore.y
+	var q: R.Player = m.players[9]
+	m.userKick(0, {"type": "auto", "tx": q.x, "ty": q.y, "curve": 0.0, "tratto": true}) # dritta: non vale
+	fotogramma(m, t)
+	check(t.errore > 0.0, "linea dritta nella lezione a effetto: errore subito")
+	var ultimo: Array = r.texts[-1]
+	eq(ultimo[1], Allenamento.SBAGLIO_CURVA, "spiega cosa è sbagliato")
+	check(bool(ultimo[5]) and not bool(ultimo[4]), "riquadro rosso (male), non verde")
+	for i in int(Allenamento.ERRORE_PAUSA * 60.0) + 60:
+		fotogramma(m, t)
+		if t.errore <= 0.0:
+			break
+	eq(t.k, 1, "stessa prova (non torna alla prima, non va avanti)")
+	eq(t.errore, 0.0, "pausa finita")
+	check(m.ball.owner == portatore and Vector2(portatore.x - x0, portatore.y - y0).length() < 0.5, "pallone di nuovo al portatore, al posto di partenza")
+	H.disposeAll()
+	return done()
+
+
+func test_tiro_della_lezione_sbagliata_e_passaggio_al_posto_del_tiro() -> bool:
+	var m := nuova_partita()
+	var r := Registro.new()
+	var t := Allenamento.new(m, r)
+	a_lezione(t, "Tiro a giro")
+	t.go()
+	m.userKick(0, {"type": "shot", "tx": 2.0, "ty": 50.0, "th": 0.5, "curve": 0.0, "tratto": true})
+	fotogramma(m, t)
+	eq(r.texts[-1][1], Allenamento.SBAGLIO_TIRO_CURVO, "tiro dritto nella lezione del tiro a giro")
+	check(t.done <= 0.0, "niente Bravo")
+	var m2 := nuova_partita()
+	var r2 := Registro.new()
+	var t2 := Allenamento.new(m2, r2)
+	a_lezione(t2, "Tiro rasoterra")
+	t2.go()
+	m2.userKick(0, {"type": "auto", "tx": m2.ball.x + 8.0, "ty": m2.ball.y - 6.0, "curve": 0.0, "tratto": true})
+	fotogramma(m2, t2)
+	eq(r2.texts[-1][1], Allenamento.SBAGLIO_NON_TIRO, "passaggio al posto del tiro")
+	H.disposeAll()
+	return done()
+
+
+func test_passaggio_che_non_arriva_e_errore() -> bool:
+	var m := nuova_partita()
+	var r := Registro.new()
+	var t := Allenamento.new(m, r)
+	t.go() # Passaggio rasoterra
+	var c: R.Player = m.ball.owner
+	m.userKick(0, {"type": "auto", "tx": c.x - 40.0, "ty": c.y - 2.0, "curve": 0.0, "tratto": true}) # fuori dal campo
+	var visto := false
+	for i in int((Allenamento.DOPO_CALCIO + 1.0) * 60.0):
+		fotogramma(m, t)
+		check(t.done <= 0.0, "nessun Bravo")
+		if t.errore > 0.0:
+			visto = true
+			break
+	check(visto, "passaggio lontano dal compagno: errore entro %.0f s" % Allenamento.DOPO_CALCIO)
+	if visto:
+		check(r.texts[-1][1] in [Allenamento.SBAGLIO_NON_ARRIVA, Allenamento.SBAGLIO_FUORI], "perché: %s" % r.texts[-1][1])
+	H.disposeAll()
+	return done()
+
+
+# Luis 2026-12-04, "per i passaggi alti ad effetto fai partire il giocatore con la palla più indietro": col motore
+# del gioco (rifiniture) il tratto curvo fino a 20 m che gira libero resta rasoterra e la lezione non valeva; ora il
+# compagno è sempre oltre CURVE_GROUND_M e la linea curva come la guida va alta e arriva, in tutte e tre le prove
+func test_passaggio_a_effetto_riesce_col_motore_del_gioco_in_ogni_prova() -> bool:
+	for kk in REPS:
+		var m := H.newMatch(5, Allenamento.HALF_LEN, [true, false], H.mkTeam("A", 60.0, 1), H.mkTeam("B", 40.0, 2), "", {"rifiniture": true, "contatti": true})
+		var r := Registro.new()
+		var t := Allenamento.new(m, r)
+		a_lezione(t, "Passaggio a effetto")
+		t.go()
+		t.k = kk
+		t.reset()
+		var c: R.Player = m.ball.owner
+		var q: R.Player = m.players[9]
+		var D := Vector2(q.x - c.x, q.y - c.y).length()
+		check(D > SimMatchScript.CURVE_GROUND_M + 3.0, "prova %d: compagno a %.1f m, oltre %.0f m" % [kk + 1, D, SimMatchScript.CURVE_GROUND_M])
+		var g: Array = t.guida()
+		var meta: Vector3 = g[g.size() / 2]
+		var corda := Vector2(q.x - m.ball.x, q.y - m.ball.y)
+		var pancia: float = corda.normalized().cross(Vector2(meta.x - m.ball.x, meta.y - m.ball.y))
+		m.userKick(0, {"type": "auto", "tx": q.x, "ty": q.y, "curve": pancia, "tratto": true, "human": true})
+		var esito := ""
+		for i in 8 * 60:
+			fotogramma(m, t)
+			if t.done > 0.0:
+				esito = "bravo"
+				break
+			if t.errore > 0.0:
+				esito = str(r.texts[-1][1])
+				break
+		eq(esito, "bravo", "prova %d: la linea curva della guida riesce" % (kk + 1))
+		H.disposeAll()
+	return done()
+
+
+# Luis 2026-12-04, "anche in questi tutorial metterei il focus su quello che bisogna fare sfocando leggermente il
+# resto": punti da tenere nitidi per ogni lezione, niente sfocatura su scheda, "Bravo!" e "Riprova"
+func test_punti_della_sfocatura_per_ogni_lezione() -> bool:
+	var m := nuova_partita()
+	var r := Registro.new()
+	var t := Allenamento.new(m, r)
+	eq(t.punti_foco(), [], "scheda aperta: niente sfocatura")
+	for i in t.lessons.size():
+		t.go()
+		var L: Dictionary = t.lesson()
+		var pts: Array = t.punti_foco()
+		check(pts.size() >= 4, "%s: almeno due giocatori o la porta (%d punti)" % [L.title, pts.size()])
+		var c: R.Player = t.st.get("c")
+		if c != null:
+			check(pts.has(Vector3(c.x, c.y, 0.0)), "%s: il portatore è nitido" % L.title)
+		if L.id in ["tiro", "tiro_giro"]:
+			check(pts.has(Vector3(C.GW / 2.0, C.HL, C.GH)), "%s: la porta è nitida" % L.title)
+		if L.id == "portiere":
+			var g: R.Player = m.gk(0)
+			check(pts.has(Vector3(g.x, g.y, 0.0)), "portiere nitido")
+		t.done = 1.0
+		eq(t.punti_foco(), [], "%s: col Bravo niente sfocatura" % L.title)
+		t.done = 0.0
+		t.errore = 1.0
+		eq(t.punti_foco(), [], "%s: col Riprova niente sfocatura" % L.title)
+		t.errore = 0.0
+		t.next_lesson()
+	H.disposeAll()
+	return done()
+
+
+func test_rettangolo_della_sfocatura() -> bool:
+	var schermo := Rect2(0, 0, 390, 844)
+	var r: Rect2 = FocoAllenamento.contorno(PackedVector2Array([Vector2(100, 300), Vector2(260, 500)]), schermo)
+	check(r.has_point(Vector2(100, 300)) and r.has_point(Vector2(260, 500)), "contiene i punti")
+	near(r.position.x, 100 - FocoAllenamento.MARGINE, 0.01, "margine")
+	var piccolo: Rect2 = FocoAllenamento.contorno(PackedVector2Array([Vector2(200, 400)]), schermo)
+	near(piccolo.size.x, FocoAllenamento.MIN_LATO, 0.01, "mai più piccolo di MIN_LATO")
+	check(piccolo.get_center().distance_to(Vector2(200, 400)) < 0.01, "centrato sul punto")
+	var bordo: Rect2 = FocoAllenamento.contorno(PackedVector2Array([Vector2(5, 5), Vector2(500, 900)]), schermo)
+	check(schermo.encloses(bordo), "dentro lo schermo")
 	return done()

@@ -4144,3 +4144,48 @@ msgstr "“저장된 포메이션”: 전술과 지시까지 최대 5개 저장�
 
 msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
 msgstr "“확률”은 카드 종류별로 얼마나 쉽게 나오는지 보여 줘요."
+
+msgid "Riprova: <b>tira la linea</b> dal portiere al bersaglio rosso."
+msgstr "다시: 골키퍼에서 빨간 목표까지 <b>선을 그으세요</b>."
+
+msgid "Riprova: dribbling <b>fallito</b>."
+msgstr "다시: 드리블 <b>실패</b>."
+
+msgid "Riprova: finisci la linea <b>dentro la porta</b>."
+msgstr "다시: 선을 <b>골대 안</b>에서 끝내세요."
+
+msgid "Riprova: finisci la linea <b>sul compagno</b>, non in porta."
+msgstr "다시: 선을 골대가 아니라 <b>동료</b>에서 끝내세요."
+
+msgid "Riprova: gol. <b>Tira la linea</b> dal portiere al bersaglio."
+msgstr "다시: 실점. 골키퍼에서 목표까지 <b>선을 그으세요</b>."
+
+msgid "Riprova: il passaggio <b>non è arrivato</b> al compagno."
+msgstr "다시: 패스가 동료에게 <b>닿지 않았어요</b>."
+
+msgid "Riprova: il passaggio è rimasto <b>basso</b>. <b>Curva di più</b> la linea."
+msgstr "다시: 패스가 <b>낮게</b> 갔어요. 선을 <b>더 휘게</b> 그으세요."
+
+msgid "Riprova: la linea era <b>curva</b>. Falla <b>dritta</b>."
+msgstr "다시: 선이 <b>휘어</b> 있었어요. <b>곧게</b> 그으세요."
+
+msgid "Riprova: la linea era <b>curva</b>. Per il tiro rasoterra falla <b>dritta</b>."
+msgstr "다시: 선이 <b>휘어</b> 있었어요. 땅볼 슈팅은 <b>곧게</b> 그으세요."
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per il tiro a giro."
+msgstr "다시: 선이 <b>곧았어요</b>. 감아 차기는 선을 <b>휘게</b> 그으세요."
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per scavalcare il difensore."
+msgstr "다시: 선이 <b>곧았어요</b>. 수비수를 넘기려면 선을 <b>휘게</b> 그으세요."
+
+msgid "Riprova: palla <b>fuori</b>."
+msgstr "다시: 공이 <b>밖으로</b> 나갔어요."
+
+msgid "Riprova: palla <b>persa</b>."
+msgstr "다시: 공을 <b>뺏겼어요</b>."
+
+msgid "Riprova: qui tocca <b>Dribbling</b>."
+msgstr "다시: 여기서는 <b>드리블</b>을 누르세요."
+
+msgid "Riprova: qui tocca <b>Scatto</b>."
+msgstr "다시: 여기서는 <b>스프린트</b>를 누르세요."

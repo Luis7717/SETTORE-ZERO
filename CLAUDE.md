@@ -381,6 +381,15 @@
   allunga lo decide il Controllo palla** (Luis 2026-12-02, `allungoV` in `sim/duel.gd`): `ALLUNGO_V` 3 m/s a `ctl` 60,
   `ALLUNGO_CTL_K` 0,05 m/s in meno per punto sopra (in più sotto), tra 1 e 4,5 m/s (ctl 95 ≈ 1,25, ctl 45 ≈ 3,75). Test
   `tests/test_scatto_decentrato.gd`.
+  **Dopo lo Scatto non lo riprendono subito** (Luis 2026-12-04, "ci sta che lo raggiungano ma non così in fretta",
+  con `portaAuto` e `rifiniture`, `SCATTO_SLANCIO` in `sim/duel.gd`): finito lo scatto, per `SCATTO_SLANCIO` 2,5 s
+  (`p.dopoScatto`) la guida automatica corre ad andatura piena (`SCATTO_DOPO_SPD` 1) che scende piano ad `AUTO_SPD`, e
+  non si mette a proteggere palla (prima tornava subito ad `AUTO_SPD` e, con l'avversario vicino, ad `AUTO_SPD_SHIELD`
+  anche di lato o indietro). Misura nel test: raggiunto dopo ~4,5 s invece di ~3,2, andatura 6,2 m/s invece di 4,3
+  (`tests/test_dopo_scatto.gd`). **Dipende dalle velocità dei due** (Luis: "se uno è nettamente più veloce questo gap
+  deve ridursi o aumentare"): l'andatura è una frazione della velocità massima del portatore (`vmax`) e chi insegue
+  corre con la sua; nel test (velocità 90 contro 45 e viceversa) raggiunto dopo ~6,2 s, ~4,5 s alla pari e ~2,9 s se
+  il portatore è il più lento.
 - La finta è stata tolta (2026-11-20).
 - **Tiro da girato** (Godot, Luis 2026-11-25, con `rifiniture`, costanti `GIRATA_*` in `godot/sim/base.gd`): col corpo
   (`fx`, `fy`) girato oltre 60° rispetto al tiro il tiro è via via più debole e impreciso, al massimo da 150° in su
@@ -427,7 +436,9 @@
   manda sul pallone un altro e il controllo passa a lui; se dopo 6 s nessuno l'ha toccato il battitore torna libero
   (`DBL_FREE`, sicurezza). Il rilancio del portiere dalle mani non conta.
 - Difesa: dito su un proprio giocatore e disegna = linea da seguire (tutti tranne il portiere); tieni premuto sul campo =
-  muovi il controllato. Le linee di difesa sono lunghe al massimo 14 m; finita la linea il giocatore torna alla CPU.
+  muovi il controllato. Le linee di difesa sono lunghe al massimo 14 m (**7 m nel gioco**, Luis 2026-12-04: "riduci della metà
+  la distanza di questa freccia, voglio che possano fare meno strada": `RUN_MAX_LEN_RIF` con le rifiniture,
+  `runMaxLen()` in `sim/match.gd`, anche la linea a schermo in `gesti.gd`; test in `tests/test_defense.gd`); finita la linea il giocatore torna alla CPU.
   Senza linea la CPU difende (2026-11-20): uno (due vicino alla nostra porta) pressa il portatore, gli altri rientrano
   dietro la palla nella loro posizione; la linea disegnata ha sempre la precedenza. Contrasto un po' "magnetico" per chi
   muove la persona; un passaggio avversario intercettato dà il possesso. La scivolata del giocatore è stata tolta. Raggio di
@@ -748,6 +759,22 @@
   alla tempia, cuore con le punte che si toccano, braccia conserte vere, mani dietro le orecchie, mano di taglio sulla
   bocca, mano sulla pancia nell'inchino. Prova: `-s res://tests/foto_esultanze.gd -- --busto|--zoom=2 --guarda=1.8
   --solo=saluto`; misure: `-s res://tools/misura_esultanza.gd -- --id=saluto --t=2`; test `tests/test_esultanze.gd`.
+- **Tutorial della partita: chi sbaglia rifà la prova** (Luis 2026-12-04, "se si sbaglia fai ricominciare quel pezzo
+  del tutorial; al momento va avanti all'infinito finché non lo si fa o la palla esce"; `scripts/partita/allenamento.gd`
+  `_sbaglio`/`_calcio_sbagliato`): calcio del tipo sbagliato (dritto/curvo, passaggio al posto del tiro e viceversa,
+  calcio nelle lezioni Dribbling e Scatto), passaggio giusto che non arriva a un compagno entro `DOPO_CALCIO` 4 s,
+  palla persa o fuori, dribbling fallito, gol o tiro della CPU senza la linea del portiere (`DOPO_TIRO_CPU`) = riquadro
+  rosso "Riprova: ..." col perché (`SBAGLIO_*`, `allenamento_hud.text(..., male)`) per `ERRORE_PAUSA` 1,8 s, poi la
+  **stessa prova** da capo (le prove già fatte restano). Senza tentativi resta `STEP_TIMEOUT` 16 s. **Passaggio a
+  effetto più lungo**: il portatore parte 27-30 m dal compagno (prima 17-20 m: col motore del gioco il tratto curvo
+  sotto `CURVE_GROUND_M` 20 m che gira libero resta rasoterra, e anche seguendo la guida la lezione non valeva). Test
+  in `tests/test_allenamento.gd`. **Sfocatura intorno alla prova** (Luis 2026-12-04, "anche in questi tutorial metterei
+  il focus su quello che bisogna fare sfocando leggermente il resto", `scripts/partita/foco_allenamento.gd`, stesso
+  shader del velo dei menu ma più leggero, `SFOCA`/`GRIGIO`/`LUCE`): nitido solo un rettangolo smussato intorno ai punti
+  di `allenamento.punti_foco()` (portatore, compagno, avversario, porta, pallone in volo) e alla linea guida, che li
+  insegue piano (`SEGUI`); spenta su scheda, "Bravo!" e "Riprova". Non prende tocchi; sta nello strato dei nomi sopra di
+  loro (`_crea_foco` in `gioco.gd`), quindi riquadro, linea guida e tasti restano nitidi. Nella lezione Recupera palla il
+  difensore parte a 6 m (linea di difesa più corta, sotto).
 - Allenamento libero (tiri/punizioni/rigori a punti, record nel campo `prove` del salvataggio): `scripts/partita/prove_tiro*.gd`, menu `scripts/menu/allenamento_libero.gd`, prova `-- --prove=tiri --bot`.
 - Meteo e ora della partita: `scripts/partita/meteo.gd` (prove: `--meteo=sereno|nuvoloso|pioggia|neve`, `--ora=giorno|tramonto|notte`).
 - **Maniche lunghe d'inverno** (Luis 2026-12-03): nelle giornate d'inverno del campionato (`Meteo.inverno`: la fascia

@@ -4145,3 +4145,48 @@ msgstr "«Formações salvas»: salve até 5 formações com tática e instruç�
 
 msgid "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."
 msgstr "«Probabilidades» mostra o quão fácil é encontrar cada tipo de carta."
+
+msgid "Riprova: <b>tira la linea</b> dal portiere al bersaglio rosso."
+msgstr "Tente de novo: <b>trace a linha</b> do goleiro até o alvo vermelho."
+
+msgid "Riprova: dribbling <b>fallito</b>."
+msgstr "Tente de novo: drible <b>errado</b>."
+
+msgid "Riprova: finisci la linea <b>dentro la porta</b>."
+msgstr "Tente de novo: termine a linha <b>dentro do gol</b>."
+
+msgid "Riprova: finisci la linea <b>sul compagno</b>, non in porta."
+msgstr "Tente de novo: termine a linha <b>no companheiro</b>, não no gol."
+
+msgid "Riprova: gol. <b>Tira la linea</b> dal portiere al bersaglio."
+msgstr "Tente de novo: gol. <b>Trace a linha</b> do goleiro até o alvo."
+
+msgid "Riprova: il passaggio <b>non è arrivato</b> al compagno."
+msgstr "Tente de novo: o passe <b>não chegou</b> ao companheiro."
+
+msgid "Riprova: il passaggio è rimasto <b>basso</b>. <b>Curva di più</b> la linea."
+msgstr "Tente de novo: o passe ficou <b>baixo</b>. <b>Curve mais</b> a linha."
+
+msgid "Riprova: la linea era <b>curva</b>. Falla <b>dritta</b>."
+msgstr "Tente de novo: a linha estava <b>curva</b>. Faça-a <b>reta</b>."
+
+msgid "Riprova: la linea era <b>curva</b>. Per il tiro rasoterra falla <b>dritta</b>."
+msgstr "Tente de novo: a linha estava <b>curva</b>. Para o chute rasteiro, faça-a <b>reta</b>."
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per il tiro a giro."
+msgstr "Tente de novo: a linha estava <b>reta</b>. <b>Curve-a</b> para o chute colocado."
+
+msgid "Riprova: la linea era <b>dritta</b>. <b>Curvala</b> per scavalcare il difensore."
+msgstr "Tente de novo: a linha estava <b>reta</b>. <b>Curve-a</b> para passar por cima do zagueiro."
+
+msgid "Riprova: palla <b>fuori</b>."
+msgstr "Tente de novo: bola <b>fora</b>."
+
+msgid "Riprova: palla <b>persa</b>."
+msgstr "Tente de novo: bola <b>perdida</b>."
+
+msgid "Riprova: qui tocca <b>Dribbling</b>."
+msgstr "Tente de novo: aqui você toca em <b>Drible</b>."
+
+msgid "Riprova: qui tocca <b>Scatto</b>."
+msgstr "Tente de novo: aqui você toca em <b>Arrancada</b>."

@@ -367,11 +367,12 @@ func move_ev(p: Vector2, indice: int = 0) -> void:
 			vista.show_path(PackedVector2Array([Vector2(g.x, g.y), Vector2(t.x, own_goal_y())]), "shot")
 
 
-## punti della linea di difesa (senza il primo, il giocatore) tagliati a RUN_MAX_LEN dal giocatore
+## punti della linea di difesa (senza il primo, il giocatore) tagliati a partita.runMaxLen() dal giocatore
 func linea_difesa_tagliata() -> Array:
 	if pts.size() < 2:
 		return []
-	return SimMatchScript.clipLen(pts[0].x, pts[0].y, pts.slice(1), SimMatchScript.RUN_MAX_LEN)
+	var lungo: float = partita.runMaxLen() if partita != null else SimMatchScript.RUN_MAX_LEN
+	return SimMatchScript.clipLen(pts[0].x, pts[0].y, pts.slice(1), lungo)
 
 
 static func _xy(lista: Array) -> PackedVector2Array:
