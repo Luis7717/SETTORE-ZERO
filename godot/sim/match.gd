@@ -80,6 +80,18 @@ const GK_REACT_R := 0.27     # reazione base (s) ...
 const GK_REACT_R_RIF := 0.002  # ... meno tanto per punto di riflessi ...
 const GK_REACT_R_MIN := 0.05
 const GK_REACT_R_SK := 0.3   # ... per (1,15 − tanto × forza della squadra)
+# tiri da vicino (Luis 2026-12-04: "se un giocatore è davanti al portiere da solo ma defilato il portiere para sempre il
+# tiro, anche facendolo a giro... la rapidità di tuffo deve essere contestuale anche dalla distanza a cui il tiro
+# parte"): con "rifiniture" più il tiro parte vicino al portiere della CPU (Shot.vicino: 1 entro GK_VICINO_NEAR m da
+# lui, 0 oltre GK_VICINO_FAR) più tardi reagisce, meno lontano arriva col tuffo (parata.gd PARA_DIVE_VICINO), meno
+# largo para in tuffo (motion.gd GK_PARA_R_VICINO, GK_FETTA_VICINO). Da lontano niente cambia
+const GK_VICINO_NEAR := 6.0
+const GK_VICINO_FAR := 16.0
+const GK_REACT_VICINO := 0.1 # reazione: tanti secondi in più a vicinanza piena ...
+# ... ma non al portiere già uscito in faccia al tiratore (più di GK_REACT_FUORI_DA m dalla linea, niente oltre
+# GK_REACT_FUORI_A): lì fa da muro col corpo e reagire più tardi lo lasciava fermo sulla strada del pallone (parava di più)
+const GK_REACT_FUORI_DA := 3.0
+const GK_REACT_FUORI_A := 4.0
 const WALL_RANGE := 30.0 # punizione entro questa distanza dalla porta: barriera (m)
 const WALL_DIST := 9.15 # distanza della barriera dal pallone (m)
 const WALL_GAP := 0.75 # spazio tra i giocatori in barriera (m)
@@ -839,10 +851,18 @@ func detectShot() -> void:
 				g.reactT = maxf(0.06, GK_REACT - g.st.sv("rif") * 0.0026) * (1.25 - 0.35 * float(teams[defT].skill))
 				if rifiniture and not human[defT]:
 					g.reactT = maxf(GK_REACT_R_MIN, GK_REACT_R - g.st.sv("rif") * GK_REACT_R_RIF) * (1.15 - GK_REACT_R_SK * float(teams[defT].skill))
+					sh.vicino = gkVicinoDa(C.hyp(b.x - g.x, b.y - g.y))
+					var fuori: float = HL - absf(g.y)
+					g.reactT += GK_REACT_VICINO * sh.vicino * C.clamp_((GK_REACT_FUORI_A - fuori) / (GK_REACT_FUORI_A - GK_REACT_FUORI_DA), 0.0, 1.0)
 				g.decided = false
 			return
 		if absf(s.x) > HW + 2.0:
 			return
+
+
+## vicinanza del tiro al portiere (0..1) per un tiro che parte a d metri da lui
+static func gkVicinoDa(d: float) -> float:
+	return C.clamp_((GK_VICINO_FAR - d) / (GK_VICINO_FAR - GK_VICINO_NEAR), 0.0, 1.0)
 
 
 # ------------------------------------------------------------ palla

@@ -47,6 +47,17 @@ const CHASE_N := 36
 const GK_CLAIM_R := 12.0      # punto di presa entro questa distanza dal centro della propria porta (m)
 const GK_CLAIM_MARGIN := 0.3  # ... raggiunto almeno così prima del primo avversario che può colpirlo di testa (s)
 const GK_CROSS_OUT := 1.2     # cross avversario in volo e portiere che non esce: al massimo così fuori dalla linea (m)
+# portiere della CPU col pallone defilato, con "rifiniture" (Luis 2026-12-04, "defilato il portiere para sempre il tiro,
+# anche a giro"): prima usciva sulla linea pallone-centro della porta fino a 8 m e si fermava 1 m fuori dal palo: da un
+# angolo stretto restava ~4 m avanti accanto al palo vicino, proprio sulla strada del tiro sul palo lontano, e lo prendeva
+# da fermo. Ora più l'angolo è stretto (quanto il pallone è largo oltre il palo vicino diviso quanto è lontano dalla
+# linea di porta: da GK_DEFILATO_A0, ~20°, a GK_DEFILATO_A1, 45°; niente trigonometria, la partita in rete deve venire
+# uguale sui due telefoni) più resta vicino alla linea (GK_DEFILATO_PROF m) e dentro il palo vicino (GK_DEFILATO_PALO m):
+# copre il primo palo, il palo lontano lo deve prendere in tuffo
+const GK_DEFILATO_A0 := 0.36
+const GK_DEFILATO_A1 := 1.0
+const GK_DEFILATO_PROF := 1.5
+const GK_DEFILATO_PALO := 0.4
 # ... sul cross di un calcio d'angolo, con "rifiniture" (angoli.gd, 2026-11-24): esce con più decisione anche sui
 # cross che scendono vicino alla porta e su cui è in anticipo di poco (oltre alle uscite di sopra)
 const CORNER_GK_CLAIM_R := 6.0      # punto di presa entro questa distanza dal centro della porta (m)
@@ -1381,6 +1392,22 @@ func gkAI(p: R.Player) -> void:
 			out_ = C.clamp_(d - 3.0, 1.0, 8.0)
 	p.tx = C.clamp_(vx / d * out_, -GW / 2.0 - 1.0, GW / 2.0 + 1.0)
 	p.ty = own + vy / d * out_
+	if rifiniture and not human[tm] and b.owner != null and b.owner.team != tm:
+		_gkDefilato(p, vx, absf(vy), own, dir)
+
+
+## portiere della CPU col pallone defilato (bx = x del pallone, prof = distanza dalla linea di porta): resta più vicino
+## alla linea e dentro il palo vicino (vedi GK_DEFILATO_*); solo con un avversario col pallone (i cross no), col
+## pallone davanti alla porta niente cambia
+func _gkDefilato(p: R.Player, bx: float, prof: float, own: float, dir: float) -> void:
+	var a: float = (absf(bx) - GW / 2.0) / maxf(prof, 0.1)
+	var t: float = C.clamp_((a - GK_DEFILATO_A0) / (GK_DEFILATO_A1 - GK_DEFILATO_A0), 0.0, 1.0)
+	if t <= 0.0:
+		return
+	var fuori: float = (p.ty - own) * dir
+	p.ty = own + dir * minf(fuori, lerpf(fuori, GK_DEFILATO_PROF, t))
+	var lim: float = lerpf(GW / 2.0 + 1.0, GW / 2.0 - GK_DEFILATO_PALO, t)
+	p.tx = C.clamp_(p.tx, -lim, lim)
 
 
 func startDive(p: R.Player, tx: float, th: float) -> void:

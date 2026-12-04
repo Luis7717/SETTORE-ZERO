@@ -175,6 +175,9 @@ class Shot:
 	var tc: float = 0.0
 	var on: bool = false
 	var gx0: float = 0.0
+	# tiro partito vicino al portiere della CPU (match.gd detectShot, con "rifiniture"): 1 entro GK_VICINO_NEAR, 0 oltre
+	# GK_VICINO_FAR; 0 = come prima
+	var vicino: float = 0.0
 	# parata.gd (opzione "parata"): bersaglio mostrato sulla porta {x, h, rx, rh}; vuoto senza l'opzione
 	var area: Dictionary = {}
 
