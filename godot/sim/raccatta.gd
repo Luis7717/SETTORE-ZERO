@@ -4,6 +4,8 @@
 # lo raccoglie, si gira verso il battitore e glielo lancia con le due mani sopra la testa (il pallonetto parte dalle sue
 # mani); poi torna camminando al suo posto. Non è un giocatore della partita: niente contrasti, niente numeri casuali,
 # il pallone lo tiene solo durante la scena. Solo con l'opzione "riprese" (senza, `raccatte` resta vuoto).
+# Pallone finito tra il pubblico (Luis 2026-12-04, "fai dare al raccattapalle un pallone nuovo"): non va a prenderlo,
+# si china dov'è e ne prende uno nuovo (raccattaNuovo); quello vecchio resta laggiù (pallaVecchia, riprese.gd).
 extends "testa.gd"
 
 const BB_HOME_Y := HL + 4.0    # posto: dietro la porta (rete profonda 2 m), davanti ai cartelloni (a HL + 5,5)
@@ -32,6 +34,8 @@ const BB_NET_OUT := 0.1        # meta spostata fuori da quel rettangolo di tanto
 const BB_STEP_MIN := 1e-6      # sotto tanti metri dal punto verso cui va non si muove (niente divisione per 0)
 
 var raccatte: Array = []       # R.Raccatta: [0] dietro la porta in basso (y < 0), [1] in alto
+var pallaVecchia: R.Ball = null # pallone finito tra il pubblico mentre il raccattapalle ne lancia uno nuovo: solo da
+								# vedere (la vista lo disegna), finisce di volare e resta fermo laggiù fino al calcio
 
 
 ## i due raccattapalle al loro posto (dalla partita, solo con l'opzione "riprese")
@@ -57,7 +61,14 @@ func raccattaDi(y: float) -> R.Raccatta:
 
 ## manda il raccattapalle a prendere il pallone
 func raccattaChiama(bb: R.Raccatta) -> void:
+	bb.nuovo = false
 	_bbStato(bb, "va")
+
+
+## il pallone è tra il pubblico: il raccattapalle si china dov'è e ne prende uno nuovo (poi mira e lancia come sempre)
+func raccattaNuovo(bb: R.Raccatta) -> void:
+	bb.nuovo = true
+	_bbStato(bb, "raccogli")
 
 
 ## un raccattapalle ha il pallone in mano
@@ -82,8 +93,16 @@ func raccattaStep(dt: float) -> void:
 				_bbVa(bb, dt)
 			"raccogli":
 				_bbFerma(bb)
-				_bbGira(bb, ball.x - bb.x, ball.y - bb.y, dt)
-				if bb.st >= BB_PICK_S:
+				if bb.nuovo:
+					_bbGira(bb, 0.0, -C.sign_(bb.hy), dt) # il pallone nuovo è ai suoi piedi: guarda il campo
+				else:
+					_bbGira(bb, ball.x - bb.x, ball.y - bb.y, dt)
+				if not _bbScena(): # scena finita prima (sicurezza): non prende più il pallone della partita
+					bb.nuovo = false
+					_bbStato(bb, "torna")
+				elif bb.st >= BB_PICK_S:
+					if bb.nuovo:
+						_bbPallaNuova(bb)
 					bb.palla = true
 					_bbStato(bb, "mira")
 			"mira", "lancia":
@@ -103,6 +122,19 @@ func raccattaStep(dt: float) -> void:
 			_bbACasa(bb) # sicurezza: un conto andato storto non deve mai arrivare al pallone (né alla telecamera)
 		if bb.palla:
 			_bbTieni(bb)
+
+
+## pallone nuovo in mano: quello uscito continua per conto suo (pallaVecchia), il pallone della partita passa a lui
+## (da qui _bbTieni lo tiene tra le mani)
+func _bbPallaNuova(bb: R.Raccatta) -> void:
+	var b := ball
+	pallaVecchia = b.physCopy()
+	b.owner = null
+	b.ct = 0.0
+	b.cax = 0.0
+	b.cay = 0.0
+	bb.nuovo = false
+	ev("palla_nuova", {"i": bb.i})
 
 
 ## scena della ripresa in cui il pallone è del raccattapalle e non è ancora stato lanciato
@@ -266,6 +298,7 @@ func _bbACasa(bb: R.Raccatta) -> void:
 	bb.fx = 0.0
 	bb.fy = -C.sign_(bb.hy)
 	bb.palla = false
+	bb.nuovo = false
 	_bbFerma(bb)
 	_bbStato(bb, "fermo")
 

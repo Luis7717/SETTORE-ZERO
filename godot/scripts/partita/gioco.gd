@@ -28,6 +28,8 @@
 #   --scena=recupero   il nostro n. 4 ruba palla in contrasto frontale: respiro dopo il recupero, rallenty, passaggio
 #   --scena=parata|parata_linea   tiro avversario: fermatempo della parata col bersaglio (parata_linea: dito che disegna)
 #   --scena=fuori_lato|fuori_lato_cpu|fuori_fondo|fuori_fondo_vicino|fuori_rete|fuori_angolo   pallone che esce: scena della ripresa
+#   --scena=tiro_alto|tiro_largo   nostro tiro fuori sulla porta avversaria: sopra la traversa fino al pubblico
+#                                  (pallone nuovo dal raccattapalle) / rasoterra largo contro il telo laterale
 #                       (sim/riprese.gd), rimessa, rinvio col raccattapalle (sim/raccatta.gd), rinvio col pallone vicino,
 #                       rinvio col pallone dietro la rete (lo prende il raccattapalle), calcio d'angolo
 #   --esultanza=ID      con --scena=gol chi segna è il campione e fa quell'esultanza (id in esultanze.gd)
@@ -1461,7 +1463,7 @@ func _prepara_scena(nome: String) -> void:
 			m.setRestart("corner", me, C.HW, C.HL)
 		"rinvio": # rinvio dal fondo del nostro portiere (posa rilassata dietro il pallone)
 			m.setRestart("goalkick", me, 5.0, -C.HL if me == 0 else C.HL)
-		"fuori_lato", "fuori_lato_cpu", "fuori_fondo", "fuori_fondo_vicino", "fuori_rete", "fuori_angolo":
+		"fuori_lato", "fuori_lato_cpu", "fuori_fondo", "fuori_fondo_vicino", "fuori_rete", "fuori_angolo", 				"tiro_alto", "tiro_largo":
 			_pallone_fuori(nome)
 		"rilancio": # il nostro portiere ha preso il pallone in area: rilancio dalle mani (pallone tra le mani)
 			_metti_in_gioco()
@@ -1609,6 +1611,16 @@ func _pallone_fuori(nome: String) -> void:
 			b.vx = -d * 1.6
 			b.vy = -d * 9.0
 			_sposta(m.gk(me), d * 1.0, -d * (C.HL - 2.0))
+		"tiro_alto", "tiro_largo": # stessi tiri di tests/test_tiro_fuori.gd
+			b.last = m.team(me)[9]
+			var alto := nome == "tiro_alto"
+			b.x = d * (2.0 if alto else 14.0)
+			b.y = d * (C.HL - (16.0 if alto else 10.0))
+			b.h = 0.3 if alto else 0.0
+			b.vx = d * (0.0 if alto else -13.9)
+			b.vy = d * (26.0 if alto else 14.4)
+			b.vh = 9.0 if alto else 0.0
+			_sposta(m.team(me)[9], b.x - d * 0.8, b.y - d * 1.0)
 		"fuori_angolo":
 			b.last = m.team(1 - me)[3]
 			b.x = d * 27.0

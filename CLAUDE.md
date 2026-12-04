@@ -518,6 +518,24 @@
   (`raccattaFuoriRete`; prima, col pallone fermo nel fondo della rete, diventava NaN e trascinava pallone e telecamera);
   la telecamera scarta pose non finite (`posa_valida` in `telecamera_partita.gd`). Controllo a schermo spento, partite
   vere col dito finto: `-s res://tools/controllo_telecamera.gd -- --semi=4 --da=100 --nodi`; test `tests/test_nero.gd`.
+  **Tiro fuori sul fondo** (Luis 2026-12-04, "i tiri fuori sembrano essere dentro, anche se escono si teletrasportano.
+  Falli proseguire fino al pubblico e fai dare al raccattapalle un pallone nuovo"): la causa era la grafica
+  (`vista.gd` `_dentro_la_rete` chiudeva nella rete, sotto il tetto, ogni pallone dietro la linea entro 25 cm dai pali e
+  fino a 80 cm sopra la traversa, anche quello uscito; poi saltava fuori quando usciva da quel riquadro) più il motore
+  (pallone fermato di colpo a `SCENE_OUT_Y` 2,2 m dietro la linea, cioè dentro il fondo della rete a schermo, e niente
+  telo: il rasoterra largo verso il centro passava attraverso il lato). Ora `_dentro_la_rete` vale solo a gioco fermo
+  per gol (`phase == "goal"`); nel rinvio e nell'angolo (`fondoMuri` in `riprese.gd`) il pallone uscito frena solo a
+  terra, la rete lo respinge da fuori (`_netHit`: lato sui pali, tetto sopra la traversa su cui scivola dietro, fondo
+  inclinato, volume allargato del raggio a schermo `NET_R`), rimbalza sui cartelloni (`BOARD_*`, a `HL + 5,5` e
+  `HW + 5`, alti 0,92: più alto ci passa sopra; rimbalzato verso il campo si ferma a `LINE_GAP` 0,2 m dalla linea, mai
+  dentro) e si ferma contro il pubblico (`STAND_*`, `HL + 18`, `HW + 8`). Oltre i
+  cartelloni (`traPubblico`) o fermo dove il raccattapalle non arriva il raccattapalle **non va a prenderlo**: si china
+  dov'è e ne prende uno nuovo (`raccattaNuovo`, `r.nuovo`, evento `palla_nuova`), poi mira e lancia come sempre (il
+  pallonetto che passa sopra la rete vola più alto e più a lungo per non bucarne il tetto, `lobSopraRete`); quello
+  vecchio (`pallaVecchia`, solo da vedere, `_ball_vecchio` in `vista.gd`) finisce il volo, resta laggiù e sparisce al
+  calcio della ripresa. Il battitore della scena di rinvio/angolo arriva fino ai cartelloni (`largoP`, `LARGO_*` in
+  `motion.gd`); la telecamera nella scena segue il pallone al più fino ai cartelloni e senza stacchi
+  (`SCENA_FUORI_*`). La rimessa resta com'era. Prove: `--scena=tiro_alto|tiro_largo`; test `tests/test_tiro_fuori.gd`.
 - **Retropassaggio** (Luis 2026-12-01, opzione `"retropassaggio": true` del Match messa dal gioco, `retroOn`): il
   portiere che riceve un calcio di piede o una rimessa di un compagno non lo prende in mano (niente ripresa "gk",
   `retropassaggio()` in `give()` di `sim/motion.gd`, evento `retropassaggio`, nota "Retropassaggio: solo coi piedi"
