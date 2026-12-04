@@ -101,7 +101,7 @@ func test_ossa_e_pelle_seguono_i_vertici() -> bool:
 	P.applica(sk, mi.skin)
 	for b in sk.get_bone_count():
 		var g := sk.get_bone_global_rest(b)
-		var atteso := P.deforma(prima[b].origin)
+		var atteso := P.deforma(prima[b].origin, false)
 		check(g.origin.distance_to(atteso) < 1e-5, "%s: %s contro %s" % [sk.get_bone_name(b), g.origin, atteso])
 		check(g.basis.is_equal_approx(prima[b].basis), "%s: verso uguale" % sk.get_bone_name(b))
 		check(sk.get_bone_pose_position(b).is_equal_approx(sk.get_bone_rest(b).origin), "%s: posa = riposo" % sk.get_bone_name(b))
@@ -154,4 +154,17 @@ func test_la_mesh_della_divisa_ha_i_vertici_di_prima_spostati() -> bool:
 	eq(storte, 0, "normali levigate giuste")
 	m.free()
 	f.free()
+	return done()
+
+
+func test_scarpe_con_la_scatola_delle_dita_e_la_punta_tonda() -> bool:
+	# Luis 2026-12-04, "non ha le scarpe ma solo i piedi colorati": la parte davanti del piede si alza, la punta si accorcia
+	var dita := P.deforma(Vector3(0.13, 0.04, 0.06))
+	check(dita.y - 0.04 > 0.01 and dita.y - 0.04 <= P.SCARPA_SU, "sopra le dita più alto di %.3f m" % (dita.y - 0.04))
+	near(P.deforma(Vector3(0.13, 0.0, 0.06)).y, 0.0, 1e-6, "la suola resta a terra")
+	near(P.deforma(Vector3(0.13, 0.12, 0.0)).y, 0.12, 1e-6, "la caviglia non cambia")
+	near(P.deforma(Vector3(0.13, 0.05, -0.1)).y, 0.05, 1e-6, "il tallone non cambia")
+	var punta := P.deforma(Vector3(0.13, 0.01, 0.128))
+	check(punta.z < 0.12 and punta.z > P.PUNTA_Z, "punta più corta e tonda (z %.3f, prima 0.128)" % punta.z)
+	near(P.deforma(Vector3(-0.13, 0.04, 0.06)).y, dita.y, 1e-6, "uguale sull'altro piede")
 	return done()

@@ -151,3 +151,20 @@ func test_una_posa_costa_poco() -> bool:
 	note("una posa della sequenza: %.3f ms (PC)" % ms)
 	check(ms < COSTO_MAX_MS, "una posa costa %.3f ms" % ms)
 	return done()
+
+
+func test_campione_del_menu_con_scarpe_e_aspetto_veri() -> bool:
+	# Luis 2026-12-04: lo sfondo passava solo pelle e capelli (scarpe di serie, taglio e occhi di prova)
+	const Sfondo := preload("res://scripts/menu/sfondo_menu.gd")
+	const Asp := preload("res://scripts/carriera/aspetto.gd")
+	var look := Asp.normalizeLook({"boots": 3, "hair": 7, "skin": 2})
+	var a := Sfondo._aspetto_figura({"look": look, "fisico": {"altezza": 1, "corporatura": 1}})
+	check(a.has("scarpe") and a.has("stile2") and a.has("iride"), "aspetto intero come in partita")
+	eq(Color(a.scarpe.r, a.scarpe.g, a.scarpe.b), Color(Asp.BOOTS[look.boots][1]), "le scarpe scelte")
+	eq(int(a.stile2.x), look.hair, "il taglio scelto")
+	var vecchio := Sfondo._aspetto_figura({"skin": "#d9a47a", "hair": "#2a1a10"})
+	check(vecchio.has("pelle") and not vecchio.has("scarpe"), "senza look come prima")
+	var k := Sfondo._kit_figura({"shirt": 0x1746a2, "shorts": 0xffffff, "style": {"sleeves": 1}})
+	check(k.has("stile") and k.has("numero"), "stile della divisa della squadra")
+	check(not Sfondo._kit_figura({"shirt": 0x1746a2}).has("stile"), "senza stile come prima")
+	return done()

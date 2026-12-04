@@ -5,7 +5,9 @@
 #
 # Uso dal menu: istanziare res://scenes/menu/sfondo_menu.tscn dietro i pulsanti. Facoltativo:
 #   imposta_giocatore(kit, aspetto)   divisa e aspetto del campione (kit come career.js: {shirt, shorts, socks},
-#                                     colori 0xRRGGBB, "#rrggbb" o Color; aspetto {skin, hair}); senza, rosso e bianco
+#                                     colori 0xRRGGBB, "#rrggbb" o Color, e facoltativo style = stile della divisa;
+#                                     aspetto {skin, hair} o, meglio, {look, fisico}: aspetto intero come in partita,
+#                                     con scarpe, taglio, occhi e barba); senza, rosso e bianco
 #   attivo = false / visible = false  ferma tutto (niente calcoli, telecamera e cielo staccati): il menu resta leggero
 #                                     quando lo sfondo non si vede; tornando visibile riparte da dove era
 # Da sola (prove): $G --path godot res://scenes/menu/sfondo_menu.tscn -- [opzioni]
@@ -23,6 +25,8 @@ const Coord := preload("res://scripts/coord.gd")
 const Giochetti := preload("res://scripts/partita/mosse/giochetti.gd")
 const Tiro := preload("res://scripts/partita/mosse/tiro.gd")
 const HudFase1 := preload("res://scripts/hud.gd")
+const Asp := preload("res://scripts/carriera/aspetto.gd")
+const Fisico := preload("res://scripts/carriera/fisico.gd")
 
 const FIG_S := Coord.SCALE          # scala del giocatore e del pallone (1,25, come in partita e nel web)
 const BALL_R := 0.11                # raggio vero del pallone (m, prima della scala)
@@ -185,7 +189,7 @@ func _crea_figura() -> void:
 	_fig = Figura.new()
 	_fig.name = "Figura"
 	_campione.add_child(_fig)
-	_fig.prepara(_kit_figura(_kit), _aspetto_figura(_aspetto), 0.0, TV.avviso())
+	_fig.prepara(_kit_figura(_kit), _aspetto_figura(_aspetto, _kit.get("style")), 0.0, TV.avviso())
 
 
 func _prepara_pallone() -> void:
@@ -225,10 +229,19 @@ func _prepara_pallone() -> void:
 static func _kit_figura(k: Dictionary) -> Dictionary:
 	var shirt := _colore(k.get("shirt", 0xc8102e))
 	var shorts := _colore(k.get("shorts", 0xffffff))
-	return {"maglia": shirt, "calzoncini": shorts, "calzettoni": _colore(k.get("socks", k.get("shirt", 0xc8102e))), "bordino": shorts}
+	var r := {"maglia": shirt, "calzoncini": shorts, "calzettoni": _colore(k.get("socks", k.get("shirt", 0xc8102e))), "bordino": shorts}
+	if k.get("style") != null:   # stile della divisa della squadra (maniche, colletto, righe), come in partita
+		var st := Asp.normalizeKitStyle(k.style)
+		r["stile"] = Asp.stile_figura(st)
+		r["numero"] = Vector4(0, 0, 0, st.fit)
+	return r
 
 
-static func _aspetto_figura(a: Dictionary) -> Dictionary:
+## aspetto per lo shader: con look intero come in partita (scarpe, taglio, occhi, barba, massa muscolare; Luis
+## 2026-12-04: prima solo pelle e capelli, scarpe di serie e taglio di prova); senza, solo pelle e capelli
+static func _aspetto_figura(a: Dictionary, stile: Variant = null) -> Dictionary:
+	if a.get("look") is Dictionary:
+		return Fisico.con_massa(Asp.parametri_figura(a.look, stile), a.get("fisico", Fisico.PREDEFINITO))
 	return {"pelle": _colore(a.get("skin", ASPETTO_BASE.skin)), "capelli": _colore(a.get("hair", ASPETTO_BASE.hair))}
 
 

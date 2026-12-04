@@ -61,10 +61,20 @@ const NASO_X := 0.03
 const NASO_Y := [1.6, 1.625, 1.69, 1.71]
 const MASCELLA_K := 0.07       # mascella e mento più stretti (viso meno quadrato)
 const MASCELLA_Y := [1.5, 1.56, 1.6, 1.675]   # sale dal collo, piena sotto la bocca, finisce agli zigomi
+# scarpe (Luis 2026-12-04, "non ha le scarpe ma solo i piedi colorati"): il piede del modello è nudo, basso e a punta
+# (3-4 cm sopra le dita, una scarpa vera 5-6); qui la parte davanti si alza a scatola e la punta si arrotonda. La
+# suola resta a terra, la caviglia non cambia. Misura: tools/misura_piede.gd
+const SCARPA_X := [0.05, 0.22]      # |x| del piede (posa di riposo)
+const SCARPA_SU := 0.016            # m: quanto si alza il sopra della parte davanti...
+const SCARPA_Z := [-0.02, 0.03, 0.09, 0.13]   # ... dal collo del piede (niente) alle dita (tutto), meno sulla punta
+const SCARPA_Y := [0.004, 0.035, 0.075, 0.1]  # dalla suola (niente) al sopra (tutto); dalla caviglia in su niente
+const PUNTA_Z := 0.098              # oltre questa z la punta si accorcia...
+const PUNTA_K := 0.62               # ... a tanto: tonda, non a punta di calza
 
 
 ## punto del modello in posa di riposo → lo stesso punto con le proporzioni nuove
-static func deforma(p: Vector3) -> Vector3:
+## vertice = false per le ossa: la scarpa cambia solo la pelle (le ossa del piede, ball_*, restano: calci e passi della IK)
+static func deforma(p: Vector3, vertice := true) -> Vector3:
 	if not ATTIVE:
 		return p
 	var s := 1.0 if p.x >= 0.0 else -1.0
@@ -117,6 +127,13 @@ static func deforma(p: Vector3) -> Vector3:
 		var ws := smoothstep(SCHIENA_Y[0], SCHIENA_Y[1], p.y) * (1.0 - smoothstep(SCHIENA_Y[2], SCHIENA_Y[3], p.y))
 		ws *= 1.0 - smoothstep(SCHIENA_X[0], SCHIENA_X[1], ax)
 		q.z = zs + (p.z - zs) * lerpf(1.0, SCHIENA_K, ws)
+	# scarpe: parte davanti più alta (scatola delle dita) e punta tonda
+	if vertice and p.y < SCARPA_Y[3] and ax > SCARPA_X[0] and ax < SCARPA_X[1] and p.z > SCARPA_Z[0]:
+		var wz := smoothstep(SCARPA_Z[0], SCARPA_Z[1], p.z) * (1.0 - 0.45 * smoothstep(SCARPA_Z[2], SCARPA_Z[3], p.z))
+		var wy2 := smoothstep(SCARPA_Y[0], SCARPA_Y[1], p.y) * (1.0 - smoothstep(SCARPA_Y[2], SCARPA_Y[3], p.y))
+		q.y += SCARPA_SU * wz * wy2
+		if p.z > PUNTA_Z:
+			q.z = PUNTA_Z + (p.z - PUNTA_Z) * PUNTA_K
 	# sedere meno sporgente
 	if p.z < SEDERE_Z:
 		var wf := smoothstep(SEDERE_Y[0], SEDERE_Y[1], p.y) * (1.0 - smoothstep(SEDERE_Y[2], SEDERE_Y[3], p.y))
@@ -135,7 +152,7 @@ static func applica(sk: Skeleton3D, pelle: Skin) -> void:
 	var sposta := {}               # nome dell'osso → di quanto si sposta
 	for b in n:
 		var g := sk.get_bone_global_rest(b)
-		var o := deforma(g.origin)
+		var o := deforma(g.origin, false)
 		sposta[sk.get_bone_name(b)] = o - g.origin
 		nuovi.append(Transform3D(g.basis, o))
 	for b in n:                    # i padri vengono prima dei figli

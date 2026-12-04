@@ -12,6 +12,7 @@ extends Control
 const T := preload("res://scripts/menu/tema_menu.gd")
 const U := preload("res://scripts/menu/ui.gd")
 const D := preload("res://scripts/menu/menu_dati.gd")
+const FisicoSfondo := preload("res://scripts/carriera/fisico.gd")   # (Fisico c'è già in rosa, editor e mercato)
 # shader caricati con load() quando servono, non con preload in una costante: una costante tiene lo shader vivo
 # finché vive lo script, cioè fino a dopo lo spegnimento della grafica ("DummyShader leaked" sul Mac della build)
 const SHADER_SFONDO_PATH := "res://shaders/sfondo_menu.gdshader"
@@ -250,7 +251,7 @@ func crea_sfondo() -> Control:
 	return box
 
 
-## divisa {shirt, shorts, socks} e aspetto {skin, hair} del campione (o del primo della rosa) per lo sfondo 3D
+## divisa {shirt, shorts, socks, style} e aspetto {skin, hair, look, fisico} del campione (o del primo della rosa) per lo sfondo 3D
 func giocatore_sfondo() -> Array:
 	var s := stato()
 	if s.is_empty():
@@ -265,8 +266,13 @@ func giocatore_sfondo() -> Array:
 		p = s.squad[0]
 	var k := D.kit(s.kit)
 	var l := D.look_of(p)
-	return [{"shirt": int(k[1]), "shorts": int(k[2]), "socks": int(k[1])},
-		{"skin": D.SKINS[l.skin][1], "hair": D.HAIR_COLORS[l.hairColor][1]}]
+	var kit := {"shirt": int(k[1]), "shorts": int(k[2]), "socks": int(k[1])}
+	var c := carriera()
+	if c != null and c.has_method("kitStyle"):
+		kit["style"] = c.kitStyle()
+	# aspetto intero (scarpe, taglio, occhi, barba) e corporatura, come in partita (Luis 2026-12-04)
+	return [kit, {"skin": D.SKINS[l.skin][1], "hair": D.HAIR_COLORS[l.hairColor][1], "look": l,
+		"fisico": FisicoSfondo.di(p) if p != null else FisicoSfondo.PREDEFINITO}]
 
 
 func _sfumatura() -> Control:

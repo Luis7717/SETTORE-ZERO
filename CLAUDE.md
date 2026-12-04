@@ -648,6 +648,16 @@
   (`V_LATO`) e si uniscono al colletto dietro senza spigoli (`smin`/`smax` con `V_MORBIDO` 3 cm); girocollo e polo
   come prima. Foto: `tools/foto_modelli.gd -- --viste=7,8,9` (busto) e
   `10..13` (scollo da vicino). Ritratti `VERSIONE` 6.
+- **Scarpe vere** (Luis 2026-12-04, "lo sfondo del giocatore che fa i palleggi... non ha le scarpe ma solo i piedi
+  colorati"): il piede del modello è nudo, basso e a punta. `Proporzioni.deforma` alza la parte davanti a scatola
+  (`SCARPA_SU` 1,6 cm, suola e caviglia ferme) e arrotonda la punta (`PUNTA_Z`, `PUNTA_K`), solo sui vertici (le ossa
+  del piede restano: `deforma(p, false)` in `applica`); lo shader (`divisa.gdshader`, `SCARPA_CX`, `LACCI_*`,
+  `TALLONE_Z`, `SUOLA_Y`) dipinge lacci e linguetta sul collo del piede, cuciture, bordo imbottito in alto, rinforzo
+  del tallone e stacco della suola. Misura `-s res://tools/misura_piede.gd`; foto `tools/foto_modelli.gd --
+  --viste=14,15,16`. Lo **sfondo del menu** ora veste il campione con l'aspetto intero come in partita (scarpe scelte,
+  taglio, occhi, barba, corporatura) e lo stile della divisa: `giocatore_sfondo()` in `schermata.gd` passa `look`,
+  `fisico` e `style`, `sfondo_menu.gd` `_aspetto_figura`/`_kit_figura` (prima solo pelle e capelli). Test in
+  `tests/test_proporzioni.gd` e `tests/test_sfondo_menu.gd`.
 - **Nome del campione con la tastiera del gioco** (Luis 2026-11-27, "se clicco Nome crasha l'app",
   `scripts/menu/tastiera_nome.gd`): nell'editor del campione (scheda Nome) niente LineEdit né tastiera di iOS; il
   nome è un tasto che apre una tastiera fatta di tasti del menu (QWERTY, accentate, ' . -, maiuscola automatica,

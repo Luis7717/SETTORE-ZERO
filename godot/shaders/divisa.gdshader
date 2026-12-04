@@ -90,6 +90,14 @@ const float SCOLLO_GIU = 0.015;    // m: davanti e sui lati lo scollo sta sotto 
                                    // lì le linee vanno a zig-zag (bordino fuori fase, Luis 2026-12-03), sotto sono lisce
 const float SCOLLO_R_DIETRO = 0.1;  // dietro il cilindro è più largo: decide l'altezza sul collo, non il taglio
                                     // tra collo e spalle (lì i triangoli si deformano e il bordo veniva a denti) // m: quanto lo scollo dietro sta più su della base del collo (prima 0,004)
+// scarpe (Luis 2026-12-04, "non ha le scarpe ma solo i piedi colorati"): lacci sul collo del piede, linguetta, bordo
+// imbottito in alto, rinforzo del tallone, stacco tra tomaia e suola (la forma: proporzioni.gd, SCARPA_*)
+const float SCARPA_CX = 0.128;              // |x| della linea in mezzo al piede (posa di riposo)
+const vec2 LACCI_Z = vec2(-0.03, 0.05);    // dal collo del piede verso le dita
+const float LACCI_LARGO = 0.0135;           // metà larghezza della fascia dei lacci
+const float LACCI_PASSO = 0.016;            // un laccio ogni tanto
+const float TALLONE_Z = -0.118;              // dietro questa z: rinforzo del tallone
+const float SUOLA_Y = 0.022;
 const float BORDO = 0.014;        // bordini (colletto, maniche, calzettoni) (m)
 const float AA = 0.005;           // bordi morbidi dei motivi (m)
 // fascia da capitano (Luis 2026-11-27, "basta una striscia gialla sul braccio"): sul braccio sinistro (x > 0), sopra il
@@ -910,10 +918,33 @@ void fragment() {
 	} else {
 		c = scarpe.rgb;
 		ruvido = 0.4;
-		if (p.y < 0.022) {
+		vec3 contrasto = dot(scarpe.rgb, vec3(0.3, 0.59, 0.11)) > 0.6 ? vec3(0.1) : vec3(0.92);
+		float sx = ax - SCARPA_CX;
+		float sopra = normalize(normale_riposo).y;
+		if (p.y < SUOLA_Y) {
 			c = vec3(0.9);
+			ruvido = 0.7;
+		} else if (p.y < SUOLA_Y + 0.004) {
+			c = scarpe.rgb * 0.45;   // stacco tra tomaia e suola
+		} else if (p.y > scarpa_alto - 0.009) {
+			c = scarpe.rgb * 0.5 + vec3(0.02);   // bordo imbottito della caviglia
+			ruvido = 0.8;
+		} else if (zf > LACCI_Z.x && zf < LACCI_Z.y && abs(sx) < LACCI_LARGO && sopra > 0.35) {
+			// linguetta un po' più scura e lacci di traverso, più corti verso le dita
+			float l = (zf - LACCI_Z.x) / (LACCI_Z.y - LACCI_Z.x);
+			float largo = LACCI_LARGO * mix(1.0, 0.7, l);
+			float riga = abs(fract(zf / LACCI_PASSO) - 0.5);
+			c = scarpe.rgb * 0.7;
+			if (riga < 0.16 && abs(sx) < largo - 0.002) {
+				c = contrasto;
+				ruvido = 0.85;
+			} else if (abs(abs(sx) - largo) < 0.0022) {
+				c = scarpe.rgb * 0.4;   // cucitura ai lati dei lacci
+			}
+		} else if (zf < TALLONE_Z && p.y < scarpa_alto - 0.03) {
+			c = mix(scarpe.rgb, contrasto, 0.75);   // rinforzo del tallone
 		} else if (abs(fract((zf * 1.6 + p.y * 3.0) * 6.0) - 0.5) < 0.12 && p.y < scarpa_alto - 0.01 && ax > 0.125) {
-			c = dot(scarpe.rgb, vec3(0.3, 0.59, 0.11)) > 0.6 ? vec3(0.1) : vec3(0.92);   // righe sul fianco
+			c = contrasto;   // righe sul fianco
 		}
 	}
 	if (numero.z > 1.5 && classe.x < 0.5 && p.x > spalla_x && p.y > anca_y) {

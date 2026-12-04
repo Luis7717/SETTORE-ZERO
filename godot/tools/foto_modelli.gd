@@ -1,7 +1,7 @@
 # Foto dei modelli dei giocatori per controllarli a occhio (proporzioni, divisa, viso, capelli): un foglio con una
 # riga per giocatore (maniche corte aderente, corte larga, lunghe aderente, lunghe larga, portiere) e per colonna
 # corpo intero di fronte, di fianco, da dietro, di tre quarti, la testa di fronte, di tre quarti e di fianco, il busto
-# (7-9) e lo scollo da vicino (10-13).
+# (7-9), lo scollo da vicino (10-13) e i piedi con le scarpe (14-16).
 # Uso (finestra vera, non --headless):
 #   $G --path godot -s res://tools/foto_modelli.gd -- --file=CARTELLA/nome.png [--corsa=5] [--tagli=2,4,8,15,9]
 #   [--solo=N | --righe=1,1,1] [--viste=0,1,2] [--tile=300x460] [--fascia]   (--corsa: velocità in m/s, 0 = fermo; --tagli: taglio dei
@@ -26,6 +26,8 @@ const VISTE := [
 	[Vector3(1.6, 0.3, -1.6), 1.54, 6.0], [Vector3(0, 0.4, -2.4), 1.54, 6.0],
 	# 12-13 scollo da vicino: davanti, di tre quarti davanti
 	[Vector3(0, 0.3, 2.4), 1.44, 10.0], [Vector3(1.6, 0.3, 1.6), 1.44, 10.0],
+	# 14-16 piedi e scarpe da vicino: di fianco, di tre quarti davanti, di fronte
+	[Vector3(2.0, 0.25, 0.3), 0.08, 9.0], [Vector3(1.4, 0.5, 1.4), 0.08, 9.0], [Vector3(0, 0.3, 2.0), 0.08, 9.0],
 ]
 const RIGHE := [
 	{"sleeves": 0, "fit": 0, "skin": 1, "maglia": "#c8102e", "pos": "A"},
