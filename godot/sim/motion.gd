@@ -67,6 +67,11 @@ const GK_CLAIM_POR := 0.01
 const GK_CLAIM_MIN := 0.5
 const GK_CLAIM_MAX := 0.9
 const GK_BOX_REACH := 1.25  # raggio in cui il portiere nella propria area tocca il pallone (m)
+# portiere della CPU in tuffo sul tiro partito vicino a lui (Shot.vicino, match.gd), a vicinanza piena: il pallone va
+# preso tanto più vicino alla linea corpo-mano (GK_PARA_R_VICINO, prima 0,72 m + bravura) e alla sua profondità
+# (GK_FETTA_VICINO: prima ±0,9 m, il tiro di traverso dal lato ci passava dentro per 3 m buoni)
+const GK_PARA_R_VICINO := 0.25
+const GK_FETTA_VICINO := 0.4
 const GK_PUNCH := 0.35      # pallone alto preso con un avversario a meno di GK_PUNCH_NEAR (m): respinta di pugno
 const GK_PUNCH_NEAR := 1.5
 
@@ -480,14 +485,20 @@ func diveStep(p: R.Player, dt: float) -> void:
 	var bt: float = (d.hx - d.dirx * 0.75) if absf(d.hx - d.x0) > 0.75 else d.x0
 	p.x += C.clamp_(bt - p.x, -vs * dt, vs * dt)
 	p.t += dt
-	if phase == "play" and b.owner == null and not (b.noP == p and b.noT > 0.0) and not dblBan(p) and absf(b.y - p.y) < 0.9 + absf(b.vy) * dt:
+	if phase == "play" and b.owner == null and not (b.noP == p and b.noT > 0.0) and not dblBan(p) and absf(b.y - p.y) < 0.9 - GK_FETTA_VICINO * gkVicino(p) + absf(b.vy) * dt:
 		var prog: float = C.clamp_(p.t / 0.4, 0.0, 1.0)
 		var dd: float = C.segInfo(b.x, b.h, d.x0, 1.0 - prog * 0.3, d.hx, d.hh)[0]
-		if dd < 0.72 + p.st.sv("tuf") * 0.002:
+		if dd < 0.72 + p.st.sv("tuf") * 0.002 - GK_PARA_R_VICINO * gkVicino(p):
 			save(p, absf(b.x - d.x0) < 1.3)
 	if p.t > 0.8 and p.state == "dive":
 		p.state = "down"
 		p.t = 0.55
+
+
+## vicinanza (0..1) del tiro in volo verso la porta di p (Shot.vicino, solo portiere della CPU con "rifiniture"; 0 = come prima)
+func gkVicino(p: R.Player) -> float:
+	var s := ball.shot
+	return s.vicino if (s != null and s.team != p.team) else 0.0
 
 
 func save(p: R.Player, central: bool) -> void:

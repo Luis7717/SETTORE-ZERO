@@ -2286,3 +2286,35 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
   fuorigioco, 95% in area, meta quasi sempre già dietro la linea (tornavano camminando, e nel rallenty dell'area di
   tiro sembrava che restassero lì). Rientro di corsa 1,5 m dietro la linea (rientroFuorigioco), dentro l'opzione zone. Dopo (6 partite): oltre la linea da più di 2 s veri 13% → 1%, in area 95% → 52%; restano solo sconfinamenti brevi.
 - Visuale in difesa: torna dritta piano alzato il dito (CAM_USER_RETURN_DIF 1,2); attacco non toccato.
+
+
+## 2026-12-04 — Portiere della CPU da vicino e defilato
+- Luis: "davanti al portiere da solo ma defilato il portiere para sempre il tiro, anche a giro... la rapidità di
+  tuffo deve essere contestuale anche dalla distanza". Misura nuova `tools/misura_portiere_vicino.gd` (tiri della
+  persona, tir 70, 24 per casella, difesa parcheggiata; portiere "piazzato" = dove lo mette la sua IA col pallone lì,
+  "linea" = al centro della linea come in `misura_tiri_persona.gd`). Zone: centrale 6-9 m, centrale 10-14 m,
+  defilato (8-14 m di lato, 6-12 m dalla linea), lontano 20-25 m; mire: palo lontano / primo palo rasoterra, addosso
+  al portiere, a giro sul palo lontano (pancia verso il campo). Gol % dei tiri in porta, por 55 / 70 / 85.
+- Perché il defilato non entrava mai: col tiratore solo la IA del portiere esce sulla linea pallone-centro della porta
+  fino a 3 m dal pallone (`d − 3`, al massimo 8 m) fermandosi 1 m fuori dal palo: da un angolo stretto restava ~4 m
+  avanti accanto al palo vicino, esattamente sulla strada del tiro sul palo lontano. Il pallone gli arrivava addosso e
+  lo prendeva da fermo (raggio `GK_BOX_REACH` 1,25 m), anche a giro (la curva piega soprattutto alla fine, quando il
+  portiere è già passato). In più il tiro di traverso dal lato attraversa la sua zona di parata in tuffo (±0,9 m in
+  profondità) per 3 m buoni. Col portiere al centro della linea il palo lontano dal lato entrava lo stesso solo
+  21/11/0% e a giro 0%.
+- Scelte: (1) col portatore avversario defilato il portiere della CPU resta a 1,5 m dalla linea dentro il primo palo
+  (copre il palo vicino, il lontano lo deve prendere in tuffo); (2) tiro che parte entro 6-16 m da lui: reazione +0,1 s
+  (non se è già uscito oltre 3 m: provato, lì reagire più tardi lo lasciava fermo sulla strada del pallone e parava di
+  più, centrale 10-14 m col portiere 85 da 33% a 14%), tuffo più corto del 35%, parata in tuffo più stretta (0,25 m
+  dalla linea corpo-mano, 0,4 m in profondità). Provati e scartati: raggio da fermo più stretto prima della reazione
+  o a ellisse (il centrale da vicino col portiere in uscita passava dal 25-56% al 95-100%, la bravura non contava più).
+- Prima → dopo, portiere piazzato:
+  - defilato palo lontano 16/16/32% → 53/47/47%; a giro 10/5/0% → 80/75/75%; primo palo 64/59/73% → 23/23/32%
+    (ora è coperto); addosso 0% → 6% (1 tiro su 16).
+  - centrale 6-9 m e 10-14 m, lontano 20-25 m: identici a prima (6-9 m: palo lontano 21%, primo palo 50%, a giro
+    79-92%, addosso 0%; 10-14 m: 19-33%, 21-38%, 46-67%; 20-25 m: 42/26/26%, 58/58/37%, a giro 95/84/74%).
+- Prima → dopo, portiere sulla linea: defilato palo lontano 21/11/0% → 42/37/16% (la bravura conta), a giro 0% →
+  10/10/0%; centrale e da lontano uguali (centrale 92-96%, 20-25 m 42/32/26%).
+- Non toccato: il centrale da vicino col portiere già uscito a 3 m dal tiratore resta deciso dal corpo del portiere
+  (palo lontano 20-30%, primo palo 50%, a giro 80-90%); il portiere della CPU 85 lì subisce più gol del 55 (già
+  prima). Il tiro a giro da 20-25 m entra 74-95% (già prima).

@@ -573,6 +573,18 @@
   entrava 9 volte su 10 qualunque fosse la bravura) e tuffo che non arriva oltre `paraReachX` come il manuale
   (`_gkAutoTimed` in `sim/parata.gd`): l'angolino resta gol, il tiro vicino a lui dipende dalla bravura. Il portiere
   automatico della persona resta com'era. Misura: `-s res://tools/misura_tiri_persona.gd -- [N] [tir]`.
+  **Da vicino e defilato** (Luis 2026-12-04, "davanti al portiere da solo ma defilato il portiere para sempre il tiro,
+  anche a giro", "la rapidità di tuffo deve essere contestuale anche dalla distanza", con `rifiniture`, solo il
+  portiere della CPU): col portatore avversario defilato (largo oltre il palo vicino diviso distanza dalla linea, da
+  `GK_DEFILATO_A0` 0,36 a `GK_DEFILATO_A1` 1) resta vicino alla linea (`GK_DEFILATO_PROF` 1,5 m) e dentro il primo palo
+  (`GK_DEFILATO_PALO`, `_gkDefilato` in `sim/ai.gd`): prima usciva ~4 m accanto al palo vicino, proprio sulla strada
+  del tiro sul palo lontano, e lo prendeva da fermo. Il tiro che parte vicino a lui (`Shot.vicino`, 1 entro
+  `GK_VICINO_NEAR` 6 m, 0 oltre `GK_VICINO_FAR` 16 m, `detectShot`): reazione +`GK_REACT_VICINO` 0,1 s (non al portiere
+  già uscito oltre `GK_REACT_FUORI_DA` 3 m: lì fa da muro), tuffo più corto (`PARA_DIVE_VICINO` 35% di `paraReachX`),
+  parata in tuffo più stretta (`GK_PARA_R_VICINO`, `GK_FETTA_VICINO` in `sim/motion.gd`). Da lontano e col pallone
+  davanti alla porta niente cambia; il portiere automatico della persona resta com'era. Misura:
+  `-s res://tools/misura_portiere_vicino.gd -- [--n=24] [--linea] [--righe] [--por=70] [--zona=defilato] [--mira=giro]`;
+  test `tests/test_portiere_vicino.gd`.
 - **Portiere che guarda il pallone** (Luis 2026-12-02: "il portiere è spesso girato di spalle... deve essere girato
   solo se sta tornando da un'uscita", con `rifiniture`, `gkGuardaPalla` in `sim/motion.gd`): entro `GK_GIRO_M` 16 m dal
   centro della sua porta, andando indietro o di lato (meno di `GK_AVANTI_COS` verso il campo), resta girato verso il

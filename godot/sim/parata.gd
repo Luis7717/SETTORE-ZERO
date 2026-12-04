@@ -26,6 +26,9 @@ const PARA_STEP := 0.6       # mentre aspetta, il portiere fa al massimo tanti m
 const PARA_SHUFFLE_K := 0.25 # passi laterali mentre aspetta: velocità = velocità massima × tanto
 const PARA_DIVE_MAX := 1.2   # la mano arriva al massimo a tanti metri di lato da dove era il portiere al tiro (m) ...
 const PARA_DIVE_POR := 0.007 # ... più tanto per ogni punto di bravura da portiere (por 70 → 1,7 m; la presa arriva ~0,85 m oltre la mano)
+# portiere della CPU sul tiro partito vicino a lui (Shot.vicino, match.gd): il tuffo più lungo si accorcia di tanto
+# (frazione) a vicinanza piena: non c'è il tempo di distendersi fino al palo lontano
+const PARA_DIVE_VICINO := 0.35
 const PARA_R_MIN := 0.45     # raggio orizzontale del bersaglio: minimo (m) ...
 const PARA_R_TIR := 0.6      # ... più tanto per un tiratore da 100 di tiro ...
 const PARA_R_V := 0.5        # ... più tanto per un tiro forte
@@ -235,9 +238,10 @@ func _paraTry(tm: int) -> void:
 
 
 ## x dove il portiere (che era in x0 quando è partito il tiro, bravura `por`) può portare la mano verso il punto x:
-## nella direzione scelta, ma non oltre passi e tuffo più lungo (PARA_DIVE_MAX + bravura), passi compresi
-static func paraReachX(x0: float, por: float, x: float) -> float:
-	var lim: float = PARA_DIVE_MAX + por * PARA_DIVE_POR
+## nella direzione scelta, ma non oltre passi e tuffo più lungo (PARA_DIVE_MAX + bravura), passi compresi; più corto
+## sul tiro partito vicino (vicino 0..1, solo il portiere della CPU)
+static func paraReachX(x0: float, por: float, x: float, vicino: float = 0.0) -> float:
+	var lim: float = (PARA_DIVE_MAX + por * PARA_DIVE_POR) * (1.0 - PARA_DIVE_VICINO * vicino)
 	return C.clamp_(x0 + C.clamp_(x - x0, -lim, lim), -GW / 2.0 - 0.9, GW / 2.0 + 0.9)
 
 
@@ -296,7 +300,7 @@ func _gkAutoTimed(p: R.Player, s: R.Shot) -> void:
 	if rifiniture and not human[tm]:
 		# portiere della CPU (2026-12-01): come quello manuale non arriva oltre il tuffo più lungo (PARA_DIVE_MAX +
 		# bravura): l'angolino vero resta gol, il tiro vicino a lui dipende dai riflessi (GK_REACT_R in match.gd)
-		cx = paraReachX(s.gx0, p.st.sv("tuf"), s.cx)
+		cx = paraReachX(s.gx0, p.st.sv("tuf"), s.cx, s.vicino)
 	if absf(cx - p.x) > 1.0 or s.ch > 2.0:
 		startDive(p, cx, s.ch)
 
