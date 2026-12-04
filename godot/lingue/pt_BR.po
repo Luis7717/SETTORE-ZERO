@@ -4381,3 +4381,9 @@ msgstr "Arquibancada"
 
 msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d[/b]"
 msgstr "[color=#4aeb9f][b]%s[/b][/color] · elenco [b]%d[/b]"
+
+msgid "QD"
+msgstr "ALD"
+
+msgid "QS"
+msgstr "ALE"

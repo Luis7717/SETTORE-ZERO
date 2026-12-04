@@ -4381,3 +4381,9 @@ msgstr "Tribüne"
 
 msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d[/b]"
 msgstr "[color=#4aeb9f][b]%s[/b][/color] · Kader [b]%d[/b]"
+
+msgid "QD"
+msgstr "RFV"
+
+msgid "QS"
+msgstr "LFV"

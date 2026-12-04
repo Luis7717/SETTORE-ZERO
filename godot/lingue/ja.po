@@ -4381,3 +4381,9 @@ msgstr "スタンド"
 
 msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d[/b]"
 msgstr "[color=#4aeb9f][b]%s[/b][/color] · チーム [b]%d[/b]"
+
+msgid "QD"
+msgstr "RWB"
+
+msgid "QS"
+msgstr "LWB"

@@ -4380,3 +4380,9 @@ msgstr "관중석"
 
 msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d[/b]"
 msgstr "[color=#4aeb9f][b]%s[/b][/color] · 선수단 [b]%d[/b]"
+
+msgid "QD"
+msgstr "RWB"
+
+msgid "QS"
+msgstr "LWB"
