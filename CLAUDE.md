@@ -401,6 +401,13 @@
   arriva quando il pallone esce dalla zona, il portiere lo tiene, c'è un vantaggio o il gioco si ferma (fuori, fallo,
   gol; il rigore si batte), al massimo `FISCHIO_MAX` 25 s dopo. L'orologio resta a 45'/90'. Test `tests/test_fischio.gd`.
 - Calcio d'angolo: telecamera alle spalle del battitore; dito vicino al battitore = cross, lontano = trascinando si gira la visuale.
+- **Punizione nostra: lontano dal battitore si gira la visuale** (Luis 2026-12-04, "a volte dalle punizioni per girare
+  la telecamera il sistema pensa che la voglio passare là e disegna una linea retta fino al tocco"): sulle riprese il
+  dito disegnava dal pallone dovunque si appoggiasse, tranne angolo, nostra rimessa e calcio d'inizio; ora anche la
+  nostra punizione col battitore pronto (`freekick_cam_on` in `visuale_dito.gd` e `camuser.gd`, dentro
+  `restart_cam_on`): dito vicino al battitore o al pallone = calcio, lontano = trascinando si gira la visuale (la
+  telecamera normale gira intorno al pallone, resta girata finché si batte). Le punizioni della CPU e i rigori come
+  prima. Test `test_punizione_nostra_lontano_gira_la_visuale_vicino_calcia` in `tests/test_gesti.gd`.
 - **Replay del gol: si vede chi segna** (Luis 2026-12-02, "replay del goal di testa non si vede il giocatore",
   `scripts/partita/replay.gd`): fino al tiro la telecamera del replay inquadra chi ha segnato (`buffer.tiratore_prima`,
   il calciatore dell'ultimo calcio), non il pallone, poi passa al pallone in `SEGUE_DOPO` 0,5 s di gioco
@@ -409,6 +416,20 @@
   nell'inquadratura stretta dello schermo verticale solo per un attimo. Prova: `res://scenes/partita.tscn --
   --scena=testa_gol --seme=1 --replay=porta|lato --schermata=DIR/r.png --ogni=0.25 --dopo=14` (cross, colpo di testa
   dato al motore, portiere fuori dai pali); test `test_replay_guarda_chi_segna_fino_al_tiro`.
+  **Giochetti nel replay** (Luis 2026-12-04, "le skill si devono vedere nei replay"): le coreografie del dribbling
+  partono dagli eventi `dribble` / `dribble_go` e poi vanno da sole sulle posizioni; prima il buffer registrava solo
+  posizioni e stati, nessuno rimandava gli eventi e nel replay il portatore correva col clip normale. Ora `gioco.gd`
+  passa gli eventi a `replay.evento` (col numero `tk.r` con cui la vista ha scelto il giochetto: `vista.dribbling(e,
+  es, r)` ridà lo stesso), il buffer li tiene col tempo (`segna_evento` / `eventi_tra`, pochi: niente pose delle ossa né
+  costo per fotogramma) insieme al pallone staccato del giochetto (`ball.finto`, Vector3 in ogni campione: tunnel,
+  pallonetti) e il replay li rimanda alla vista quando il suo tempo li passa (`_rigioca_eventi`; coreografie azzerate
+  a inizio e fine, `vista.azzera_dribbling`). Giochetto poco prima dei 2,2 s: il replay parte `SKILL_ANTICIPO` 0,35 s
+  prima, fino a `PRIMA_SKILL` 4,5 s dal gol (`inizio_con_skill`); durante il giochetto va a `SKILL_LENTO` 0,5 fino a
+  `SKILL_DOPO` dopo lo scatto (`finestre_skill`), e il replay può durare `DURATA_MAX_SKILL` 7 s veri. Dopo il gol si
+  registra solo fino a `DOPO` 0,6 s (`replay.registra`): prima la festa del motore (3,2 s) continuava a riempire il
+  buffer da 6 s e prima del gol restavano solo ~2,8 s, quindi un giochetto più indietro era già perso. Prova (righe
+  "replay: rigiocato ..."): `res://scenes/partita.tscn -- --scena=dribbling_gol [--giochetto=ID] --replay=porta|lato`
+  (dribbling riuscito, poi tiro a porta vuota); test `tests/test_replay_skill.gd`.
 - **Rimessa laterale nostra** (Godot, Luis 2026-11-23): quando il battitore è sulla linea (`restart.sulPosto()`) la
   telecamera entra piano alle spalle del battitore, fuori dal campo, girata verso il campo e un po' verso la porta
   avversaria (`throw_view` in `camfit.gd`, `_throw_step` in `telecamera_partita.gd`), col battitore in basso al centro;

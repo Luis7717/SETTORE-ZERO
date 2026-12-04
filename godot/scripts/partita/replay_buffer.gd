@@ -10,7 +10,15 @@
 #   tiro_prima(t)              tempo del calcio (l'ultimo prima di t) che ha portato al gol, per la linea del tiro
 #   tiratore_prima(t)          chi l'ha calciato (la telecamera del replay lo inquadra fino al tiro)
 #   traiettoria(t0, t1)        punti del pallone Vector3(x, y, h) tra t0 e t1
+#   segna_evento(t, ev) / eventi_tra(t0, t1)   eventi della grafica da rigiocare (dribbling: replay.gd), col tempo
+#
+# Giochetti del dribbling (Luis 2026-12-04, "le skill si devono vedere nei replay"): le coreografie (mosse/coreo*.gd)
+# partono dagli eventi 'dribble' / 'dribble_go' e poi si muovono da sole leggendo posizioni e pallone. Qui si tengono
+# quegli eventi (pochi: niente pose delle ossa, niente costo per fotogramma) e il pallone staccato del giochetto
+# (ball.finto: tunnel, pallonetti) in ogni campione; il replay rimanda gli eventi alla vista al loro tempo.
 extends RefCounted
+
+const R := preload("res://sim/records.gd")
 
 const DURATA := 6.0            # s di gioco tenuti nel buffer
 const PASSO := 1.0 / 30.0      # s di gioco tra un campione e l'altro (nei rallenty si registra meno spesso del video)
@@ -30,6 +38,8 @@ var _testa := 0                # dove va il prossimo campione
 var _n := 0                    # campioni validi
 var _ultimo_t := -INF
 var _salvato: Dictionary = {}  # valori veri durante applica (vuoto = niente da ripristinare)
+var _eventi: Array = []        # [{t, ...}] in ordine di tempo, solo quelli ancora dentro il buffer
+var _finto := R.Ball.new()     # pallone staccato del giochetto messo sulla partita durante applica (riusato)
 
 
 func _init() -> void:
@@ -40,6 +50,7 @@ func svuota() -> void:
 	_n = 0
 	_testa = 0
 	_ultimo_t = -INF
+	_eventi.clear()
 
 
 func quanti() -> int:
@@ -66,10 +77,35 @@ func registra(m: Object) -> bool:
 	g.resize(m.players.size())
 	for i in m.players.size():
 		g[i] = _leggi(m.players[i], CAMPI_G)
-	_buf[_testa] = {"t": t, "g": g, "p": _leggi(m.ball, CAMPI_P), "m": _leggi(m, CAMPI_M)}
+	_buf[_testa] = {"t": t, "g": g, "p": _leggi(m.ball, CAMPI_P), "m": _leggi(m, CAMPI_M), "f": _leggi_finto(m.ball)}
 	_testa = (_testa + 1) % CAPIENZA
 	_n = mini(_n + 1, CAPIENZA)
+	# eventi più vecchi del campione più vecchio: non si rigiocano più
+	var t_min: float = _campione(0).t
+	while not _eventi.is_empty() and float(_eventi[0].t) < t_min - PASSO:
+		_eventi.pop_front()
 	return true
+
+
+## evento della grafica da rigiocare nel replay (ev = {tipo, ...}), al tempo di gioco t (m.time quando è arrivato)
+func segna_evento(t: float, ev: Dictionary) -> void:
+	if not _eventi.is_empty() and t < float(_eventi.back().t):
+		_eventi.clear() # il tempo è tornato indietro (partita nuova)
+	var e := ev.duplicate()
+	e.t = t
+	_eventi.append(e)
+
+
+## eventi con t0 < t <= t1, in ordine di tempo
+func eventi_tra(t0: float, t1: float) -> Array:
+	var out: Array = []
+	for e: Dictionary in _eventi:
+		var te: float = e.t
+		if te > t1:
+			break
+		if te > t0:
+			out.append(e)
+	return out
 
 
 ## mette sulla partita lo stato registrato al tempo t (interpolato); i valori veri restano da parte per ripristina()
@@ -81,7 +117,7 @@ func applica(m: Object, t: float) -> bool:
 	var g: Array = []
 	for p: Object in m.players:
 		g.append(_leggi(p, CAMPI_G))
-	_salvato = {"g": g, "p": _leggi(m.ball, CAMPI_P), "m": _leggi(m, CAMPI_M)}
+	_salvato = {"g": g, "p": _leggi(m.ball, CAMPI_P), "m": _leggi(m, CAMPI_M), "f": m.ball.get(&"finto")}
 	var ab := _coppia(t)
 	var a: Dictionary = ab[0]
 	var b: Dictionary = ab[1]
@@ -91,6 +127,7 @@ func applica(m: Object, t: float) -> bool:
 		_scrivi(m.players[i], CAMPI_G, a.g[i], b.g[i], vicino.g[i], N_NUM_G, w)
 	_scrivi(m.ball, CAMPI_P, a.p, b.p, vicino.p, N_NUM_P, w)
 	_scrivi(m, CAMPI_M, a.m, b.m, vicino.m, 0, w)
+	_scrivi_finto(m.ball, a.get("f"), b.get("f"), vicino.get("f"), w)
 	return true
 
 
@@ -103,6 +140,8 @@ func ripristina(m: Object) -> void:
 		_scrivi_tutto(m.players[i], CAMPI_G, g[i])
 	_scrivi_tutto(m.ball, CAMPI_P, _salvato.p)
 	_scrivi_tutto(m, CAMPI_M, _salvato.m)
+	if &"finto" in m.ball:
+		m.ball.finto = _salvato.f
 	_salvato = {}
 
 
@@ -182,6 +221,30 @@ func _coppia(t: float) -> Array:
 			return [a, b, clampf((t - a.t) / maxf(1e-6, b.t - a.t), 0.0, 1.0)]
 	var ultimo := _campione(_n - 1)
 	return [ultimo, ultimo, 0.0]
+
+
+# pallone staccato del giochetto (ball.finto) come Vector3(x, y, h), null se non c'è
+static func _leggi_finto(b: Object) -> Variant:
+	var f: Variant = b.get(&"finto")
+	if f == null:
+		return null
+	return Vector3(f.x, f.y, f.h)
+
+
+# mette sulla partita il pallone staccato registrato (interpolato se c'è nei due campioni), o niente
+func _scrivi_finto(b: Object, fa: Variant, fb: Variant, fv: Variant, w: float) -> void:
+	if not (&"finto" in b):
+		return
+	var q: Variant = fv
+	if fa != null and fb != null:
+		q = (fa as Vector3).lerp(fb, w)
+	if q == null:
+		b.finto = null
+		return
+	_finto.x = q.x
+	_finto.y = q.y
+	_finto.h = q.z
+	b.finto = _finto
 
 
 static func _leggi(o: Object, campi: Array[StringName]) -> Array:

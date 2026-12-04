@@ -9,6 +9,12 @@
 #                        diventa true una volta (gioco.gd chiama allora l'esultanza, poi dopo_esultanza → avvia)
 #   3. avvia(vista, hud) parte il replay ("in_onda"); fotogramma(m, vista, dt) a ogni fotogramma
 #   4. finito (o saltato con salta()) → "spento", segnale `finito`: il motore riparte e fa il calcio d'inizio
+#
+# Giochetti del dribbling (Luis 2026-12-04, "le skill si devono vedere nei replay"): gioco.gd passa gli eventi
+# 'dribble' (con l'esito della regia e il numero del giochetto scelto) e 'dribble_go' a evento(); il buffer li tiene
+# col loro tempo e nel replay tornano alla vista (vista.dribbling / dribbling_go) quando il tempo del replay li passa:
+# la coreografia riparte uguale sulle posizioni registrate. Se il giochetto è poco prima dei PRIMA s il replay parte
+# un po' prima (fino a PRIMA_SKILL s prima del gol) per farlo vedere da capo, e attorno al giochetto va più piano.
 extends Node
 
 signal finito
@@ -38,6 +44,11 @@ const LATO_H := 3.2            # ... e d'altezza
 # schermo verticale solo per un attimo); dopo il tiro passa al pallone in SEGUE_DOPO s di gioco
 const SEGUE_DOPO := 0.5
 const TIRATORE_H := 1.2        # m: altezza guardata su chi segna (busto e testa)
+const PRIMA_SKILL := 4.5       # s di gioco prima del gol: un giochetto entro tanto si rivede da capo (il replay parte prima)
+const SKILL_ANTICIPO := 0.35   # s di gioco prima del giochetto da cui parte allora il replay
+const SKILL_LENTO := 0.5       # velocità del replay durante il giochetto ...
+const SKILL_DOPO := 0.35       # ... fino a tanti s di gioco dopo lo scatto (o dopo la sua durata)
+const DURATA_MAX_SKILL := 7.0  # s veri al massimo se nel replay c'è un giochetto
 const LATO_VICINO := 17.0      # visuale "lato": fino al tiro la telecamera sta a tanti m di lato da chi segna (non
                                # oltre la linea laterale + LATO_FUORI), così non è una figurina a 35 m
 
@@ -63,6 +74,9 @@ var _cam_pronta := false
 var _vista: Node = null
 var _hud: Node = null
 var _scritta: CanvasLayer = null
+var _finestre: Array = []      # Vector2(da, a) in tempo di gioco: giochetti del dribbling, replay più lento
+var _t_ev := 0.0               # tempo di gioco fino a cui gli eventi registrati sono già tornati alla vista
+var _prova := false            # prove a schermo (--scena=...): una riga per ogni giochetto rigiocato
 
 
 func _ready() -> void:
@@ -70,6 +84,8 @@ func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--replay=porta" or arg == "--replay=lato":
 			_visuale_forzata = arg.substr(9)
+		if arg.begins_with("--scena="):
+			_prova = true
 	_crea_scritta()
 
 
@@ -110,10 +126,54 @@ func festa_finita() -> bool:
 	return false
 
 
-## ogni fotogramma dopo i passi del motore (non durante il replay)
+## ogni fotogramma dopo i passi del motore (non durante il replay). Dopo il gol si registra solo fino a DOPO s: la
+## festa del motore (3,2 s) non deve spingere fuori dal buffer i secondi prima del gol (il giochetto, PRIMA_SKILL)
 func registra(m: Object) -> void:
-	if stato != "in_onda":
-		buffer.registra(m)
+	if stato == "in_onda":
+		return
+	if (stato == "attesa" or stato == "fermo") and m.time > _t_gol + DOPO + ReplayBuffer.PASSO:
+		return
+	buffer.registra(m)
+
+
+## evento della grafica da rigiocare: tipo "dribble" (e = evento del motore, es = DribblingRegia.esito(e), r =
+## numero del giochetto scelto dalla vista: tk.r di vista.dribbling) o "dribble_go" (e)
+func evento(m: Object, tipo: String, e: Dictionary, es: Dictionary = {}, r: float = -1.0) -> void:
+	if stato == "in_onda" or m == null:
+		return
+	buffer.segna_evento(m.time, {"tipo": tipo, "e": e, "es": es, "r": r})
+
+
+## finestre (Vector2(da, a), tempo di gioco) dei dribbling riusciti tra gli eventi: dal giochetto a SKILL_DOPO s dopo
+## lo scatto (o dopo la sua durata, se lo scatto non c'è)
+static func finestre_skill(eventi: Array) -> Array:
+	var out: Array = []
+	for ev: Dictionary in eventi:
+		if ev.tipo != "dribble" or not bool((ev.e as Dictionary).get("ok", false)):
+			continue
+		var te: float = ev.t
+		var e: Dictionary = ev.e
+		var es: Dictionary = ev.es
+		var fine := te + maxf(maxf(float(e.get("show", 0.0)), float(es.get("dur", 0.0))), 0.4)
+		for ev2: Dictionary in eventi:
+			if ev2.tipo == "dribble_go" and float(ev2.t) >= te and (ev2.e as Dictionary).get("p") == e.get("p"):
+				fine = float(ev2.t)
+				break
+		out.append(Vector2(te, fine + SKILL_DOPO))
+	return out
+
+
+## inizio del replay: t0 di sempre, o prima se un dribbling riuscito è poco prima (entro PRIMA_SKILL s dal gol e
+## dentro il buffer, che parte da t_min): così il giochetto si vede da capo
+static func inizio_con_skill(t0: float, t_gol: float, t_min: float, eventi: Array) -> float:
+	var out := t0
+	for ev: Dictionary in eventi:
+		if ev.tipo != "dribble" or not bool((ev.e as Dictionary).get("ok", false)):
+			continue
+		var te: float = ev.t
+		if te - SKILL_ANTICIPO < out and te >= t_gol - PRIMA_SKILL:
+			out = maxf(t_min, te - SKILL_ANTICIPO)
+	return out
 
 
 ## parte il replay; false se non c'è abbastanza da rigiocare (allora il motore riparte subito)
@@ -129,16 +189,29 @@ func avvia(vista: Node, hud: Node) -> bool:
 	if _t1 - _t0 < 0.5:
 		_chiudi()
 		return false
+	var eventi := buffer.eventi_tra(iv.x - 1.0, _t1)
+	_t0 = inizio_con_skill(_t0, _t_gol, iv.x, eventi)
+	_finestre = finestre_skill(eventi)
 	_t_tiro = buffer.tiro_prima(_t_gol)
 	_tiratore = buffer.tiratore_prima(_t_gol)
-	_scala = maxf(1.0, durata_vera(_t0, _t1, _t_tiro) / DURATA_MAX)
+	var con_skill := false
+	for f: Vector2 in _finestre:
+		con_skill = con_skill or (f.y > _t0 and f.x < _t1)
+	_scala = maxf(1.0, durata_vera(_t0, _t1, _t_tiro, _finestre) / (DURATA_MAX_SKILL if con_skill else DURATA_MAX))
 	_t = _t0
+	_t_ev = _t0 - 1e-3
+	if _prova:
+		print("replay: da %.2f s prima del gol, giochetti %d, durata %.2f s veri" % [_t_gol - _t0, _finestre.size(),
+			durata_vera(_t0, _t1, _t_tiro, _finestre) / _scala])
+	if vista.has_method("azzera_dribbling"):
+		vista.azzera_dribbling() # le coreografie le rifanno gli eventi registrati
 	visuale = "porta" if _rng.randf() < 0.55 else "lato"
 	if _visuale_forzata != "":
 		visuale = _visuale_forzata
 	var px := buffer.pallone_a(_t0).x
 	_lato_cam = (-1.0 if px > 0.0 else 1.0) if visuale == "porta" else (1.0 if px >= 0.0 else -1.0)
-	_disponi_scritta()
+	if _scritta != null and is_inside_tree(): # (fuori dall'albero, nei test, niente scritta)
+		_disponi_scritta()
 	_cam_pronta = false
 	stato = "in_onda"
 	vista.replay = true
@@ -146,17 +219,23 @@ func avvia(vista: Node, hud: Node) -> bool:
 		vista.clear_path()
 	if hud != null and hud.has_method("fade"):
 		hud.fade()
-	_scritta.visible = true
+	if _scritta != null:
+		_scritta.visible = true
 	return true
 
 
-## velocità del replay al tempo di gioco t (rallentatore pieno attorno al tiro)
-static func velocita(t: float, t_tiro: float) -> float:
+## velocità del replay al tempo di gioco t (rallentatore pieno attorno al tiro; più piano anche durante i giochetti
+## del dribbling: finestre = Vector2(da, a) di finestre_skill)
+static func velocita(t: float, t_tiro: float, finestre: Array = []) -> float:
+	var v := VELOCE
+	for f: Vector2 in finestre:
+		if t >= f.x and t <= f.y:
+			v = SKILL_LENTO
 	if is_nan(t_tiro):
-		return VELOCE
+		return v
 	if t >= t_tiro - LENTO_PRIMA and t <= t_tiro + LENTO_DOPO:
 		return LENTO
-	return VELOCE
+	return v
 
 
 ## quanto la telecamera guarda chi segna invece del pallone al tempo di gioco t: 1 fino al tiro, poi scende a 0 in
@@ -168,12 +247,12 @@ static func peso_tiratore(t: float, t_tiro: float) -> float:
 
 
 ## quanti secondi veri dura il replay da t0 a t1 (senza l'accelerazione di DURATA_MAX)
-static func durata_vera(t0: float, t1: float, t_tiro: float) -> float:
+static func durata_vera(t0: float, t1: float, t_tiro: float, finestre: Array = []) -> float:
 	var s := 0.0
 	var t := t0
 	var d := 1.0 / 120.0
 	while t < t1:
-		s += d / velocita(t, t_tiro)
+		s += d / velocita(t, t_tiro, finestre)
 		t += d
 	return s
 
@@ -182,14 +261,35 @@ static func durata_vera(t0: float, t1: float, t_tiro: float) -> float:
 func fotogramma(m: Object, vista: Node, dt: float) -> void:
 	if stato != "in_onda":
 		return
-	var dt_gioco := dt * velocita(_t, _t_tiro) * _scala
+	var dt_gioco := dt * velocita(_t, _t_tiro, _finestre) * _scala
 	_t = minf(_t1, _t + dt_gioco)
 	buffer.applica(m, _t)
+	_rigioca_eventi(vista, _t)
 	_muovi_telecamera(m, vista, dt)
 	vista.update_view(dt_gioco, dt) # col replay acceso la vista non muove la telecamera
 	buffer.ripristina(m)
 	if _t >= _t1:
 		_chiudi()
+
+
+# eventi registrati passati dal tempo del replay (fino a t): tornano alla vista come quando sono arrivati (stato della
+# partita già messo dal buffer: le coreografie partono dalle posizioni registrate)
+func _rigioca_eventi(vista: Node, t: float) -> void:
+	for ev: Dictionary in buffer.eventi_tra(_t_ev, t):
+		match String(ev.tipo):
+			"dribble":
+				if vista.has_method("dribbling"):
+					var tk: Variant = vista.dribbling(ev.e, ev.es, float(ev.r))
+					if _prova:
+						print("replay: rigiocato dribble %s (%s) a %.2f s dal gol" % [
+							"riuscito" if bool((ev.e as Dictionary).get("ok", false)) else "fallito",
+							(tk as Dictionary).get("id", "-") if tk is Dictionary else "-", _t_gol - float(ev.t)])
+			"dribble_go":
+				if vista.has_method("dribbling_go"):
+					vista.dribbling_go(ev.e)
+					if _prova:
+						print("replay: rigiocato dribble_go a %.2f s dal gol" % (_t_gol - float(ev.t)))
+	_t_ev = t
 
 
 ## un tocco: salta il replay
@@ -207,6 +307,8 @@ func _chiudi() -> void:
 	if _vista != null and is_instance_valid(_vista):
 		if "replay" in _vista:
 			_vista.replay = false
+		if era == "in_onda" and _vista.has_method("azzera_dribbling"):
+			_vista.azzera_dribbling() # niente giochetti del replay sul calcio d'inizio
 		if _vista.has_method("clear_path"):
 			_vista.clear_path()
 	if era == "in_onda" and _hud != null and is_instance_valid(_hud) and _hud.has_method("fade"):

@@ -2286,3 +2286,11 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
   fuorigioco, 95% in area, meta quasi sempre già dietro la linea (tornavano camminando, e nel rallenty dell'area di
   tiro sembrava che restassero lì). Rientro di corsa 1,5 m dietro la linea (rientroFuorigioco), dentro l'opzione zone. Dopo (6 partite): oltre la linea da più di 2 s veri 13% → 1%, in area 95% → 52%; restano solo sconfinamenti brevi.
 - Visuale in difesa: torna dritta piano alzato il dito (CAM_USER_RETURN_DIF 1,2); attacco non toccato.
+
+
+## 2026-12-04 — Giochetti nel replay, visuale sulle punizioni
+- Replay: si registrano gli eventi del dribbling (e il pallone staccato), non le pose delle ossa: meno memoria e
+  nessun costo per fotogramma; la coreografia è deterministica dalle posizioni, quindi si rivede uguale. Scelte mie:
+  il replay parte prima se il giochetto è entro 4,5 s dal gol, va a 0,5 durante il giochetto e può durare 7 s veri.
+- Punizioni: solo le nostre col battitore pronto girano la visuale lontano dal battitore (come angolo e rimessa); i
+  rigori restano col dito che disegna dal pallone ovunque (lì non serve girare).

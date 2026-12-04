@@ -12,9 +12,10 @@
 #   show_preview(points, offside_y)    puntini del volo vero (m.predictKick) e linea del fuorigioco (facoltativa:
 #                                      nel gioco l'anteprima la disegna l'interfaccia in 2D)
 #   trick(p[, r, side, dur])           parte un giochetto del dribbling per p (solo grafica); ritorna {id, name, dur}
-#   dribbling(e, es)                   esito di un dribbling (evento 'dribble' del motore, es = dribbling_regia.esito):
+#   dribbling(e, es[, r])              esito di un dribbling (evento 'dribble' del motore, es = dribbling_regia.esito):
 #                                      coreografie di portatore e difensore (mosse/coreo_dribbling.gd); ritorna il
-#                                      giochetto {id, name, dur} (vuoto se fallito)
+#                                      giochetto {id, name, dur, r} (vuoto se fallito); r ripassato = stesso giochetto
+#   azzera_dribbling()                 via giochetti e coreografie in corso (inizio e fine del replay del gol)
 #   dribbling_go(e)                    scatto del portatore dopo il giochetto (evento 'dribble_go')
 #   reazione(p, tipo, lato, dur)       solo la reazione di uno: "affondo" (difensore che interviene a vuoto),
 #                                      "contrasto" (difensore che prende il pallone), "inciampo" (portatore fermato)
@@ -381,29 +382,52 @@ func trick(p: Object, r: float = -1.0, side: float = 0.0, dur_voluta: float = -1
 ## esito di un dribbling (evento 'dribble' del motore) a schermo: es = dribbling_regia.esito(e) (durata del giochetto
 ## e reazioni). Dribbling della persona riuscito (show > 0): coreografia del portatore (finta, poi lo scatto con
 ## dribbling_go) col giochetto scelto qui; dell'IA: giochetto calcolato di sempre (trick). Le reazioni (difensore a
-## vuoto, contrasto, inciampo) sono coreografie anche loro. Ritorna il giochetto {id, name, dur} ({} se fallito).
-func dribbling(e: Dictionary, es: Dictionary) -> Dictionary:
+## vuoto, contrasto, inciampo) sono coreografie anche loro. Ritorna il giochetto {id, name, dur, r} ({} se fallito).
+## r = numero casuale 0..1 per scegliere il giochetto quando non lo dice il motore (−1 = lo sceglie la vista); il
+## risultato lo riporta in "r": il replay del gol (replay.gd) lo ripassa e rivede lo stesso giochetto
+func dribbling(e: Dictionary, es: Dictionary, r: float = -1.0) -> Dictionary:
 	if m == null:
 		return {}
 	var p: Object = e.p
 	var show := float(e.get("show", 0.0))
+	var rr := r if r >= 0.0 else _rng.randf()
 	var res := {}
 	var id := ""
 	if bool(e.ok) and show > 0.0:
 		# il giochetto lo ha scelto il motore (sim/skill.gd: ognuno dura il suo tempo); senza, lo sceglie la vista
 		id = String(e.get("skill", ""))
 		if id == "" or CoreoDrib.FORZA != "":
-			id = String(CoreoDrib.scegli(float(p.st.dri), _rng.randf()).id)
+			id = String(CoreoDrib.scegli(float(p.st.dri), rr).id)
 		_tricks.erase(m.players.find(p))
 		var c := _avvia_coreo(p, e.get("o"))
 		if c != null:
 			CoreoDrib.portatore(c, id, float(e.get("side", 1.0)), show)
 		res = {"id": id, "name": CoreoDrib.nome(id), "dur": show}
 	elif bool(e.ok):
-		res = trick(p, -1.0, float(e.get("side", 0.0)), float(es.get("dur", -1.0)))
+		res = trick(p, rr, float(e.get("side", 0.0)), float(es.get("dur", -1.0)))
 	for rz: Array in es.get("reazioni", []):
 		reazione(rz[0], rz[1], rz[2], float(rz[3]), show, id, e.p if rz[0] == e.get("o") else e.get("o"))
+	if not res.is_empty():
+		res["r"] = rr
 	return res
+
+
+## via giochetti e coreografie del dribbling in corso (il replay del gol li rigioca da capo e alla fine li toglie:
+## non restano sul calcio d'inizio)
+func azzera_dribbling() -> void:
+	_tricks.clear()
+	_coreo.clear()
+
+
+## coreografia del dribbling in corso per p ({} se nessuna): {tipo, id, t, peso} (prove e test del replay)
+func coreo_di(p: Object) -> Dictionary:
+	if m == null:
+		return {}
+	var c: Coreo = _coreo.get(m.players.find(p))
+	if c == null:
+		var tk := _trick_of(p)
+		return {} if tk.is_empty() else {"tipo": "trick", "id": tk.id, "t": tk.q, "peso": 1.0}
+	return {"tipo": c.tipo, "id": String(c.dati.get("id", "")), "t": c.t, "peso": c.peso}
 
 
 ## scatto del portatore dopo il giochetto (evento 'dribble_go'): tocco del pallone dal lato scelto e primi passi;
