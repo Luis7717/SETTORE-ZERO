@@ -39,7 +39,8 @@ const PASSI := {
 		["slot", "«Formazioni salvate»: salva fino a 5 formazioni con tattica e istruzioni, e ricaricale con un tocco."],
 		["carta", "Tocca un giocatore per vedere le sue statistiche. Ai titolari dai le Istruzioni: come deve giocare nel suo posto."],
 		["campo", "Per scambiare due giocatori trascina una carta sopra l'altra."],
-		["panchina", "La panchina: trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."],
+		["panchina", "La panchina: i 12 convocati. Trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."],
+		["vista", "Questo tasto cambia la vista: Titolari, Panchina e Tribuna, dove stanno tutte le altre carte del club. Trascina uno della tribuna sulla panchina per convocarlo."],
 	],
 	"pacchetti": [
 		["pacchetto", "Ogni pacchetto ha giocatori nuovi: più costa, più sono forti. Ogni 10 dello stesso tipo, uno forte è assicurato."],

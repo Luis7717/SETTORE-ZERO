@@ -157,6 +157,7 @@ func test_acquisto_rispetta_soldi_e_rosa_piena() -> bool:
 	var r := Mercato.offri(c, t.id, g.i, g.prezzo)
 	eq(r.errore, "Soldi insufficienti", "senza soldi no")
 	c.s.money = 100000
+	c.rosaInfinita = false # rosa piena solo come il web: nel gioco le carte sono infinite
 	while c.s.squad.size() < CarrieraScript.SQUAD_MAX:
 		var q: Dictionary = c.s.squad[1].duplicate()
 		q.id = c.s.nextId

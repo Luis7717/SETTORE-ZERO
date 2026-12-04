@@ -330,8 +330,6 @@ msgstr "슬림핏"
 msgid "Aeroplano"
 msgstr "비행기"
 
-msgid "Africa"
-msgstr "아프리카"
 
 msgid "Afro"
 msgstr "아프로"
@@ -480,8 +478,6 @@ msgstr "실버"
 msgid "Arial"
 msgstr "Arial"
 
-msgid "Asia, Oceania e America"
-msgstr "아시아·오세아니아·아메리카"
 
 msgid "Aspetto"
 msgstr "외모"
@@ -1359,11 +1355,7 @@ msgstr "오드아이 하늘색·갈색"
 msgid "Eterocromia verde e nocciola"
 msgstr "오드아이 초록·담갈색"
 
-msgid "Europa centrale"
-msgstr "중부 유럽"
 
-msgid "Europa dell'Est"
-msgstr "동유럽"
 
 msgid "F. Zanella"
 msgstr "F. Zanella"
@@ -1530,8 +1522,6 @@ msgstr "Fortitudo"
 msgid "Forza %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 msgstr "전력 %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 
-msgid "Francia e Belgio"
-msgstr "프랑스·벨기에"
 
 msgid "Frangia"
 msgstr "앞머리"
@@ -1800,8 +1790,6 @@ msgstr "박스 침투"
 msgid "Intervallo"
 msgstr "하프타임"
 
-msgid "Isole britanniche"
-msgstr "영국·아일랜드"
 
 msgid "Istruzioni"
 msgstr "선수 지시"
@@ -1950,8 +1938,6 @@ msgstr "대형 스크린"
 msgid "Medio"
 msgstr "보통"
 
-msgid "Mediterraneo e Medio Oriente"
-msgstr "지중해·중동"
 
 msgid "Menlo"
 msgstr "Menlo"
@@ -2082,8 +2068,6 @@ msgstr "중복 카드가 아니에요"
 msgid "Nord"
 msgstr "북"
 
-msgid "Nord Europa"
-msgstr "북유럽"
 
 msgid "Normale"
 msgstr "보통"
@@ -2370,8 +2354,6 @@ msgstr "클래식 골키퍼"
 msgid "Portiere libero"
 msgstr "스위퍼 키퍼"
 
-msgid "Portogallo e Brasile"
-msgstr "포르투갈·브라질"
 
 msgid "Possesso"
 msgstr "점유율"
@@ -3075,8 +3057,6 @@ msgstr "상대 풀백과 센터백 사이로 파고들어요."
 msgid "Sud"
 msgstr "남"
 
-msgid "Sudamerica"
-msgstr "남미"
 
 msgid "Suola"
 msgstr "솔 롤"
@@ -4034,8 +4014,6 @@ msgstr "골키퍼: 자동, 또는 직접 막고 싶다면 수동."
 msgid "La lingua del gioco."
 msgstr "게임 언어."
 
-msgid "La panchina: trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
-msgstr "벤치: 교체 선수를 선발 선수 위로 끌어다 놓으면 출전해요. 옆으로 밀면 모두 볼 수 있어요."
 
 msgid "La prossima partita ha il bordo giallo. Sopra ci sono i risultati di quelle giocate."
 msgstr "다음 경기는 노란 테두리예요. 위에는 이미 치른 경기 결과가 있어요."
@@ -4189,3 +4167,216 @@ msgstr "다시: 여기서는 <b>드리블</b>을 누르세요."
 
 msgid "Riprova: qui tocca <b>Scatto</b>."
 msgstr "다시: 여기서는 <b>스프린트</b>를 누르세요."
+
+msgid "Albania"
+msgstr "알바니아"
+
+msgid "Algeria"
+msgstr "알제리"
+
+msgid "Argentina"
+msgstr "아르헨티나"
+
+msgid "Australia"
+msgstr "호주"
+
+msgid "Austria"
+msgstr "오스트리아"
+
+msgid "Belgio"
+msgstr "벨기에"
+
+msgid "Brasile"
+msgstr "브라질"
+
+msgid "Bulgaria"
+msgstr "불가리아"
+
+msgid "Camerun"
+msgstr "카메룬"
+
+msgid "Colombia"
+msgstr "콜롬비아"
+
+msgid "Corea del Sud"
+msgstr "대한민국"
+
+msgid "Costa d'Avorio"
+msgstr "코트디부아르"
+
+msgid "Croazia"
+msgstr "크로아티아"
+
+msgid "Danimarca"
+msgstr "덴마크"
+
+msgid "Egitto"
+msgstr "이집트"
+
+msgid "Finlandia"
+msgstr "핀란드"
+
+msgid "Francia"
+msgstr "프랑스"
+
+msgid "Georgia"
+msgstr "조지아"
+
+msgid "Germania"
+msgstr "독일"
+
+msgid "Ghana"
+msgstr "가나"
+
+msgid "Giappone"
+msgstr "일본"
+
+msgid "Guinea"
+msgstr "기니"
+
+msgid "Inghilterra"
+msgstr "잉글랜드"
+
+msgid "Irlanda"
+msgstr "아일랜드"
+
+msgid "Kenya"
+msgstr "케냐"
+
+msgid "Libano"
+msgstr "레바논"
+
+msgid "Mali"
+msgstr "말리"
+
+msgid "Marocco"
+msgstr "모로코"
+
+msgid "Messico"
+msgstr "멕시코"
+
+msgid "Nigeria"
+msgstr "나이지리아"
+
+msgid "Norvegia"
+msgstr "노르웨이"
+
+msgid "Polonia"
+msgstr "폴란드"
+
+msgid "Portogallo"
+msgstr "포르투갈"
+
+msgid "RD del Congo"
+msgstr "콩고민주공화국"
+
+msgid "Repubblica Ceca"
+msgstr "체코"
+
+msgid "Romania"
+msgstr "루마니아"
+
+msgid "Russia"
+msgstr "러시아"
+
+msgid "Scozia"
+msgstr "스코틀랜드"
+
+msgid "Senegal"
+msgstr "세네갈"
+
+msgid "Serbia"
+msgstr "세르비아"
+
+msgid "Sierra Leone"
+msgstr "시에라리온"
+
+msgid "Slovenia"
+msgstr "슬로베니아"
+
+msgid "Stati Uniti"
+msgstr "미국"
+
+msgid "Svezia"
+msgstr "스웨덴"
+
+msgid "Svizzera"
+msgstr "스위스"
+
+msgid "Tunisia"
+msgstr "튀니지"
+
+msgid "Turchia"
+msgstr "튀르키예"
+
+msgid "Ucraina"
+msgstr "우크라이나"
+
+msgid "Ungheria"
+msgstr "헝가리"
+
+msgid "Uruguay"
+msgstr "우루과이"
+
+msgid "Zambia"
+msgstr "잠비아"
+
+msgid "%s convocato in panchina"
+msgstr "%s 벤치 소집"
+
+msgid "%s va in tribuna"
+msgstr "%s 관중석으로"
+
+msgid "Dalla tribuna non si entra in campo: prima portalo in panchina"
+msgstr "관중석에서는 출전할 수 없습니다. 먼저 벤치로 옮기세요"
+
+msgid "I convocati: solo loro possono entrare in partita."
+msgstr "소집 명단: 이들만 경기에 나설 수 있습니다."
+
+msgid "IN CAMPO"
+msgstr "출전 중"
+
+msgid "In panchina"
+msgstr "벤치로"
+
+msgid "In tribuna"
+msgstr "관중석으로"
+
+msgid "La panchina: i 12 convocati. Trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
+msgstr "벤치: 소집된 12명. 교체 선수를 선발 선수 위로 끌면 출전합니다. 옆으로 밀어 모두 보세요."
+
+msgid "Nessuno in tribuna: i giocatori nuovi arrivano qui quando la panchina è piena."
+msgstr "관중석에 아무도 없습니다. 벤치가 꽉 차면 새 선수가 여기로 옵니다."
+
+msgid "Non convocati: trascinane uno sulla panchina qui sotto."
+msgstr "소집 제외: 아래 벤치로 끌어 놓으세요."
+
+msgid "Pacchetto [b]%s[/b] · rosa [b]%d[/b]"
+msgstr "팩 [b]%s[/b] · 선수단 [b]%d[/b]"
+
+msgid "Panchina piena (massimo %d): trascinalo su uno della panchina"
+msgstr "벤치가 꽉 찼습니다(최대 %d명): 벤치 선수 위로 끄세요"
+
+msgid "Questo tasto cambia la vista: Titolari, Panchina e Tribuna, dove stanno tutte le altre carte del club. Trascina uno della tribuna sulla panchina per convocarlo."
+msgstr "이 버튼으로 보기를 바꿉니다: 선발, 벤치, 그리고 클럽의 다른 카드가 모두 있는 관중석. 관중석 선수를 벤치로 끌면 소집됩니다."
+
+msgid "Rosa %d"
+msgstr "선수단 %d"
+
+msgid "TRIBUNA"
+msgstr "관중석"
+
+msgid "Titolari"
+msgstr "선발"
+
+msgid "Trascina uno della panchina su un titolare per il cambio."
+msgstr "벤치 선수를 선발 선수 위로 끌어 교체하세요."
+
+msgid "Trascinalo su uno della panchina"
+msgstr "벤치 선수 위로 끄세요"
+
+msgid "Tribuna"
+msgstr "관중석"
+
+msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d[/b]"
+msgstr "[color=#4aeb9f][b]%s[/b][/color] · 선수단 [b]%d[/b]"

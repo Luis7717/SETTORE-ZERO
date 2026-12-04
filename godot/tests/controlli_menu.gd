@@ -152,6 +152,92 @@ func test_rosa_trascinando_si_scambia() -> bool:
 	return done()
 
 
+# Carte infinite (Luis 2026-12-04): tasto in basso a sinistra del campo che passa tra Titolari, Panchina e Tribuna;
+# trascinando o col tasto del pannello si sposta tra panchina e tribuna; in partita solo Titolari e Panchina.
+# Bandierina della nazione nel pannello del giocatore e nelle Statistiche.
+func test_rosa_tasto_vista_panchina_e_tribuna() -> bool:
+	var c := _carriera()
+	for i in Carriera.PANCHINA_MAX + 6: # tanti giocatori: panchina piena e qualcuno in tribuna
+		var q: Dictionary = c.s.squad[3].duplicate(true)
+		q.id = int(c.s.nextId)
+		c.s.nextId = int(c.s.nextId) + 1
+		q.name = "Z. Riserva%d" % i
+		q.erase("num")
+		q.erase("champ")
+		c.s.squad.append(q)
+		c.nuovoInRosa(q.id)
+	c.ensureNums()
+	_inizia(c)
+	var n := _apri("rosa")
+	eq(n.vista, "titolari", "si apre sul campo")
+	var tasti := n.find_children("TastoVista", "", true, false)
+	eq(tasti.size(), 1, "tasto della vista")
+	n._campo.size = Vector2(358, 420)
+	n._disponi_carte()
+	var tv: Button = tasti[0]
+	check(tv.get_parent() == n._campo, "il tasto sta sul campo")
+	check(tv.position.x < 60.0 and tv.position.y + tv.size.y > 420.0 - 20.0, "in basso a sinistra (%s)" % str(tv.position))
+	eq(n._carte_panchina.size(), Carriera.PANCHINA_MAX, "sotto il campo la panchina: %d convocati" % Carriera.PANCHINA_MAX)
+	tv.pressed.emit()
+	eq(n.vista, "panchina", "un tocco: vista Panchina")
+	eq(n._carte_griglia.size(), c.panchinaIds().size(), "le carte della panchina al posto del campo")
+	eq(n._carte_panchina.size(), c.tribuna().size(), "sotto, la tribuna")
+	n.find_children("TastoVista", "", true, false)[0].pressed.emit()
+	eq(n.vista, "tribuna", "un altro tocco: vista Tribuna")
+	eq(n._carte_griglia.size(), c.tribuna().size(), "tutta la tribuna nella griglia")
+	check(n._griglia != null and n._carte_griglia[0].in_griglia, "la tribuna scorre in su e in giù: si prende tirando di lato")
+	eq(n._carte_panchina.size(), c.panchinaIds().size(), "sotto, la panchina")
+	# tribuna su uno della panchina: scambiati
+	var t0: Variant = n._carte_griglia[0].id
+	var p0: Variant = n._carte_panchina[0].id
+	check(n._scambia_con(t0, p0), "tribuna ⇄ panchina")
+	check(c.inPanchina(t0) and c.inTribuna(p0), "convocato e mandato in tribuna")
+	# una carta della panchina lasciata nel vuoto della tribuna (in alto, sopra la griglia): va in tribuna
+	n._campo.size = Vector2(358, 420)
+	var pid: Variant = n._carte_panchina[1].id
+	var dove: Vector2 = n._campo.get_global_rect().position + Vector2(300, 12)
+	n._prendi(pid, n._carte_panchina[1].get_global_rect().get_center())
+	n._lascia(pid, dove)
+	check(c.inTribuna(pid), "lasciata nella tribuna: non più convocato")
+	# tasto del pannello: In panchina (c'è un posto libero)
+	n.sel = pid
+	n._aggiorna()
+	var tr: Array = n.find_children("TastoRiserve", "", true, false)
+	eq(tr.size(), 1, "pannello: tasto per la tribuna/panchina")
+	eq((tr[0] as Button).text, "In panchina", "chi è in tribuna: In panchina")
+	(tr[0] as Button).pressed.emit()
+	check(c.inPanchina(pid), "di nuovo convocato")
+	n.sel = c.s.lineup[1]
+	n._aggiorna()
+	eq(n.find_children("TastoRiserve", "", true, false).size(), 0, "un titolare non ha il tasto")
+	var naz: Array = n.find_children("TestoNazione", "", true, false)
+	check(naz.size() >= 1 and (naz[0] as Label).text == Lingua.t(load("res://scripts/carriera/nazioni.gd").di(c.player(c.s.lineup[1]))), "pannello: nazionalità")
+	check(n.find_children("Bandiera", "", true, false).size() >= 1, "pannello: bandierina")
+	# dalla tribuna non si entra in campo
+	var trib: Variant = c.tribuna()[0].id
+	var tit: Variant = c.s.lineup[9] if not c.player(c.s.lineup[9]).get("champ", false) else c.s.lineup[10]
+	check(not n._scambia_con(trib, tit), "tribuna ⇄ titolare: niente")
+	check(c.s.lineup.has(tit), "il titolare resta")
+	_finisci(n)
+	# in partita: solo Titolari e Panchina (sotto, i titolari)
+	_inizia(c)
+	var cambi = load("res://scripts/partita/cambi_partita.gd").new()
+	var np := _apri("rosa", {"in_partita": true, "cambi": cambi, "carriera": c})
+	eq(np._viste(), ["titolari", "panchina"], "in partita niente tribuna")
+	np.find_children("TastoVista", "", true, false)[0].pressed.emit()
+	eq(np.vista, "panchina", "vista Panchina in partita")
+	eq(np._carte_panchina.size(), 11, "sotto, i titolari")
+	np.find_children("TastoVista", "", true, false)[0].pressed.emit()
+	eq(np.vista, "titolari", "e si torna al campo")
+	_finisci(np)
+	# Statistiche: nazionalità con la bandierina
+	_inizia(c)
+	var ns := _apri("rosa", {"sel": c.s.lineup[2], "statistiche": true})
+	check(ns._stat_velo != null and ns._stat_velo.find_children("RigaNazione", "", true, false).size() == 1, "statistiche: riga della nazionalità")
+	_finisci(ns)
+	return done()
+
+
 # Luis 2026-11-24: si modifica solo il campione creato all'inizio. Nella Rosa il tasto Aspetto c'è solo per lui;
 # l'editor non apre l'aspetto degli altri giocatori
 func test_aspetto_solo_del_campione() -> bool:

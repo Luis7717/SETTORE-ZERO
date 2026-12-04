@@ -324,8 +324,6 @@ msgstr "紧身"
 msgid "Aeroplano"
 msgstr "飞机"
 
-msgid "Africa"
-msgstr "非洲"
 
 msgid "Afro"
 msgstr "爆炸头"
@@ -474,8 +472,6 @@ msgstr "白银"
 msgid "Arial"
 msgstr "Arial"
 
-msgid "Asia, Oceania e America"
-msgstr "亚洲、大洋洲和美洲"
 
 msgid "Aspetto"
 msgstr "外观"
@@ -1347,11 +1343,7 @@ msgstr "异色瞳 蓝棕"
 msgid "Eterocromia verde e nocciola"
 msgstr "异色瞳 绿褐"
 
-msgid "Europa centrale"
-msgstr "中欧"
 
-msgid "Europa dell'Est"
-msgstr "东欧"
 
 msgid "F. Zanella"
 msgstr "F. Zanella"
@@ -1518,8 +1510,6 @@ msgstr "Fortitudo"
 msgid "Forza %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 msgstr "实力 %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 
-msgid "Francia e Belgio"
-msgstr "法国和比利时"
 
 msgid "Frangia"
 msgstr "刘海"
@@ -1785,8 +1775,6 @@ msgstr "插入禁区"
 msgid "Intervallo"
 msgstr "中场休息"
 
-msgid "Isole britanniche"
-msgstr "不列颠群岛"
 
 msgid "Istruzioni"
 msgstr "指令"
@@ -1932,8 +1920,6 @@ msgstr "Maxischermo"
 msgid "Medio"
 msgstr "中等"
 
-msgid "Mediterraneo e Medio Oriente"
-msgstr "地中海和中东"
 
 msgid "Menlo"
 msgstr "Menlo"
@@ -2064,8 +2050,6 @@ msgstr "不是重复卡"
 msgid "Nord"
 msgstr "Nord"
 
-msgid "Nord Europa"
-msgstr "北欧"
 
 msgid "Normale"
 msgstr "普通"
@@ -2349,8 +2333,6 @@ msgstr "传统门将"
 msgid "Portiere libero"
 msgstr "清道夫门将"
 
-msgid "Portogallo e Brasile"
-msgstr "葡萄牙和巴西"
 
 msgid "Possesso"
 msgstr "控球"
@@ -3051,8 +3033,6 @@ msgstr "插向对方边后卫与中卫之间。"
 msgid "Sud"
 msgstr "Sud"
 
-msgid "Sudamerica"
-msgstr "南美"
 
 msgid "Suola"
 msgstr "踩球"
@@ -4035,8 +4015,6 @@ msgstr "守门员：自动，或者你想自己扑救就选手动。"
 msgid "La lingua del gioco."
 msgstr "游戏语言。"
 
-msgid "La panchina: trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
-msgstr "替补席：把替补拖到首发球员上让他上场。左右滑动查看所有人。"
 
 msgid "La prossima partita ha il bordo giallo. Sopra ci sono i risultati di quelle giocate."
 msgstr "下一场比赛有黄色边框。上面是已经踢完的比赛结果。"
@@ -4190,3 +4168,216 @@ msgstr "再试一次：这里点<b>盘带</b>。"
 
 msgid "Riprova: qui tocca <b>Scatto</b>."
 msgstr "再试一次：这里点<b>冲刺</b>。"
+
+msgid "Albania"
+msgstr "阿尔巴尼亚"
+
+msgid "Algeria"
+msgstr "阿尔及利亚"
+
+msgid "Argentina"
+msgstr "阿根廷"
+
+msgid "Australia"
+msgstr "澳大利亚"
+
+msgid "Austria"
+msgstr "奥地利"
+
+msgid "Belgio"
+msgstr "比利时"
+
+msgid "Brasile"
+msgstr "巴西"
+
+msgid "Bulgaria"
+msgstr "保加利亚"
+
+msgid "Camerun"
+msgstr "喀麦隆"
+
+msgid "Colombia"
+msgstr "哥伦比亚"
+
+msgid "Corea del Sud"
+msgstr "韩国"
+
+msgid "Costa d'Avorio"
+msgstr "科特迪瓦"
+
+msgid "Croazia"
+msgstr "克罗地亚"
+
+msgid "Danimarca"
+msgstr "丹麦"
+
+msgid "Egitto"
+msgstr "埃及"
+
+msgid "Finlandia"
+msgstr "芬兰"
+
+msgid "Francia"
+msgstr "法国"
+
+msgid "Georgia"
+msgstr "格鲁吉亚"
+
+msgid "Germania"
+msgstr "德国"
+
+msgid "Ghana"
+msgstr "加纳"
+
+msgid "Giappone"
+msgstr "日本"
+
+msgid "Guinea"
+msgstr "几内亚"
+
+msgid "Inghilterra"
+msgstr "英格兰"
+
+msgid "Irlanda"
+msgstr "爱尔兰"
+
+msgid "Kenya"
+msgstr "肯尼亚"
+
+msgid "Libano"
+msgstr "黎巴嫩"
+
+msgid "Mali"
+msgstr "马里"
+
+msgid "Marocco"
+msgstr "摩洛哥"
+
+msgid "Messico"
+msgstr "墨西哥"
+
+msgid "Nigeria"
+msgstr "尼日利亚"
+
+msgid "Norvegia"
+msgstr "挪威"
+
+msgid "Polonia"
+msgstr "波兰"
+
+msgid "Portogallo"
+msgstr "葡萄牙"
+
+msgid "RD del Congo"
+msgstr "刚果（金）"
+
+msgid "Repubblica Ceca"
+msgstr "捷克"
+
+msgid "Romania"
+msgstr "罗马尼亚"
+
+msgid "Russia"
+msgstr "俄罗斯"
+
+msgid "Scozia"
+msgstr "苏格兰"
+
+msgid "Senegal"
+msgstr "塞内加尔"
+
+msgid "Serbia"
+msgstr "塞尔维亚"
+
+msgid "Sierra Leone"
+msgstr "塞拉利昂"
+
+msgid "Slovenia"
+msgstr "斯洛文尼亚"
+
+msgid "Stati Uniti"
+msgstr "美国"
+
+msgid "Svezia"
+msgstr "瑞典"
+
+msgid "Svizzera"
+msgstr "瑞士"
+
+msgid "Tunisia"
+msgstr "突尼斯"
+
+msgid "Turchia"
+msgstr "土耳其"
+
+msgid "Ucraina"
+msgstr "乌克兰"
+
+msgid "Ungheria"
+msgstr "匈牙利"
+
+msgid "Uruguay"
+msgstr "乌拉圭"
+
+msgid "Zambia"
+msgstr "赞比亚"
+
+msgid "%s convocato in panchina"
+msgstr "%s 已进入替补席"
+
+msgid "%s va in tribuna"
+msgstr "%s 进入看台"
+
+msgid "Dalla tribuna non si entra in campo: prima portalo in panchina"
+msgstr "看台球员不能上场：请先放到替补席"
+
+msgid "I convocati: solo loro possono entrare in partita."
+msgstr "替补名单：只有他们能在比赛中上场。"
+
+msgid "IN CAMPO"
+msgstr "场上"
+
+msgid "In panchina"
+msgstr "进替补席"
+
+msgid "In tribuna"
+msgstr "进看台"
+
+msgid "La panchina: i 12 convocati. Trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
+msgstr "替补席：12名替补。把替补拖到首发球员上让他上场。左右滑动查看全部。"
+
+msgid "Nessuno in tribuna: i giocatori nuovi arrivano qui quando la panchina è piena."
+msgstr "看台上没有人：替补席满员时新球员会来到这里。"
+
+msgid "Non convocati: trascinane uno sulla panchina qui sotto."
+msgstr "未入选：把一名球员拖到下方替补席。"
+
+msgid "Pacchetto [b]%s[/b] · rosa [b]%d[/b]"
+msgstr "卡包 [b]%s[/b] · 阵容 [b]%d[/b]"
+
+msgid "Panchina piena (massimo %d): trascinalo su uno della panchina"
+msgstr "替补席已满（最多%d人）：把他拖到替补席上的球员上"
+
+msgid "Questo tasto cambia la vista: Titolari, Panchina e Tribuna, dove stanno tutte le altre carte del club. Trascina uno della tribuna sulla panchina per convocarlo."
+msgstr "这个按钮切换视图：首发、替补席和看台（俱乐部的其他卡牌都在这里）。把看台上的球员拖到替补席即可让他入选。"
+
+msgid "Rosa %d"
+msgstr "阵容 %d"
+
+msgid "TRIBUNA"
+msgstr "看台"
+
+msgid "Titolari"
+msgstr "首发"
+
+msgid "Trascina uno della panchina su un titolare per il cambio."
+msgstr "把替补拖到首发球员上进行换人。"
+
+msgid "Trascinalo su uno della panchina"
+msgstr "把他拖到替补席上的球员上"
+
+msgid "Tribuna"
+msgstr "看台"
+
+msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d[/b]"
+msgstr "[color=#4aeb9f][b]%s[/b][/color] · 阵容 [b]%d[/b]"

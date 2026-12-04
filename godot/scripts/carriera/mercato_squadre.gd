@@ -192,7 +192,7 @@ static func offri(c: RefCounted, tid: String, i: int, soldi: int) -> Dictionary:
 		return {"esito": "", "prezzo": 0, "errore": "Giocatore non più disponibile"}
 	if trattativa(s, tid, i) != null:
 		return {"esito": "", "prezzo": 0, "errore": "Hai già fatto un'offerta oggi: riprova alla prossima giornata"}
-	var err := _puo_comprare(s, soldi)
+	var err := _puo_comprare(c, soldi)
 	if err != "":
 		return {"esito": "", "prezzo": 0, "errore": err}
 	var es := risposta(soldi, int(g.prezzo))
@@ -214,17 +214,17 @@ static func accetta_contro(c: RefCounted, tid: String, i: int) -> String:
 	var g: Variant = trova(c, tid, i)
 	if g == null:
 		return "Giocatore non più disponibile"
-	var err := _puo_comprare(c.s, int(tr.prezzo))
+	var err := _puo_comprare(c, int(tr.prezzo))
 	if err != "":
 		return err
 	_compra(c, g, int(tr.prezzo))
 	return ""
 
 
-static func _puo_comprare(s: Dictionary, soldi: int) -> String:
-	if s.squad.size() >= 24: # Carriera.SQUAD_MAX
+static func _puo_comprare(c: RefCounted, soldi: int) -> String:
+	if c.rosaPiena(): # Carriera.SQUAD_MAX, solo come il web (rosaInfinita falso)
 		return "Rosa al completo (massimo 24)"
-	if int(s.money) < soldi:
+	if int(c.s.money) < soldi:
 		return "Soldi insufficienti"
 	return ""
 
@@ -250,6 +250,7 @@ static func _compra(c: RefCounted, g: Dictionary, soldi: int) -> void:
 	s.ceduti[tid].append(int(g.i))
 	if s.get("trattative") is Dictionary:
 		s.trattative.erase(chiave(tid, int(g.i)))
+	c.nuovoInRosa(p.id) # in panchina se c'è posto, sennò in tribuna
 	c.ensureNums()
 	c.save()
 

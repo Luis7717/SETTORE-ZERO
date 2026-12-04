@@ -74,14 +74,16 @@ const CHAMP_LEVEL := 62
 const TEMPO_UN_MINUTO := 60      # s di un tempo (tempo1min)
 const SETTINGS_DEFAULT := {"half": 150, "diff": 1, "sound": true, "autoGk": false, "music": true, "vibra": true, "momenti": false, "gkManuale": false, "nomi": "tutti"}
 const ROUNDS := 18           # giornate di una stagione del web (10 squadre, andata e ritorno): giornate() = quelle vere
-const SQUAD_MAX := 24
+const SQUAD_MAX := 24        # rosa massima del web (solo con rosaInfinita falso, confronti col JS)
+## convocati in panchina (Luis 2026-12-04, carte infinite): come in Serie A e in Champions, 12 riserve
+const PANCHINA_MAX := 12
 const SQUAD_MIN := 14
 const MARKET_SIZE := 20
 const STAT_KEYS := ["vel", "fis", "dri", "tir", "dif", "pas", "por"]
 ## chiavi dello stato che ha solo la versione Godot (fase B): semeB = seme dei numeri casuali delle novità,
 ## forma/infortuni/progressi = per id del giocatore (testo), obiettivo = {stagione, div, tipo, posto}, rivale = id
 const CHIAVI_GODOT := ["semeB", "forma", "infortuni", "progressi", "obiettivo", "rivale", "stileAtt", "stileDif",
-	"voti", "progVoti", "metaStagione", "metaCpu", "ceduti", "trattative", "offerte", "inVendita", "piazzati", "pacchetti", "champions", "coppe", "tempo1min", "obiettivi"]
+	"voti", "progVoti", "metaStagione", "metaCpu", "ceduti", "trattative", "offerte", "inVendita", "piazzati", "pacchetti", "champions", "coppe", "tempo1min", "obiettivi", "panchina"]
 ## calci piazzati che la persona può affidare a un giocatore (s.piazzati: {chiave: id o null = automatico}):
 ## rigorista, punizioni lontane e vicine, angolo destro e sinistro (stesse chiavi del motore, SimMatch.PIAZZATI)
 const PIAZZATI := ["rig", "punL", "punV", "angD", "angS"]
@@ -110,6 +112,11 @@ var ruoli := true
 ## e quelle vecchie passano a 60 s una volta sola (s.tempo1min); poi la scelta nelle Impostazioni resta libera.
 ## false solo nei confronti col JS (test_carriera.gd), dove resta il 2:30 del web
 var tempo1min := true
+## carte infinite (Luis 2026-12-04: "aumenta gli spazi delle carte, rendili infiniti"): la rosa non ha più un
+## massimo, la panchina sono i PANCHINA_MAX convocati (s.panchina, chiave nuova: lista di id) e tutti gli altri
+## stanno in tribuna (non entrano in partita). false solo nei confronti col JS (test_carriera.gd): rosa di
+## SQUAD_MAX al massimo e panchina = tutti i non titolari, come il web
+var rosaInfinita := true
 static var nomi_web := false   # true solo nei confronti col JS (test_carriera.gd): nomi delle liste corte del web
 ## ruoli della rosa nuova, nell'ordine in cui create() genera i giocatori di ogni gruppo (i primi due sono i più forti)
 ## punti tolti a un terzino su un'ala (o un'ala da terzino) nella formazione automatica: mai, se c'è un altro
@@ -336,6 +343,7 @@ func completa(st: Dictionary) -> Dictionary:
 	if st.day >= giornate_di(st): # stagione finita ma non chiusa (salvataggio a metà): la si chiude adesso
 		endSeason()
 	novita()
+	panchinaIds() # salvataggi vecchi senza s.panchina: i migliori non titolari (_panchina_predefinita)
 	return st
 
 
@@ -388,7 +396,9 @@ func upgrade() -> void:
 	if s is Dictionary and s.get("squad") is Array:
 		ensureNums()
 		if s.get("lineup") is Array and s.lineup.size() > 0:
+			var prima: Array = s.lineup.duplicate()
 			tieniCampione() # salvataggi vecchi col campione in panchina
+			_panchina_dopo(prima)
 
 
 func ensureNums() -> void:
@@ -459,6 +469,7 @@ func create(name: String, kit: int, seme: int = -1) -> void:
 	if ruoli:
 		_rosa_nuova()
 	novita()
+	panchinaIds()
 	save()
 
 
@@ -696,6 +707,7 @@ func nextMatch() -> Variant:
 
 
 func autoLineup() -> void:
+	var prima: Array = (s.lineup as Array).duplicate() if s.get("lineup") is Array else []
 	var F: Array = FORMATIONS[s.formation]
 	var FR := ruoliPosti()
 	var used := {}
@@ -717,6 +729,7 @@ func autoLineup() -> void:
 	s.lineup = _sistema_posti(l, FR) if ruoli else l
 	schieraSani()
 	tieniCampione()
+	_panchina_dopo(prima)
 
 
 ## ruoli specifici: la scelta "il migliore posto per posto" lascia errori (l'esterno finito terzino e un mediano al
@@ -777,6 +790,7 @@ func _punti_posto(p: Dictionary, posto: String) -> float:
 
 ## dopo vendite e acquisti: riempie i buchi della formazione
 func fixLineup() -> void:
+	var prima: Array = (s.lineup as Array).duplicate()
 	var ids := {}
 	for p: Dictionary in s.squad:
 		ids[p.id] = true
@@ -806,9 +820,14 @@ func fixLineup() -> void:
 			used[best.id] = true
 	schieraSani()
 	tieniCampione()
+	_panchina_dopo(prima)
 
 
+## la panchina: i giocatori che possono entrare in partita (con rosaInfinita i convocati, al massimo PANCHINA_MAX;
+## come il web tutti i non titolari)
 func bench() -> Array:
+	if rosaInfinita:
+		return panchinaIds().map(func(id: Variant) -> Variant: return player(id))
 	var out: Array = []
 	for p: Dictionary in s.squad:
 		if not s.lineup.has(p.id):
@@ -817,14 +836,162 @@ func bench() -> Array:
 
 
 ## scambia due giocatori (titolare/titolare o titolare/panchina). Il campione non va in panchina (Luis 2026-11-24),
-## tranne in partita (in_partita: sostituzione dalla pausa; alla partita dopo torna titolare, tieniCampione)
+## tranne in partita (in_partita: sostituzione dalla pausa; alla partita dopo torna titolare, tieniCampione).
+## Con rosaInfinita chi è in tribuna non entra in campo: prima va convocato in panchina (convoca)
 func swap(a: int, b: int, in_partita := false) -> void:
 	if not canSwap(s.lineup, a, b) or entraInfortunato(a, b):
 		return
 	if not in_partita and campioneInPanchina(a, b):
 		return
+	if inTribuna(a) or inTribuna(b):
+		return
+	var prima: Array = s.lineup.duplicate()
 	s.lineup = swapLineup(s.lineup, a, b)
+	_panchina_dopo(prima) # chi esce dal campo prende il posto in panchina di chi è entrato
 	save()
+
+
+# ---------------------------------------------------------------- panchina e tribuna (Luis 2026-12-04)
+# "Aumenta gli spazi delle carte, rendili infiniti... in rosa un pulsante che fa lo switch tra rosa, panchina e
+# inventario": la rosa non ha limite (rosaInfinita), in partita vanno gli 11 titolari e i PANCHINA_MAX convocati
+# della panchina (s.panchina, lista di id), tutti gli altri sono in tribuna (il termine del calcio per chi non è
+# convocato). Si cambia nella Rosa: vista Panchina o Tribuna, trascinando o col tasto del pannello del giocatore.
+
+## id dei convocati in panchina, nell'ordine scelto: in rosa, non titolari, senza doppioni, al massimo
+## PANCHINA_MAX (chi è di troppo passa in tribuna). Salvataggio senza s.panchina: i migliori non titolari.
+## Come il web (rosaInfinita falso): tutti i non titolari
+func panchinaIds() -> Array:
+	if not s is Dictionary or not s.get("squad") is Array or not s.get("lineup") is Array:
+		return []
+	if not rosaInfinita:
+		return bench().map(func(p: Dictionary) -> Variant: return p.id)
+	if not s.get("panchina") is Array:
+		s["panchina"] = _panchina_predefinita()
+	var in_rosa := {}
+	for p: Dictionary in s.squad:
+		in_rosa[p.id] = true
+	var out: Array = []
+	for id: Variant in s.panchina:
+		if out.size() >= PANCHINA_MAX:
+			break
+		if JS.is_integer(id) and in_rosa.has(int(id)) and not s.lineup.has(int(id)) and not out.has(int(id)):
+			out.append(int(id))
+	s.panchina = out
+	return out
+
+
+## chi è in tribuna: in rosa, non titolare e non in panchina (come il web nessuno)
+func tribuna() -> Array:
+	if not rosaInfinita:
+		return []
+	var pan := panchinaIds()
+	return s.squad.filter(func(p: Dictionary) -> bool: return not s.lineup.has(p.id) and not pan.has(p.id))
+
+
+func inPanchina(id: Variant) -> bool:
+	return JS.is_integer(id) and panchinaIds().has(int(id))
+
+
+func inTribuna(id: Variant) -> bool:
+	return rosaInfinita and player(id) != null and not s.lineup.has(id) and not inPanchina(id)
+
+
+## panchina dei salvataggi vecchi (e della carriera nuova): un portiere di riserva e poi i non titolari migliori
+func _panchina_predefinita() -> Array:
+	var resto: Array = []
+	for i in s.squad.size():
+		var p: Dictionary = s.squad[i]
+		if not s.lineup.has(p.id):
+			resto.append([overall(p), i, p])
+	resto.sort_custom(func(x: Array, y: Array) -> bool: return x[0] > y[0] if x[0] != y[0] else x[1] < y[1])
+	var out: Array = []
+	for r: Array in resto:
+		if r[2].pos == "P":
+			out.append(r[2].id)
+			break
+	for r: Array in resto:
+		if out.size() >= PANCHINA_MAX:
+			break
+		if not out.has(r[2].id):
+			out.append(r[2].id)
+	return out
+
+
+## dopo un cambio dei titolari (prima = titolari di prima): chi è entrato in campo dalla panchina lascia il suo
+## posto a chi è uscito dal campo; chi esce ancora va in fondo alla panchina se c'è posto, sennò in tribuna
+func _panchina_dopo(prima: Array) -> void:
+	if not rosaInfinita or not s.get("panchina") is Array:
+		return
+	var uscite: Array = []
+	for id: Variant in prima:
+		if id != null and not s.lineup.has(id) and player(id) != null:
+			uscite.append(id)
+	var pan: Array = []
+	for id: Variant in s.panchina:
+		if s.lineup.has(id):
+			if not uscite.is_empty():
+				pan.append(uscite.pop_front())
+		else:
+			pan.append(id)
+	pan.append_array(uscite)
+	s.panchina = pan
+	panchinaIds()
+
+
+## un giocatore nuovo in rosa (pacchetto, mercato) va in panchina se c'è posto, sennò in tribuna
+func nuovoInRosa(id: Variant) -> void:
+	if not rosaInfinita or player(id) == null or s.lineup.has(id):
+		return
+	var pan := panchinaIds()
+	if pan.size() < PANCHINA_MAX and not pan.has(id):
+		pan.append(id)
+		s.panchina = pan
+
+
+## la rosa non ha più posto? (con rosaInfinita mai)
+func rosaPiena() -> bool:
+	return not rosaInfinita and s.squad.size() >= SQUAD_MAX
+
+
+## dalla tribuna alla panchina: "" se fatto, altrimenti il motivo (panchina piena)
+func convoca(id: Variant) -> String:
+	if player(id) == null:
+		return "Giocatore non trovato"
+	if not inTribuna(id): # già in campo o in panchina
+		return ""
+	var pan := panchinaIds()
+	if pan.size() >= PANCHINA_MAX:
+		return Lingua.t("Panchina piena (massimo %d): trascinalo su uno della panchina") % PANCHINA_MAX
+	pan.append(id)
+	s.panchina = pan
+	save()
+	return ""
+
+
+## dalla panchina alla tribuna; false se non era in panchina
+func mandaInTribuna(id: Variant) -> bool:
+	if not rosaInfinita or not inPanchina(id):
+		return false
+	var pan := panchinaIds()
+	pan.erase(int(id))
+	s.panchina = pan
+	save()
+	return true
+
+
+## scambia uno della panchina con uno della tribuna (quello della tribuna prende il posto in panchina); false se
+## non sono uno in panchina e uno in tribuna
+func scambiaRiserve(a: Variant, b: Variant) -> bool:
+	var pa := inPanchina(a)
+	if pa == inPanchina(b) or not (inTribuna(a) or inTribuna(b)):
+		return false
+	var dentro: Variant = a if pa else b
+	var fuori: Variant = b if pa else a
+	var pan := panchinaIds()
+	pan[pan.find(int(dentro))] = int(fuori)
+	s.panchina = pan
+	save()
+	return true
 
 
 # ---------------------------------------------------------------- mercato
@@ -854,7 +1021,7 @@ func buy(id: int) -> String:
 	if i < 0:
 		return "Giocatore non più disponibile"
 	var p: Dictionary = s.market[i]
-	if s.squad.size() >= SQUAD_MAX:
+	if rosaPiena():
 		return "Rosa al completo (massimo 24)"
 	if s.money < p.price:
 		return "Soldi insufficienti"
@@ -862,6 +1029,7 @@ func buy(id: int) -> String:
 	s.market.remove_at(i)
 	p.erase("price")
 	s.squad.append(p)
+	nuovoInRosa(p.id)
 	ensureNums()
 	save()
 	return ""
@@ -1504,7 +1672,9 @@ func tieniCampione() -> bool:
 			break
 	if best < 0:
 		return false
+	var prima: Array = s.lineup.duplicate()
 	s.lineup[best] = ch.id
+	_panchina_dopo(prima) # chi lascia il posto al campione prende il suo posto in panchina
 	return true
 
 
@@ -1513,6 +1683,7 @@ func schieraSani() -> Array:
 	var cambi: Array = []
 	if not _ha_infortunati():
 		return cambi
+	var prima: Array = s.lineup.duplicate()
 	var FR := ruoliPosti()
 	for i in s.lineup.size():
 		var id: Variant = s.lineup[i]
@@ -1531,6 +1702,7 @@ func schieraSani() -> Array:
 			var fuori: Variant = player(id)
 			cambi.append({"fuori": fuori.name if fuori != null else "?", "dentro": best.name})
 			s.lineup[i] = best.id
+	_panchina_dopo(prima) # l'infortunato prende il posto in panchina di chi è entrato
 	return cambi
 
 
@@ -1538,8 +1710,10 @@ func schieraSani() -> Array:
 ## stanco (energia iniziale `energy0` del motore) e le statistiche tengono conto del fisico (fisico.gd).
 ## I giocatori sono copie: lo stato della carriera non cambia.
 func squadraPartita() -> Dictionary:
+	var prima: Array = s.lineup.duplicate()
 	schieraSani()
 	tieniCampione() # sostituito nella partita prima: torna titolare
+	_panchina_dopo(prima)
 	var t := myMatchTeam()
 	var gioc: Array = []
 	for p: Variant in t.players:
@@ -1694,6 +1868,7 @@ func caricaSlot(k: int) -> bool:
 		return false
 	var x: Dictionary = sl[k]
 	_migra_istruzioni()
+	var prima: Array = s.lineup.duplicate()
 	var f := str(x.formation)
 	s.formation = f
 	s["stileAtt"] = Stili.valido_att(x.get("stileAtt"))
@@ -1710,6 +1885,7 @@ func caricaSlot(k: int) -> bool:
 		autoLineup()   # slot di un modulo tolto: i titolari del vecchio modulo non stanno nei posti nuovi
 	else:
 		fixLineup() # chi non è più in rosa (o è infortunato) → il migliore per quel posto; il campione resta titolare
+	_panchina_dopo(prima) # i titolari di prima che restano fuori vanno in panchina (se c'è posto)
 	var pz: Variant = x.get("piazzati")
 	if pz is Dictionary:
 		s["piazzati"] = (pz as Dictionary).duplicate()

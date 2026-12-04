@@ -8,11 +8,11 @@ const POT := "res://lingue/testi.pot"
 const CARTELLE := ["res://scripts/", "res://sim/"]
 # file che non scrivono niente a schermo per chi gioca (prove, strumenti di sviluppo)
 const SALTA_FILE := ["app_prove.gd", "prova_campo.gd", "estrai.gd", "lingua.gd", "cartelloni.gd", "maxischermo.gd", "bandiere.gd",
-	"pubblico.gd", "disegno_svg.gd", "svg.gd", "icone.gd"]
+	"pubblico.gd", "disegno_svg.gd", "svg.gd", "icone.gd", "bandiera.gd"]
 # liste di nomi inventati (persone, città, squadre): restano uguali in tutte le lingue
 const SALTA_CONST := {"carriera.gd": ["NOMI", "COGNOMI", "PRE", "TOWN", "TOWN2", "KITS"], "champions.gd": ["CITTA", "PRE"]}
 # file dove si traduce solo il contenuto di queste costanti
-const SOLO_CONST := {"nomi_calciatori.gd": ["ZONE"]}
+const SOLO_CONST := {"nomi_calciatori.gd": [], "nazioni.gd": ["NAZIONI"]}
 # sigle di ruoli e gruppi: corte, a volte nelle chiavi dei dizionari, si traducono sempre
 const SIGLE := ["P", "POR", "DIF", "CEN", "ATT", "TD", "TS", "DC", "CDC", "CC", "ED", "ES", "COC", "AD", "AS"]
 # righe di debug: le stringhe lì non si traducono

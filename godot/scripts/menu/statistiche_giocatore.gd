@@ -1,5 +1,5 @@
 # Statistiche dettagliate di un giocatore "come su FIFA" (Luis 2026-11-25). Velo scuro su tutto lo schermo con un
-# riquadro: in alto faccia, nome, ruolo, età e valutazione (×  per chiudere); sotto, in una lista che scorre col
+# riquadro: in alto faccia, nome, ruolo, età, nazionalità con la bandierina e valutazione (×  per chiudere); sotto, in una lista che scorre col
 # dito, i gruppi in 2 colonne: VELOCITÀ, TIRO, PASSAGGI, DRIBBLING, DIFESA, FISICO (il portiere ha PORTIERE per
 # primo). Ogni gruppo: arco col valore grande (la statistica grande = media delle sue sotto-statistiche,
 # sim/sottostat.gd) e sotto le sotto-statistiche con nome, numero e barretta (verde ≥ 70, gialla 50-69, rossa
@@ -12,6 +12,7 @@ const T := preload("res://scripts/menu/tema_menu.gd")
 const U := preload("res://scripts/menu/ui.gd")
 const D := preload("res://scripts/menu/menu_dati.gd")
 const Sotto := preload("res://sim/sottostat.gd")
+const Nazioni := preload("res://scripts/carriera/nazioni.gd")
 
 const ORDINE := ["vel", "tir", "pas", "dri", "dif", "fis"]
 const ORDINE_PORTIERE := ["por", "vel", "tir", "pas", "dri", "dif", "fis"]
@@ -101,6 +102,7 @@ static func _testa(p: Dictionary, ovr: int, colori: Array, k1: int, chiudi: Call
 	var r2 := D.ruolo2_di(p) # ruolo per esteso e seconda scelta in testa (Luis 2026-11-26)
 	var info := Lingua.t("%s%s · %d anni") % [D.ruolo_nome(D.ruolo_di(p)), "" if r2 == "" else Lingua.t(" · 2ª scelta %s") % r2, int(p.get("age", 0))]
 	nm.add_child(U.corto(info, 12, T.DIM, T.PESO_MEDIO))
+	nm.add_child(riga_nazione(p, 12))   # nazionalità con la bandierina (Luis 2026-12-04)
 	testa.add_child(nm)
 	testa.add_child(U.valutazione(ovr, D.ovr_cls(ovr)))
 	var x := U.bottone("×", "Chiudi", chiudi, 38)
@@ -108,6 +110,19 @@ static func _testa(p: Dictionary, ovr: int, colori: Array, k1: int, chiudi: Call
 	x.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	testa.add_child(x)
 	return testa
+
+
+## riga con la bandierina e il nome della nazione del giocatore (anche nel pannello della Rosa)
+static func riga_nazione(p: Dictionary, dim: float) -> Control:
+	var naz := Nazioni.di(p)
+	var riga := U.hbox(6)
+	riga.name = "RigaNazione"
+	riga.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	riga.add_child(MenuBandiera.nodo(naz, dim * 1.5, dim))
+	var l := U.corto(Lingua.t(naz), dim, T.DIM, T.PESO_FORTE)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	riga.add_child(l)
+	return riga
 
 
 # un gruppo: arco col valore grande, nome del gruppo, poi una riga per sotto-statistica

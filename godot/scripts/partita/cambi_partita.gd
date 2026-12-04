@@ -1,7 +1,8 @@
 # Cambi a partita in corso (Luis 2026-11-24: "nella pausa si deve poter modificare la rosa, formazione e tattiche").
 # Dalla pausa (o dall'intervallo) il tasto "Rosa e tattica" apre la Rosa del menu in modo partita (rosa.gd con
 # {"in_partita": true, "cambi": questo oggetto}). Qui solo la logica, niente nodi (tests/test_cambi_partita.gd):
-# - regole: al massimo MAX_CAMBI sostituzioni (titolare ⇄ panchina) a partita, intervallo compreso; chi è uscito non
+# - regole: al massimo MAX_CAMBI sostituzioni (titolare ⇄ panchina, solo coi convocati: chi è in tribuna non entra,
+#   Carriera.swap) a partita, intervallo compreso; chi è uscito non
 #   rientra; l'espulso non si sostituisce e non si sposta. Scambi tra titolari, formazione e stili: liberi;
 # - formazione nuova in partita: gli stessi 11 ridistribuiti nei posti nuovi (formazione_stessi_11), non autoLineup
 #   (che farebbe entrare gente dalla panchina);
@@ -70,16 +71,16 @@ static func gioco_fermo(m: Object) -> bool:
 
 ## ricorda la squadra della carriera com'è nel motore (da chiamare a cambi non in attesa, all'apertura della Rosa)
 ## campi della carriera fotografati prima della partita e rimessi alla fine (istruzioni per giocatore dei salvataggi
-## vecchi, istruzioni dei posti dei moduli, calci piazzati)
-const CAMPI_PRIMA := ["istruzioni", "istrModuli", "piazzati"]
+## vecchi, istruzioni dei posti dei moduli, calci piazzati, convocati in panchina)
+const CAMPI_PRIMA := ["istruzioni", "istrModuli", "piazzati", "panchina"]
 ## fotografia della squadra prima della partita (titolari, modulo, stili, istruzioni, calci piazzati)
 func ricorda_prima(c: Object) -> void:
 	var s: Dictionary = c.s
 	prima = {"lineup": (s.lineup as Array).duplicate(), "formation": str(s.formation), "stileAtt": c.stileAtt(),
 		"stileDif": c.stileDif(), "campi": {}}
 	for k: String in CAMPI_PRIMA:
-		if s.get(k) is Dictionary:
-			prima.campi[k] = (s[k] as Dictionary).duplicate(true)
+		if s.get(k) is Dictionary or s.get(k) is Array:
+			prima.campi[k] = s[k].duplicate(true)
 
 
 ## fine partita: la carriera torna com'era prima della partita (quello cambiato nella pausa valeva solo lì) e si salva
@@ -93,7 +94,7 @@ func ripristina(c: Object) -> void:
 	s.formation = prima.formation
 	for k: String in CAMPI_PRIMA:
 		if prima.campi.has(k):
-			s[k] = (prima.campi[k] as Dictionary).duplicate(true)
+			s[k] = prima.campi[k].duplicate(true)
 		else:
 			s.erase(k)
 	c.setStili(prima.stileAtt, prima.stileDif) # salva

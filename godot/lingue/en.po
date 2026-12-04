@@ -324,8 +324,6 @@ msgstr "Tight"
 msgid "Aeroplano"
 msgstr "Airplane"
 
-msgid "Africa"
-msgstr "Africa"
 
 msgid "Afro"
 msgstr "Afro"
@@ -474,8 +472,6 @@ msgstr "Silver"
 msgid "Arial"
 msgstr "Arial"
 
-msgid "Asia, Oceania e America"
-msgstr "Asia, Oceania and the Americas"
 
 msgid "Aspetto"
 msgstr "Appearance"
@@ -1347,11 +1343,7 @@ msgstr "Heterochromia blue and brown"
 msgid "Eterocromia verde e nocciola"
 msgstr "Heterochromia green and hazel"
 
-msgid "Europa centrale"
-msgstr "Central Europe"
 
-msgid "Europa dell'Est"
-msgstr "Eastern Europe"
 
 msgid "F. Zanella"
 msgstr "F. Zanella"
@@ -1518,8 +1510,6 @@ msgstr "Fortitudo"
 msgid "Forza %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 msgstr "Strength %d → [font_size=20][color=%s][b]%d[/b][/color][/font_size]"
 
-msgid "Francia e Belgio"
-msgstr "France and Belgium"
 
 msgid "Frangia"
 msgstr "Fringe"
@@ -1785,8 +1775,6 @@ msgstr "Late runs into the box"
 msgid "Intervallo"
 msgstr "Half time"
 
-msgid "Isole britanniche"
-msgstr "British Isles"
 
 msgid "Istruzioni"
 msgstr "Instructions"
@@ -1932,8 +1920,6 @@ msgstr "Big screen"
 msgid "Medio"
 msgstr "Average"
 
-msgid "Mediterraneo e Medio Oriente"
-msgstr "Mediterranean and Middle East"
 
 msgid "Menlo"
 msgstr "Menlo"
@@ -2064,8 +2050,6 @@ msgstr "Not a duplicate"
 msgid "Nord"
 msgstr "Nord"
 
-msgid "Nord Europa"
-msgstr "Northern Europe"
 
 msgid "Normale"
 msgstr "Normal"
@@ -2349,8 +2333,6 @@ msgstr "Traditional keeper"
 msgid "Portiere libero"
 msgstr "Sweeper keeper"
 
-msgid "Portogallo e Brasile"
-msgstr "Portugal and Brazil"
 
 msgid "Possesso"
 msgstr "Possession"
@@ -3051,8 +3033,6 @@ msgstr "Runs into the gap between the opposing full-back and center-back."
 msgid "Sud"
 msgstr "Sud"
 
-msgid "Sudamerica"
-msgstr "South America"
 
 msgid "Suola"
 msgstr "Sole roll"
@@ -4035,8 +4015,6 @@ msgstr "The goalkeeper: automatic, or manual if you want to save shots yourself.
 msgid "La lingua del gioco."
 msgstr "The game's language."
 
-msgid "La panchina: trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
-msgstr "The bench: drag a substitute onto a starter to put him in. Scroll sideways to see them all."
 
 msgid "La prossima partita ha il bordo giallo. Sopra ci sono i risultati di quelle giocate."
 msgstr "The next match has a yellow border. Above it are the results of the ones already played."
@@ -4190,3 +4168,216 @@ msgstr "Try again: here you tap <b>Dribble</b>."
 
 msgid "Riprova: qui tocca <b>Scatto</b>."
 msgstr "Try again: here you tap <b>Sprint</b>."
+
+msgid "Albania"
+msgstr "Albania"
+
+msgid "Algeria"
+msgstr "Algeria"
+
+msgid "Argentina"
+msgstr "Argentina"
+
+msgid "Australia"
+msgstr "Australia"
+
+msgid "Austria"
+msgstr "Austria"
+
+msgid "Belgio"
+msgstr "Belgium"
+
+msgid "Brasile"
+msgstr "Brazil"
+
+msgid "Bulgaria"
+msgstr "Bulgaria"
+
+msgid "Camerun"
+msgstr "Cameroon"
+
+msgid "Colombia"
+msgstr "Colombia"
+
+msgid "Corea del Sud"
+msgstr "South Korea"
+
+msgid "Costa d'Avorio"
+msgstr "Ivory Coast"
+
+msgid "Croazia"
+msgstr "Croatia"
+
+msgid "Danimarca"
+msgstr "Denmark"
+
+msgid "Egitto"
+msgstr "Egypt"
+
+msgid "Finlandia"
+msgstr "Finland"
+
+msgid "Francia"
+msgstr "France"
+
+msgid "Georgia"
+msgstr "Georgia"
+
+msgid "Germania"
+msgstr "Germany"
+
+msgid "Ghana"
+msgstr "Ghana"
+
+msgid "Giappone"
+msgstr "Japan"
+
+msgid "Guinea"
+msgstr "Guinea"
+
+msgid "Inghilterra"
+msgstr "England"
+
+msgid "Irlanda"
+msgstr "Ireland"
+
+msgid "Kenya"
+msgstr "Kenya"
+
+msgid "Libano"
+msgstr "Lebanon"
+
+msgid "Mali"
+msgstr "Mali"
+
+msgid "Marocco"
+msgstr "Morocco"
+
+msgid "Messico"
+msgstr "Mexico"
+
+msgid "Nigeria"
+msgstr "Nigeria"
+
+msgid "Norvegia"
+msgstr "Norway"
+
+msgid "Polonia"
+msgstr "Poland"
+
+msgid "Portogallo"
+msgstr "Portugal"
+
+msgid "RD del Congo"
+msgstr "DR Congo"
+
+msgid "Repubblica Ceca"
+msgstr "Czech Republic"
+
+msgid "Romania"
+msgstr "Romania"
+
+msgid "Russia"
+msgstr "Russia"
+
+msgid "Scozia"
+msgstr "Scotland"
+
+msgid "Senegal"
+msgstr "Senegal"
+
+msgid "Serbia"
+msgstr "Serbia"
+
+msgid "Sierra Leone"
+msgstr "Sierra Leone"
+
+msgid "Slovenia"
+msgstr "Slovenia"
+
+msgid "Stati Uniti"
+msgstr "United States"
+
+msgid "Svezia"
+msgstr "Sweden"
+
+msgid "Svizzera"
+msgstr "Switzerland"
+
+msgid "Tunisia"
+msgstr "Tunisia"
+
+msgid "Turchia"
+msgstr "Turkey"
+
+msgid "Ucraina"
+msgstr "Ukraine"
+
+msgid "Ungheria"
+msgstr "Hungary"
+
+msgid "Uruguay"
+msgstr "Uruguay"
+
+msgid "Zambia"
+msgstr "Zambia"
+
+msgid "%s convocato in panchina"
+msgstr "%s called up to the bench"
+
+msgid "%s va in tribuna"
+msgstr "%s goes to the stands"
+
+msgid "Dalla tribuna non si entra in campo: prima portalo in panchina"
+msgstr "Players in the stands can't come on: move him to the bench first"
+
+msgid "I convocati: solo loro possono entrare in partita."
+msgstr "The called-up players: only they can come on in a match."
+
+msgid "IN CAMPO"
+msgstr "ON THE PITCH"
+
+msgid "In panchina"
+msgstr "To the bench"
+
+msgid "In tribuna"
+msgstr "To the stands"
+
+msgid "La panchina: i 12 convocati. Trascina un panchinaro su un titolare per farlo giocare. Scorri di lato per vederli tutti."
+msgstr "The bench: the 12 called-up players. Drag a substitute onto a starter to put him in. Scroll sideways to see them all."
+
+msgid "Nessuno in tribuna: i giocatori nuovi arrivano qui quando la panchina è piena."
+msgstr "Nobody in the stands: new players land here when the bench is full."
+
+msgid "Non convocati: trascinane uno sulla panchina qui sotto."
+msgstr "Not called up: drag one onto the bench below."
+
+msgid "Pacchetto [b]%s[/b] · rosa [b]%d[/b]"
+msgstr "[b]%s[/b] pack · squad [b]%d[/b]"
+
+msgid "Panchina piena (massimo %d): trascinalo su uno della panchina"
+msgstr "Bench full (max %d): drag him onto someone on the bench"
+
+msgid "Questo tasto cambia la vista: Titolari, Panchina e Tribuna, dove stanno tutte le altre carte del club. Trascina uno della tribuna sulla panchina per convocarlo."
+msgstr "This button switches the view: Starters, Bench and Stands, where all the other club cards are. Drag a player from the stands onto the bench to call him up."
+
+msgid "Rosa %d"
+msgstr "Squad %d"
+
+msgid "TRIBUNA"
+msgstr "STANDS"
+
+msgid "Titolari"
+msgstr "Starters"
+
+msgid "Trascina uno della panchina su un titolare per il cambio."
+msgstr "Drag a bench player onto a starter to substitute."
+
+msgid "Trascinalo su uno della panchina"
+msgstr "Drag him onto someone on the bench"
+
+msgid "Tribuna"
+msgstr "Stands"
+
+msgid "[color=#4aeb9f][b]%s[/b][/color] · rosa [b]%d[/b]"
+msgstr "[color=#4aeb9f][b]%s[/b][/color] · squad [b]%d[/b]"
