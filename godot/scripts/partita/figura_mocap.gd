@@ -17,16 +17,25 @@
 #     della clip, altrimenti resta il tuffo calcolato; la clip parte poco prima dello slancio (a velocità vera, così
 #     i piedi non scivolano mentre il motore sposta il portiere) e arriva al punto più lontano quando il tuffo del
 #     motore è a pieno (TUFFO_PIENO);
-#   - calcio (p.kickAnim che riparte): passaggio a terra = piatto, alto = collo, tiro = collo o rigore1/2, rigore =
-#     rigore1/2, rimessa = rimessa; la clip parte esattamente dal fotogramma del contatto (il pallone parte adesso)
-#     e il corpo si gira verso dove va il pallone. Piede: destro, mancino un giocatore su cinque (fisso per nome);
-#     colpo di testa = posa calcolata;
+#   - calcio (p.kickAnim che riparte): lo stile lo dice il calcio del motore (mosse/calcio_posa.gd stile_calcio):
+#     passaggio a terra = piatto, lancio e cross = collo, tiro dritto = collo, tiro a giro = collo mescolato col
+#     piatto (mc_mix), rasoterra = piatto, al volo = collo con la gamba alzata, rigore = rigore1/2, rimessa =
+#     rimessa; il pallone parte adesso, quindi la clip è sul fotogramma del contatto e il corpo si gira verso dove va
+#     il pallone; i ritocchi della postura per stile li mette figura.gd (calcio_posa.gd ritocchi). Piede: destro,
+#     mancino un giocatore su cinque (fisso per nome); colpo di testa = posa calcolata;
+#   - carica (Luis 2026-12-04, "migliora le animazioni di tiro"): quando si sa che un calcio sta per partire la clip
+#     parte prima del contatto, così si vedono l'ultimo passo, il piede d'appoggio e la gamba caricata: col dito che
+#     disegna dal pallone (ctx.carica, messo da gioco.gd: il calcio parte quando si alza il dito, quindi la clip si
+#     ferma con la gamba carica, CARICA_FERMA prima del contatto, e aspetta), nella rincorsa dei calci da fermo
+#     (restart.pend: arrivo stimato dalla distanza) e nel calcio di prima (pallone in arrivo al compagno, m.queued);
+#     quando il motore calcia la clip va sul contatto: piede sul pallone nel fotogramma in cui il pallone parte;
 #   - rimessa: chi batte prende il pallone e lo tiene sopra la testa (avanti e indietro nel tratto "presa") finché
 #     il motore non lancia, poi parte dal rilascio; intanto il pallone sta tra le mani (pallone_in_mano);
 #   - difesa1/2 in loop per chi è vicino al portatore avversario, lo guarda e va piano (peso che cala con la velocità).
 extends RefCounted
 
 const Coord := preload("res://scripts/coord.gd")
+const CalcioPosa := preload("mosse/calcio_posa.gd")
 const LIB_PATH := "res://assets/mocap/mocap.res"
 const LIB_NOME := &"mocap"
 
@@ -34,9 +43,27 @@ const P_PESO := &"parameters/mocap/blend_amount"
 const P_CLIP := &"parameters/mc_clip/transition_request"
 const P_SEEK := &"parameters/mc_seek/seek_request"
 const P_TS := &"parameters/mc_ts/scale"
+const P_CLIP2 := &"parameters/mc_clip2/transition_request"   # seconda clip (piatto) mescolata col collo nel tiro a giro
+const P_SEEK2 := &"parameters/mc_seek2/seek_request"
+const P_MIX := &"parameters/mc_mix/blend_amount"
+const MIX_CLIP := ["piatto_dx", "piatto_sx"]   # clip che possono stare nella seconda catena
 
 const ENTRA := 0.12            # s: la clip arriva a peso pieno
-const ENTRA_CALCIO := 0.05     # s: nel calcio si entra quasi subito (il pallone parte adesso)
+const ENTRA_CALCIO := 0.02     # s: calcio dopo la carica: si entra subito (il pallone parte adesso); senza carica
+                               # la clip è subito a peso pieno e figura.gd porta dolce il corpo (INERZIA_CALCIO) ma non
+                               # la gamba che calcia: piede sul pallone nel fotogramma in cui parte
+const CARICA_DA := 0.26        # s prima del contatto: da qui parte la clip nella carica (stacco del piede che calcia,
+                               # ultimo passo e slancio indietro: 0,11 + 0,07 + 0,07 s nel collo pieno, Langhout 2015)
+const CARICA_FERMA := 0.07     # s prima del contatto: gamba carica (ginocchio piegato al massimo), qui aspetta il dito
+const ARRIVA_PRIMA := 0.012    # s: a tempo (rincorsa, di prima) la clip punta a questo poco prima del contatto e lì
+                               # aspetta il calcio (se arriva un attimo dopo, il piede è già quasi sul pallone)
+const ENTRA_CARICA := 0.1      # s: la carica entra sopra la corsa
+const CARICA_VA := 0.12        # s senza più carica né calcio: la clip esce
+const CARICA_V := 1.5          # m/s: col dito la gamba resta carica solo se il portatore è quasi fermo (punizione,
+                               # angolo, palla protetta): di corsa una posa ferma scivolerebbe sul campo, e resta la corsa
+const ANTICIPA := 0.6          # s: stima d'arrivo sotto la quale parte la clip (rincorsa, calcio di prima)
+const TS_MIN := 0.35           # velocità della clip nella carica a tempo (per arrivare al contatto col calcio)
+const TS_MAX := 2.5
 const ESCE := 0.25             # s: uscita dolce verso fermo/corsa
 const REAZ_ESCE := 0.08        # s: uscita veloce quando parte una coreografia del dribbling (mosse/coreo.gd)
 const XFADE := 0.08            # s: passaggio tra due clip mocap
@@ -45,12 +72,13 @@ const NEAR_BALL := 2.2
 const CALCIO_CORSA := 3.5      # m/s: dopo il contatto, se il motore lo fa già correre così, la clip esce prima
 const CALCIO_DOPO := 0.35      # s di clip dopo il contatto prima di poter uscire per la corsa
 const YAW_MAX := 1.7           # rad: al massimo si gira così verso il pallone calciato
-# tiro di precisione (Luis 2026-12-01: "se è di collo, dritto e potente, o se è di precisione, piede di piatto"):
-# rasoterra (in volo sotto TIRO_PIATTO_VH m/s verso l'alto) o a giro (effetto sopra TIRO_PIATTO_CURL m/s²) = piatto
-const TIRO_PIATTO_VH := 0.3
-const TIRO_PIATTO_CURL := 0.5
-const TIRO_GIRATO := deg_to_rad(90.0) # tiro col corpo girato più di così rispetto al pallone (2026-11-25): niente collo
-                              # pieno, un tocco di piatto (il motore lo fa debole e impreciso, sim/base.gd GIRATA_*)
+const YAW_CONTATTO := 0.35     # parte del giro verso il pallone già fatta al contatto: il piede deve essere sul
+                               # pallone (girando tutto il corpo intorno al centro il piede andava fino a 0,8 m più in
+                               # là nei passaggi di lato); il resto lo fa l'accompagnamento, in YAW_GIRA_S
+const YAW_GIRA_S := 0.25
+const CAMBIA_PIEDE_S := 0.2     # s al contatto: fin qui nella carica a tempo il piede si può ancora cambiare
+const LATO_PIEDE := 0.3         # m: pallone più di lato di così = calcia col piede di quel lato (_scegli_piede)
+# stile del calcio (piatto, collo, giro, ...): mosse/calcio_posa.gd stile_calcio
 const ESULTA_RAGGIO := 14.0    # m dal marcatore
 const ESULTA_COMPAGNI := 3
 const TUFFO_PIENO := 0.35      # s: il tuffo calcolato del motore è a pieno dopo questo tempo (figura.gd: p.t / 0.35)
@@ -80,6 +108,7 @@ var tipo := ""                 # esulta, parata, calcio, presa (rimessa in attes
 var t := 0.0                   # tempo nella clip (s)
 var peso := 0.0                # peso attuale (0..1)
 var yaw := 0.0                 # rad: giro del corpo verso il pallone calciato
+var _yaw_calcio := 0.0         # rad: giro del corpo a fine accompagnamento (verso il pallone calciato)
 
 var _fig                       # figura.gd (dinamico: serve pos_corpo, corpo, _gcache)
 var _albero: AnimationTree
@@ -87,15 +116,22 @@ var _bersaglio := 0.0
 var _entra := ENTRA
 var _ts := 1.0
 var _dur := 0.0
-var _scritto := PackedFloat32Array([-1.0, -9.0])   # peso e velocità scritti nell'albero
+var _scritto := PackedFloat32Array([-1.0, -9.0, -1.0])   # peso, velocità e miscela scritti nell'albero
 var _kick_prima := 0.0
 var _stato_prima := "play"
 var _gol_visto := -1
 var _ripresa := ""             # tipo della ripresa di cui questa figura è il battitore (fotogramma prima)
-var _piede := ""
+var _piede := ""               # piede del calcio in corso
+var _preferito := ""           # piede preferito (fisso per nome): si cambia solo col pallone ben di lato (_scegli_piede)
 var _n_calci := 0
 var _mano := 0.0               # peso del pallone tra le mani (rimessa)
 var _contatto := 0.0
+var stile := ""                # stile del calcio (calcio_posa.gd): collo, giro, piatto, rasoterra, lancio, volo, rigore
+var salita := 0.0              # rad: angolo del pallone calciato sopra l'orizzonte (ritocchi del collo)
+var hv := 0.0                  # m del modello: altezza del centro del pallone al volo
+var secco := false             # calcio partito senza carica (figura.gd: inerzia corta)
+var _mix := 0.0                # peso della seconda clip (piatto nel tiro a giro)
+var _senza_carica := 0.0       # s da quando la carica non c'è più
 
 
 ## a fine programma (Uscita.libera_cache_grafiche): lascia la libreria delle clip (si ricarica se serve ancora)
@@ -161,8 +197,30 @@ static func estendi_albero(t: AnimationNodeBlendTree, sorgente: StringName) -> v
 		x += 150.0
 	t.add_node("mc_seek", AnimationNodeTimeSeek.new(), Vector2(1000, 600))
 	t.connect_node("mc_seek", 0, "mc_clip")
+	# seconda catena (solo le clip di MIX_CLIP): mescolata sopra la prima nel tiro a giro (mc_mix), stesso tempo
+	var tr2 := AnimationNodeTransition.new()
+	tr2.xfade_time = XFADE
+	tr2.allow_transition_to_self = true
+	var k := 0
+	for n: String in MIX_CLIP:
+		if not _lib.has_animation(n):
+			continue
+		tr2.add_input(n)
+		tr2.set_input_reset(k, false)
+		var a2 := AnimationNodeAnimation.new()
+		a2.animation = String(LIB_NOME) + "/" + n
+		t.add_node("mc2_" + n, a2, Vector2(x + k * 150.0, 900))
+		k += 1
+	t.add_node("mc_clip2", tr2, Vector2(800, 900))
+	for i in k:
+		t.connect_node("mc_clip2", i, "mc2_" + String(tr2.get_input_name(i)))
+	t.add_node("mc_seek2", AnimationNodeTimeSeek.new(), Vector2(1000, 900))
+	t.connect_node("mc_seek2", 0, "mc_clip2")
+	t.add_node("mc_mix", AnimationNodeBlend2.new(), Vector2(1100, 700))
+	t.connect_node("mc_mix", 0, "mc_seek")
+	t.connect_node("mc_mix", 1, "mc_seek2")
 	t.add_node("mc_ts", AnimationNodeTimeScale.new(), Vector2(1200, 600))
-	t.connect_node("mc_ts", 0, "mc_seek")
+	t.connect_node("mc_ts", 0, "mc_mix")
 	t.add_node("mocap", AnimationNodeBlend2.new(), Vector2(1400, 300))
 	t.disconnect_node("output", 0)
 	t.connect_node("mocap", 0, sorgente)
@@ -189,8 +247,9 @@ func aggiorna(p: Object, dt: float, ctx: Dictionary) -> float:
 		return 0.0
 	var m: Object = ctx.get("m")
 	var b: Object = ctx.get("ball")
-	if _piede == "":
-		_piede = "sx" if absi(hash(str(p.team) + ":" + str(p.name))) % 5 == 0 else "dx"
+	if _preferito == "":
+		_preferito = "sx" if absi(hash(str(p.team) + ":" + str(p.name))) % 5 == 0 else "dx"
+		_piede = _preferito
 	var st: String = p.state
 	var calcio_nuovo: bool = p.kickAnim > _kick_prima + 0.05
 	_kick_prima = p.kickAnim
@@ -226,12 +285,18 @@ func aggiorna(p: Object, dt: float, ctx: Dictionary) -> float:
 			_ferma()
 		elif t >= _contatto:
 			_imposta_ts(1.0)
+	# ---- carica: il calcio sta per partire (dito che disegna, rincorsa, calcio di prima)
+	if not calcio_nuovo and (tipo == "" or tipo == "difesa" or tipo == "carica"):
+		_carica(p, m, b, ctx, dt)
 	# ---- calcio
 	if calcio_nuovo and tipo != "esulta" and tipo != "parata":
 		var testa: bool = b != null and Vector2(b.x - p.x, b.y - p.y).length() < NEAR_BALL and b.h > HEAD_H
 		if not testa:
 			_calcio(p, b, ripresa_prima)
+		elif tipo == "carica":
+			_ferma()
 	if tipo == "calcio":
+		yaw = _yaw_calcio * lerpf(YAW_CONTATTO, 1.0, smoothstep(0.0, YAW_GIRA_S, t - _contatto))
 		var v := sqrt(p.vx * p.vx + p.vy * p.vy)
 		if t >= _dur - ESCE or (t > _contatto + CALCIO_DOPO and v > CALCIO_CORSA):
 			_ferma()
@@ -249,6 +314,8 @@ func aggiorna(p: Object, dt: float, ctx: Dictionary) -> float:
 				_imposta_ts(PRESA_TS)
 	# ---- difesa (non durante una coreografia del dribbling: lì comanda quella, mosse/coreo.gd)
 	var reaz: bool = ctx.get("coreo") != null
+	if reaz and tipo == "carica":
+		_ferma()
 	var wd := 0.0 if reaz else _peso_difesa(p, m, ctx)
 	if wd > 0.0 and (tipo == "" or tipo == "difesa"):
 		if tipo == "":
@@ -266,15 +333,46 @@ func aggiorna(p: Object, dt: float, ctx: Dictionary) -> float:
 	if peso <= 0.0 and _bersaglio <= 0.0 and tipo == "":
 		clip = ""
 		yaw = 0.0
+		stile = ""
+		secco = false
+		_imposta_mix(0.0)
 	elif _bersaglio <= 0.0:
 		yaw = move_toward(yaw, 0.0, dt * 3.0)
 	_scrivi(0, P_PESO, peso)
 	return peso
 
 
-## stato per i test e le prove: {clip, tipo, t, peso, yaw}
+## stato per i test e le prove: {clip, tipo, t, peso, yaw, stile, mix, contatto}
 func stato() -> Dictionary:
-	return {"clip": clip, "tipo": tipo, "t": t, "peso": peso, "yaw": yaw, "bersaglio": _bersaglio}
+	return {"clip": clip, "tipo": tipo, "t": t, "peso": peso, "yaw": yaw, "bersaglio": _bersaglio, "stile": stile,
+		"mix": _mix, "contatto": _contatto, "ts": _ts}
+
+
+## piede che calcia nella clip in corso ("dx", "sx"; "" prima del primo calcio)
+func piede() -> String:
+	return _piede
+
+
+## piede d'appoggio del calcio in corso: {lato ("l"/"r"), u (s di clip dal contatto), peso} o {} se non c'è
+## (al volo si gira sul piede e la rimessa ha i due piedi: lì niente blocco)
+func appoggio() -> Dictionary:
+	if stile == "" or stile == "volo" or clip == "" or clip == "rimessa" or peso <= 0.0:
+		return {}
+	if not (tipo in ["calcio", "carica"]):
+		return {}
+	return {"lato": "r" if _piede == "sx" else "l", "u": t - _contatto, "peso": peso}
+
+
+## ritocchi della postura del calcio adesso (calcio_posa.gd ritocchi, già pesati col peso della clip); {} = nessuno.
+## "sx" = true se calcia col sinistro (chi li applica li specchia)
+func ritocchi() -> Dictionary:
+	if stile == "" or clip == "" or peso <= 0.0 or not (tipo in ["calcio", "carica", ""]):
+		return {}
+	var r := CalcioPosa.ritocchi(stile, t - _contatto, salita, hv)
+	for k: String in r:
+		r[k] = float(r[k]) * peso
+	r["sx"] = _piede == "sx"
+	return r
 
 
 ## pallone nella rimessa: Vector4(x, y, z del mondo tra le mani, peso 0..1); peso 0 = il pallone resta dov'è
@@ -296,41 +394,185 @@ func _calcio(p: Object, b: Object, ripresa: String) -> void:
 	var tk: String = k.type if k != null and k.kicker == p else "shot"
 	# angolo tra lo sguardo e la velocità del pallone calciato (col segno: verso dove si gira il corpo)
 	var a := 0.0
+	var vo := 0.0
 	if b != null and absf(b.vx) + absf(b.vy) > 0.5:
 		a = atan2(p.fx * b.vy - p.fy * b.vx, p.fx * b.vx + p.fy * b.vy)
-	var n := ""
-	if ripresa == "throw":
-		n = "rimessa"
-	elif ripresa == "penalty":
-		n = "rigore%d_%s" % [1 + (_n_calci + p.i) % 2, _piede]
-	elif tk == "ground" or (tk == "shot" and absf(a) > TIRO_GIRATO):
-		n = "piatto_" + _piede
-	elif tk == "loft":
-		n = "collo_" + _piede
-	elif tk == "shot":
-		n = clip_tiro(b.vh, b.cax, b.cay) + "_" + _piede
-	else:
-		n = ["collo", "rigore1", "rigore2"][(_n_calci + p.i) % 3] + "_" + _piede
+		vo = Vector2(b.vx, b.vy).length()
+	var curl: float = Vector2(b.cax, b.cay).length() if b != null else 0.0
+	var h_palla: float = b.h if b != null else 0.0
+	var st := CalcioPosa.stile_calcio(tk, a, b.vh if b != null else 0.0, vo, curl, h_palla, ripresa)
+	if tipo != "carica" and tipo != "presa" and b != null:
+		_scegli_piede(p, b.x, b.y)   # (dopo la carica resta il piede della carica: la gamba è già lì)
+	var cm := CalcioPosa.clip_di(st)
+	var n: String = cm[0]
+	if n == "rigore1":
+		n = "rigore" + str(1 + (_n_calci + p.i) % 2)
+	if n != "rimessa":
+		n += "_" + _piede
 	if not _lib.has_animation(n):
 		return
-	_contatto = float(info(n).get("contatto", 0.0))
+	stile = st
+	salita = atan2(b.vh, maxf(vo, 0.1)) if b != null else 0.0
+	hv = (h_palla + 0.16) / Coord.SCALE   # centro del pallone a schermo (vista.gd BALL_R), misure del modello
+	var c_nuovo := float(info(n).get("contatto", 0.0))
 	if n == "rimessa" and tipo == "presa":
 		# era già col pallone sopra la testa: dal rilascio
+		_contatto = c_nuovo
 		tipo = "calcio"
 		t = _contatto
 		_albero.set(P_SEEK, t)
 		_imposta_ts(1.0)
+	elif tipo == "carica":
+		# la gamba era già carica: la clip va sul contatto (stessa clip = un salto in avanti di CARICA_FERMA; altra clip
+		# = mc_clip la cambia con la dissolvenza di XFADE)
+		secco = false
+		_contatto = c_nuovo
+		tipo = "calcio"
+		if n != clip:
+			clip = n
+			_dur = durata(n)
+			_albero.set(P_CLIP, n)
+		t = _contatto
+		_albero.set(P_SEEK, t)
+		_bersaglio = 1.0
+		_entra = ENTRA_CALCIO
+		_imposta_ts(1.0)
 	else:
+		secco = true
+		_contatto = c_nuovo
 		_avvia(n, "calcio", _contatto, ENTRA_CALCIO, 1.0)
+		peso = 1.0   # subito a peso pieno anche nel rallenty (il resto del corpo lo porta dolce l'inerzia di figura.gd)
+	_mescola_piatto(float(cm[1]))
 	# il corpo si gira verso dove va il pallone (in campo l'angolo tra lo sguardo e la velocità del pallone)
-	yaw = clampf(a, -YAW_MAX, YAW_MAX)
+	_yaw_calcio = clampf(a, -YAW_MAX, YAW_MAX)
+	yaw = _yaw_calcio * YAW_CONTATTO
 
 
-## clip del tiro in gioco: "piatto" per il tiro di precisione (rasoterra o a giro), "collo" per quello dritto e forte
-static func clip_tiro(vh: float, cax: float, cay: float) -> String:
-	if vh < TIRO_PIATTO_VH or Vector2(cax, cay).length() > TIRO_PIATTO_CURL:
-		return "piatto"
-	return "collo"
+# seconda clip (piatto dello stesso piede) sopra la prima, allineata sul contatto
+func _mescola_piatto(w: float) -> void:
+	if w <= 0.0:
+		_imposta_mix(0.0)
+		return
+	var n2 := "piatto_" + _piede
+	if not _lib.has_animation(n2):
+		return
+	_albero.set(P_CLIP2, n2)
+	_albero.set(P_SEEK2, maxf(0.0, float(info(n2).get("contatto", 0.0)) + (t - _contatto)))
+	_imposta_mix(w)
+
+
+## calcio che sta per partire: {stile, rem = stima del tempo al contatto (s, < 0 = non si sa: col dito si aspetta con
+## la gamba carica)} oppure {} se nessun calcio è in arrivo
+func _attesa_calcio(p: Object, m: Object, b: Object, ctx: Dictionary) -> Dictionary:
+	# di solito il pallone è di un altro e si gioca: niente da caricare (uscita svelta, gira per tutti a ogni fotogramma)
+	if m == null or b == null or (b.owner != null and b.owner != p and m.phase != "restart") or ctx.get("replay", false):
+		return {}
+	var cc: Variant = ctx.get("carica")
+	var fermo := Vector2(p.vx, p.vy).length() < CARICA_V
+	if cc is Dictionary and (cc as Dictionary).get("p") == p and b.owner == p and p.state == "play" and fermo:
+		var st: String = (cc as Dictionary).get("stile", "collo")
+		return {"stile": st, "rem": -1.0}
+	# rincorsa di un calcio da fermo (sim/riprese.gd): il battitore corre sul pallone e calcia arrivato (runupDone)
+	if m.phase == "restart" and m.restart != null and m.restart.taker == p and m.restart.get("pend") != null \
+			and m.restart.type != "throw" and m.has_method("runupHit"):
+		var h: Vector2 = m.runupHit(m.restart)
+		var d := maxf(0.0, Vector2(h.x - p.x, h.y - p.y).length() - 0.45)
+		var v := maxf(2.0, Vector2(p.vx, p.vy).length())
+		var stf := "rigore" if m.restart.type == "penalty" else ("lancio" if m.restart.type != "freekick" else "collo")
+		return {"stile": stf, "rem": d / v}
+	# calcio di prima (sim/match.gd userQueue): il compagno calcia appena gli arriva il pallone
+	var qq: Variant = m.get("queued")
+	if qq is Array and p.team < (qq as Array).size():
+		var q: Variant = qq[p.team]
+		if q is Dictionary and (q as Dictionary).get("p") == p and b.owner == null:
+			var bx: float = p.x + p.fx * 0.6 - b.x
+			var by: float = p.y + p.fy * 0.6 - b.y
+			var vb := Vector2(b.vx, b.vy)
+			var avvicina := -(bx * -vb.x + by * -vb.y) / maxf(0.1, Vector2(bx, by).length())
+			if avvicina > 1.0:
+				var spec: Dictionary = (q as Dictionary).get("spec", {})
+				# dove passa il pallone più vicino al giocatore (lì lo calcia: col piede di quel lato)
+				var rel := Vector2(b.x - p.x, b.y - p.y)
+				var tca := clampf(-rel.dot(vb) / maxf(vb.length_squared(), 0.01), 0.0, 2.0)
+				return {"stile": _stile_previsto(p, m, spec), "rem": maxf(0.0, Vector2(bx, by).length() - 0.9) / avvicina,
+					"dove": Vector2(b.x, b.y) + vb * tca}
+	return {}
+
+
+# piede del calcio: il preferito, ma col pallone ben di lato (oltre LATO_PIEDE m dalla linea dello sguardo: calcio di
+# prima, al volo) quello di quel lato, come fa chi calcia di prima (il piede lontano dovrebbe incrociare davanti al corpo)
+func _scegli_piede(p: Object, bx: float, by: float) -> void:
+	var lat: float = (bx - p.x) * p.fy - (by - p.y) * p.fx   # > 0 = a destra dello sguardo
+	if lat > LATO_PIEDE:
+		_piede = "dx"
+	elif lat < -LATO_PIEDE:
+		_piede = "sx"
+	else:
+		_piede = _preferito
+
+
+# stile del calcio di prima che partirà: il volo che il motore darebbe adesso (launch senza errore, non cambia niente
+# della partita) letto come in _calcio, così la carica è già sulla clip giusta (senza motore: dal tipo chiesto)
+func _stile_previsto(p: Object, m: Object, spec: Dictionary) -> String:
+	if not m.has_method("launch"):
+		return "collo" if spec.get("type", "") == "shot" else "piatto"
+	var L: Dictionary = m.launch(p, spec, false)
+	var v := Vector2(float(L.vx), float(L.vy))
+	var a := atan2(p.fx * v.y - p.fy * v.x, p.fx * v.x + p.fy * v.y)
+	return CalcioPosa.stile_calcio(String(L.type), a, float(L.vh), v.length(), Vector2(float(L.cax), float(L.cay)).length(),
+		0.0, "")
+
+
+func _carica(p: Object, m: Object, b: Object, ctx: Dictionary, dt: float) -> void:
+	var w := _attesa_calcio(p, m, b, ctx)
+	if w.is_empty():
+		if tipo == "carica":
+			_senza_carica += dt
+			if _senza_carica > CARICA_VA:
+				_ferma()
+		return
+	_senza_carica = 0.0
+	var rem: float = w.rem
+	var st: String = w.stile
+	var piede_prima := _piede
+	if tipo != "carica" or rem > CAMBIA_PIEDE_S:
+		# (il pallone che arriva di prima si capisce meglio da vicino: il piede può cambiare finché la gamba non carica)
+		var arrivo: Vector2 = w.get("dove", Vector2(b.x, b.y))
+		_scegli_piede(p, arrivo.x, arrivo.y)
+	var cm := CalcioPosa.clip_di(st)
+	var n: String = cm[0]
+	if n == "rigore1":
+		n = "rigore" + str(1 + (_n_calci + 1 + p.i) % 2)
+	n += "_" + _piede
+	if not _lib.has_animation(n):
+		return
+	var cn := float(info(n).get("contatto", 0.0))
+	if tipo == "carica" and _piede != piede_prima:
+		var t_ora := maxf(0.0, cn - (_contatto - t))
+		_contatto = cn
+		_avvia(n, "carica", t_ora, ENTRA_CARICA, _ts)   # stesso punto della carica con l'altro piede (dissolvenza XFADE)
+		_mescola_piatto(float(cm[1]))
+	if tipo != "carica":
+		if rem >= ANTICIPA:
+			_piede = piede_prima
+			return
+		var t0 := cn - (CARICA_DA if rem < 0.0 else minf(rem, cn))
+		_contatto = cn
+		stile = st
+		salita = 0.0
+		hv = 0.0
+		secco = false
+		_avvia(n, "carica", maxf(0.0, t0), ENTRA_CARICA, 1.0)
+		_mescola_piatto(float(cm[1]))
+		yaw = 0.0
+		return
+	if rem < 0.0:
+		# col dito: fino alla gamba carica, poi ferma lì finché il dito non si alza
+		_imposta_ts(1.0 if t < _contatto - CARICA_FERMA else 0.0)
+	else:
+		# a tempo: la clip arriva al contatto quando arriva il calcio (mai oltre la gamba carica prima del calcio)
+		var resta := _contatto - ARRIVA_PRIMA - t
+		_imposta_ts(clampf(resta / maxf(rem, 0.02), 0.0 if resta <= 0.0 else TS_MIN, TS_MAX))
 
 
 # marcatore + i compagni più vicini a lui (al massimo ESULTA_COMPAGNI entro ESULTA_RAGGIO); clip scelta col seme
@@ -429,6 +671,9 @@ func _avvia(nome: String, tipo_: String, t0: float, entra: float, ts: float) -> 
 	_albero.set(P_CLIP, nome)
 	_albero.set(P_SEEK, t0)
 	_imposta_ts(ts)
+	if tipo_ != "calcio" and tipo_ != "carica":   # esultanza, parata, difesa, rimessa: niente postura del calcio
+		stile = ""
+		_imposta_mix(0.0)
 
 
 func _ferma() -> void:
@@ -454,6 +699,12 @@ func spegni(m: Object) -> void:
 func _imposta_ts(ts: float) -> void:
 	_ts = ts
 	_scrivi(1, P_TS, ts)
+
+
+func _imposta_mix(w: float) -> void:
+	_mix = w
+	if _albero != null:
+		_scrivi(2, P_MIX, w)
 
 
 func _avanza_tempo(dt: float) -> void:

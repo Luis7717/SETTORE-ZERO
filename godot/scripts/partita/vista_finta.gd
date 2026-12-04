@@ -27,6 +27,7 @@ const GIOCHETTI := ["Finta di corpo", "Doppio passo", "Elastico", "Veronica", "S
 var user_yaw := 0.0
 var cam_drag := false
 var drawing := false
+var carica := {}               # calcio disegnato col dito (vista.gd)
 var dribbling_cam := {}   # (visuale del dribbling: la vista finta non la usa)
 
 var _m: SimMatchScript = null

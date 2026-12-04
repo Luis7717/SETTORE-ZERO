@@ -86,6 +86,8 @@ var user_yaw := 0.0
 var cam_drag := false
 ## il dito sta disegnando una linea (col pallone: visuale larga del rallenty)
 var drawing := false
+## calcio che il dito sta disegnando dal pallone {p, stile} ({} = nessuno): il portatore carica la gamba (figura_mocap.gd)
+var carica := {}
 ## replay del gol in corso (replay.gd): la telecamera la muove il replay; niente anello, segnalino né linee di corsa
 var replay := false
 ## visuale del dribbling della persona: {p, o, yaw} (dribbling_regia.gd → camera()), {} = nessuna
@@ -116,7 +118,8 @@ var _marker: Sprite3D
 var _tex_segnalino: Texture2D   # triangolo giallo sopra il controllato ...
 var _tex_stellina: Texture2D    # ... stellina se il controllato è il campione (Luis 2026-11-24)
 var _tex_warn: Texture2D
-var _ctx := {"t": 0.0, "phase": "", "flip": 1.0, "yaw": 0.0, "ball": null, "trick": null, "coreo": null, "m": null}   # riusato per tutti
+var _ctx := {"t": 0.0, "phase": "", "flip": 1.0, "yaw": 0.0, "ball": null, "trick": null, "coreo": null, "m": null,
+	"carica": {}, "replay": false}   # riusato per tutti
 var _mano_i := -1              # [mocap] figura col pallone tra le mani (rimessa)
 var _zoom_t := -1.0            # zoom voluto dal gioco (set_zoom); < 0 = lo calcola la telecamera
 ## il livello grafico scende da solo se gli FPS restano sotto 58 (qualita.gd)
@@ -594,6 +597,8 @@ func _posa(i: int, p: Object, dt: float) -> void:
 	_ctx.yaw = yaw
 	_ctx.ball = m.ball
 	_ctx.m = m   # [mocap] figura_mocap.gd legge gol, rimesse e portatore
+	_ctx.carica = carica   # [mocap] calcio disegnato col dito: carica della gamba
+	_ctx.replay = replay
 	_ctx.trick = null if tk.is_empty() else tk
 	_ctx.coreo = null if co == null else {"fr": co.frame(f.transform, _palla_vista, _palla_vista_h), "w": co.peso}
 	f.posa(p, dt, _ctx)

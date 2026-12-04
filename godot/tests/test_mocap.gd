@@ -6,6 +6,7 @@
 extends "test_base.gd"
 
 const FM := preload("res://scripts/partita/figura_mocap.gd")
+const CP := preload("res://scripts/partita/mosse/calcio_posa.gd")
 const Figura := preload("res://scripts/partita/figura.gd")
 const TV := preload("res://scripts/partita/texture_vista.gd")
 const MODELLO := preload("res://assets/models/athlete.glb")
@@ -217,11 +218,14 @@ func test_calcio_la_clip_parte_dal_contatto_quando_il_motore_calcia() -> bool:
 	near(s.t, float(FM.info("piatto_dx").contatto), 1e-6, "la clip è sul fotogramma del contatto")
 	check(s.peso > 0.2, "la clip entra subito: peso %s" % s.peso)
 	check(f.mocap.al_posto_delle_pose(), "niente pose calcolate sopra")
-	near(s.yaw, -PI / 4.0, 1e-4, "il corpo si gira verso il pallone (45° a destra)")
+	near(s.yaw, -PI / 4.0 * FM.YAW_CONTATTO, 1e-4, "il corpo comincia a girarsi verso il pallone (45° a destra)")
 	# col rallenty il tempo della clip avanza col tempo di gioco
 	p.kickAnim -= 0.01
 	f.posa(p, 0.01, ctx(m))
 	near(f.mocap.stato().t, float(FM.info("piatto_dx").contatto) + 0.01, 1e-5, "avanza di dt di gioco")
+	p.kickAnim -= FM.YAW_GIRA_S
+	f.posa(p, FM.YAW_GIRA_S, ctx(m))
+	near(f.mocap.stato().yaw, -PI / 4.0, 1e-4, "finito l'accompagnamento è girato tutto verso il pallone")
 	# tiro
 	p.kickAnim = 0.0
 	f.posa(p, 0.3, ctx(m))
@@ -398,7 +402,7 @@ func test_senza_mocap_tornano_le_pose_calcolate() -> bool:
 	return done()
 
 
-# tiro di collo o di piatto (Luis 2026-12-01): con i tiri veri del motore (test_tiro_alto.gd: linea dritta bassa, alta, curva)
+# tiro di collo, di piatto o a giro (Luis 2026-12-01, 2026-12-04): con i tiri veri del motore (test_tiro_alto.gd: linea dritta bassa, alta, curva)
 func test_tiro_di_precisione_col_piatto_bomba_di_collo() -> bool:
 	var TA := preload("res://tests/test_tiro_alto.gd")
 	var t: Object = TA.new()
@@ -407,7 +411,14 @@ func test_tiro_di_precisione_col_piatto_bomba_di_collo() -> bool:
 	var ras: Dictionary = m.launch(a[1], {"type": "shot", "tx": -2.5, "ty": C.HL, "th": 0.2, "tratto": true, "human": true}, false)
 	var bomba: Dictionary = m.launch(a[1], {"type": "shot", "tx": -2.5, "ty": C.HL, "th": 2.1, "tratto": true, "human": true}, false)
 	var giro: Dictionary = m.launch(a[1], {"type": "shot", "tx": -2.5, "ty": C.HL, "th": 1.5, "curve": 4.0, "tratto": true, "human": true}, false)
-	eq(FM.clip_tiro(float(ras.vh), float(ras.cax), float(ras.cay)), "piatto", "rasoterra di precisione: piatto")
-	eq(FM.clip_tiro(float(bomba.vh), float(bomba.cax), float(bomba.cay)), "collo", "dritto e forte in alto: collo")
-	eq(FM.clip_tiro(float(giro.vh), float(giro.cax), float(giro.cay)), "piatto", "a giro: piatto (interno)")
+	# stile e clip (mosse/calcio_posa.gd, Luis 2026-12-04): rasoterra = piatto; dritto alto = collo; a giro = collo
+	# mescolato col piatto (interno del collo: rincorsa in diagonale e piede che avvolge il pallone)
+	var stile_di := func(L: Dictionary) -> String:
+		return CP.stile_calcio("shot", 0.0, float(L.vh), Vector2(L.vx, L.vy).length(),
+			Vector2(L.cax, L.cay).length(), 0.0, "")
+	eq(stile_di.call(ras), "rasoterra", "rasoterra di precisione")
+	eq(CP.clip_di("rasoterra")[0], "piatto", "... di piatto")
+	eq(stile_di.call(bomba), "collo", "dritto e forte in alto: collo")
+	eq(stile_di.call(giro), "giro", "a giro")
+	eq(CP.clip_di("giro"), ["collo", CP.GIRO_PIATTO], "... collo mescolato col piatto")
 	return done()
