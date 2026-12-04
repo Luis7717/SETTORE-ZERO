@@ -110,6 +110,7 @@ var _yaw_dopo := 0.0             # secondi veri da quando _yaw_owner ha lasciato
 var _yaw_dif := false            # visuale girata in difesa o sul calcio d'inizio (camuser.gd hold_yaw)
 var _ball: MeshInstance3D
 var _ball_sh: MeshInstance3D
+var _ball_vecchio: MeshInstance3D   # pallone finito tra il pubblico (m.pallaVecchia), mentre il raccattapalle ne lancia uno nuovo
 var _ball_sh_mat: StandardMaterial3D
 var _shadows: MultiMeshInstance3D
 var _ring: MeshInstance3D
@@ -249,9 +250,10 @@ func update_view(dt_game: float, dt_real: float) -> void:
 		bh = lerpf(bh, cp.h, cp.w)   # (a terra, o in volo nei pallonetti: sombrero, arcobaleno)
 		if cp.w >= 1.0:
 			vb = Vector2(s * _palla_vista_v.x, -s * _palla_vista_v.z)
-	var rete := _dentro_la_rete(bx, by, bh)
-	by = rete.x
-	bh = rete.y
+	if m.phase == "goal": # solo il pallone in porta sta dentro la rete; quello uscito ci passa fuori (Luis 2026-12-04)
+		var rete := _dentro_la_rete(bx, by, bh)
+		by = rete.x
+		bh = rete.y
 	var pm := _pallone_in_mano(b)   # [mocap] rimessa: il pallone tra le mani del battitore
 	if pm.w > 0.0:
 		bx = lerpf(bx, s * pm.x, pm.w)
@@ -263,6 +265,7 @@ func update_view(dt_game: float, dt_real: float) -> void:
 	if dt_game > 0.0:
 		_palla_vista_v = (_palla_vista - prima) / dt_game
 	_aggiorna_pallone(b, bx, by, bh, dt_game, vb)
+	_aggiorna_pallone_vecchio(dt_game)
 	if replay:
 		_ring.visible = false
 		_marker.visible = false
@@ -756,6 +759,12 @@ func _crea_pallone() -> void:
 	_ball.mesh = sfera
 	_ball.material_override = mat
 	add_child(_ball)
+	_ball_vecchio = MeshInstance3D.new()
+	_ball_vecchio.name = "PalloneVecchio"
+	_ball_vecchio.mesh = sfera
+	_ball_vecchio.material_override = mat
+	_ball_vecchio.visible = false
+	add_child(_ball_vecchio)
 	var q := PlaneMesh.new()
 	q.size = Vector2(BALL_SH_SIZE, BALL_SH_SIZE)
 	_ball_sh_mat = TV.materiale_segno(TV.ombra(64, 0.6), Color.WHITE, 1, false)
@@ -766,6 +775,22 @@ func _crea_pallone() -> void:
 	_ball_sh.material_override = _ball_sh_mat
 	_ball_sh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_ball_sh)
+
+
+## pallone vecchio (sim/riprese.gd pallaVecchia): finisce il volo tra il pubblico e resta laggiù fino al calcio
+func _aggiorna_pallone_vecchio(dt: float) -> void:
+	var v: Object = m.get("pallaVecchia")
+	_ball_vecchio.visible = v != null
+	if v == null:
+		return
+	var s := flip
+	_ball_vecchio.position = Vector3(s * v.x, v.h + BALL_R, -s * v.y)
+	var sp := Vector2(v.vx, v.vy).length()
+	if sp > 0.2 and dt > 0.0:
+		_ball_vecchio.rotate(Vector3(-s * v.vy, 0.0, -s * v.vx).normalized(), sp * dt / BALL_R)
+		_ball_vecchio.basis = _ball_vecchio.basis.orthonormalized()
+		if not _ball_vecchio.basis.is_finite():
+			_ball_vecchio.basis = Basis()
 
 
 ## materiale del pallone: solo la texture HD (tools/genera_texture.gd), sennò quella disegnata al volo. Niente normal

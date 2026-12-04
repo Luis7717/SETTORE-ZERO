@@ -21,6 +21,8 @@ const DEF_BACK := 6.0          # senza palla: più indietro,
 const DEF_UP := 6.0            # più alta,
 const DEF_LOOK := 12.0         # e guarda verso la propria porta (m)
 const CAM_SNAP := 12.0         # oltre questo salto del pallone (m) la telecamera va subito lì
+const SCENA_FUORI_X := 5.0     # scena della ripresa: la telecamera segue il pallone al più fin qui fuori dalla linea
+const SCENA_FUORI_Y := 5.5     # laterale e da quella di porta (m, i cartelloni: oltre il pallone è tra il pubblico)
 const DUEL_LOW := 0.3          # quanto si abbassa nel duello (0 = niente, 1 = a terra)
 const DUEL_BACK := 0.12        # nel duello si allontana di questa frazione della distanza normale
 const FOLLOW_K := 4.5          # 1/s: quanto in fretta insegue il pallone
@@ -102,6 +104,10 @@ func aggiorna(m: Object, me: int, dt: float, rdt: float, drawing: bool, cam_drag
 	if restart_on and m.restart.scena == "": # scena della ripresa (sim/riprese.gd): si segue il pallone, senza stacchi
 		fx = m.restart.x
 		fy = m.restart.y
+	var scena: bool = restart_on and m.restart.scena != ""
+	if scena: # il pallone uscito sul fondo vola fino al pubblico: la telecamera si ferma ai cartelloni (SCENA_FUORI_*)
+		fx = clampf(fx, -Coord.HW - SCENA_FUORI_X, Coord.HW + SCENA_FUORI_X)
+		fy = clampf(fy, -HL - SCENA_FUORI_Y, HL + SCENA_FUORI_Y)
 	# sicurezza ("tutto nero" al 49', Luis 2026-11-24): un pallone NaN entrava in cx/cy inseguiti e ci restava per sempre
 	if not (is_finite(fx) and is_finite(fy)):
 		fx = cx
@@ -111,7 +117,7 @@ func aggiorna(m: Object, me: int, dt: float, rdt: float, drawing: bool, cam_drag
 	if not is_finite(user_yaw):
 		user_yaw = 0.0
 	var k := minf(1.0, rdt * FOLLOW_K)
-	if Vector2(fx - cx, fy - cy).length() > CAM_SNAP:
+	if Vector2(fx - cx, fy - cy).length() > CAM_SNAP and not scena: # nella scena niente stacchi (pallone nuovo)
 		cx = fx
 		cy = fy
 		_near = 0.0

@@ -7,6 +7,12 @@
 # la rincorsa; al calcio corre sul pallone e calcia. Gli altri vanno di corsa leggera ai posti che setRestart darebbe loro.
 # Finché la scena dura (restart.scena != "") non si batte; finita, la ripresa è quella di sempre (r.t, wait, aiRestart).
 # Solo con l'opzione "riprese" della partita (la mette il gioco): senza, il motore resta identico (confronti col JS).
+# Tiro fuori sul fondo (Luis 2026-12-04: "a volte i tiri fuori sembrano essere dentro, anche se escono si
+# teletrasportano. Falli proseguire fino al pubblico e fai dare al raccattapalle un pallone nuovo"): nel rinvio e
+# nell'angolo il pallone uscito non si ferma più contro un muro invisibile 2,2 m dietro la linea: vola senza frenate,
+# non attraversa la rete (lati, tetto e fondo lo respingono da fuori), rimbalza sui cartelloni se è basso o ci passa
+# sopra e si ferma contro il pubblico. Finito oltre i cartelloni il raccattapalle ne prende uno nuovo (raccattaNuovo)
+# e lo lancia come sempre; quello vecchio (pallaVecchia) finisce il suo volo e resta laggiù fino al calcio.
 extends "raccatta.gd"
 
 const SCENE_TYPES := ["throw", "goalkick", "corner"]
@@ -42,6 +48,8 @@ const LOB_V := 13.0            # pallonetto del raccattapalle: velocità media (
 const LOB_T_MIN := 0.8         # ... volo di almeno tanti secondi ...
 const LOB_T_MAX := 1.6         # ... e al massimo tanti
 const LOB_H := 1.1             # ... arriva al battitore a quest'altezza (m)
+const LOB_NET_H := 0.5         # ... e passa sopra la rete almeno di tanto (m), più alto e più lento se serve ...
+const LOB_T_NET := 2.2         # ... ma vola al più tanti secondi
 const CATCH_R := 1.0           # il battitore prende al volo il pallonetto entro tanto (m) ...
 const CATCH_H := 2.4           # ... sotto quest'altezza
 const BALL_REST_V := 0.6       # pallone fermo sotto questa velocità (m/s)
@@ -57,6 +65,25 @@ const THROW_STEP_SPD := 0.35   # ... e al lancio fa i passi fino alla linea camm
 const THROW_ROOM_MIN := 4.5    # m
 const THROW_ROOM_K := 0.1      # m in più per metro di distanza lungo la linea
 const THROW_ROOM_MAX := 7.0    # m
+# tiro fuori sul fondo (rinvio e angolo): dove va il pallone uscito, misure dello stadio della grafica
+const BOARD_Y := HL + 5.5      # cartelloni dietro le porte (stadio.gd CARTELLONI_Y) ...
+const BOARD_X := HW + 5.0      # ... e lungo le linee laterali (CARTELLONI_X)
+const BOARD_H := 0.92          # alti tanto (cartelloni.gd ALTO): il pallone più alto ci passa sopra
+const BOARD_T := 0.12          # il pallone rimbalza a tanto dal cartellone (m)
+const BOARD_K := 0.3           # rimbalzo sul cartellone (frazione della velocità)
+const LINE_GAP := 0.2          # il pallone rimbalzato verso il campo si ferma a tanto dalla linea di porta (m): non
+							   # rientra in campo, dove il raccattapalle non va (resta fuori di BB_MIN_OUT)
+const STAND_Y := HL + 18.0     # tribune dietro le porte (stadio.gd TRIBUNA_DY) ...
+const STAND_X := HW + 8.0      # ... e lungo i lati (TRIBUNA_DX)
+const STAND_K := 0.15          # il pubblico lo ferma: rimbalzo piccolo, poi cade giù
+const STAND_SIDE_K := 0.3      # ... e di lato quasi si ferma
+const NET_HX := GW / 2.0 + 0.06 # lati della rete, sui pali (campo.gd PALO_R) ...
+const NET_TOP := GH + 0.06     # ... tetto sopra la traversa ...
+const NET_ALTO := 1.0          # ... profondo tanto (campo.gd RETE_ALTO), poi il fondo scende fino a terra a NET_D
+const NET_R := 0.16            # raggio del pallone a schermo (vista.gd BALL_R): non entra nel telo nemmeno a metà
+const NET_K := 0.15            # la rete assorbe: rimbalzo piccolo
+const NET_SIDE_K := 0.5        # ... e frena il pallone che la colpisce di lato
+const NET_SLIDE := 1.5         # sul tetto il pallone scivola indietro almeno a tanto (m/s) e cade dietro la porta
 
 var riprese: bool = false      # opzione "riprese" della partita
 var sceneNoCut: bool = false   # setRestart chiamato per una scena: niente taglio di scena (evento "restart" senza cut)
@@ -90,6 +117,8 @@ func sceneStart(snap: Array) -> void:
 	r.kx = r.x
 	r.ky = r.y
 	r.wait = minf(r.wait, SCENE_WAIT)
+	largoP = tk if r.type != "throw" else null # rinvio e angolo: il pallone può fermarsi ai cartelloni
+	pallaVecchia = null
 	var ps: Array = snap[0]
 	for k in players.size():
 		var p: R.Player = players[k]
@@ -185,8 +214,16 @@ func _sceneFetch(r: R.Restart) -> bool:
 ## dove si fermerà più o meno il pallone libero della scena (frenata SCENE_DAMP, entro i cartelloni)
 func sceneRest() -> Vector2:
 	var b := ball
+	if restart != null and restart.type != "throw": # rinvio e angolo: si ferma ai cartelloni
+		return Vector2(C.clamp_(b.x + b.vx / SCENE_DAMP, -BOARD_X + BOARD_T, BOARD_X - BOARD_T),
+			C.clamp_(b.y + b.vy / SCENE_DAMP, -BOARD_Y + BOARD_T, BOARD_Y - BOARD_T))
 	return Vector2(C.clamp_(b.x + b.vx / SCENE_DAMP, -SCENE_OUT_X, SCENE_OUT_X),
 		C.clamp_(b.y + b.vy / SCENE_DAMP, -SCENE_OUT_Y, SCENE_OUT_Y))
+
+
+## pallone oltre i cartelloni, tra il pubblico: il raccattapalle ne lancia uno nuovo
+static func traPubblico(x: float, y: float) -> bool:
+	return absf(y) > BOARD_Y or absf(x) > BOARD_X
 
 
 ## il pallone (fermo in q) lo va a prendere il raccattapalle: rinvio e angolo, lontano dal posto o dietro la rete
@@ -228,10 +265,14 @@ func runupDone() -> bool:
 
 
 ## pallone libero durante la scena (da updateBall): frena e si ferma prima dei cartelloni
-func sceneBall(dt: float) -> void:
+## px, py, ph = dov'era prima del passo
+func sceneBall(dt: float, px: float, py: float, ph: float) -> void:
 	var b := ball
 	var r := restart
 	if b.owner != null or raccattaHaPalla():
+		return
+	if r.type != "throw":
+		_fondoBall(b, r, dt, px, py, ph)
 		return
 	if not (r.rimando and b.h > 0.0): # il pallonetto del raccattapalle vola libero
 		var k: float = maxf(0.0, 1.0 - SCENE_DAMP * dt)
@@ -246,6 +287,144 @@ func sceneBall(dt: float) -> void:
 		b.y = C.sign_(b.y) * SCENE_OUT_Y
 		b.vy = 0.0
 	_sceneNet(b, dt)
+
+
+## rinvio e angolo: il pallone uscito frena solo a terra (in volo arriva ai cartelloni o al pubblico), non attraversa
+## la rete, rimbalza sui cartelloni se è basso e si ferma contro il pubblico
+func _fondoBall(b: R.Ball, r: R.Restart, dt: float, px: float, py: float, ph: float) -> void:
+	if b.h <= 0.0: # a terra frena (erba fuori dal campo); il pallonetto del raccattapalle arrivato a terra anche
+		var k: float = maxf(0.0, 1.0 - SCENE_DAMP * dt)
+		b.vx *= k
+		b.vy *= k
+	if r.rimando:
+		return # il pallonetto parte da dietro (le mani del raccattapalle) e va verso il campo
+	fondoMuri(b, px, py, ph)
+	_sceneNet(b, dt) # sicurezza: mai fermo dentro la rete
+
+
+## cartelloni, tribune e rete per un pallone fuori dal fondo (anche pallaVecchia); px, py, ph = dov'era prima
+func fondoMuri(b: R.Ball, px: float, py: float, ph: float) -> void:
+	var sy: float = 1.0 if b.y >= 0.0 else -1.0
+	var sx: float = 1.0 if b.x >= 0.0 else -1.0
+	# cartelloni dietro la porta: da davanti o da dietro (il pallone che torna giù dal pubblico)
+	if b.h < BOARD_H and absf(b.x) < BOARD_X:
+		if absf(py) < BOARD_Y and absf(b.y) >= BOARD_Y - BOARD_T:
+			b.y = sy * (BOARD_Y - BOARD_T)
+			if b.vy * sy > 0.0:
+				b.vy = -b.vy * BOARD_K
+				b.vx *= 0.7
+		elif absf(py) > BOARD_Y and absf(b.y) <= BOARD_Y + BOARD_T:
+			b.y = sy * (BOARD_Y + BOARD_T)
+			if b.vy * sy < 0.0:
+				b.vy = -b.vy * BOARD_K
+	# cartelloni lungo la linea laterale (pallone uscito vicino alla bandierina)
+	if b.h < BOARD_H and absf(b.y) < BOARD_Y:
+		if absf(px) < BOARD_X and absf(b.x) >= BOARD_X - BOARD_T:
+			b.x = sx * (BOARD_X - BOARD_T)
+			if b.vx * sx > 0.0:
+				b.vx = -b.vx * BOARD_K
+				b.vy *= 0.7
+		elif absf(px) > BOARD_X and absf(b.x) <= BOARD_X + BOARD_T:
+			b.x = sx * (BOARD_X + BOARD_T)
+			if b.vx * sx < 0.0:
+				b.vx = -b.vx * BOARD_K
+	# il pubblico lo ferma
+	if absf(b.y) >= STAND_Y - BOARD_T:
+		b.y = sy * (STAND_Y - BOARD_T)
+		if b.vy * sy > 0.0:
+			b.vy = -b.vy * STAND_K
+		b.vx *= STAND_SIDE_K
+		b.vh = minf(b.vh, 0.0)
+	if absf(b.x) >= STAND_X - BOARD_T:
+		b.x = sx * (STAND_X - BOARD_T)
+		if b.vx * sx > 0.0:
+			b.vx = -b.vx * STAND_K
+		b.vy *= STAND_SIDE_K
+		b.vh = minf(b.vh, 0.0)
+	_netHit(b, px, py, ph)
+	if absf(b.y) < HL + LINE_GAP and b.vy * sy < 0.0: # tornava verso il campo: si ferma sulla linea, fuori
+		b.y = sy * (HL + LINE_GAP)
+		b.vy = 0.0
+
+
+## altezza del telo (tetto e fondo inclinato) a d m dietro la linea di porta, per il fondo del pallone
+static func netTop(d: float) -> float:
+	if d <= NET_ALTO:
+		return NET_TOP
+	return NET_TOP * C.clamp_((NET_D - d) / (NET_D - NET_ALTO), 0.0, 1.0)
+
+
+## il pallone (centro x, y; fondo a h) tocca la rete da fuori: è dentro il suo volume allargato del raggio
+static func netDentro(x: float, y: float, h: float) -> bool:
+	var d: float = absf(y) - HL
+	return d > 0.0 and d < NET_D + NET_R and absf(x) < NET_HX + NET_R and h < netTop(maxf(0.0, d - NET_R))
+
+
+## rete colpita da fuori (Luis: i tiri fuori "passano proprio nella porta"): di lato si ferma contro il telo, dall'alto
+## resta sul tetto e scivola dietro, da dietro rimbalza indietro
+func _netHit(b: R.Ball, px: float, py: float, ph: float) -> void:
+	if not netDentro(b.x, b.y, b.h):
+		return
+	var sy: float = 1.0 if b.y >= 0.0 else -1.0
+	var sx: float = 1.0 if b.x >= 0.0 else -1.0
+	var pd: float = absf(py) - HL
+	var d: float = absf(b.y) - HL
+	if netDentro(px, py, ph): # era già dentro (uscito appena fuori dal palo, nel raggio): fuori dal lato più vicino
+		var lato: float = NET_HX + NET_R - absf(b.x)
+		var dietro: float = NET_D + NET_R - d
+		var sopra: float = netTop(maxf(0.0, d - NET_R)) - b.h
+		if lato <= dietro and lato <= sopra:
+			b.x = sx * (NET_HX + NET_R)
+			if b.vx * sx < 0.0:
+				b.vx = 0.0
+		elif sopra <= dietro:
+			b.h = netTop(maxf(0.0, d - NET_R))
+			b.vh = maxf(b.vh, 0.0)
+		else:
+			b.y = sy * (HL + NET_D + NET_R)
+			if b.vy * sy < 0.0:
+				b.vy = 0.0
+	elif absf(px) >= NET_HX + NET_R or pd <= 0.0: # di lato (o appena fuori dal palo)
+		b.x = sx * (NET_HX + NET_R)
+		if b.vx * sx < 0.0:
+			b.vx = -b.vx * NET_K
+			b.vy *= NET_SIDE_K
+			b.vh *= NET_SIDE_K
+	elif ph >= netTop(maxf(0.0, pd - NET_R)) - 0.01: # dall'alto: sul tetto, poi giù dal fondo
+		b.h = netTop(maxf(0.0, d - NET_R))
+		if b.vh < 0.0:
+			b.vh = -b.vh * NET_K
+		b.vx *= 0.6
+		b.vy = sy * maxf(absf(b.vy) * 0.6, NET_SLIDE)
+	else: # da dietro
+		var fondo: float = NET_D + (NET_ALTO - NET_D) * C.clamp_(b.h / GH, 0.0, 1.0)
+		b.y = sy * (HL + fondo + NET_R)
+		if b.vy * sy < 0.0:
+			b.vy = -b.vy * NET_K
+			b.vx *= NET_SIDE_K
+
+
+## pallone vecchio (finito tra il pubblico, raccatta.gd): finisce il suo volo, rimbalza e si ferma laggiù; sparisce al
+## calcio della ripresa (quando non è più il momento di guardarlo)
+func pallaVecchiaStep(dt: float) -> void:
+	var v := pallaVecchia
+	if v == null:
+		return
+	if phase != "restart":
+		pallaVecchia = null
+		return
+	var px: float = v.x
+	var py: float = v.y
+	var ph: float = v.h
+	C.ballPhys(v, dt, roll)
+	if v.h <= 0.0:
+		var k: float = maxf(0.0, 1.0 - SCENE_DAMP * dt)
+		v.vx *= k
+		v.vy *= k
+		if C.hyp(v.vx, v.vy) < BALL_REST_V * 0.5:
+			v.vx = 0.0
+			v.vy = 0.0
+	fondoMuri(v, px, py, ph)
 
 
 ## il pallone fermo non resta dentro la rete: si ferma contro la rete di lato o, finito sopra, rotola fuori dal lato
@@ -337,17 +516,30 @@ func _sceneGo(r: R.Restart, b: R.Ball, p: R.Player, dt: float) -> void:
 ## il raccattapalle: chiamato appena si capisce che il pallone si fermerà lontano (o dietro la rete); col pallone in
 ## mano si gira verso il battitore e lo lancia quando lui arriva al posto più o meno insieme al pallone
 func _sceneBallboy(r: R.Restart, b: R.Ball, p: R.Player, dt: float) -> void:
+	var pubblico: bool = r.type != "throw" and b.owner == null and not r.rimando and traPubblico(b.x, b.y)
 	if not r.raccatta:
-		if b.owner == null and b.h < 0.3 and sceneBallboyWanted(r, sceneRest()):
+		if pubblico: # oltre i cartelloni: pallone nuovo, subito (anche col pallone ancora in volo)
 			r.raccatta = true
-			raccattaChiama(raccattaDi(b.y))
+			r.nuovo = true
+			raccattaNuovo(raccattaDi(r.ky))
+		elif b.owner == null and b.h < 0.3 and sceneBallboyWanted(r, sceneRest()):
+			var q := sceneRest()
+			r.raccatta = true
+			if r.type != "throw" and absf(q.x) > BB_MAX_X + BB_REACH * 0.5:
+				r.nuovo = true # fermo dove il raccattapalle non arriva (di lato, ai cartelloni): pallone nuovo
+				raccattaNuovo(raccattaDi(r.ky))
+			else:
+				raccattaChiama(raccattaDi(b.y))
 		return
 	if r.rimando:
 		return
 	var bb := raccattaDi(r.ky)
+	if pubblico and not r.nuovo and bb.stato == "va": # rimbalzato oltre i cartelloni mentre lui ci andava
+		r.nuovo = true
+		raccattaNuovo(bb)
 	var tx: float = r.sx + r.sfx * 0.4
 	var ty: float = r.sy + r.sfy * 0.4
-	var T: float = C.clamp_(C.hyp(tx - b.x, ty - b.y) / LOB_V, LOB_T_MIN, LOB_T_MAX)
+	var T: float = lobSopraRete(b.x, b.y, tx, ty, C.clamp_(C.hyp(tx - b.x, ty - b.y) / LOB_V, LOB_T_MIN, LOB_T_MAX))
 	if bb.stato == "mira" or bb.stato == "lancia":
 		_bbGira(bb, tx - bb.x, ty - bb.y, dt)
 	if bb.stato == "mira" and bb.st >= BB_AIM_S and C.hyp(p.x - r.sx, p.y - r.sy) <= vmax(p) * (T + BB_WIND_S):
@@ -357,6 +549,25 @@ func _sceneBallboy(r: R.Restart, b: R.Ball, p: R.Player, dt: float) -> void:
 		bb.kickAnim = BB_KICK_T
 		_bbStato(bb, "dopo")
 		_sceneLob(tx, ty, T)
+
+
+## volo del pallonetto (T s) che passa sopra la rete invece di bucarne il tetto (Luis 2026-12-04, palloni attraverso la
+## rete): se la linea dalle mani (x0, y0) al battitore passa sopra la rete, T si allunga finché il pallone, partito da
+## BB_THROW_H e arrivato a LOB_H, è almeno LOB_NET_H sopra il tetto dove lo attraversa (bordo del tetto, NET_ALTO)
+static func lobSopraRete(x0: float, y0: float, tx: float, ty: float, T: float) -> float:
+	var a0: float = absf(y0) - HL
+	var a1: float = absf(ty) - HL
+	var dn: float = NET_ALTO + NET_R
+	if a0 <= dn or a1 >= dn:
+		return T
+	var f: float = (a0 - dn) / (a0 - a1) # frazione del volo al bordo del tetto
+	var xn: float = x0 + (tx - x0) * f
+	if absf(xn) > NET_HX + NET_R or f <= 0.0 or f >= 1.0:
+		return T
+	var serve: float = NET_TOP + LOB_NET_H - BB_THROW_H - f * (LOB_H - BB_THROW_H)
+	if serve <= 0.0:
+		return T
+	return minf(LOB_T_NET, maxf(T, sqrt(2.0 * serve / (G * f * (1.0 - f)))))
 
 
 ## pallonetto del raccattapalle dalle sue mani (o da dove il pallone si è fermato) fino al battitore
@@ -405,6 +616,7 @@ func _sceneStage(r: R.Restart, s: String) -> void:
 
 
 func _sceneEnd(r: R.Restart) -> void:
+	largoP = null
 	r.scena = ""
 	r.st = 0.0
 	r.t = 0.0

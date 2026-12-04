@@ -22,6 +22,8 @@ const PARRY_FWD_V := 4.0    # ... e lontano dalla porta (m/s, più fino a 3)
 const BLOCK_OUT := 0.4      # tiri ribattuti vicino all'area che finiscono in angolo
 const KO_MARGIN := 0.3 # calcio d'inizio con "rifiniture": gli altri stanno almeno così fuori dal cerchio (m)
 const KO_HALF := 0.3   # ... e almeno così dentro la propria metà (m)
+const LARGO_X := 4.6 # battitore della scena di rinvio o angolo (riprese.gd, largoP): arriva fin qui fuori dalla linea
+const LARGO_Y := 5.0  # laterale e da quella di porta (m), cioè ai cartelloni dove si ferma il pallone; gli altri 3 e 2,5
 const DEFLECT_T_MAX := 1.4  # con "rifiniture": volo massimo della respinta mandata in angolo (s; pallone alto al più ~3 m)
 const TACKLE_LOOSE := 0.3   # contrasti vinti in cui la palla schizza via invece di restare al difensore
 const PASS_DEFLECT := 0.3   # passaggi intercettati che vengono solo deviati
@@ -69,6 +71,8 @@ const GK_CLAIM_MAX := 0.9
 const GK_BOX_REACH := 1.25  # raggio in cui il portiere nella propria area tocca il pallone (m)
 const GK_PUNCH := 0.35      # pallone alto preso con un avversario a meno di GK_PUNCH_NEAR (m): respinta di pugno
 const GK_PUNCH_NEAR := 1.5
+
+var largoP: R.Player = null # riprese.gd: battitore della scena di rinvio o angolo, arriva fino ai cartelloni (LARGO_*)
 
 
 # Raggio entro cui p tocca il pallone libero. Sui passaggi avversari è il "raggio difensivo":
@@ -150,8 +154,12 @@ func movePlayers(dt: float) -> void:
 				p.tackleCd = 0.4
 		elif p.state == "dive":
 			diveStep(p, dt)
-		p.x = C.clamp_(p.x, -HW - 3.0, HW + 3.0)
-		p.y = C.clamp_(p.y, -HL - 2.5, HL + 2.5)
+		if p == largoP and phase == "restart":
+			p.x = C.clamp_(p.x, -HW - LARGO_X, HW + LARGO_X)
+			p.y = C.clamp_(p.y, -HL - LARGO_Y, HL + LARGO_Y)
+		else:
+			p.x = C.clamp_(p.x, -HW - 3.0, HW + 3.0)
+			p.y = C.clamp_(p.y, -HL - 2.5, HL + 2.5)
 	# separazione
 	var taker: R.Player = restart.taker if phase == "restart" else null
 	for i in 22:

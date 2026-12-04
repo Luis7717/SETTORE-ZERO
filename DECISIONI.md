@@ -2299,3 +2299,18 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
   il replay parte prima se il giochetto è entro 4,5 s dal gol, va a 0,5 durante il giochetto e può durare 7 s veri.
 - Punizioni: solo le nostre col battitore pronto girano la visuale lontano dal battitore (come angolo e rimessa); i
   rigori restano col dito che disegna dal pallone ovunque (lì non serve girare).
+
+## 2026-12-04 — Tiro fuori sul fondo fino al pubblico, pallone nuovo dal raccattapalle
+- Causa: la grafica (`vista.gd` `_dentro_la_rete`) chiudeva nella rete anche il pallone uscito (entro 25 cm dai pali,
+  fino a 80 cm sopra la traversa) e il motore lo fermava di colpo a 2,2 m dietro la linea, senza telo. Scelte mie:
+  cartelloni e tribune alle misure dello stadio della grafica (5,5 / 18 m dietro la linea, 0,92 m d'altezza);
+  "tra il pubblico" = oltre i cartelloni, lì il raccattapalle prende un pallone nuovo ai suoi piedi (nessuna borsa di
+  palloni disegnata: si china e ce l'ha); il pallone vecchio resta laggiù e sparisce al calcio della ripresa (il modo più
+  semplice che non si nota). In volo il pallone uscito non frena più (prima ×(1 − 2,5·dt) anche in aria). Rimessa
+  laterale non toccata (la va sempre a prendere il battitore).
+- Visti nei test: il pallone basso rimbalzato sui cartelloni poteva rotolare di nuovo in campo, dove il raccattapalle
+  non entra (scena bloccata fino al massimo di 9 s e poi teletrasporto): ora si ferma a 0,2 m dalla linea. Il
+  pallonetto del raccattapalle dietro la porta bucava il tetto della rete: ora, se ci passa sopra, vola almeno 0,5 m
+  sopra il tetto (più lento, al più 2,2 s). Misure (tests/test_tiro_fuori.gd): tiro alto fino a 17,9 m dietro la linea,
+  scena 5,6 s; rasoterra forte fermo ai cartelloni (5,4 m); angolo col pallone tra il pubblico 7,8 s di scena (che nel
+  gioco va al doppio della velocità).

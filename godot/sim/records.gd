@@ -305,6 +305,7 @@ class Restart:
 	var raccatta: bool = false # il pallone lo va a prendere il raccattapalle (raccatta.gd), non il battitore
 	var rinc: bool = false     # il battitore è indietro di qualche passo: al calcio prende la rincorsa
 	var pend: Variant = null   # calcio chiesto durante la rincorsa: parte quando arriva sul pallone
+	var nuovo: bool = false    # il pallone è finito tra il pubblico: il raccattapalle ne lancia uno nuovo (riprese.gd)
 
 
 	## battitore arrivato al posto col pallone (appoggiato o in mano): da qui si vede come una ripresa ferma
@@ -363,3 +364,4 @@ class Raccatta:
 	var stato: String = "fermo"
 	var st: float = 0.0        # tempo nello stato (s)
 	var palla: bool = false    # ha il pallone in mano
+	var nuovo: bool = false    # "raccogli" di un pallone nuovo (preso accanto a sé), non di quello uscito

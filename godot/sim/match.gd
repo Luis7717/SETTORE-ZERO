@@ -886,7 +886,7 @@ func updateBall(dt: float) -> void:
 			b.x = C.clamp_(b.x, -GW / 2.0 + 0.2, GW / 2.0 - 0.2)
 			b.y = C.clamp_(b.y, -HL - 1.9, HL + 1.9)
 		elif phase == "restart" and restart.scena != "":
-			sceneBall(dt)
+			sceneBall(dt, px, py, ph)
 		return
 	if b.shot != null and b.kick != null and b.kick.age > b.shot.tc + 0.35:
 		b.shot = null
@@ -1058,6 +1058,7 @@ func step(dt: float) -> void:
 		respiroStep() # contatti.gd: respiro dopo il recupero palla della persona
 	if riprese:
 		raccattaStep(dt) # raccattapalle (raccatta.gd): fuori dal campo, anche a scena finita torna al posto
+		pallaVecchiaStep(dt) # pallone finito tra il pubblico (riprese.gd): resta laggiù fino al calcio
 	fireQueued()
 	updateCtrl(dt)
 
