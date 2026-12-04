@@ -6,6 +6,7 @@ extends "test_base.gd"
 
 const Gesti := preload("res://scripts/partita/gesti.gd")
 const VD := preload("res://scripts/partita/visuale_dito.gd")
+const CU := preload("res://scripts/partita/camuser.gd")
 const TelecameraPartita := preload("res://scripts/partita/telecamera_partita.gd")
 
 const W := 390.0
@@ -607,6 +608,50 @@ func test_rimessa_laterale_nostra_visuale_e_passaggio() -> bool:
 	# rimessa della CPU: niente visuale girabile
 	m.setRestart("throw", 1, C.HW, 0.0)
 	check(not VD.throw_cam_on(m, 0), "rimessa della CPU: niente visuale")
+	check(not VD.restart_cam_on(m, 0), "... nemmeno come ripresa")
+	return done()
+
+
+# punizione nostra (Luis 2026-12-04, "a volte dalle punizioni per girare la telecamera il sistema pensa che la voglio
+# passare là e disegna una linea retta fino al tocco"): come nell'angolo e nella rimessa, dito lontano dal battitore =
+# trascinando si gira la visuale (nessun calcio); vicino al pallone si disegna il calcio. Quella della CPU no.
+func test_punizione_nostra_lontano_gira_la_visuale_vicino_calcia() -> bool:
+	prepara()
+	m.setRestart("freekick", 0, 0.0, 10.0)
+	check(VD.freekick_cam_on(m, 0), "nostra punizione: visuale girabile")
+	check(VD.restart_cam_on(m, 0), "anche come ripresa")
+	check(VD.user_cam_on(m, 0), "anche per user_cam_on")
+	check(not VD.freekick_cam_on(m, 1), "non per l'altra squadra")
+	m.restart.t = 1.0
+	var t: R.Player = m.restart.taker
+	m.ctrl[0] = t
+	t.stun = 0.0
+	eq(m.hint(0), "restart", "tocca a noi")
+	# lontano dal battitore e dal pallone, trascinato di lato: gira la visuale, niente linea né calcio
+	var sp := sch(m.ball.x, m.ball.y, 0.3)
+	var da := Vector2(40.0, 330.0) if sp.x > 195.0 else Vector2(350.0, 330.0)
+	var a := Vector2(da.x + (160.0 if da.x < 195.0 else -160.0), da.y + 30.0)
+	check(Vector2(da.x - sp.x, da.y - sp.y).length() > 120.0, "il dito parte lontano dal pallone")
+	g.down(da, 1000)
+	eq(g.mode, "cam", "lontano dal battitore = visuale")
+	check(not g.drawing, "nessuna linea dal pallone")
+	for p in linea(da, a).slice(1):
+		g.move_ev(p)
+	g.up(a, 1300)
+	check(absf(v.user_yaw) > 0.3, "visuale girata nella punizione (%.2f)" % v.user_yaw)
+	eq(reg.calls.size(), 0, "nessun ordine: nessun passaggio fino al tocco")
+	eq(m.phase, "restart", "la punizione non è partita")
+	# la visuale girata resta finché si batte
+	check(CU.hold_yaw(m, 0, true, 0.0), "girata: resta finché il battitore ha il pallone")
+	# vicino al pallone: si disegna il calcio
+	var compagno: R.Player = m.team(0)[10] if t != m.team(0)[10] else m.team(0)[9]
+	H.wake(compagno, -12.0, 22.0)
+	trascina(linea(sch(m.ball.x, m.ball.y, 0.3), sch(compagno.x, compagno.y)))
+	eq(reg.nomi(), ["kick"], "dal pallone = calcio")
+	check(m.phase == "play", "la punizione rimette in gioco")
+	# punizione della CPU: niente visuale girabile come ripresa
+	m.setRestart("freekick", 1, 0.0, -10.0)
+	check(not VD.freekick_cam_on(m, 0), "punizione della CPU: niente visuale")
 	check(not VD.restart_cam_on(m, 0), "... nemmeno come ripresa")
 	return done()
 

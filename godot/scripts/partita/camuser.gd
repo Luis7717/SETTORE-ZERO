@@ -26,15 +26,24 @@ static func throw_cam_on(m: Object, tm: int) -> bool:
 	return m != null and m.phase == "restart" and m.restart != null and m.restart.type == "throw" and m.restart.team == tm and m.restart.sulPosto()
 
 
+## punizione nostra col battitore pronto (Luis 2026-12-04, "dalle punizioni per girare la telecamera il sistema pensa
+## che la voglio passare là e disegna una linea retta fino al tocco"): come nell'angolo e nella rimessa, dito vicino
+## al battitore o al pallone = calcio disegnato, lontano = trascinando si gira la visuale (prima ogni dito disegnava
+## dal pallone, dovunque si appoggiasse). Le punizioni della CPU no
+static func freekick_cam_on(m: Object, tm: int) -> bool:
+	return m != null and m.phase == "restart" and m.restart != null and m.restart.type == "freekick" and m.restart.team == tm and m.restart.sulPosto()
+
+
 ## calcio d'inizio (di chiunque, Luis 2026-12-02 "calcio d'inizio deve avere telecamera ruotabile"): pallone fermo
 ## a centrocampo, la visuale si gira col dito (dal battitore nostro si disegna il passaggio)
 static func kickoff_cam_on(m: Object) -> bool:
 	return m != null and m.phase == "restart" and m.restart != null and m.restart.type == "kickoff" and m.restart.scena == ""
 
 
-## ripresa con la visuale che si gira col dito: calcio d'angolo (di chiunque), nostra rimessa, calcio d'inizio
+## ripresa con la visuale che si gira col dito: calcio d'angolo (di chiunque), nostra rimessa, nostra punizione,
+## calcio d'inizio
 static func restart_cam_on(m: Object, tm: int) -> bool:
-	return corner_cam_on(m) or throw_cam_on(m, tm) or kickoff_cam_on(m)
+	return corner_cam_on(m) or throw_cam_on(m, tm) or freekick_cam_on(m, tm) or kickoff_cam_on(m)
 
 
 ## in difesa (Luis 2026-12-02, "anche quando si difende voglio sia ruotabile"): gioco in corso e il possesso non è

@@ -18,6 +18,8 @@
 #   --scena=dribbling|dribbling_ok|dribbling_ko   duello col difensore e tasto Dribbling (regia del dribbling,
 #                       dribbling_regia.gd); _ok / _ko con statistiche estreme (l'esito resta a caso col seme);
 #                       --giochetto=ID giochetto fisso (finta, veronica, tunnel, ...: sim/skill.gd)
+#   --scena=dribbling_gol   dribbling riuscito (come dribbling_ok, anche con --giochetto=ID), poi tiro a porta vuota:
+#                       gol e replay col giochetto rigiocato
 #   --scena=fallo|rigore|espulso   fallo da dietro sul nostro n. 10 (sim/falli.gd): giallo e punizione con la barriera,
 #                       giallo e rigore, secondo giallo = espulso
 #   --scena=testa_difesa|testa_difesa_linea|testa_passaggio|testa_passaggio_linea|testa_fascia   salto conteso di
@@ -699,6 +701,8 @@ func _evento(e: Dictionary, adv: bool) -> void:
 			audio.kick(9.0)
 		"dribble_go": # scatto dopo il giochetto del dribbling: tocco del pallone e primi passi (vista.dribbling_go)
 			vista.dribbling_go(e)
+			if replay != null: # il replay del gol lo rigioca (Luis 2026-12-04: "le skill si devono vedere nei replay")
+				replay.evento(m, "dribble_go", e)
 		"burst": # tasto Scatto nella fuga: niente giochetto, solo suono e scritta
 			if (e.p as R.Player).team == me:
 				audio.kick(6.0)
@@ -710,6 +714,8 @@ func _evento(e: Dictionary, adv: bool) -> void:
 			var es := DribblingRegia.esito(e)
 			var nome := "Dribbling fallito"
 			var tk: Dictionary = vista.dribbling(e, es)
+			if replay != null: # ... anche il giochetto, lo stesso (tk.r: il numero con cui la vista lo ha scelto)
+				replay.evento(m, "dribble", e, es, float(tk.get("r", -1.0)))
 			if e.ok:
 				nome = _nome_giochetto(tk) + "!"
 			if _opzioni.has("scena"):
@@ -1381,6 +1387,8 @@ func _prepara_scena(nome: String) -> void:
 			_scena_giro(att, nome == "giro_linea")
 		"dribbling", "dribbling_ok", "dribbling_ko": # duello col difensore davanti, poi il tasto Dribbling (regia del dribbling)
 			_scena_dribbling(att, nome)
+		"dribbling_gol": # dribbling riuscito, poi tiro a porta vuota: il giochetto nel replay del gol
+			_scena_dribbling_gol(att)
 		"testa", "testa_linea", "testa_gol": # cross dalla destra verso il n. 10 in area: fermatempo del colpo di testa
 			# (testa_gol: il dito disegna verso la porta e si alza, il colpo parte: gol di testa e replay)
 			_metti_in_gioco()
@@ -1812,6 +1820,26 @@ func _scena_dribbling(att: R.Player, nome: String) -> void:
 	await get_tree().create_timer(0.6).timeout
 	_dribbling()
 	print("prova dribbling: prenotato=%s" % m.dribBooked(me))
+
+
+# --scena=dribbling_gol [--giochetto=ID]: come dribbling_ok, poi ripreso il pallone (anche dopo tunnel e pallonetti)
+# tiro a porta vuota (portiere fuori dai pali): gol e replay col giochetto (Luis 2026-12-04, "le skill si devono
+# vedere nei replay"; replay.gd scrive le righe "replay: rigiocato ...")
+func _scena_dribbling_gol(att: R.Player) -> void:
+	await _scena_dribbling(att, "dribbling_ok")
+	if replay != null:
+		replay.buffer.svuota() # niente salto dai posti del calcio d'inizio nel replay (il giochetto viene dopo)
+	var dir := 1.0 if me == 0 else -1.0
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 8000 and not (m.phase == "play" and m.ball.owner == att 			and m.dribChase == null and not m.dribBooked(me) and not _drib.attiva()):
+		await get_tree().process_frame
+	await get_tree().create_timer(0.3).timeout
+	if m.phase != "play" or m.ball.owner != att:
+		print("prova dribbling_gol: niente tiro (pallone perso)")
+		return
+	_sposta(m.team(1 - me)[0], -12.0, dir * (C.HL - 1.0))
+	m.userKick(me, {"type": "shot", "tx": -1.5, "ty": dir * C.HL, "th": 0.7, "curve": 0.0})
+	print("prova dribbling_gol: tiro da %.1f m" % absf(dir * C.HL - att.y))
 
 
 func _sposta(p: R.Player, x: float, y: float) -> void:

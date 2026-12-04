@@ -2291,3 +2291,11 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
   In rete non ho trovato le tabelle ufficiali delle zone di FC per ogni ruolo: le forme le ho fatte io sulle 4 foto.
 - Fischio finale: zona dell'azione da finire allargata da 25 m (ultimo quarto) a 35 m (trequarti). Se Luis intendeva i
   3/4 del campo è solo `FISCHIO_ZONA` da cambiare.
+
+
+## 2026-12-04 — Giochetti nel replay, visuale sulle punizioni
+- Replay: si registrano gli eventi del dribbling (e il pallone staccato), non le pose delle ossa: meno memoria e
+  nessun costo per fotogramma; la coreografia è deterministica dalle posizioni, quindi si rivede uguale. Scelte mie:
+  il replay parte prima se il giochetto è entro 4,5 s dal gol, va a 0,5 durante il giochetto e può durare 7 s veri.
+- Punizioni: solo le nostre col battitore pronto girano la visuale lontano dal battitore (come angolo e rimessa); i
+  rigori restano col dito che disegna dal pallone ovunque (lì non serve girare).

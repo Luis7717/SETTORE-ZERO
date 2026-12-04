@@ -179,8 +179,9 @@ func down(p: Vector2, now_ms: int, indice: int = 0) -> void:
 		var sp := _schermo(b.x, b.y, 0.3)
 		var sc := _schermo(c.x, c.y, 1.0)
 		var Rr := maxf(PRESA_PORTATORE[0], dim.y * PRESA_PORTATORE[1])
-		# sulle riprese il dito disegna dalla palla ovunque si appoggi, tranne nel calcio d'angolo e nella nostra rimessa
-		# laterale: lì solo vicino al battitore (lontano gira la visuale, come nel rallenty)
+		# sulle riprese il dito disegna dalla palla ovunque si appoggi, tranne nel calcio d'angolo, nella nostra rimessa
+		# laterale e nella nostra punizione (Luis 2026-12-04): lì solo vicino al battitore (lontano gira la visuale, come
+		# nel rallenty; VD.restart_cam_on)
 		if (sp.z > 0.5 and Vector2(x - sp.x, y - sp.y).length() < Rr) or (sc.z > 0.5 and Vector2(x - sc.x, y - sc.y).length() < Rr) \
 				or (hint == "restart" and not VD.restart_cam_on(m, T)):
 			mode = "draw"
