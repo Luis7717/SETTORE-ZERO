@@ -1,6 +1,6 @@
 # Fischio di fine tempo (Luis 2026-11-25, opzione "rifiniture"): "fine primo tempo e fine partita non possono essere
 # fischiati nell'ultimo quarto di campo avversario (sia per me che per l'avversario): bisogna poter finire l'azione".
-# A tempo scaduto, col pallone in gioco entro FISCHIO_ZONA (25 m) da una delle due porte, il fischio aspetta finché
+# A tempo scaduto, col pallone in gioco entro FISCHIO_ZONA (35 m, la trequarti) da una delle due porte, il fischio aspetta finché
 # il pallone esce dalla zona, il portiere lo tiene, il gioco si ferma (fuori, fallo, gol) o passano FISCHIO_MAX s.
 extends "test_base.gd"
 
@@ -56,7 +56,7 @@ func test_fuori_dalla_zona_fischio_subito() -> bool:
 		var s := _scena(tm)
 		var m: SimMatchScript = s.m
 		var p: R.Player = s.p
-		H.wake(p, 0.0, (-1.0 if tm else 1.0) * 20.0) # a 30 m dalla porta: non è l'ultimo quarto
+		H.wake(p, 0.0, (-1.0 if tm else 1.0) * 10.0) # a 40 m dalla porta: fuori dalla trequarti
 		p.stun = 999.0
 		H.give(m, p)
 		_passi(m, 0.1)

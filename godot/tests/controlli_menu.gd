@@ -6,6 +6,9 @@
 # si lanciano con  $G --headless --path godot res://tests/prova_menu.tscn -- --controlli  (uscita 0 = tutto verde).
 extends "res://tests/test_base.gd"
 
+const ZoneS := preload("res://sim/zone.gd")
+const Istr := preload("res://sim/istruzioni.gd")
+
 const JS := preload("res://scripts/carriera/js.gd")
 const FIXTURE := "res://tests/fixtures/carriera_menu.json"
 const SALVA := "user://test_menu_schermate.json"
@@ -309,6 +312,33 @@ func test_rosa_istruzioni_titolari_e_formazioni_salvate() -> bool:
 	eq(_bottoni(n._velo).size(), 1 + 2, "piena: Usa e Salva qui")
 	var dati: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SALVA))
 	check(dati.carriera.slotFormazioni is Array and dati.carriera.slotFormazioni.size() == 5, "salvato su file nel campo nuovo `slotFormazioni`")
+	_finisci(n)
+	return done()
+
+
+# zone di movimento nelle istruzioni (Luis 2026-12-04, come su FC): in testa le caselle senza e con la palla, e ogni
+# scelta di un'istruzione che le cambia ha il suo campo con le caselle
+func test_rosa_istruzioni_mostrano_le_zone() -> bool:
+	var c := _carriera()
+	_inizia(c)
+	var n := _apri("rosa")
+	var id: Variant = null
+	var R := C.schema_ruoli(str(c.s.formation))
+	for i in R.size():
+		if str(R[i][0]) != "P" and Istr.del_ruolo(str(R[i][0])).any(func(k: String) -> bool: return ZoneS.istr_di_zona(k)):
+			id = c.s.lineup[i]
+			break
+	check(id != null, "un titolare con istruzioni di zona")
+	n._apri_menu("istr:%s" % str(id))
+	eq(n._velo.find_children("ZoneGiocatore", "", true, false).size(), 1, "in testa le zone del giocatore")
+	eq(n._velo.find_children("CampoZone", "", true, false).size(), 2, "senza e con la palla")
+	var ruolo: String = n._ruolo_istr(c.player(id))
+	var k: String = ""
+	for kk: String in Istr.del_ruolo(ruolo):
+		if ZoneS.istr_di_zona(kk):
+			k = kk
+	n._apri_menu("istr:%s:%s" % [str(id), k])
+	eq(n._velo.find_children("CampoZone", "", true, false).size(), 3, "le tre scelte di %s col loro campo" % k)
 	_finisci(n)
 	return done()
 

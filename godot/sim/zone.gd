@@ -3,63 +3,76 @@
 # quel giocatore lo muovo io allora può andare, ma finita la linea lui torna alla sua posizione", con una foto di una
 # griglia di caselle accese per ruolo). Opzione "zone" del Match (predefinita false, la accende il gioco tranne lezioni
 # e prove di tiro; spenta = motore identico).
-# Il campo è una griglia di COLONNE × RIGHE caselle: 5 corsie (fascia, mezzo spazio, centro, mezzo spazio, fascia) e
+# Poi (Luis 2026-12-04, "più che un quadrato farei delle zone che deve coprire. Hai presente quelle di fc 27? In pratica
+# le istruzioni offensive e difensive del giocatore fanno cambiare forma a questi quadrati, o anche il numero"):
+# il campo è una griglia di COLONNE × RIGHE caselle: 5 corsie (fascia, mezzo spazio, centro, mezzo spazio, fascia) e
 # 6 fasce di ~16,7 m dalla propria linea di fondo (riga 0 = la propria area, riga 5 = quella avversaria). Ogni ruolo ha
-# le sue caselle senza palla (CASELLE_DIF) e con la palla (CASELLE_ATT): [colonne verso il centro dalla sua corsia,
-# prima riga, ultima riga]; i ruoli centrali allargano le colonne da tutte e due le parti. Le istruzioni spostano le
-# righe o aggiungono/tolgono la colonna più interna (ISTR_ZONA). Dopo la scelta della meta (assign) la meta finisce nel
-# punto più vicino delle sue caselle. Restano liberi: chi ha il pallone, chi la persona muove col dito o con una linea
-# disegnata (finita la linea torna nella zona), chi va sul pallone libero o lo riceve, chi pressa, copre o esce sul
-# portatore (scelti tra chi ha il portatore vicino alle sue caselle, zonaPen), le marcature sugli angoli, i colpi di
-# testa, il portiere. Niente numeri casuali.
+# la FORMA delle caselle che copre senza palla (CASELLE_DIF) e con la palla (CASELLE_ATT): pezzi [colonne verso il
+# centro dalla sua corsia (negativo = verso la fascia), prima riga, ultima riga]; chi sta nella corsia centrale si
+# allarga da tutte e due le parti. Ogni istruzione aggiunge o toglie pezzi (ISTR_ZONA): cambia forma e numero delle
+# caselle. Dopo la scelta della meta (assign) la meta finisce nel punto più vicino delle sue caselle; marca solo chi sta
+# nelle sue caselle (zonaMarca) ed esce sul portatore solo se è nelle sue caselle (zonaPen). Restano liberi: chi ha il
+# pallone, chi la persona muove col dito o con una linea disegnata (finita la linea torna nella zona), chi va sul
+# pallone libero o lo riceve, chi pressa, copre o esce sul portatore, le marcature sugli angoli, i colpi di testa, il
+# portiere. Niente numeri casuali. Le caselle si possono chiedere anche senza partita (caselle_ruolo) per disegnarle.
 extends "istruzioni_gioco.gd"
 
 const COLONNE := 5
 const RIGHE := 6
-## ruoli larghi (la corsia del posto è la fascia): [quante colonne verso il centro, prima riga, ultima riga]
+## ruoli larghi (la corsia del posto è la fascia)
 const LARGHI := ["TD", "TS", "ED", "ES", "QD", "QS", "AD", "AS"]
+## forma senza palla: pezzi [colonne verso il centro, prima riga, ultima riga]
 const CASELLE_DIF := {
-	"T": [[0, 0, 2], [1, 0, 1]],             # terzino
-	"Q": [[0, 0, 3], [1, 0, 1]],             # quinto della difesa a tre (esterno che rientra a cinque)
-	"E": [[0, 1, 3], [1, 1, 2]],             # esterno di centrocampo
-	"A": [[0, 2, 5], [1, 4, 5]],             # ala (anche in alto, sul terzino avversario)
-	"DC": [[0, 0, 2], [1, 0, 1]],
-	"CDC": [[0, 0, 3], [1, 1, 2]],
-	"CC": [[0, 1, 3], [1, 1, 3]],
-	"COC": [[0, 2, 3], [1, 2, 3]],
-	"ATT": [[0, 3, 5], [1, 3, 4]],
+	"T": [[0, 0, 2], [1, 0, 1]],               # terzino: la sua fascia fino a centrocampo, dentro solo vicino all'area
+	"Q": [[0, 0, 3], [1, 0, 1]],               # quinto della difesa a tre: tutta la fascia nostra
+	"E": [[0, 1, 3], [1, 2, 2]],               # esterno di centrocampo
+	"A": [[0, 2, 5], [1, 4, 5]],               # ala: la fascia dalla trequarti nostra in su, dentro sul terzino avversario
+	"DC": [[0, 0, 2], [1, 0, 1], [-1, 0, 0]],  # centrale: la sua corsia e l'area
+	"CDC": [[0, 1, 3], [1, 1, 2], [-1, 1, 1]], # mediano: davanti alla difesa
+	"CC": [[0, 1, 3], [1, 2, 3]],
+	"COC": [[0, 2, 3], [1, 3, 3]],             # trequartista: dietro le punte, una fascia larga tre corsie
+	"ATT": [[0, 3, 5], [1, 4, 4]],
 }
+## forma con la palla
 const CASELLE_ATT := {
-	"T": [[0, 0, 4], [1, 0, 2]],
-	"Q": [[0, 1, 5], [1, 1, 3]],
+	"T": [[0, 0, 4], [1, 1, 2]],
+	"Q": [[0, 1, 5], [1, 2, 3]],
 	"E": [[0, 1, 5], [1, 2, 4]],
-	"A": [[0, 2, 5], [1, 3, 5]],
+	"A": [[0, 3, 5], [1, 3, 5]],
 	"DC": [[0, 0, 3], [1, 0, 2]],
 	"CDC": [[0, 1, 3], [1, 1, 3]],
 	"CC": [[0, 1, 4], [1, 2, 4]],
 	"COC": [[0, 2, 5], [1, 3, 5]],
 	"ATT": [[0, 3, 5], [1, 3, 5]],
 }
-## istruzione → scelta → [fase ("d" senza palla, "a" con la palla), righe in più in basso (−) / in alto della prima
-## riga, ... dell'ultima riga, colonne verso il centro in più (+) o in meno (−)]
+## istruzione → scelta → [fase ("d" senza palla, "a" con la palla), pezzi ["+" aggiunge / "-" toglie, colonne verso
+## il centro, prima riga, ultima riga]...]; Equilibrato = niente
 const ISTR_ZONA := {
-	"spinta": {"bloccato": ["a", 0, -2, 0], "sovrapposizione": ["a", 0, 1, 0]},
-	"salita": {"linea": ["a", 0, -1, 0], "sale": ["a", 0, 1, 0]},
-	"marcatura": {"copre": ["d", 0, -1, 0], "stretta": ["d", 0, 1, 0]},
-	"mediano": {"abbassa": ["a", -1, -1, 0], "accompagna": ["a", 0, 1, 0]},
-	"mezzala": {"copertura": ["a", 0, -1, 0], "box": ["a", 0, 1, 0]},
-	"ampiezza": {"linea": ["a", 0, 0, -1], "dentro": ["a", 0, 0, 1]},
-	"area": {"tra_linee": ["a", 0, -1, 0], "inserimento": ["a", 1, 0, 0]},
-	"cross": {"fuori": ["a", 0, -1, 0], "secondo_palo": ["a", 0, 0, 2]},
-	"movimento": {"incontro": ["a", -1, -1, 0], "profondita": ["a", 1, 0, 0]},
-	"pressing": {"posizione": ["d", 0, -1, 0], "pressa": ["d", 0, 1, 0]},
-	"ripiego": {"alto": ["d", 1, 0, 0], "torna": ["d", -1, 0, 1]},
-	"ripiego_coc": {"alto": ["d", 1, 0, 0], "aiuta": ["d", -1, 0, 0]},
-	"pressione": {"resta": ["d", 1, 0, 0], "pressa": ["d", 0, 1, 0]},
+	# con la palla (stile di conduzione: dove va col pallone)
+	"palla_fascia": {"fondo": ["a", ["+", 0, 3, 5], ["-", 1, 3, 4]], "accentra": ["a", ["+", 1, 2, 4], ["-", 0, 4, 5]]},
+	"palla_ala": {"fondo": ["a", ["+", 0, 3, 5], ["-", 1, 3, 3]], "rientra": ["a", ["+", 2, 4, 5], ["-", 0, 5, 5]]},
+	"palla_att": {"sponda": ["a", ["+", 0, 2, 2], ["+", 1, 2, 2]], "punta": ["a", ["-", 1, 3, 3]]},
+	"imposta": {"semplice": ["a", ["-", 0, 3, 3]], "imposta": ["a", ["+", 0, 3, 3], ["+", 1, 3, 3]]},
+	# fase offensiva
+	"spinta": {"bloccato": ["a", ["-", 0, 3, 5], ["-", 1, 2, 5], ["+", 1, 0, 0]], "sovrapposizione": ["a", ["+", 0, 5, 5], ["+", 1, 3, 3]]},
+	"salita": {"linea": ["a", ["-", 0, 3, 5], ["-", 1, 2, 5]], "sale": ["a", ["+", 0, 4, 4], ["+", 1, 3, 3]]},
+	"mediano": {"abbassa": ["a", ["+", 0, 0, 0], ["-", 0, 3, 3], ["-", 1, 3, 3]], "accompagna": ["a", ["+", 0, 4, 4], ["+", 1, 4, 4]]},
+	"mezzala": {"copertura": ["a", ["-", 0, 4, 4], ["-", 1, 4, 4]], "box": ["a", ["+", 0, 5, 5]]},
+	"ampiezza": {"linea": ["a", ["-", 1, 0, 5]], "dentro": ["a", ["+", 1, 2, 5], ["-", 0, 5, 5]]},
+	"area": {"tra_linee": ["a", ["-", 0, 5, 5], ["-", 1, 5, 5]], "inserimento": ["a", ["-", 0, 2, 2], ["-", 1, 3, 3]]},
+	"cross": {"fuori": ["a", ["-", 1, 5, 5]], "secondo_palo": ["a", ["+", 2, 4, 5]]},
+	"movimento": {"incontro": ["a", ["+", 0, 2, 2], ["-", 0, 5, 5]], "profondita": ["a", ["-", 0, 3, 3], ["-", 1, 3, 3]]},
+	# fase difensiva
+	"marcatura": {"copre": ["d", ["-", 0, 2, 5], ["-", 1, 1, 5]], "stretta": ["d", ["+", 0, 3, 3]]},
+	"pressing": {"posizione": ["d", ["-", 1, 3, 3]], "pressa": ["d", ["+", 0, 4, 4], ["+", 1, 4, 4]]},
+	"ripiego": {"alto": ["d", ["-", 0, 1, 1], ["+", 0, 4, 4]], "torna": ["d", ["+", 0, 0, 0], ["+", 1, 1, 1]]},
+	"ripiego_coc": {"alto": ["d", ["-", 0, 2, 2], ["+", 0, 4, 4]], "aiuta": ["d", ["+", 0, 1, 1], ["+", 1, 2, 2]]},
+	"pressione": {"resta": ["d", ["-", 0, 2, 2], ["-", 1, 2, 2]], "pressa": ["d", ["+", 1, 5, 5]]},
 }
 const ZONA_MARGINE := 1.5      # m: la meta resta dentro le caselle di tanto dai bordi (niente corse lungo il bordo)
 const ZONA_PRESSA_M := 6.0     # m: chi ha il portatore entro tanto dalle sue caselle può andargli addosso ...
 const ZONA_PEN := 20.0         # ... gli altri si scelgono come se fossero più lontani di tanto (più i metri fuori)
+const ZONA_MARCA_M := 3.0      # m: marca solo chi sta entro tanto dalle sue caselle senza palla
 ## rientro dal fuorigioco (Luis 2026-12-04: "in attacco a volte i giocatori vanno in area e rimangono lì in
 ## fuorigioco"): la linea avversaria sale o il portatore rallenta, chi corre in area si trova oltre la linea con la meta
 ## appena dietro e ci torna camminando (misura tools/misura_fuorigioco.gd: 95% in area, meta quasi sempre dietro). Col
@@ -95,6 +108,24 @@ func ruoloZona(p: R.Player) -> String:
 	return r
 
 
+## ruolo per le zone nei menu: l'esterno di centrocampo con tre difensori è un quinto (come ruoloZona in partita)
+static func ruolo_menu(r: String, tre_dietro: bool) -> String:
+	if tre_dietro and (r == "ED" or r == "ES"):
+		return "QD" if r == "ED" else "QS"
+	return r
+
+
+## fase in cui conta la scelta ch dell'istruzione k ("a" con la palla, "d" senza), "" se non cambia le zone
+static func fase_istr(k: String, ch: String) -> String:
+	var v: Variant = ISTR_ZONA.get(k, {}).get(ch)
+	return "" if v == null else String(v[0])
+
+
+## l'istruzione k cambia le zone con almeno una scelta?
+static func istr_di_zona(k: String) -> bool:
+	return ISTR_ZONA.has(k)
+
+
 static func _chiave(r: String) -> String:
 	return r.substr(0, 1) if r in LARGHI else r
 
@@ -113,49 +144,43 @@ func caselle(p: R.Player, attacca: bool) -> Array:
 
 ## caselle di un ruolo (anche QD/QS) nel posto di larghezza bx con le istruzioni istr (anche per i menu, senza partita)
 static func caselle_ruolo(r: String, bx: float, istr: Variant, attacca: bool) -> Array:
-	if r == "" or not (CASELLE_DIF.has(_chiave(r))):
+	if r == "" or not CASELLE_DIF.has(_chiave(r)):
 		return []
-	var base: Array = (CASELLE_ATT if attacca else CASELLE_DIF)[_chiave(r)]
-	var dr0: int = 0
-	var dr1: int = 0
-	var dcol: int = 0
+	var c: int = colonna(bx * HW)
+	var verso: int = -1 if bx > 0.0 else 1 # verso il centro
+	var centro: bool = c == COLONNE / 2
+	var celle := {}
+	for e: Array in (CASELLE_ATT if attacca else CASELLE_DIF)[_chiave(r)]:
+		_pezzo(celle, c, verso, centro, int(e[0]), int(e[1]), int(e[2]), true)
+	var base: Dictionary = celle.duplicate()
 	if istr is Dictionary and not (istr as Dictionary).is_empty():
 		var del_r := r.replace("Q", "E") if r.begins_with("Q") else r
 		for k: String in Istr.del_ruolo(del_r):
 			var v: Variant = ISTR_ZONA.get(k, {}).get(Istr.di(istr, k))
 			if v == null or String(v[0]) != ("a" if attacca else "d"):
 				continue
-			dr0 += int(v[1])
-			dr1 += int(v[2])
-			dcol += int(v[3])
-	# colonne verso il centro: righe di ogni colonna (le colonne aggiunte copiano la più interna)
-	var righe: Array = []
-	for e: Array in base:
-		righe.append([int(e[1]), int(e[2])])
-	while dcol > 0:
-		righe.append(righe[-1])
-		dcol -= 1
-	while dcol < 0 and righe.size() > 1:
-		righe.pop_back()
-		dcol += 1
-	var c: int = colonna(bx * HW)
-	var largo: bool = r in LARGHI
-	var verso: int = -1 if bx > 0.0 else 1 # verso il centro
-	var out: Array = []
-	var visti := {}
-	for k in righe.size():
-		var r0: int = clampi(int(righe[k][0]) + dr0, 0, RIGHE - 1)
-		var r1: int = clampi(int(righe[k][1]) + dr1, r0, RIGHE - 1)
-		var cols: Array = [c + verso * k] if largo else ([c] if k == 0 else [c - k, c + k])
-		for cc: int in cols:
-			if cc < 0 or cc >= COLONNE:
-				continue
-			for rr in range(r0, r1 + 1):
-				var v2 := Vector2i(cc, rr)
-				if not visti.has(v2):
-					visti[v2] = true
-					out.append(v2)
+			for j in range(1, (v as Array).size()):
+				var op: Array = v[j]
+				_pezzo(celle, c, verso, centro, int(op[1]), int(op[2]), int(op[3]), String(op[0]) == "+")
+	if celle.is_empty():
+		celle = base # un'istruzione non lascia mai senza caselle
+	var out: Array = celle.keys()
+	out.sort_custom(func(a: Vector2i, b2: Vector2i) -> bool: return a.y < b2.y or (a.y == b2.y and a.x < b2.x))
 	return out
+
+
+## aggiunge (o toglie) a celle le caselle del pezzo [dc colonne verso il centro, righe r0..r1]; nella corsia centrale dc
+## vale da tutte e due le parti
+static func _pezzo(celle: Dictionary, c: int, verso: int, centro: bool, dc: int, r0: int, r1: int, metti: bool) -> void:
+	var cols: Array = [c] if dc == 0 else ([c - absi(dc), c + absi(dc)] if centro else [c + verso * dc])
+	for cc: int in cols:
+		if cc < 0 or cc >= COLONNE:
+			continue
+		for rr in range(clampi(r0, 0, RIGHE - 1), clampi(r1, 0, RIGHE - 1) + 1):
+			if metti:
+				celle[Vector2i(cc, rr)] = true
+			else:
+				celle.erase(Vector2i(cc, rr))
 
 
 ## rettangolo del campo (x0, y0 in coordinata di squadra = metri dalla propria linea di fondo, larghezza, altezza)
@@ -194,6 +219,17 @@ func zonaPen(p: R.Player, x: float, y: float) -> float:
 	var dir: float = -1.0 if p.team else 1.0
 	var d: float = piu_vicino(cas, x, y * dir + HL).z
 	return 0.0 if d <= ZONA_PRESSA_M else ZONA_PEN + d - ZONA_PRESSA_M
+
+
+## ai.gd defend / humanDefend: marca solo chi sta entro ZONA_MARCA_M dalle sue caselle senza palla (gli altri no)
+func zonaMarca(p: R.Player, x: float, y: float) -> float:
+	if not zoneOn or p.pos == "P":
+		return 0.0
+	var cas := caselle(p, false)
+	if cas.is_empty():
+		return 0.0
+	var dir: float = -1.0 if p.team else 1.0
+	return 0.0 if piu_vicino(cas, x, y * dir + HL).z <= ZONA_MARCA_M else 1e9
 
 
 ## la meta di p resta libera dalla zona? (vedi in cima)

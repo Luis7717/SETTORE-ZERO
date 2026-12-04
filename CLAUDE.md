@@ -399,7 +399,7 @@
 - **Fischio di fine tempo** (Godot, Luis 2026-11-25, con `rifiniture`, `azioneInCorso` in `sim/match.gd`): a tempo
   scaduto col pallone in gioco entro `FISCHIO_ZONA` 25 m da una delle due porte si lascia finire l'azione; il fischio
   arriva quando il pallone esce dalla zona, il portiere lo tiene, c'è un vantaggio o il gioco si ferma (fuori, fallo,
-  gol; il rigore si batte), al massimo `FISCHIO_MAX` 25 s dopo. L'orologio resta a 45'/90'. Test `tests/test_fischio.gd`.
+  gol; il rigore si batte), al massimo `FISCHIO_MAX` 25 s dopo. Zona allargata alla **trequarti** (Luis 2026-12-04, "la partita finisce quando non si è dentro la 3/4 avversaria"): `FISCHIO_ZONA` 35 m, prima 25. L'orologio resta a 45'/90'. Test `tests/test_fischio.gd`.
 - Calcio d'angolo: telecamera alle spalle del battitore; dito vicino al battitore = cross, lontano = trascinando si gira la visuale.
 - **Replay del gol: si vede chi segna** (Luis 2026-12-02, "replay del goal di testa non si vede il giocatore",
   `scripts/partita/replay.gd`): fino al tiro la telecamera del replay inquadra chi ha segnato (`buffer.tiratore_prima`,
@@ -550,16 +550,21 @@
   massimi range di movimento... si spostano in base alle istruzioni", con le foto della griglia "Senza palla" di un
   gioco di calcio; `godot/sim/zone.gd`, tra `istruzioni_gioco.gd` e `parata.gd`, opzione `"zone": true` del Match messa
   dal gioco tranne lezioni e prove di tiro; spenta = motore identico): campo diviso in 5 corsie × 6 fasce da ~16,7 m
-  (riga 0 = propria area); ogni ruolo ha le sue caselle **senza palla** (`CASELLE_DIF`) e **con la palla**
-  (`CASELLE_ATT`), i quinti della difesa a tre (QD/QS) le loro; le istruzioni spostano le righe o aggiungono/tolgono
-  la colonna verso il centro (`ISTR_ZONA`, Equilibrato = niente). Dopo `assign` la meta va nel punto più vicino delle
+  (riga 0 = propria area); ogni ruolo ha la **forma** delle caselle che deve coprire **senza palla** (`CASELLE_DIF`)
+  e **con la palla** (`CASELLE_ATT`), pezzi [colonne verso il centro, righe], i quinti della difesa a tre (QD/QS) la
+  loro; ogni istruzione aggiunge o toglie pezzi = cambia forma e numero delle caselle (Luis: "più che un quadrato farei
+  delle zone che deve coprire... le istruzioni fanno cambiare forma a questi quadrati, o anche il numero", `ISTR_ZONA`,
+  Equilibrato = niente, mai senza caselle). Marca solo chi sta entro `ZONA_MARCA_M` 3 m dalle sue caselle senza palla
+  (`zonaMarca` in `defend`/`humanDefend`). **Nel menu** (Rosa → giocatore → Istruzioni): in testa i due campi "Fase
+  difensiva" / "Fase offensiva" con le caselle accese in verde, e ogni scelta di un'istruzione di zona ha il suo campo
+  piccolo (`Scelte.campo_zone`, `_zone_di` in `rosa.gd`, `caselle_ruolo`); controllo
+  `test_rosa_istruzioni_mostrano_le_zone`. Dopo `assign` la meta va nel punto più vicino delle
   caselle (`ZONA_MARGINE` 1,5 m dai bordi). Liberi: chi ha il pallone, chi la persona muove col dito o con una linea
   (finita la linea torna nelle caselle), chi va sul pallone libero, pressatori/copertura/uscita sul portatore, marcature
   sugli angoli, colpi di testa, portiere. Il pressatore si sceglie tra chi ha il portatore entro `ZONA_PRESSA_M` 6 m
   dalle sue caselle (`zonaPen` nelle scelte di `computeChasers`, `ZONA_PEN`). Ali: senza palla dalla terza fascia
   (33 m) in su; misura `-s res://tools/misura_ali.gd -- --partite=8 [--dito] [--zone=0]` (ali dei compagni in difesa:
-  ~36/47/64 m dalla propria porta contro 32/43/54 di prima). Caselle anche senza partita: `caselle_ruolo(r, bx, istr,
-  attacca)` (per un futuro disegno nel menu). **Rientro dal fuorigioco** (Luis: "vanno in area e rimangono lì in
+  ~36/47/64 m dalla propria porta contro 32/43/54 di prima). **Rientro dal fuorigioco** (Luis: "vanno in area e rimangono lì in
   fuorigioco"): col pallone di un compagno chi è oltre la linea di `FUORI_OLTRE` 0,3 m torna di corsa `FUORI_RIENTRO`
   1,5 m dietro (`rientroFuorigioco`; non chi taglia apposta, `_gamble`); misura `-s res://tools/misura_fuorigioco.gd --
   --partite=6 [--zone=0] [--cpu]` (tempo vero col rallenty, come nel gioco). Test `tests/test_zone.gd`.

@@ -15,6 +15,11 @@ const TESTA_MENU := 78.0          # titolo, × e bordi del riquadro: il resto de
 const VELO := Color(0.02, 0.035, 0.07, 0.78)
 const SCHEMA := Vector2(34, 44)   # formazione disegnata a puntini nella voce
 const PUNTINO := 2.6
+## zone di movimento (sim/zone.gd) disegnate come caselle accese su un campo verticale, porta nostra in basso
+const ZONE_PICCOLE := Vector2(34, 44)  # nella voce di una scelta
+const ZONE_GRANDI := Vector2(96, 124)  # in testa al menu delle istruzioni
+const ZONA_ACCESA := Color(0.33, 0.86, 0.36, 0.9)
+const ZONA_SPENTA := Color(1, 1, 1, 0.05)
 const COMPARSA := 0.16            # s: dissolvenza del menu
 
 
@@ -43,7 +48,7 @@ static func tasto(etichetta: String, valore: String, cb: Callable) -> Button:
 
 ## menu a comparsa sopra tutto. voci = [{id, nome, spiega, schema (facoltativo: posti [ruolo, x, y] della formazione)}];
 ## area = rettangolo dove stare (area sicura); scegli(id) e chiudi() le chiama chi apre.
-static func menu(titolo: String, voci: Array, scelto: String, area: Rect2, scegli: Callable, chiudi: Callable) -> Control:
+static func menu(titolo: String, voci: Array, scelto: String, area: Rect2, scegli: Callable, chiudi: Callable, sopra: Control = null) -> Control:
 	var velo := ColorRect.new()
 	velo.color = VELO
 	velo.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -66,6 +71,8 @@ static func menu(titolo: String, voci: Array, scelto: String, area: Rect2, scegl
 	x.custom_minimum_size.x = 38
 	testa.add_child(x)
 	v.add_child(testa)
+	if sopra != null: # (facoltativo) qualcosa sopra le voci: le zone del giocatore nelle istruzioni
+		v.add_child(sopra)
 	# tante voci (14 moduli, Luis 2026-11-26): la lista scorre dentro il riquadro, che resta nello schermo
 	var lista := U.vbox(6)
 	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -76,7 +83,7 @@ static func menu(titolo: String, voci: Array, scelto: String, area: Rect2, scegl
 			i_scelto = i
 		lista.add_child(_voce(voce, voce.id == scelto, scegli))
 	var alta := voci.size() * (ALTEZZA_VOCE + 6.0) - 6.0
-	var spazio := area.size.y - 2.0 * MARGINE_MENU - TESTA_MENU
+	var spazio := area.size.y - 2.0 * MARGINE_MENU - TESTA_MENU - (sopra.get_combined_minimum_size().y + 6.0 if sopra != null else 0.0)
 	if alta <= spazio:
 		v.add_child(lista)
 	else:
@@ -120,6 +127,8 @@ static func _voce(voce: Dictionary, on: bool, scegli: Callable) -> Button:
 	m.add_child(h)
 	if voce.has("schema"):
 		h.add_child(_schema(voce.schema, on))
+	elif voce.has("zone"):
+		h.add_child(campo_zone(voce.zone.celle, voce.zone.posto, ZONE_PICCOLE))
 	var col := U.vbox(1)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -156,4 +165,32 @@ static func _schema(F: Array, on: bool) -> Control:
 			if slot[0] == "P":
 				colore = T.DIM
 			c.draw_circle(Vector2(px, py), PUNTINO, colore, true, -1.0, true))
+	return c
+
+
+## campo verticale di 5 corsie × 6 fasce (sim/zone.gd), caselle di celle (Vector2i colonna, riga; riga 0 = la nostra
+## area, in basso) accese in verde, posto = punto del giocatore (x −1..1 da sinistra a destra, y 0..1 dal basso)
+static func campo_zone(celle: Array, posto: Vector2, dim: Vector2) -> Control:
+	const ZoneS := preload("res://sim/zone.gd")
+	var c := Control.new()
+	c.name = "CampoZone"
+	c.custom_minimum_size = dim
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func() -> void:
+		var cw := dim.x / ZoneS.COLONNE
+		var ch := dim.y / ZoneS.RIGHE
+		for col in ZoneS.COLONNE:
+			for rr in ZoneS.RIGHE:
+				var cella := Rect2(col * cw + 0.5, dim.y - (rr + 1) * ch + 0.5, cw - 1.0, ch - 1.0)
+				c.draw_rect(cella, ZONA_ACCESA if celle.has(Vector2i(col, rr)) else ZONA_SPENTA)
+		var r := Rect2(Vector2.ZERO, dim)
+		c.draw_rect(r, Color(1, 1, 1, 0.22), false, 1.0)
+		c.draw_line(Vector2(0, dim.y / 2.0), Vector2(dim.x, dim.y / 2.0), Color(1, 1, 1, 0.22), 1.0)
+		var px: float = dim.x / 2.0 + posto.x * (dim.x / 2.0 - 4.0)
+		var py: float = dim.y - 4.0 - posto.y * (dim.y - 8.0)
+		var rag := maxf(PUNTINO, dim.x / 26.0)
+		c.draw_circle(Vector2(px, py), rag + 1.2, Color(0, 0, 0, 0.6), true, -1.0, true)
+		c.draw_circle(Vector2(px, py), rag, T.GOLD, true, -1.0, true))
 	return c

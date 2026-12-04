@@ -829,7 +829,7 @@ func humanDefend(p: R.Player) -> void:
 	var md: float = defMarkR(tm, HUM_MARK_R)
 	for o: R.Player in players:
 		if o.team != tm and not o.off and o.pos != "P" and o != c:
-			var d: float = C.hyp(o.x - ax, o.y - ay)
+			var d: float = C.hyp(o.x - ax, o.y - ay) + zonaMarca(p, o.x, o.y)
 			if d < md:
 				md = d
 				mo = o
@@ -1051,7 +1051,7 @@ func defend(p: R.Player) -> void:
 	var md: float = defMarkR(tm, 7.5)
 	for o: R.Player in players:
 		if o.team != tm and not o.off and o.pos != "P" and o != b.owner:
-			var d: float = C.hyp(o.x - ax, o.y - ay)
+			var d: float = C.hyp(o.x - ax, o.y - ay) + zonaMarca(p, o.x, o.y)
 			if d < md:
 				md = d
 				mo = o

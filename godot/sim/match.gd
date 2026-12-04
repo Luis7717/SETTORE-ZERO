@@ -100,7 +100,7 @@ const SPRINT_DIST := 6.0 # dito più lontano di così dal giocatore controllato 
 # quarto di campo (entro FISCHIO_ZONA dalla linea di fondo di una delle due porte) si lascia finire l'azione. Il fischio
 # arriva quando il pallone esce dalla zona, il portiere lo tiene, c'è un vantaggio o il gioco si ferma (fuori, fallo,
 # gol: dopo il gol, al calcio d'inizio). Al massimo FISCHIO_MAX secondi di partita in più.
-const FISCHIO_ZONA := 25.0 # ultimo quarto: entro tanti metri dalla linea di fondo (m)
+const FISCHIO_ZONA := 35.0 # trequarti (Luis 2026-12-04; prima 25, l'ultimo quarto): entro tanti m dalla linea di fondo
 const FISCHIO_MAX := 25.0  # sicurezza: al massimo tanti secondi di partita oltre la fine del tempo (s)
 var fischioAtteso := false # a tempo scaduto si sta lasciando finire l'azione
 var queued: Array = [null, null] # di prima: calcio preparato per squadra {p, spec, kick} (userQueue / fireQueued)

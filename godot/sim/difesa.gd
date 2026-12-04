@@ -50,6 +50,11 @@ func zonaPen(_p: R.Player, _x: float, _y: float) -> float:
 	return 0.0
 
 
+## zone di movimento (zone.gd): metri in più nella scelta di chi marcare (fuori dalla sua zona = mai); qui niente
+func zonaMarca(_p: R.Player, _x: float, _y: float) -> float:
+	return 0.0
+
+
 ## ogni 0,1 s (computeLines): quante punte ha la difesa e, a uomo, gli abbinamenti
 func defLinesUpdate(tm: int) -> void:
 	var nd: int = 0

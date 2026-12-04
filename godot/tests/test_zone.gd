@@ -195,3 +195,33 @@ func test_chi_e_in_fuorigioco_col_pallone_nostro_torna_di_corsa() -> bool:
 		{"rifiniture": true, "attacco": true, "cervello": true, "portaAuto": true})
 	eq(m0.zoneOn, false, "spente di serie")
 	return done()
+
+
+func test_le_istruzioni_cambiano_forma_e_numero() -> bool:
+	const ZoneS := preload("res://sim/zone.gd")
+	# terzino destro (corsia 4) con la palla: "Conduzione interna" toglie la fascia alta e accende il mezzo spazio
+	var base := ZoneS.caselle_ruolo("TD", 0.8, {}, true)
+	var dentro := ZoneS.caselle_ruolo("TD", 0.8, {"palla_fascia": "accentra"}, true)
+	check(not dentro.has(Vector2i(4, 4)) and base.has(Vector2i(4, 4)), "niente più fascia alta")
+	check(dentro.has(Vector2i(3, 4)) and not base.has(Vector2i(3, 4)), "mezzo spazio alto acceso")
+	# numero: "Box to box" aggiunge l'area avversaria alla mezzala, "Mezzala di copertura" toglie la fascia alta
+	var cc := ZoneS.caselle_ruolo("CC", 0.0, {}, true)
+	check(ZoneS.caselle_ruolo("CC", 0.0, {"mezzala": "box"}, true).size() > cc.size(), "box to box: più caselle")
+	check(ZoneS.caselle_ruolo("CC", 0.0, {"mezzala": "copertura"}, true).size() < cc.size(), "copertura: meno caselle")
+	# trequartista centrale senza palla: tre corsie in una fascia, simmetrico
+	var coc := ZoneS.caselle_ruolo("COC", 0.0, {}, false)
+	check(coc.has(Vector2i(1, 3)) and coc.has(Vector2i(3, 3)) and coc.has(Vector2i(2, 2)), "trequartista: %s" % [coc])
+	# un'istruzione non lascia mai senza caselle
+	check(not ZoneS.caselle_ruolo("DC", -0.3, {"marcatura": "copre"}, false).is_empty(), "mai vuote")
+	return done()
+
+
+func test_marca_solo_chi_e_nella_sua_zona() -> bool:
+	var m := _difesa(-20.0, -38.0)
+	var ala: R.Player = m.players[10]
+	# avversario vicino alla nostra area sulla destra: fuori dalla zona senza palla dell'ala destra (dalla 3ª fascia)
+	eq(m.zonaMarca(ala, 22.0, -40.0) > 1e6, true, "non lo marca")
+	eq(m.zonaMarca(ala, 22.0, 5.0), 0.0, "a centrocampo sulla sua fascia sì")
+	var senza := _difesa(-20.0, -38.0, false)
+	eq(senza.zonaMarca(senza.players[10], 22.0, -40.0), 0.0, "senza zone come prima")
+	return done()

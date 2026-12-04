@@ -2286,3 +2286,8 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
   fuorigioco, 95% in area, meta quasi sempre già dietro la linea (tornavano camminando, e nel rallenty dell'area di
   tiro sembrava che restassero lì). Rientro di corsa 1,5 m dietro la linea (rientroFuorigioco), dentro l'opzione zone. Dopo (6 partite): oltre la linea da più di 2 s veri 13% → 1%, in area 95% → 52%; restano solo sconfinamenti brevi.
 - Visuale in difesa: torna dritta piano alzato il dito (CAM_USER_RETURN_DIF 1,2); attacco non toccato.
+- Zone a forma (Luis: "più che un quadrato... zone che deve coprire, le istruzioni cambiano forma e numero"): pezzi per
+  ruolo e istruzioni che aggiungono/tolgono caselle; marca solo chi è nelle sue caselle; disegnate nel menu Istruzioni.
+  In rete non ho trovato le tabelle ufficiali delle zone di FC per ogni ruolo: le forme le ho fatte io sulle 4 foto.
+- Fischio finale: zona dell'azione da finire allargata da 25 m (ultimo quarto) a 35 m (trequarti). Se Luis intendeva i
+  3/4 del campo è solo `FISCHIO_ZONA` da cambiare.

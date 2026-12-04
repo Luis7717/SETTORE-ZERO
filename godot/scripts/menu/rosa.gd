@@ -30,6 +30,7 @@ const Mercato := preload("res://scripts/carriera/mercato_squadre.gd")
 const Pacchetti := preload("res://scripts/carriera/pacchetti.gd")
 const StatG := preload("res://scripts/menu/statistiche_giocatore.gd")
 const Istr := preload("res://sim/istruzioni.gd")
+const ZoneS := preload("res://sim/zone.gd")
 const ALTEZZA_SOPRA := 162.0       # .sqtop (150 nel web; 162 perché "Formazioni salvate" si veda intero, Luis 2026-12-02)
 const MENU := ["formazione", "attacco", "difesa", "piazzati", "istr", "slot"]
 const Sotto := preload("res://sim/sottostat.gd")
@@ -634,6 +635,7 @@ func _mostra_menu(quale: String) -> void:
 	var voci: Array = []
 	var titolo_menu := ""
 	var scelto := ""
+	var sopra: Control = null # zone del giocatore in testa al menu delle istruzioni
 	if quale == "piazzati": # le 5 scelte, ognuna con chi batte adesso
 		titolo_menu = "Calci piazzati"
 		for k: String in D.Car.PIAZZATI:
@@ -660,12 +662,22 @@ func _mostra_menu(quale: String) -> void:
 			for k: String in Istr.del_ruolo(ruolo):
 				var ora := Istr.di(c.istruzioni(g.id), k)
 				voci.append({"id": k, "nome": "%s: %s" % [Lingua.t(Istr.nome(k)), Lingua.t(Istr.nome_scelta(k, ora))], "spiega": Istr.scelte(k)[Istr.verso(c.istruzioni(g.id), k) + 1][2]})
+			sopra = _zone_testa(g, ruolo, c.istruzioni(g.id))
 		else: # le tre scelte di un'istruzione
 			var k2 := pz[2]
 			titolo_menu = Istr.nome(k2)
 			scelto = Istr.di(c.istruzioni(g.id), k2)
+			var di_zona := ZoneS.istr_di_zona(k2)
 			for sc: Array in Istr.scelte(k2):
-				voci.append({"id": sc[0], "nome": sc[1], "spiega": sc[2]})
+				var voce := {"id": sc[0], "nome": sc[1], "spiega": sc[2]}
+				if di_zona: # come cambiano le caselle con questa scelta (Luis 2026-12-04, le zone di FC)
+					var ist: Dictionary = c.istruzioni(g.id).duplicate()
+					ist[k2] = sc[0]
+					var fase := ZoneS.fase_istr(k2, sc[0])
+					if fase == "":
+						fase = ZoneS.fase_istr(k2, Istr.scelte(k2)[0][0])
+					voce["zone"] = _zone_di(g, ruolo, ist, fase == "a")
+				voci.append(voce)
 	elif quale.begins_with("piazzati:"): # chi batte: automatico o uno dei titolari (non il portiere)
 		var k := quale.get_slice(":", 1)
 		titolo_menu = str(PIAZZATI_NOMI.get(k, k))
@@ -688,7 +700,7 @@ func _mostra_menu(quale: String) -> void:
 			scelto = c.stileAtt() if att else c.stileDif()
 			for nome: String in (Stili.ATTACCO if att else Stili.DIFESA):
 				voci.append({"id": nome, "nome": Stili.NOMI[nome], "spiega": Stili.SPIEGA[nome]})
-	_velo = Scelte.menu(titolo_menu, voci, scelto, sicura, _scelto.bind(quale), _chiudi_menu)
+	_velo = Scelte.menu(titolo_menu, voci, scelto, sicura, _scelto.bind(quale), _chiudi_menu, sopra)
 	_velo.z_index = Z_MENU # sopra la carta scelta (che sta più in alto delle altre)
 	add_child(_velo)
 
@@ -763,6 +775,37 @@ func _ruolo_istr(g: Variant) -> String:
 	var i: int = stato().lineup.find(g.id)
 	var R := C.schema_ruoli(str(stato().formation))
 	return str(R[i][0]) if i >= 0 and i < R.size() else D.ruolo_di(g)
+
+
+# zone di movimento del titolare g nel suo posto (sim/zone.gd): {celle, posto} per Scelte.campo_zone
+func _zone_di(g: Dictionary, ruolo: String, ist: Dictionary, con_palla: bool) -> Dictionary:
+	var R := C.schema_ruoli(str(stato().formation))
+	var i: int = stato().lineup.find(g.id)
+	var bx: float = float(R[i][1]) if i >= 0 and i < R.size() else 0.0
+	var by: float = float(R[i][2]) if i >= 0 and i < R.size() else 0.3
+	var dietro := 0
+	for e: Array in R:
+		if str(e[0]) in ["TD", "TS", "DC"]:
+			dietro += 1
+	var celle := ZoneS.caselle_ruolo(ZoneS.ruolo_menu(ruolo, dietro == 3), bx, ist, con_palla)
+	return {"celle": celle, "posto": Vector2(bx, clampf(by / 0.72, 0.0, 1.0) * 0.62 + 0.06)}
+
+
+# in testa al menu delle istruzioni: le caselle senza palla e con la palla, una accanto all'altra
+func _zone_testa(g: Dictionary, ruolo: String, ist: Dictionary) -> Control:
+	var h := U.hbox(18)
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.name = "ZoneGiocatore"
+	for con_palla: bool in [false, true]:
+		var z := _zone_di(g, ruolo, ist, con_palla)
+		if z.celle.is_empty():
+			h.free()
+			return null
+		var col := U.vbox(4)
+		col.add_child(U.testo("Fase offensiva" if con_palla else "Fase difensiva", 12, T.NOTE, T.PESO_NERO))
+		col.add_child(Scelte.campo_zone(z.celle, z.posto, Scelte.ZONE_GRANDI))
+		h.add_child(col)
+	return h
 
 
 # tasto della riga da tre: carattere e margini laterali più piccoli (le scritte non si tagliano su 390 punti)
