@@ -7,7 +7,9 @@
 # quando non c'è niente da guardare (scheda, "Bravo!", "Riprova").
 extends ColorRect
 
-const SHADER := preload("res://shaders/velo_guida.gdshader")
+# load e non preload: una costante dello script terrebbe vivo lo shader fino alla chiusura del motore (sul Mac
+# della build "DummyShader leaked at exit", 0.1.15)
+const SHADER_PERCORSO := "res://shaders/velo_guida.gdshader"
 const SFOCA := 0.9          # più leggera dei menu (1,1)
 const GRIGIO := 0.3
 const LUCE := 0.72
@@ -29,7 +31,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	z_index = 10
 	var mat := ShaderMaterial.new()
-	mat.shader = SHADER
+	mat.shader = load(SHADER_PERCORSO)
 	mat.set_shader_parameter("sfoca", SFOCA)
 	mat.set_shader_parameter("grigio", GRIGIO)
 	mat.set_shader_parameter("luce", LUCE)

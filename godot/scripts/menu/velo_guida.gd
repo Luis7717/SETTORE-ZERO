@@ -12,7 +12,9 @@ signal finito(come: String)
 const T := preload("res://scripts/menu/tema_menu.gd")
 const U := preload("res://scripts/menu/ui.gd")
 
-const SHADER := preload("res://shaders/velo_guida.gdshader")
+# load e non preload: una costante dello script terrebbe vivo lo shader fino alla chiusura del motore (sul Mac
+# della build "DummyShader leaked at exit", 0.1.15)
+const SHADER_PERCORSO := "res://shaders/velo_guida.gdshader"
 const GIALLO := Color("#ffd93d")
 const MARGINE := 6.0           # px tra il bersaglio e il rettangolo giallo
 const RAGGIO := 14             # angoli smussati
@@ -47,7 +49,7 @@ func _ready() -> void:
 	_sfocatura.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_sfocatura.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var mat := ShaderMaterial.new()
-	mat.shader = SHADER
+	mat.shader = load(SHADER_PERCORSO)
 	mat.set_shader_parameter("raggio", float(RAGGIO))
 	_sfocatura.material = mat
 	add_child(_sfocatura)
