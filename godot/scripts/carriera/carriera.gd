@@ -47,6 +47,10 @@ const FORMATIONS := C.FORMATIONS
 const DIV_NAMES := ["Prima Divisione", "Seconda Divisione", "Terza Divisione"]
 const DIV_LVL := [[70, 82], [60, 70], [50, 60]]
 const DIV_INCOME := [300, 140, 70]
+## senza stipendi (Luis 2026-12-05: "togli il costo di stipendio dei giocatori, ribilancia i crediti delle partite"):
+## incasso di una partita × questo per divisione (Prima, Seconda, Terza), così il netto a stagione resta quello di
+## prima (tools/bilancio_crediti.gd: stipendi ~5%, ~10%, ~22% degli incassi)
+const INCASSO_SENZA_STIPENDI := [0.945, 0.9, 0.78]
 ## abilità in più della squadra del computer per divisione (oltre a quella che viene dalla forza dei giocatori)
 const DIV_SKILL := [0.08, 0.04, 0.0]
 const POS_NAME := {"P": "POR", "D": "DIF", "C": "CEN", "A": "ATT"}
@@ -118,6 +122,9 @@ var tempo1min := true
 ## stanno in tribuna (non entrano in partita). false solo nei confronti col JS (test_carriera.gd): rosa di
 ## SQUAD_MAX al massimo e panchina = tutti i non titolari, come il web
 var rosaInfinita := true
+## stipendi a ogni partita (1,4% del valore della rosa) come il web: true solo nei confronti col JS (test_carriera.gd).
+## Nel gioco niente stipendi e incassi più bassi (INCASSO_SENZA_STIPENDI)
+var stipendi := false
 static var nomi_web := false   # true solo nei confronti col JS (test_carriera.gd): nomi delle liste corte del web
 ## ruoli della rosa nuova, nell'ordine in cui create() genera i giocatori di ogni gruppo (i primi due sono i più forti)
 ## punti tolti a un terzino su un'ala (o un'ala da terzino) nella formazione automatica: mai, se c'è un altro
@@ -1221,11 +1228,8 @@ func finishMatch(my: int, opp: int, log: Array = []) -> Dictionary:
 				res.others.append([s.teams[h].short, sc[0], sc[1], s.teams[a].short])
 	var base: int = DIV_INCOME[d]
 	var vinto := base * 0.5 if my > opp else (base * 0.2 if my == opp else 0.0)
-	res.income = JS.jround(base * (1.0 if nm.home else 0.6) + vinto + my * base * 0.05)
-	var tot := 0
-	for p: Dictionary in s.squad:
-		tot += value(p)
-	res.wages = JS.jround(tot * 0.014)
+	res.income = JS.jround((base * (1.0 if nm.home else 0.6) + vinto + my * base * 0.05) * _incasso_k(d))
+	res.wages = _stipendi()
 	s.money += res.income - res.wages
 	for id: Variant in s.lineup:
 		var p: Variant = player(id)
@@ -1262,11 +1266,8 @@ func _finisci_coppa(nm: Dictionary, my: int, opp: int, log: Array) -> Dictionary
 	var res := {"income": 0, "wages": 0, "others": [], "grown": []}
 	var base: int = DIV_INCOME[0]
 	var vinto := base * 0.5 if my > opp else (base * 0.2 if my == opp else 0.0)
-	res.income = JS.jround((base * (1.0 if nm.home else 0.6) + vinto + my * base * 0.05) * Champions.INCASSO_K)
-	var tot := 0
-	for p: Dictionary in s.squad:
-		tot += value(p)
-	res.wages = JS.jround(tot * 0.014)
+	res.income = JS.jround((base * (1.0 if nm.home else 0.6) + vinto + my * base * 0.05) * Champions.INCASSO_K * _incasso_k(0))
+	res.wages = _stipendi()
 	s.money += res.income - res.wages
 	for id: Variant in s.lineup:
 		var p: Variant = player(id)
@@ -1283,6 +1284,20 @@ func _finisci_coppa(nm: Dictionary, my: int, opp: int, log: Array) -> Dictionary
 	s.last = {"opp": nm.opp.name, "my": my, "op": opp, "day": s.day, "coppa": true}
 	save()
 	return res
+
+
+## stipendi di una partita: 0 nel gioco, 1,4% del valore della rosa come il web (stipendi vero)
+func _stipendi() -> int:
+	if not stipendi:
+		return 0
+	var tot := 0
+	for p: Dictionary in s.squad:
+		tot += value(p)
+	return JS.jround(tot * 0.014)
+
+
+func _incasso_k(d: int) -> float:
+	return 1.0 if stipendi else INCASSO_SENZA_STIPENDI[clampi(d, 0, 2)]
 
 
 # crescita dei giovani che giocano (nel gioco solo il campione: crescitaRosa)

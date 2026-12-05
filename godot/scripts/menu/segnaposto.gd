@@ -87,7 +87,10 @@ func _dopo_partita(u: Dictionary) -> void:
 	_testo(Lingua.t("Fine partita: %d – %d") % [e.gol_a, e.gol_b], 22, GIALLO)
 	var res: Variant = u.res
 	if res is Dictionary:
-		_testo(Lingua.t("Incasso %s · stipendi %s") % [CarrieraScript.fmtMoney(res.income), CarrieraScript.fmtMoney(res.wages)], 13)
+		if int(res.get("wages", 0)) > 0:
+			_testo(Lingua.t("Incasso %s · stipendi %s") % [CarrieraScript.fmtMoney(res.income), CarrieraScript.fmtMoney(res.wages)], 13)
+		else:
+			_testo(Lingua.t("Incasso partita") + ": " + CarrieraScript.fmtMoney(res.income), 13)
 		var altre := PackedStringArray()
 		for o: Array in res.others:
 			altre.append("%s %d-%d %s" % o)

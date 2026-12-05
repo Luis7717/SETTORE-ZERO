@@ -215,7 +215,8 @@ func _soldi(res: Dictionary) -> Control:
 	var v := U.vbox(0)
 	carta.add_child(v)
 	v.add_child(_voce("Incasso partita", "+" + D.fmt_money(float(res.get("income", 0))), T.GOOD, false))
-	v.add_child(_voce("Stipendi", "−" + D.fmt_money(float(res.get("wages", 0))), T.BAD, true))
+	if int(res.get("wages", 0)) > 0: # stipendi solo nei salvataggi del web (Carriera.stipendi)
+		v.add_child(_voce("Stipendi", "−" + D.fmt_money(float(res.wages)), T.BAD, true))
 	if int(res.get("derby", 0)) > 0:
 		v.add_child(_voce("Premio del derby", "+" + D.fmt_money(float(res.derby)), T.GOOD, true))
 	var coppa: Variant = res.get("coppa")

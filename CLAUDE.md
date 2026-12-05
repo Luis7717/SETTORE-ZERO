@@ -929,7 +929,7 @@
 - **Pacchetti al posto del mercato** (Luis 2026-12-01, "metti il mercato da parte (tienilo tu ma non farlo
   apparire)... coi crediti si aprono i pacchetti coi giocatori", "animazioni fighe e lunghe, più forte il giocatore
   più animato. Un po' stile fut", "i giocatori poi si possono solo scartare per crediti, in base al livello"):
-  crediti = soldi della carriera (`s.money`, a schermo "1.250 crediti" con `MenuDati.fmt_money`; `Carriera.fmtMoney`
+  crediti = soldi della carriera (**niente stipendi**, Luis 2026-12-05: incasso di ogni partita × `INCASSO_SENZA_STIPENDI` [0,945, 0,9, 0,78] per Prima/Seconda/Terza, netto a stagione uguale a prima; `Carriera.stipendi` true solo nei confronti col JS; test `test_niente_stipendi_e_incasso_ribilanciato`; `s.money`, a schermo "1.250 crediti" con `MenuDati.fmt_money`; `Carriera.fmtMoney`
   resta quella del web per i confronti). Logica `scripts/carriera/pacchetti.gd`: pacchetti Benvenuto (gratis, uno
   solo, 5 giocatori), Bronzo 120, Argento 350, Oro 900, Campioni 2500, Weekend 4000 solo sabato e domenica (fasce di valutazione `F_*`); i giocatori
   nascono come quelli della rosa nuova (`genPlayer` + `_nasce`) portati alla valutazione estratta, con seme

@@ -365,3 +365,22 @@ func test_a_fine_partita_migliora_solo_il_campione() -> bool:
 			eq([p.vel, p.fis, p.dri, p.tir, p.dif, p.pas, p.por, p.tes], prima[p.id], "%s non migliora" % p.name)
 	Salv.cancella(c.percorso)
 	return done()
+
+
+# Luis 2026-12-05: "togli il costo di stipendio dei giocatori, ribilancia i crediti delle partite": niente stipendi,
+# incasso × INCASSO_SENZA_STIPENDI della divisione; con stipendi (confronti col JS) incasso e stipendi del web
+func test_niente_stipendi_e_incasso_ribilanciato() -> bool:
+	var c := _nuova("stipendi.json")
+	var c2 := _nuova("stipendi_web.json")
+	c2.stipendi = true
+	var d: int = c.div()
+	var soldi: int = c.s.money
+	var res := c.finishMatch(2, 0)
+	var res2 := c2.finishMatch(2, 0)
+	eq(int(res.wages), 0, "niente stipendi")
+	check(int(res2.wages) > 0, "col web gli stipendi ci sono")
+	eq(int(res.income), JS.jround(float(res2.income) * CarrieraScript.INCASSO_SENZA_STIPENDI[d]), "incasso ribilanciato")
+	eq(int(c.s.money), soldi + int(res.income), "in cassa solo l'incasso")
+	for k in 3:
+		check(CarrieraScript.INCASSO_SENZA_STIPENDI[k] < 1.0, "incasso più basso in divisione %d" % k)
+	return done()

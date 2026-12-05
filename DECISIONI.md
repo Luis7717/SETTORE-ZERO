@@ -2346,3 +2346,13 @@ Luis: "Per fare i cambi aspetta che la palla esca." (`scripts/partita/cambi_part
 - Non toccato: il centrale da vicino col portiere già uscito a 3 m dal tiratore resta deciso dal corpo del portiere
   (palo lontano 20-30%, primo palo 50%, a giro 80-90%); il portiere della CPU 85 lì subisce più gol del 55 (già
   prima). Il tiro a giro da 20-25 m entra 74-95% (già prima).
+
+## 2026-12-05 — niente stipendi
+- Luis: "togli il costo di stipendio dei giocatori, ribilancia i crediti delle partite in base a questo (se no al
+  momento si incassarebbe troppo)". Scelta mia: il netto a stagione resta quello di prima. Gli stipendi (1,4% del
+  valore della rosa a partita) erano ~22% degli incassi in Terza, ~10% in Seconda, ~5% in Prima: l'incasso di ogni
+  partita (anche Champions) ora è × `INCASSO_SENZA_STIPENDI` [0,945, 0,9, 0,78]. Premi di fine stagione, bonus
+  giornaliero, obiettivi, video e prezzi dei pacchetti uguali. `tools/bilancio_crediti.gd` prima → dopo (netto a
+  stagione): Terza 3.275 → 3.268, Seconda 6.553 → 6.561, Prima 14.833 → 14.834. Con le carte infinite gli stipendi
+  sarebbero cresciuti senza fine con la rosa: ora tenere giocatori in tribuna non costa niente.
+  Nei confronti col JS (`Carriera.stipendi` true, `test_carriera.gd`) stipendi e incassi del web.
