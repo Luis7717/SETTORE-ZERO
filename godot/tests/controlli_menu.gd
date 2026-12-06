@@ -418,7 +418,7 @@ func test_rosa_istruzioni_mostrano_le_zone() -> bool:
 	check(id != null, "un titolare con istruzioni di zona")
 	n._apri_menu("istr:%s" % str(id))
 	eq(n._velo.find_children("ZoneGiocatore", "", true, false).size(), 1, "in testa le zone del giocatore")
-	eq(n._velo.find_children("CampoZone", "", true, false).size(), 2, "senza e con la palla")
+	eq(n._velo.find_children("CampoZone", "", true, false).size(), 3, "senza palla, con la palla e conduzione palla")
 	var ruolo: String = n._ruolo_istr(c.player(id))
 	var k: String = ""
 	for kk: String in Istr.del_ruolo(ruolo):
@@ -426,6 +426,40 @@ func test_rosa_istruzioni_mostrano_le_zone() -> bool:
 			k = kk
 	n._apri_menu("istr:%s:%s" % [str(id), k])
 	eq(n._velo.find_children("CampoZone", "", true, false).size(), 3, "le tre scelte di %s col loro campo" % k)
+	_finisci(n)
+	return done()
+
+
+# compiti (Luis 2026-12-06, i ruoli di FC): in cima alle istruzioni "Compito: Standard", poi i compiti del ruolo, poi
+# i modi con le zone senza e con la palla; scelto il modo si torna alle istruzioni col compito salvato
+func test_rosa_compito_scelto_dal_menu() -> bool:
+	const Compiti := preload("res://sim/compiti.gd")
+	var c := _carriera()
+	_inizia(c)
+	var n := _apri("rosa")
+	var R := C.schema_ruoli(str(c.s.formation))
+	var id: Variant = null
+	for i in R.size():
+		if str(R[i][0]) == "ATT":
+			id = c.s.lineup[i]
+			break
+	check(id != null, "c'è una punta")
+	n._apri_menu("istr:%s" % str(id))
+	var testi: Array = n._velo.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	check(testi.has("Compito: Standard"), "in cima il compito (Standard)")
+	n._scelto(Compiti.CHIAVE, "istr:%s" % str(id))
+	eq(n._menu, "istr:%s:compito" % str(id), "si apre la lista dei compiti")
+	eq(_bottoni(n._velo).size(), 1 + 1 + Compiti.del_ruolo("ATT").size(), "× + Standard + un compito per riga")
+	n._scelto("rapace", n._menu)
+	eq(n._velo.find_children("CampoZone*", "", true, false).size(), 2 * Compiti.compito("ATT", "rapace")[3].size(), "ogni modo con due campi")
+	n._scelto("offensivo", n._menu)
+	eq(c.istruzioni(id).get("compito"), "rapace/offensivo", "compito salvato")
+	eq(n._menu, "istr:%s" % str(id), "di nuovo le istruzioni del posto")
+	testi = n._velo.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	check(testi.has("Compito: Rapace · Offensivo"), "in cima il compito scelto")
+	n._scelto(Compiti.CHIAVE, n._menu)
+	n._scelto("standard", n._menu)
+	check(not c.istruzioni(id).has("compito"), "Standard toglie il compito")
 	_finisci(n)
 	return done()
 

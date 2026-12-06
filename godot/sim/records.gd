@@ -154,6 +154,8 @@ class Kick:
 	var rs: String = ""
 	# colpo di testa (testa.gd): il portiere lo può prendere in mano anche se viene da un compagno (retropassaggio)
 	var testa: bool = false
+	# compagno a cui la CPU passa (spec "per"): lui, anche in fuorigioco, il pallone lo gioca (motion.gd lasciaFuorigioco)
+	var mira: Player = null
 
 	static func make(team_: int, kicker_: Player, type_: String, age_: float = 0.0, off_: Array = [], human_: bool = false) -> Kick:
 		var k := Kick.new()

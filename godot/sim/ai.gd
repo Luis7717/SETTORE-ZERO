@@ -36,6 +36,7 @@ const SPACE_MIN := 9.0       # distanza minima voluta tra due compagni (m)
 const SPACE_PUSH := 0.7      # parte della distanza mancante recuperata spostando il punto di arrivo (0..1)
 const SPACE_PEN := 0.35      # penalità per metro mancante nella scelta dello spazio libero
 const DEEP_FROM := -30.0     # con la palla da qui in avanti (m nel verso d'attacco) le punte attaccano la profondità
+const PASS_OFF_TOL := 0.3     # m: con le rifiniture si passa solo a chi è almeno così dietro la linea (più del fischio, 0,3 oltre)
 const HELP_KEEP := 4.0       # chi è già d'appoggio conta come più vicino di così al portatore: niente cambi continui di compito (m)
 const SUPPORT_FAR := [15.0, 18.0] # il secondo compagno d'appoggio si offre più lontano (m), il primo resta a 8-11 m
 const SUPPORT_NEAR := [8.0, 11.0]
@@ -201,6 +202,8 @@ func passOptions(p: R.Player, exempt: bool = false) -> Variant:
 	var dir: float = -1.0 if tm else 1.0
 	var sk: float = teams[tm].skill
 	var line: float = offLine[tm]
+	if rifiniture: # linea di adesso (offLine può essere di qualche passo fa), come quella con cui si fischia (match.gd kick)
+		line = maxf(0.0, lineOf(tm)) - PASS_OFF_TOL
 	var press: float = nearOpp(p.x, p.y, tm)
 	var gy: float = dir * HL
 	var ox: float = b.x if b.owner == p else p.x
@@ -223,6 +226,10 @@ func passOptions(p: R.Player, exempt: bool = false) -> Variant:
 			if best == null or sc > best.sc:
 				best = {"m": m, "tx": m.x + m.vx * 0.6, "ty": m.y + m.vy * 0.6, "type": "loft", "sc": sc, "safe": 0.5, "d": C.hyp(m.x - ox, m.y - oy), "gain": 8.0, "cross": true}
 		if m.pos != "D" and m.pos != "P" and mf > oy * dir - 3.0 and mf > -10.0:
+			# filtrante: mai a chi è già oltre la linea (Luis 2026-12-06, "ho notato spesso l'avversario in fuorigioco":
+			# la CPU lanciava in profondità chi era già in fuorigioco, ~2 fischi a partita)
+			if rifiniture and not exempt and mf > line + 0.2 and mf > b.y * dir and mf > 0.0:
+				continue
 			var lead: float = 7.0 + rnd() * 5.0
 			var gx: float = m.x * 0.6
 			var n: float = C.orf(C.hyp(gx - m.x, gy - m.y), 1.0)
@@ -307,7 +314,7 @@ func carrierAI(p: R.Player) -> void:
 				want = _styleWant(sa, p, pass_, want, press)
 			want = istrWant(p, pass_, want, press)
 			if rnd() < want:
-				kick(p, {"type": pass_.type if pass_.safe > 0.0 else "loft", "tx": pass_.tx, "ty": pass_.ty})
+				kick(p, {"type": pass_.type if pass_.safe > 0.0 else "loft", "tx": pass_.tx, "ty": pass_.ty, "per": pass_.m})
 				return
 		# avversario davanti e nessun passaggio scelto: a volte si prova il dribbling (stessa regola dell'umano)
 		if front < 5.0 and aiDribble(p):
@@ -389,7 +396,7 @@ func aiRestart() -> void:
 		return # istruzioni del portiere (Rinvio lungo / Costruzione dal basso)
 	var o: Variant = passOptions(p, r.type == "throw" or r.type == "goalkick")
 	if o != null and o.safe > -0.2:
-		kick(p, {"type": o.type, "tx": o.tx, "ty": o.ty})
+		kick(p, {"type": o.type, "tx": o.tx, "ty": o.ty, "per": o.m})
 		return
 	var tx3: float = C.clamp_(p.x * 0.5 + (rnd() - 0.5) * 24.0, -HW + 4.0, HW - 4.0)
 	var ty3: float = C.clamp_(p.y + dir * 36.0, -HL + 8.0, HL - 8.0)
@@ -548,6 +555,8 @@ func _computeChase(b: R.Ball) -> void:
 				continue
 			if dblBan(p):
 				continue # ha battuto il calcio da fermo: non può ritoccarlo, ci vanno gli altri
+			if lasciaFuorigioco(p):
+				continue # in fuorigioco al calcio del compagno: non ci va (motion.gd)
 			var isGk: bool = p.pos == "P"
 			var vm: float = vmax(p)
 			var gkCross: bool = isGk and cross and b.kick.team != tm

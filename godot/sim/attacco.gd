@@ -47,6 +47,9 @@ const GAMBLE_SAFE := 0.4       # ... e lo crede sicuro (così lo gioca davvero)
 const GAMBLE_SEE := 3.0        # ... solo se il compagno è oltre di meno di così (m)
 const GAMBLE_DRIFT := 0.25     # punta rimasta appena oltre la linea senza taglio: il portatore sbaglia meno spesso ...
 const GAMBLE_DRIFT_SEE := 1.5  # ... e solo se è oltre di meno di così (m)
+## con "rifiniture" le sviste sono meno (Luis 2026-12-06, "ho notato spesso l'avversario in fuorigioco": ~2 fischi a
+## partita alla CPU, quasi tutti da qui): probabilità di GAMBLE_MISREAD e GAMBLE_DRIFT × tanto (stessi numeri casuali)
+const MISREAD_RIF_K := 0.3
 const GAMBLE_NEAR := 4.0       # il taglio parte solo da vicino alla linea (entro tanti metri, m)
 # 3) contropiede
 const CONTRO_ATT_D := -0.03    # in attacco solo i difensori restano un po' più bassi (frazione del campo)
@@ -311,7 +314,7 @@ func _misread(p: R.Player, best: Variant) -> Variant:
 		if not g and m.pos != "A":
 			continue
 		var over: float = m.y * dir - lim
-		if over < 0.3 or over > (GAMBLE_SEE if g else GAMBLE_DRIFT_SEE) or m.y * dir < 0.0 or rnd() >= (GAMBLE_MISREAD if g else GAMBLE_DRIFT):
+		if over < 0.3 or over > (GAMBLE_SEE if g else GAMBLE_DRIFT_SEE) or m.y * dir < 0.0 or rnd() >= (GAMBLE_MISREAD if g else GAMBLE_DRIFT) * (MISREAD_RIF_K if rifiniture else 1.0):
 			continue
 		var lead: float = 6.0 + rnd() * 4.0
 		var gx: float = m.x * 0.6

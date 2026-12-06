@@ -789,10 +789,16 @@ func _sistema_posti(l: Array, FR: Array) -> Array:
 
 ## punti del giocatore nel posto per la formazione automatica: la valutazione nel posto, ma un terzino su un'ala (o
 ## un'ala da terzino, Ruoli.VIETATI) solo se non c'è proprio nessun altro
+const PREMIO_SUO_RUOLO := 0.5 # punti in più nel proprio ruolo, solo per spareggiare (formazione automatica)
+
+
 func _punti_posto(p: Dictionary, posto: String) -> float:
 	var o := float(overallAs(p, posto))
 	if ruoli and Ruoli.vietato(p, posto):
 		o -= PENALE_VIETATO
+	# a pari valutazione prima chi ha quel ruolo (dal 2026-12-06 la seconda scelta vale il 100%)
+	if ruoli and str(p.get("ruolo", "")) == posto:
+		o += PREMIO_SUO_RUOLO
 	return o
 
 
@@ -1833,6 +1839,51 @@ func setIstruzione(id: Variant, chiave: String, scelta: String) -> bool:
 		return false
 	var i: int = s.lineup.find(id)
 	return setIstruzionePosto(i, chiave, scelta) if i >= 0 else false
+
+
+## compito del posto i del modulo attuale (Luis 2026-12-06, i ruoli di FC, sim/compiti.gd): "<compito>/<modo>" mette
+## quel compito e rimette le istruzioni del posto come le vuole il compito; "" = Standard (toglie solo il compito, le
+## istruzioni restano). false se il compito non è del ruolo del posto
+func setCompitoPosto(i: int, valore: String) -> bool:
+	if i < 0 or i >= 11:
+		return false
+	var ruoli_p := ruoliPosti()
+	var ruolo: String = String(ruoli_p[i]) if i < ruoli_p.size() else ""
+	var d := istruzioniPosto(i)
+	if valore == "":
+		d.erase(Istr.Compiti.CHIAVE)
+	elif Istr.Compiti.modo(ruolo, valore).is_empty():
+		return false
+	else:
+		d = Istr.Compiti.istruzioni(ruolo, valore)
+		d[Istr.Compiti.CHIAVE] = valore
+	_scrivi_istruzioni_posto(i, d)
+	return true
+
+
+## compito del posto del titolare id ("" = Standard); false se non va o se è in panchina
+func setCompito(id: Variant, valore: String) -> bool:
+	if player(id) == null:
+		return false
+	var i: int = s.lineup.find(id)
+	return setCompitoPosto(i, valore) if i >= 0 else false
+
+
+func _scrivi_istruzioni_posto(i: int, d: Dictionary) -> void:
+	_migra_istruzioni()
+	var tutti: Dictionary = s.istrModuli
+	var f := str(s.formation)
+	var mo: Dictionary = tutti.get(f) if tutti.get(f) is Dictionary else {}
+	d = Istr.pulisci(d)
+	if d.is_empty():
+		mo.erase(str(i))
+	else:
+		mo[str(i)] = d
+	if mo.is_empty():
+		tutti.erase(f)
+	else:
+		tutti[f] = mo
+	save()
 
 
 func _migra_istruzioni() -> void:

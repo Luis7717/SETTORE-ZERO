@@ -10,6 +10,9 @@
 #   mezzo, il motore è identico a prima (nessun ramo nuovo).
 extends RefCounted
 
+## compiti del ruolo (Luis 2026-12-06, i ruoli di FC): chiave "compito" nelle stesse istruzioni del posto
+const Compiti := preload("compiti.gd")
+
 ## chiave → [nome dell'istruzione, [scelta, nome, spiegazione] × 3]; la seconda scelta è quella di sempre.
 ## Riordinate il 2026-11-28 (Luis: "per ogni giocatore comportamento con la palla, senza palla in azione offensiva e
 ## difensivo", "nomi più tecnici"): ogni ruolo ha tre istruzioni, una per momento, e il nome dell'istruzione è il
@@ -149,6 +152,8 @@ static func nome_scelta(chiave: String, scelta: String) -> String:
 
 
 static func valida(chiave: String, scelta: Variant) -> bool:
+	if chiave == Compiti.CHIAVE:
+		return Compiti.valido(scelta)
 	return scelta is String and nome_scelta(chiave, scelta) != ""
 
 
@@ -181,6 +186,9 @@ static func pulisci(istr: Variant) -> Dictionary:
 ## riga breve per il pannello del giocatore: "Spinta: Offensivo · ..." (solo le istruzioni del ruolo); "" se tutte di mezzo
 static func testo(istr: Variant, ruolo: String) -> String:
 	var pezzi: Array = []
+	var nc := Compiti.nomi(ruolo, istr.get(Compiti.CHIAVE) if istr is Dictionary else null)
+	if not nc.is_empty():
+		pezzi.append("%s · %s" % nc)
 	for k: String in del_ruolo(ruolo):
 		var v := di(istr, k)
 		if v != base(k):

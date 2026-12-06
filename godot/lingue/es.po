@@ -4390,3 +4390,441 @@ msgstr "CAI"
 
 msgid "Nazionalità"
 msgstr "Nacionalidad"
+
+msgid "10 vecchia scuola"
+msgstr "Diez clásico"
+
+msgid "Aggressivo"
+msgstr "Agresivo"
+
+msgid "Aiuta in difesa e imposta."
+msgstr "Ayuda en defensa y organiza."
+
+msgid "Aiuta poco in difesa, dà linee di passaggio."
+msgstr "Ayuda poco atrás, ofrece líneas de pase."
+
+msgid "Ala"
+msgstr "Extremo"
+
+msgid "Allarga il gioco e attacca dal mezzo spazio."
+msgstr "Abre el juego y ataca el carril interior."
+
+msgid "Alle spalle delle punte."
+msgstr "Por detrás de los delanteros."
+
+msgid "Ama i rischi: esce dall'area per fermare gli attacchi."
+msgstr "Asume riesgos: sale del área a cortar ataques."
+
+msgid "Anticipa e pressa chi riceve vicino a lui."
+msgstr "Se anticipa y presiona al que recibe cerca."
+
+msgid "Arretra davanti alla difesa per dettare i tempi."
+msgstr "Retrocede ante la defensa para marcar el ritmo."
+
+msgid "Arretra e fa il regista."
+msgstr "Retrocede y hace de organizador."
+
+msgid "Arretra e poi si inserisce da dietro."
+msgstr "Retrocede y luego llega desde atrás."
+
+msgid "Attacca e difende allo stesso modo."
+msgstr "Ataca y defiende por igual."
+
+msgid "Attacca e difende, si inserisce da dietro."
+msgstr "Ataca y defiende, llega desde atrás."
+
+msgid "Attacca quando abbiamo palla, difende quando ce l'hanno loro."
+msgstr "Ataca con balón, defiende sin él."
+
+msgid "Attaccante avanzato"
+msgstr "Delantero avanzado"
+
+msgid "Attaccante interno"
+msgstr "Delantero interior"
+
+msgid "Attaccante ombra"
+msgstr "Delantero sombra"
+
+msgid "Avanza libera, aiuta poco in difesa."
+msgstr "Avanza libre, ayuda poco en defensa."
+
+msgid "Avanza lungo la fascia."
+msgstr "Avanza por la banda."
+
+msgid "Avanza per dare un passaggio ai compagni."
+msgstr "Se adelanta para ofrecer pase."
+
+msgid "Avanza per ricevere lungo la fascia."
+msgstr "Avanza para recibir por la banda."
+
+msgid "Bilanciato"
+msgstr "Equilibrado"
+
+msgid "Centrale e avanzato, a caccia di occasioni."
+msgstr "Central y adelantado, busca ocasiones."
+
+msgid "Centrocampista d'ampiezza"
+msgstr "Medio abierto"
+
+msgid "Centrocampista di contenimento"
+msgstr "Pivote de contención"
+
+msgid "Centromediano"
+msgstr "Mediocentro"
+
+msgid "Chiude le linee di passaggio e resta dietro."
+msgstr "Cierra líneas de pase y se queda atrás."
+
+msgid "Compito"
+msgstr "Rol"
+
+msgid "Compito: %s"
+msgstr "Rol: %s"
+
+msgid "Con la palla fa il centrocampista centrale."
+msgstr "Con balón, hace de centrocampista central."
+
+msgid "Con la palla fa il mediano davanti ai centrali."
+msgstr "Con balón, es pivote ante los centrales."
+
+msgid "Con la palla scende largo come un terzino."
+msgstr "Con balón, baja abierto como lateral."
+
+msgid "Con la palla va a fare il mediano."
+msgstr "Con balón, sube al medio campo."
+
+msgid "Con la palla va largo come un esterno."
+msgstr "Con balón, se abre como extremo."
+
+msgid "Copre il centro del campo in attacco e in difesa."
+msgstr "Cubre el centro en ataque y defensa."
+
+msgid "Copre il lato senza lasciare la linea."
+msgstr "Cubre el costado sin salir de la línea."
+
+msgid "Copre tutta la fascia, avanti e indietro."
+msgstr "Cubre toda la banda, de ida y vuelta."
+
+msgid "Copre tutta la larghezza: chiude le linee e pressa."
+msgstr "Cubre todo el ancho: cierra líneas y presiona."
+
+msgid "Corre da un'area all'altra sulla corsia centrale."
+msgstr "Va de área a área por el centro."
+
+msgid "Corre sempre lungo la fascia."
+msgstr "Siempre corre por la banda."
+
+msgid "Corre tra le due aree: ultimo a difendere e primo ad attaccare."
+msgstr "Va de área a área: último en defender, primero en atacar."
+
+msgid "Costruisce il gioco da dietro."
+msgstr "Construye el juego desde atrás."
+
+msgid "Costruzione manovra"
+msgstr "Construcción"
+
+msgid "Detta i tempi del gioco a centrocampo."
+msgstr "Marca el ritmo del juego en el medio."
+
+msgid "Difende la sua zona e sale un po' con la squadra."
+msgstr "Defiende su zona y sube algo con el equipo."
+
+msgid "Difende poco, dà linee di passaggio."
+msgstr "Defiende poco, ofrece líneas de pase."
+
+msgid "Difensivo"
+msgstr "Defensivo"
+
+msgid "Dà ampiezza e crea pericoli dalle fasce."
+msgstr "Da amplitud y crea peligro por bandas."
+
+msgid "Esce dall'area per prendere palla e far partire l'azione."
+msgstr "Sale del área a recibir e iniciar la jugada."
+
+msgid "Esce forte a contrastare e guida il pressing."
+msgstr "Sale fuerte a cortar y lidera la presión."
+
+msgid "Esce sugli avversari larghi e intercetta."
+msgstr "Sale a los rivales abiertos e intercepta."
+
+msgid "Esce sui palloni vicino alla sua area."
+msgstr "Sale a los balones cerca de su área."
+
+msgid "Esterno di centrocampo"
+msgstr "Centrocampista abierto"
+
+msgid "Falso 9"
+msgstr "Falso 9"
+
+msgid "Falso difensore"
+msgstr "Falso lateral"
+
+msgid "Fantasia e libertà di svariare."
+msgstr "Fantasía y libertad de moverse."
+
+msgid "Fantasista largo che taglia verso il centro."
+msgstr "Creativo abierto que corta hacia dentro."
+
+msgid "Fisico: tiene palla e aspetta i cross."
+msgstr "Físico: protege el balón y espera centros."
+
+msgid "Gioca coi piedi e si offre per il passaggio; quando difendiamo resta tra i pali."
+msgstr "Juega con los pies y se ofrece; defendiendo, entre palos."
+
+msgid "Gioca largo o si inserisce."
+msgstr "Juega abierto o se mete."
+
+msgid "Gioco largo"
+msgstr "Por banda"
+
+msgid "Il centro del gioco d'attacco."
+msgstr "El centro del juego de ataque."
+
+msgid "Imposta il gioco dalla difesa."
+msgstr "Organiza el juego desde la defensa."
+
+msgid "In mezzo o largo, secondo l'azione."
+msgstr "Al centro o abierto, según la jugada."
+
+msgid "Incursore"
+msgstr "Llegador"
+
+msgid "Intercetta e chiude gli avversari, anche a centrocampo."
+msgstr "Intercepta y cierra rivales, también en el medio."
+
+msgid "Intercetta i passaggi ed esce forte sul portatore."
+msgstr "Intercepta pases y presiona fuerte al portador."
+
+msgid "Largo a sostenere il possesso, aiuta in difesa."
+msgstr "Abierto para apoyar la posesión y defender."
+
+msgid "Laterale"
+msgstr "Defensa lateral"
+
+msgid "Le zone di sempre del ruolo; le istruzioni si scelgono una per una."
+msgstr "Las zonas habituales del rol; instrucciones una a una."
+
+msgid "Libero di avanzare, niente difesa."
+msgstr "Libre de avanzar, sin defender."
+
+msgid "Libero di cercare spazio su tutta la larghezza."
+msgstr "Libre de buscar espacio a todo lo ancho."
+
+msgid "Libero di cercare spazio."
+msgstr "Libre de buscar espacio."
+
+msgid "Libero di muoversi negli spazi."
+msgstr "Libre de moverse entre espacios."
+
+msgid "Libero di restare su o rientrare."
+msgstr "Libre de quedarse arriba o regresar."
+
+msgid "Marca e copre i lati del campo."
+msgstr "Marca y cubre los costados del campo."
+
+msgid "Mezzala"
+msgstr "Interior"
+
+msgid "Non esce mai dai pali."
+msgstr "Nunca sale de los palos."
+
+msgid "Offensivo"
+msgstr "Ofensivo"
+
+msgid "Ogni tanto esce sui palloni lunghi o vaganti."
+msgstr "A veces sale a balones largos o sueltos."
+
+msgid "Ogni tanto si spinge sulla fascia."
+msgstr "A veces se proyecta por la banda."
+
+msgid "Parte largo e taglia dentro per tirare o per l'ultimo passaggio."
+msgstr "Parte abierto y corta para tirar o dar el último pase."
+
+msgid "Parte largo e taglia dentro per tirare."
+msgstr "Parte abierto y corta para tirar."
+
+msgid "Pensa ad avanzare e a dare ampiezza."
+msgstr "Piensa en avanzar y dar amplitud."
+
+msgid "Pensa solo al gol: resta avanti e scatta alle spalle."
+msgstr "Solo piensa en el gol: arriba y al espacio."
+
+msgid "Più avanti, vicino agli attaccanti."
+msgstr "Más adelantado, cerca de los delanteros."
+
+msgid "Portiere abile con i piedi"
+msgstr "Portero con los pies"
+
+msgid "Portiere fuori dai pali"
+msgstr "Portero líbero"
+
+msgid "Pressa forte i difensori."
+msgstr "Presiona fuerte a los defensas."
+
+msgid "Protegge i centrali e con la palla scende tra loro."
+msgstr "Protege a los centrales y baja entre ellos."
+
+msgid "Protegge la difesa e recupera palla."
+msgstr "Protege la defensa y recupera el balón."
+
+msgid "Protegge la porta e tiene la linea."
+msgstr "Protege la portería y mantiene la línea."
+
+msgid "Quando abbiamo palla stringe in mezzo al campo."
+msgstr "Con balón, se cierra hacia el centro."
+
+msgid "Quasi tutta la fascia, avanti e indietro."
+msgstr "Casi toda la banda, de ida y vuelta."
+
+msgid "Rapace"
+msgstr "Cazagoles"
+
+msgid "Recupera palla e copre il centro."
+msgstr "Recupera el balón y cubre el centro."
+
+msgid "Regista"
+msgstr "Organizador"
+
+msgid "Regista arretrato"
+msgstr "Organizador retrasado"
+
+msgid "Regista difensivo"
+msgstr "Defensa con salida de balón"
+
+msgid "Regista largo"
+msgstr "Organizador abierto"
+
+msgid "Resta basso, davanti alla difesa."
+msgstr "Se queda atrás, ante la defensa."
+
+msgid "Resta dietro coi centrali."
+msgstr "Se queda atrás con los centrales."
+
+msgid "Resta in porta e pensa a parare."
+msgstr "Se queda en portería y se centra en parar."
+
+msgid "Riconquista palla"
+msgstr "Recuperación"
+
+msgid "Rientra fino alla nostra trequarti."
+msgstr "Repliega hasta nuestro tercio defensivo."
+
+msgid "Rientra solo sui contropiede."
+msgstr "Solo regresa en los contraataques."
+
+msgid "Sale palla al piede e si inserisce in area."
+msgstr "Sube con el balón y entra al área."
+
+msgid "Sale sulla fascia e poi torna al suo posto."
+msgstr "Sube por la banda y vuelve a su sitio."
+
+msgid "Sale un po' per far partire la manovra."
+msgstr "Sube un poco para iniciar la jugada."
+
+msgid "Sceglie da che parte andare."
+msgstr "Elige hacia dónde ir."
+
+msgid "Sceglie quando attaccare e quando difendere."
+msgstr "Elige cuándo atacar y cuándo defender."
+
+msgid "Sceglie se rientrare o pressare."
+msgstr "Elige entre replegarse o presionar."
+
+msgid "Sempre lungo la fascia, aiuta sulle fasce."
+msgstr "Siempre por la banda, ayuda en las bandas."
+
+msgid "Sempre pronto a entrare in area."
+msgstr "Siempre listo para entrar al área."
+
+msgid "Sempre sul filo del fuorigioco."
+msgstr "Siempre al límite del fuera de juego."
+
+msgid "Si allarga a coprire il terzino (difese a tre)."
+msgstr "Se abre a cubrir al lateral (defensa de tres)."
+
+msgid "Si allarga per giocare dalla fascia."
+msgstr "Se abre para jugar desde la banda."
+
+msgid "Si alza fino a centrocampo per intercettare."
+msgstr "Sube al medio campo para interceptar."
+
+msgid "Si alza solo per un passaggio, poi torna a difendere."
+msgstr "Sube solo para un pase y vuelve a defender."
+
+msgid "Si alza un po' per costruire ma copre se serve."
+msgstr "Sube algo para construir pero cubre si hace falta."
+
+msgid "Si inserisce alle spalle dei difensori."
+msgstr "Se mete a la espalda de los defensas."
+
+msgid "Si inserisce da dietro o da fuori e pressa."
+msgstr "Llega desde atrás o fuera, y presiona."
+
+msgid "Si inserisce in area alle spalle della punta."
+msgstr "Entra al área por detrás del delantero."
+
+msgid "Si mette più avanti per aiutare la costruzione."
+msgstr "Se adelanta para ayudar a construir."
+
+msgid "Si muove su tutta la larghezza del campo."
+msgstr "Se mueve por todo el ancho del campo."
+
+msgid "Si sposta sulle fasce dell'area."
+msgstr "Se mueve a los costados del área."
+
+msgid "Si stacca e fa da sponda, difende poco."
+msgstr "Se descuelga y da de cara, defiende poco."
+
+msgid "Solo compiti difensivi: resta basso."
+msgstr "Solo tareas defensivas: se queda atrás."
+
+msgid "Solo in alto, inserimenti alle spalle."
+msgstr "Solo arriba, desmarques a la espalda."
+
+msgid "Sostiene la manovra più che attaccare o difendere."
+msgstr "Apoya la jugada más que atacar o defender."
+
+msgid "Sta ancora più avanti e difende meno."
+msgstr "Aún más adelantado y defiende menos."
+
+msgid "Standard"
+msgstr "Estándar"
+
+msgid "Stopper"
+msgstr "Stopper"
+
+msgid "Stringe in mezzo per difendere a tre o sale un po' largo."
+msgstr "Se cierra para defender a tres o sube abierto."
+
+msgid "Supporto"
+msgstr "Apoyo"
+
+msgid "Svaria"
+msgstr "Libre"
+
+msgid "Taglia al centro e si inserisce in area."
+msgstr "Corta al centro y entra al área."
+
+msgid "Terzino"
+msgstr "Lateral"
+
+msgid "Tiene la linea e chiude gli attaccanti quando serve."
+msgstr "Mantiene la línea y cierra a los delanteros si hace falta."
+
+msgid "Torna a prendere palla e a impostare."
+msgstr "Vuelve a por el balón y construye."
+
+msgid "Tornante"
+msgstr "Carrilero"
+
+msgid "Tornante offensivo"
+msgstr "Carrilero ofensivo"
+
+msgid "Versatile"
+msgstr "Versátil"
+
+msgid "Vicino alla linea dei difensori, si fa vedere anche in costruzione."
+msgstr "Cerca de la línea defensiva, también en la construcción."
+
+msgid "Viene incontro per un passaggio e aiuta in difesa."
+msgstr "Baja a recibir y ayuda en defensa."

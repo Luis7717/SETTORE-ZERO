@@ -128,7 +128,7 @@
   restano in `core.gd`; il 3-5-2 del gioco, due mediani bassi e trequartista alto, è in `C.FORMATIONS_GODOT`, usato solo
   dalle squadre con `"moduli": true` = `squadraPartita`/`avversarioPartita`; `C.schema(modulo)`, `C.schema_ruoli`).
   **Malus fuori ruolo** (`Ruoli.fattore`, in `C.effStats(src, gruppo, ruoloPosto)` e nella valutazione): suo ruolo 1;
-  seconda scelta 0,98; compatibili 0,92 (Luis 2026-12-02, "li ho rivalutati"; `COMPATIBILI`: TS⇄ES, TD⇄ED, ES⇄AS, ED⇄AD, ATT⇄COC, DC⇄CDC, CC→COC ma non
+  seconda scelta 1 (Luis 2026-12-06: "al posto del 98% al 100%"); compatibili 0,92 (Luis 2026-12-02, "li ho rivalutati"; `COMPATIBILI`: TS⇄ES, TD⇄ED, ES⇄AS, ED⇄AD, ATT⇄COC, DC⇄CDC, CC→COC ma non
   COC→CC); altra fascia 0,75; stessa linea 0,70; linea accanto 0,65; difesa⇄attacco 0,55; porta 0,6 (e `por` al massimo 25) come prima
   (Luis 2026-12-01: "abbassalo ad 80 il compatibile, la seconda scelta 95%", e gli altri giù di conseguenza; prima
   0,98 / 0,97 / 0,94 / 0,90 / 0,86 / 0,72). Badge "fuori ruolo" sotto `F_FUORI` 0,95: tutto tranne ruolo e seconda scelta. Chi non ha `ruolo` usa `POSPEN` come sempre.
@@ -607,6 +607,31 @@
   fuorigioco"): col pallone di un compagno chi è oltre la linea di `FUORI_OLTRE` 0,3 m torna di corsa `FUORI_RIENTRO`
   1,5 m dietro (`rientroFuorigioco`; non chi taglia apposta, `_gamble`); misura `-s res://tools/misura_fuorigioco.gd --
   --partite=6 [--zone=0] [--cpu]` (tempo vero col rallenty, come nel gioco). Test `tests/test_zone.gd`.
+- **Niente fuorigioco inutili della CPU** (Luis 2026-12-06, "ho notato spesso l'avversario in fuorigioco", con
+  `rifiniture`): misura (`tools/misura_fuorigioco.gd -- --partite=6`) 14 fischi alla CPU in 6 partite, quasi tutti di
+  una punta già oltre la linea che andava a prendere un passaggio per un altro, o dalle sviste volute della CPU
+  (`attacco.gd _misread`). Ora chi era in fuorigioco al calcio di un compagno lo lascia correre se il passaggio non era
+  per lui (`lasciaFuorigioco` in `sim/motion.gd`, `Kick.mira` = spec `"per"` dei passaggi della CPU: non lo insegue in
+  `computeChasers` e non lo tocca; non il controllato della persona, non i tiri respinti), la CPU non dà il filtrante a
+  chi è già oltre (`passOptions`, linea del momento meno `PASS_OFF_TOL`) e le sviste sono ×`MISREAD_RIF_K` 0,3. Dopo:
+  6 fischi in 6 partite (uno a partita). Test `tests/test_fuorigioco_cpu.gd`.
+- **Compiti dei giocatori** (Luis 2026-12-06, "ti mando le immagini di ogni ruolo su FC, adattali al mio gioco", 100 foto
+  dei ruoli di un gioco di calcio; `godot/sim/compiti.gd`): ogni ruolo ha 3-5 **compiti** (portiere: classico, abile coi
+  piedi, fuori dai pali; terzino: Terzino, Tornante, Tornante offensivo, Falso difensore; DC: Difensore, Stopper,
+  Laterale, Regista difensivo; CDC: Centromediano, d'ampiezza, Regista arretrato, Incursore, Contenimento; CC: Box to
+  box, Regista arretrato, Contenimento, Regista, Mezzala; esterni: Esterno di centrocampo, Ala, Regista largo,
+  Attaccante interno; COC: Regista, 10 vecchia scuola, Mezzala, Attaccante ombra; ali: Ala, Attaccante interno, Regista
+  largo; ATT: Attaccante avanzato, Rapace, Falso 9, Torre) e ogni compito 1-3 **modi** (Difensivo, Bilanciato,
+  Offensivo, Supporto, Costruzione manovra, Svaria, Versatile, Aggressivo, Riconquista palla, Gioco largo). Ogni modo
+  ha la **forma delle zone** senza e con la palla (sostituisce `CASELLE_DIF`/`CASELLE_ATT` del ruolo in
+  `zone.gd caselle_ruolo`; le istruzioni di zona la spostano ancora) e le **istruzioni** che mette quando si sceglie
+  (`Carriera.setCompito`/`setCompitoPosto`: il compito rimette le tre istruzioni del posto, poi si cambiano una per
+  una; "Standard" toglie solo il compito). Salvataggio: chiave `"compito"` = `"<compito>/<modo>"` nelle istruzioni del
+  posto (`s.istrModuli`, niente campo nuovo); senza = Standard = motore identico. Il quinto (QD/QS) usa i compiti
+  dell'esterno, il portiere ha solo le istruzioni. CPU senza compiti. Menu: Rosa → Istruzioni, in cima "Compito: ..." →
+  lista dei compiti → modi con i due campi delle zone (`_voce_compito` in `rosa.gd`, `zone2` in `rosa_scelte.gd`).
+  Nel menu delle istruzioni c'è anche un terzo campo, **Conduzione palla** (`CASELLE_COND`/`ISTR_COND`, `caselle_conduzione` in `zone.gd`, solo da vedere: dove porta il pallone secondo le istruzioni "Con la palla", che il motore già usa); le scelte "Con la palla" mostrano quel campo.
+  Pro e contro delle schermate di FC non riportati. Test `tests/test_compiti.gd`, controllo `test_rosa_compito_scelto_dal_menu`.
 - **Visuale girata in difesa che torna dritta** (Luis 2026-12-04, "in fase difensiva la visuale che sposto deve tornare
   dolcemente dritta, in fase offensiva è giusta"): in difesa, alzato il dito, la visuale torna dritta piano
   (`CAM_USER_RETURN_DIF` 1,2, `ritorno_yaw` in `camuser.gd`, `hold_yaw` non la tiene più in difesa); in attacco e sul

@@ -18,6 +18,7 @@ const PUNTINO := 2.6
 ## zone di movimento (sim/zone.gd) disegnate come caselle accese su un campo verticale, porta nostra in basso
 const ZONE_PICCOLE := Vector2(34, 44)  # nella voce di una scelta
 const ZONE_GRANDI := Vector2(96, 124)  # in testa al menu delle istruzioni
+const ZONE_TRE := Vector2(90, 116)     # in testa, quando i campi sono tre (anche la conduzione palla)
 const ZONA_ACCESA := Color(0.33, 0.86, 0.36, 0.9)
 const ZONA_SPENTA := Color(1, 1, 1, 0.05)
 const COMPARSA := 0.16            # s: dissolvenza del menu
@@ -133,6 +134,10 @@ static func _voce(voce: Dictionary, on: bool, scegli: Callable) -> Button:
 		h.add_child(bd)
 	elif voce.has("zone"):
 		h.add_child(campo_zone(voce.zone.celle, voce.zone.posto, ZONE_PICCOLE))
+		if voce.has("zone2"): # compiti: senza palla e con la palla, uno accanto all'altro
+			var z2 := campo_zone(voce.zone2.celle, voce.zone2.posto, ZONE_PICCOLE)
+			z2.name = "CampoZone2" # due nodi con lo stesso nome nello stesso padre: Godot rinominerebbe il secondo
+			h.add_child(z2)
 	var col := U.vbox(1)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.alignment = BoxContainer.ALIGNMENT_CENTER

@@ -700,6 +700,8 @@ func contacts(dt: float) -> void:
 			continue # Scatto (duel.gd allungo): il pallone allungato col primo tocco non si riprende subito
 		if contattiOn and shielded(p):
 			continue # contatti.gd: passaggio della persona che parte bene, l'avversario addosso non lo prende subito
+		if lasciaFuorigioco(p):
+			continue
 		var isGk: bool = p.pos == "P" and inOwnBox(p)
 		var d: float = C.hyp(p.x - b.x, p.y - b.y)
 		# palla appena calciata che si allontana: non si può toccare
@@ -927,3 +929,17 @@ func _contactsOwned(dt: float, b: R.Ball) -> void:
 				return
 		elif o.contact > 0.0:
 			o.contact = maxf(0.0, o.contact - dt * 2.0)
+
+
+## con "rifiniture" (Luis 2026-12-06, "ho notato spesso l'avversario in fuorigioco": quasi tutti i fischi alla CPU erano
+## di una punta già oltre la linea che andava a prendere un passaggio per un altro): chi era in fuorigioco al calcio
+## di un compagno lo lascia correre, non ci va e non lo tocca, se il passaggio non era per lui (il tiro respinto resta
+## com'era). Non il controllato
+## della persona: lì decide il dito.
+func lasciaFuorigioco(p: R.Player) -> bool:
+	var k := ball.kick
+	if not rifiniture or k == null or k.team != p.team or k.kicker == p or k.type == "shot" or not k.off.has(p):
+		return false
+	if k.mira == p:
+		return false # il passaggio era per lui (attacco.gd _misread: la CPU non ha visto il fuorigioco): lo gioca e si fischia
+	return not (human[p.team] and ctrl[p.team] == p)

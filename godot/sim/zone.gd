@@ -45,6 +45,27 @@ const CASELLE_ATT := {
 	"COC": [[0, 2, 5], [1, 3, 5]],
 	"ATT": [[0, 3, 5], [1, 3, 5]],
 }
+## dove porta il pallone quando ce l'ha lui (Luis 2026-12-06: "aggiungi una terza immagine per conduzione palla"): solo
+## da vedere nei menu, il motore lo fa già con le istruzioni "Con la palla" (istruzioni_gioco.gd _guidaX, _conPalla)
+const CASELLE_COND := {
+	"T": [[0, 0, 3]],
+	"Q": [[0, 1, 4]],
+	"E": [[0, 2, 4], [1, 3, 3]],
+	"A": [[0, 3, 5], [1, 4, 5]],
+	"DC": [[0, 0, 1]],
+	"CDC": [[0, 1, 2]],
+	"CC": [[0, 2, 3]],
+	"COC": [[0, 3, 4], [1, 4, 4]],
+	"ATT": [[0, 4, 5], [1, 5, 5]],
+}
+## istruzioni "Con la palla" → scelta → pezzi della conduzione (come ISTR_ZONA, senza fase)
+const ISTR_COND := {
+	"palla_fascia": {"fondo": [["+", 0, 3, 5], ["-", 1, 0, 5]], "accentra": [["+", 1, 2, 4], ["-", 0, 4, 5]]},
+	"palla_ala": {"fondo": [["+", 0, 4, 5], ["-", 1, 3, 5]], "rientra": [["+", 1, 4, 5], ["+", 2, 5, 5], ["-", 0, 5, 5]]},
+	"palla_att": {"sponda": [["+", 0, 3, 3], ["-", 0, 5, 5], ["-", 1, 5, 5]], "punta": [["+", 0, 3, 5], ["-", 1, 4, 5]]},
+	"imposta": {"semplice": [["-", 0, 1, 1]], "imposta": [["+", 0, 2, 2]]},
+	"con_palla": {"semplice": [["-", 0, 3, 5], ["-", 1, 4, 5]], "porta": [["+", 0, 2, 4]]},
+}
 ## istruzione → scelta → [fase ("d" senza palla, "a" con la palla), pezzi ["+" aggiunge / "-" toglie, colonne verso
 ## il centro, prima riga, ultima riga]...]; Equilibrato = niente
 const ISTR_ZONA := {
@@ -126,6 +147,11 @@ static func istr_di_zona(k: String) -> bool:
 	return ISTR_ZONA.has(k)
 
 
+## l'istruzione k cambia la conduzione palla?
+static func istr_di_conduzione(k: String) -> bool:
+	return ISTR_COND.has(k)
+
+
 static func _chiave(r: String) -> String:
 	return r.substr(0, 1) if r in LARGHI else r
 
@@ -142,6 +168,36 @@ func caselle(p: R.Player, attacca: bool) -> Array:
 	return caselle_ruolo(ruoloZona(p), p.bx, p.src.get("istr"), attacca)
 
 
+## caselle della conduzione palla di un ruolo (solo per i menu, vedi CASELLE_COND)
+static func caselle_conduzione(r: String, bx: float, istr: Variant) -> Array:
+	if r == "" or not CASELLE_COND.has(_chiave(r)):
+		return []
+	var c: int = colonna(bx * HW)
+	var verso: int = -1 if bx > 0.0 else 1
+	var centro: bool = c == COLONNE / 2
+	var celle := {}
+	for e: Array in CASELLE_COND[_chiave(r)]:
+		_pezzo(celle, c, verso, centro, int(e[0]), int(e[1]), int(e[2]), true)
+	var base: Dictionary = celle.duplicate()
+	if istr is Dictionary:
+		var del_r := r.replace("Q", "E") if r.begins_with("Q") else r
+		for k: String in Istr.del_ruolo(del_r):
+			var v: Variant = ISTR_COND.get(k, {}).get(Istr.di(istr, k))
+			if v == null:
+				continue
+			for op: Array in v:
+				_pezzo(celle, c, verso, centro, int(op[1]), int(op[2]), int(op[3]), String(op[0]) == "+")
+	if celle.is_empty():
+		celle = base
+	return _ordinate(celle)
+
+
+static func _ordinate(celle: Dictionary) -> Array:
+	var out: Array = celle.keys()
+	out.sort_custom(func(a: Vector2i, b2: Vector2i) -> bool: return a.y < b2.y or (a.y == b2.y and a.x < b2.x))
+	return out
+
+
 ## caselle di un ruolo (anche QD/QS) nel posto di larghezza bx con le istruzioni istr (anche per i menu, senza partita)
 static func caselle_ruolo(r: String, bx: float, istr: Variant, attacca: bool) -> Array:
 	if r == "" or not CASELLE_DIF.has(_chiave(r)):
@@ -150,7 +206,9 @@ static func caselle_ruolo(r: String, bx: float, istr: Variant, attacca: bool) ->
 	var verso: int = -1 if bx > 0.0 else 1 # verso il centro
 	var centro: bool = c == COLONNE / 2
 	var celle := {}
-	for e: Array in (CASELLE_ATT if attacca else CASELLE_DIF)[_chiave(r)]:
+	# il compito del giocatore (sim/compiti.gd) ha la sua forma; senza, quella di sempre del ruolo
+	var forma: Variant = Istr.Compiti.forma(r, istr, attacca)
+	for e: Array in (forma if forma != null else (CASELLE_ATT if attacca else CASELLE_DIF)[_chiave(r)]):
 		_pezzo(celle, c, verso, centro, int(e[0]), int(e[1]), int(e[2]), true)
 	var base: Dictionary = celle.duplicate()
 	if istr is Dictionary and not (istr as Dictionary).is_empty():
@@ -164,9 +222,7 @@ static func caselle_ruolo(r: String, bx: float, istr: Variant, attacca: bool) ->
 				_pezzo(celle, c, verso, centro, int(op[1]), int(op[2]), int(op[3]), String(op[0]) == "+")
 	if celle.is_empty():
 		celle = base # un'istruzione non lascia mai senza caselle
-	var out: Array = celle.keys()
-	out.sort_custom(func(a: Vector2i, b2: Vector2i) -> bool: return a.y < b2.y or (a.y == b2.y and a.x < b2.x))
-	return out
+	return _ordinate(celle)
 
 
 ## aggiunge (o toglie) a celle le caselle del pezzo [dc colonne verso il centro, righe r0..r1]; nella corsia centrale dc

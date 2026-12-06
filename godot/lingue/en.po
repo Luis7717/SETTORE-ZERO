@@ -4390,3 +4390,441 @@ msgstr "LWB"
 
 msgid "Nazionalità"
 msgstr "Nationality"
+
+msgid "10 vecchia scuola"
+msgstr "Classic 10"
+
+msgid "Aggressivo"
+msgstr "Aggressive"
+
+msgid "Aiuta in difesa e imposta."
+msgstr "Helps defend and build play."
+
+msgid "Aiuta poco in difesa, dà linee di passaggio."
+msgstr "Helps little in defence, offers passing lanes."
+
+msgid "Ala"
+msgstr "Winger"
+
+msgid "Allarga il gioco e attacca dal mezzo spazio."
+msgstr "Widens play and attacks the half-space."
+
+msgid "Alle spalle delle punte."
+msgstr "Behind the strikers."
+
+msgid "Ama i rischi: esce dall'area per fermare gli attacchi."
+msgstr "Loves risks: leaves the box to stop attacks."
+
+msgid "Anticipa e pressa chi riceve vicino a lui."
+msgstr "Anticipates and presses whoever receives nearby."
+
+msgid "Arretra davanti alla difesa per dettare i tempi."
+msgstr "Drops in front of the defence to set the tempo."
+
+msgid "Arretra e fa il regista."
+msgstr "Drops back and plays as a playmaker."
+
+msgid "Arretra e poi si inserisce da dietro."
+msgstr "Drops back, then runs in from behind."
+
+msgid "Attacca e difende allo stesso modo."
+msgstr "Attacks and defends equally."
+
+msgid "Attacca e difende, si inserisce da dietro."
+msgstr "Attacks and defends, runs in from behind."
+
+msgid "Attacca quando abbiamo palla, difende quando ce l'hanno loro."
+msgstr "Attacks when we have the ball, defends when they do."
+
+msgid "Attaccante avanzato"
+msgstr "Advanced Forward"
+
+msgid "Attaccante interno"
+msgstr "Inside Forward"
+
+msgid "Attaccante ombra"
+msgstr "Shadow Striker"
+
+msgid "Avanza libera, aiuta poco in difesa."
+msgstr "Roams freely, helps little in defence."
+
+msgid "Avanza lungo la fascia."
+msgstr "Runs up the flank."
+
+msgid "Avanza per dare un passaggio ai compagni."
+msgstr "Moves forward to offer a pass to teammates."
+
+msgid "Avanza per ricevere lungo la fascia."
+msgstr "Moves forward to receive along the flank."
+
+msgid "Bilanciato"
+msgstr "Balanced"
+
+msgid "Centrale e avanzato, a caccia di occasioni."
+msgstr "Central and advanced, hunting for chances."
+
+msgid "Centrocampista d'ampiezza"
+msgstr "Wide Half"
+
+msgid "Centrocampista di contenimento"
+msgstr "Holding"
+
+msgid "Centromediano"
+msgstr "Centre-Half"
+
+msgid "Chiude le linee di passaggio e resta dietro."
+msgstr "Blocks passing lanes and stays back."
+
+msgid "Compito"
+msgstr "Role"
+
+msgid "Compito: %s"
+msgstr "Role: %s"
+
+msgid "Con la palla fa il centrocampista centrale."
+msgstr "On the ball, plays as a central midfielder."
+
+msgid "Con la palla fa il mediano davanti ai centrali."
+msgstr "On the ball, plays in front of the centre-backs."
+
+msgid "Con la palla scende largo come un terzino."
+msgstr "On the ball, drops wide like a full-back."
+
+msgid "Con la palla va a fare il mediano."
+msgstr "On the ball, steps into midfield."
+
+msgid "Con la palla va largo come un esterno."
+msgstr "On the ball, goes wide like a winger."
+
+msgid "Copre il centro del campo in attacco e in difesa."
+msgstr "Covers the middle in attack and defence."
+
+msgid "Copre il lato senza lasciare la linea."
+msgstr "Covers the side without leaving the line."
+
+msgid "Copre tutta la fascia, avanti e indietro."
+msgstr "Covers the whole flank, up and down."
+
+msgid "Copre tutta la larghezza: chiude le linee e pressa."
+msgstr "Covers the full width: blocks lanes and presses."
+
+msgid "Corre da un'area all'altra sulla corsia centrale."
+msgstr "Runs from box to box through the middle."
+
+msgid "Corre sempre lungo la fascia."
+msgstr "Always runs up and down the flank."
+
+msgid "Corre tra le due aree: ultimo a difendere e primo ad attaccare."
+msgstr "Runs between boxes: last to defend, first to attack."
+
+msgid "Costruisce il gioco da dietro."
+msgstr "Builds play from the back."
+
+msgid "Costruzione manovra"
+msgstr "Build-Up"
+
+msgid "Detta i tempi del gioco a centrocampo."
+msgstr "Sets the tempo of midfield play."
+
+msgid "Difende la sua zona e sale un po' con la squadra."
+msgstr "Defends his zone and steps up a bit with the team."
+
+msgid "Difende poco, dà linee di passaggio."
+msgstr "Defends little, offers passing lanes."
+
+msgid "Difensivo"
+msgstr "Defend"
+
+msgid "Dà ampiezza e crea pericoli dalle fasce."
+msgstr "Gives width and creates danger from the flanks."
+
+msgid "Esce dall'area per prendere palla e far partire l'azione."
+msgstr "Leaves the box to take the ball and start play."
+
+msgid "Esce forte a contrastare e guida il pressing."
+msgstr "Steps out hard to tackle and leads the press."
+
+msgid "Esce sugli avversari larghi e intercetta."
+msgstr "Steps out on wide opponents and intercepts."
+
+msgid "Esce sui palloni vicino alla sua area."
+msgstr "Comes out for balls near his box."
+
+msgid "Esterno di centrocampo"
+msgstr "Wide Midfielder"
+
+msgid "Falso 9"
+msgstr "False 9"
+
+msgid "Falso difensore"
+msgstr "Falseback"
+
+msgid "Fantasia e libertà di svariare."
+msgstr "Flair and freedom to roam."
+
+msgid "Fantasista largo che taglia verso il centro."
+msgstr "Wide creator who cuts toward the middle."
+
+msgid "Fisico: tiene palla e aspetta i cross."
+msgstr "Physical: holds the ball and waits for crosses."
+
+msgid "Gioca coi piedi e si offre per il passaggio; quando difendiamo resta tra i pali."
+msgstr "Plays with his feet and offers for the pass; stays on the line when defending."
+
+msgid "Gioca largo o si inserisce."
+msgstr "Plays wide or runs in."
+
+msgid "Gioco largo"
+msgstr "Wide"
+
+msgid "Il centro del gioco d'attacco."
+msgstr "The heart of the attacking play."
+
+msgid "Imposta il gioco dalla difesa."
+msgstr "Builds play from defence."
+
+msgid "In mezzo o largo, secondo l'azione."
+msgstr "Central or wide, depending on the play."
+
+msgid "Incursore"
+msgstr "Box Crasher"
+
+msgid "Intercetta e chiude gli avversari, anche a centrocampo."
+msgstr "Intercepts and closes opponents, even in midfield."
+
+msgid "Intercetta i passaggi ed esce forte sul portatore."
+msgstr "Intercepts passes and presses the ball carrier hard."
+
+msgid "Largo a sostenere il possesso, aiuta in difesa."
+msgstr "Wide to support possession, helps in defence."
+
+msgid "Laterale"
+msgstr "Wide Back"
+
+msgid "Le zone di sempre del ruolo; le istruzioni si scelgono una per una."
+msgstr "The role's usual zones; instructions are set one by one."
+
+msgid "Libero di avanzare, niente difesa."
+msgstr "Free to push forward, no defending."
+
+msgid "Libero di cercare spazio su tutta la larghezza."
+msgstr "Free to find space across the whole width."
+
+msgid "Libero di cercare spazio."
+msgstr "Free to look for space."
+
+msgid "Libero di muoversi negli spazi."
+msgstr "Free to move into spaces."
+
+msgid "Libero di restare su o rientrare."
+msgstr "Free to stay high or drop back."
+
+msgid "Marca e copre i lati del campo."
+msgstr "Marks and covers the sides of the pitch."
+
+msgid "Mezzala"
+msgstr "Half-Winger"
+
+msgid "Non esce mai dai pali."
+msgstr "Never leaves the goal line."
+
+msgid "Offensivo"
+msgstr "Attack"
+
+msgid "Ogni tanto esce sui palloni lunghi o vaganti."
+msgstr "Sometimes comes out for long or loose balls."
+
+msgid "Ogni tanto si spinge sulla fascia."
+msgstr "Sometimes pushes up the flank."
+
+msgid "Parte largo e taglia dentro per tirare o per l'ultimo passaggio."
+msgstr "Starts wide and cuts inside to shoot or for the final pass."
+
+msgid "Parte largo e taglia dentro per tirare."
+msgstr "Starts wide and cuts inside to shoot."
+
+msgid "Pensa ad avanzare e a dare ampiezza."
+msgstr "Focuses on pushing up and giving width."
+
+msgid "Pensa solo al gol: resta avanti e scatta alle spalle."
+msgstr "Only thinks of goals: stays high and runs in behind."
+
+msgid "Più avanti, vicino agli attaccanti."
+msgstr "Further forward, close to the strikers."
+
+msgid "Portiere abile con i piedi"
+msgstr "Ball-Playing Keeper"
+
+msgid "Portiere fuori dai pali"
+msgstr "Sweeper Keeper"
+
+msgid "Pressa forte i difensori."
+msgstr "Presses defenders hard."
+
+msgid "Protegge i centrali e con la palla scende tra loro."
+msgstr "Protects the centre-backs and drops between them."
+
+msgid "Protegge la difesa e recupera palla."
+msgstr "Protects the defence and wins the ball."
+
+msgid "Protegge la porta e tiene la linea."
+msgstr "Protects the goal and holds the line."
+
+msgid "Quando abbiamo palla stringe in mezzo al campo."
+msgstr "When we have the ball, narrows into midfield."
+
+msgid "Quasi tutta la fascia, avanti e indietro."
+msgstr "Almost the whole flank, up and down."
+
+msgid "Rapace"
+msgstr "Poacher"
+
+msgid "Recupera palla e copre il centro."
+msgstr "Wins the ball back and covers the middle."
+
+msgid "Regista"
+msgstr "Playmaker"
+
+msgid "Regista arretrato"
+msgstr "Deep-Lying Playmaker"
+
+msgid "Regista difensivo"
+msgstr "Ball-Playing Defender"
+
+msgid "Regista largo"
+msgstr "Wide Playmaker"
+
+msgid "Resta basso, davanti alla difesa."
+msgstr "Stays deep, in front of the defence."
+
+msgid "Resta dietro coi centrali."
+msgstr "Stays back with the centre-backs."
+
+msgid "Resta in porta e pensa a parare."
+msgstr "Stays in goal and focuses on saving."
+
+msgid "Riconquista palla"
+msgstr "Ball-Winning"
+
+msgid "Rientra fino alla nostra trequarti."
+msgstr "Drops back to our own three-quarter line."
+
+msgid "Rientra solo sui contropiede."
+msgstr "Only drops back on counter-attacks."
+
+msgid "Sale palla al piede e si inserisce in area."
+msgstr "Carries the ball up and runs into the box."
+
+msgid "Sale sulla fascia e poi torna al suo posto."
+msgstr "Goes up the flank, then returns to position."
+
+msgid "Sale un po' per far partire la manovra."
+msgstr "Steps up a bit to start the build-up."
+
+msgid "Sceglie da che parte andare."
+msgstr "Chooses which way to go."
+
+msgid "Sceglie quando attaccare e quando difendere."
+msgstr "Chooses when to attack and when to defend."
+
+msgid "Sceglie se rientrare o pressare."
+msgstr "Chooses whether to drop back or press."
+
+msgid "Sempre lungo la fascia, aiuta sulle fasce."
+msgstr "Always on the flank, helps along the flanks."
+
+msgid "Sempre pronto a entrare in area."
+msgstr "Always ready to run into the box."
+
+msgid "Sempre sul filo del fuorigioco."
+msgstr "Always on the edge of offside."
+
+msgid "Si allarga a coprire il terzino (difese a tre)."
+msgstr "Moves wide to cover the full-back (back three)."
+
+msgid "Si allarga per giocare dalla fascia."
+msgstr "Moves wide to play from the flank."
+
+msgid "Si alza fino a centrocampo per intercettare."
+msgstr "Steps up to midfield to intercept."
+
+msgid "Si alza solo per un passaggio, poi torna a difendere."
+msgstr "Steps up only for a pass, then goes back to defend."
+
+msgid "Si alza un po' per costruire ma copre se serve."
+msgstr "Steps up a bit to build but covers if needed."
+
+msgid "Si inserisce alle spalle dei difensori."
+msgstr "Runs in behind the defenders."
+
+msgid "Si inserisce da dietro o da fuori e pressa."
+msgstr "Runs in from behind or outside, and presses."
+
+msgid "Si inserisce in area alle spalle della punta."
+msgstr "Runs into the box behind the striker."
+
+msgid "Si mette più avanti per aiutare la costruzione."
+msgstr "Moves further forward to help the build-up."
+
+msgid "Si muove su tutta la larghezza del campo."
+msgstr "Moves across the full width of the pitch."
+
+msgid "Si sposta sulle fasce dell'area."
+msgstr "Moves to the sides of the box."
+
+msgid "Si stacca e fa da sponda, difende poco."
+msgstr "Drops off and lays it off, defends little."
+
+msgid "Solo compiti difensivi: resta basso."
+msgstr "Defensive duties only: stays deep."
+
+msgid "Solo in alto, inserimenti alle spalle."
+msgstr "Only high up, runs in behind."
+
+msgid "Sostiene la manovra più che attaccare o difendere."
+msgstr "Supports play more than attacking or defending."
+
+msgid "Sta ancora più avanti e difende meno."
+msgstr "Stays even further forward and defends less."
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Stopper"
+msgstr "Stopper"
+
+msgid "Stringe in mezzo per difendere a tre o sale un po' largo."
+msgstr "Tucks in to defend as three or goes a bit wide."
+
+msgid "Supporto"
+msgstr "Support"
+
+msgid "Svaria"
+msgstr "Roaming"
+
+msgid "Taglia al centro e si inserisce in area."
+msgstr "Cuts to the middle and runs into the box."
+
+msgid "Terzino"
+msgstr "Fullback"
+
+msgid "Tiene la linea e chiude gli attaccanti quando serve."
+msgstr "Holds the line and closes strikers when needed."
+
+msgid "Torna a prendere palla e a impostare."
+msgstr "Drops back to get the ball and build play."
+
+msgid "Tornante"
+msgstr "Wingback"
+
+msgid "Tornante offensivo"
+msgstr "Attacking Wingback"
+
+msgid "Versatile"
+msgstr "Versatile"
+
+msgid "Vicino alla linea dei difensori, si fa vedere anche in costruzione."
+msgstr "Close to the defenders' line, also involved in build-up."
+
+msgid "Viene incontro per un passaggio e aiuta in difesa."
+msgstr "Comes short for a pass and helps in defence."

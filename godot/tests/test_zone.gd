@@ -225,3 +225,21 @@ func test_marca_solo_chi_e_nella_sua_zona() -> bool:
 	var senza := _difesa(-20.0, -38.0, false)
 	eq(senza.zonaMarca(senza.players[10], 22.0, -40.0), 0.0, "senza zone come prima")
 	return done()
+
+
+# conduzione palla (Luis 2026-12-06, terzo campo nelle istruzioni): dove porta il pallone, spostato dalle istruzioni
+# "Con la palla"
+func test_caselle_della_conduzione_palla() -> bool:
+	var ZoneS := preload("res://sim/zone.gd")
+	for r: String in ["TS", "TD", "DC", "CDC", "CC", "ES", "ED", "COC", "AS", "AD", "ATT", "QS"]:
+		for bx: float in [-0.8, -0.3, 0.0, 0.3, 0.8]:
+			check(not ZoneS.caselle_conduzione(r, bx, {}).is_empty(), "%s %.1f: caselle" % [r, bx])
+	check(ZoneS.caselle_conduzione("P", 0.0, {}).is_empty(), "portiere: niente")
+	var fondo := ZoneS.caselle_conduzione("TS", -0.8, {"palla_fascia": "fondo"})
+	check(fondo.has(Vector2i(0, 5)), "terzino che cerca il fondo: fino in fondo")
+	var dentro := ZoneS.caselle_conduzione("TS", -0.8, {"palla_fascia": "accentra"})
+	check(dentro.has(Vector2i(1, 3)) and not dentro.has(Vector2i(0, 5)), "conduzione interna: stringe")
+	var cc := ZoneS.caselle_conduzione("CC", 0.0, {})
+	check(ZoneS.caselle_conduzione("CC", 0.0, {"con_palla": "porta"}).size() > cc.size(), "conduzione palla: più strada")
+	check(ZoneS.caselle_conduzione("CC", 0.0, {"con_palla": "semplice"}).size() < cc.size(), "due tocchi: meno strada")
+	return done()

@@ -4390,3 +4390,441 @@ msgstr "LWB"
 
 msgid "Nazionalità"
 msgstr "国籍"
+
+msgid "10 vecchia scuola"
+msgstr "クラシック10"
+
+msgid "Aggressivo"
+msgstr "アグレッシブ"
+
+msgid "Aiuta in difesa e imposta."
+msgstr "守備を助け、組み立てる。"
+
+msgid "Aiuta poco in difesa, dà linee di passaggio."
+msgstr "守備参加は少なく、パスコースを作る。"
+
+msgid "Ala"
+msgstr "ウイング"
+
+msgid "Allarga il gioco e attacca dal mezzo spazio."
+msgstr "幅を作り、ハーフスペースを攻める。"
+
+msgid "Alle spalle delle punte."
+msgstr "FWの背後。"
+
+msgid "Ama i rischi: esce dall'area per fermare gli attacchi."
+msgstr "リスクを恐れず、エリア外で攻撃を止める。"
+
+msgid "Anticipa e pressa chi riceve vicino a lui."
+msgstr "先読みして近くの受け手にプレスする。"
+
+msgid "Arretra davanti alla difesa per dettare i tempi."
+msgstr "DFの前に下がってテンポを作る。"
+
+msgid "Arretra e fa il regista."
+msgstr "下がってゲームメイクする。"
+
+msgid "Arretra e poi si inserisce da dietro."
+msgstr "下がってから後方より飛び出す。"
+
+msgid "Attacca e difende allo stesso modo."
+msgstr "攻守のバランスが良い。"
+
+msgid "Attacca e difende, si inserisce da dietro."
+msgstr "攻守に参加し、後方から飛び出す。"
+
+msgid "Attacca quando abbiamo palla, difende quando ce l'hanno loro."
+msgstr "ボール保持時は攻め、非保持時は守る。"
+
+msgid "Attaccante avanzato"
+msgstr "アドバンスドフォワード"
+
+msgid "Attaccante interno"
+msgstr "インサイドフォワード"
+
+msgid "Attaccante ombra"
+msgstr "シャドーストライカー"
+
+msgid "Avanza libera, aiuta poco in difesa."
+msgstr "自由に前進し、守備は控えめ。"
+
+msgid "Avanza lungo la fascia."
+msgstr "サイドを駆け上がる。"
+
+msgid "Avanza per dare un passaggio ai compagni."
+msgstr "前に出てパスを受ける。"
+
+msgid "Avanza per ricevere lungo la fascia."
+msgstr "前進してサイドで受ける。"
+
+msgid "Bilanciato"
+msgstr "バランス"
+
+msgid "Centrale e avanzato, a caccia di occasioni."
+msgstr "中央で前に構え、好機を狙う。"
+
+msgid "Centrocampista d'ampiezza"
+msgstr "ワイドハーフ"
+
+msgid "Centrocampista di contenimento"
+msgstr "ホールディング"
+
+msgid "Centromediano"
+msgstr "センターハーフ"
+
+msgid "Chiude le linee di passaggio e resta dietro."
+msgstr "パスコースを塞ぎ、後ろに残る。"
+
+msgid "Compito"
+msgstr "ロール"
+
+msgid "Compito: %s"
+msgstr "ロール: %s"
+
+msgid "Con la palla fa il centrocampista centrale."
+msgstr "ボール保持時はセントラルMF。"
+
+msgid "Con la palla fa il mediano davanti ai centrali."
+msgstr "ボール保持時はCBの前のアンカー。"
+
+msgid "Con la palla scende largo come un terzino."
+msgstr "ボール保持時はSBのように幅を取る。"
+
+msgid "Con la palla va a fare il mediano."
+msgstr "ボール保持時は中盤に上がる。"
+
+msgid "Con la palla va largo come un esterno."
+msgstr "ボール保持時はWGのように開く。"
+
+msgid "Copre il centro del campo in attacco e in difesa."
+msgstr "攻守で中央をカバーする。"
+
+msgid "Copre il lato senza lasciare la linea."
+msgstr "ラインを保ちつつサイドをカバー。"
+
+msgid "Copre tutta la fascia, avanti e indietro."
+msgstr "サイド全体を往復してカバー。"
+
+msgid "Copre tutta la larghezza: chiude le linee e pressa."
+msgstr "幅全体をカバーし、パスを遮りプレス。"
+
+msgid "Corre da un'area all'altra sulla corsia centrale."
+msgstr "中央を通りエリアからエリアへ走る。"
+
+msgid "Corre sempre lungo la fascia."
+msgstr "常にサイドを走り続ける。"
+
+msgid "Corre tra le due aree: ultimo a difendere e primo ad attaccare."
+msgstr "両エリア間を走る。最後に守り最初に攻める。"
+
+msgid "Costruisce il gioco da dietro."
+msgstr "後方から組み立てる。"
+
+msgid "Costruzione manovra"
+msgstr "ビルドアップ"
+
+msgid "Detta i tempi del gioco a centrocampo."
+msgstr "中盤でテンポを作る。"
+
+msgid "Difende la sua zona e sale un po' con la squadra."
+msgstr "持ち場を守り、チームと共に少し上がる。"
+
+msgid "Difende poco, dà linee di passaggio."
+msgstr "守備は控えめ、パスコースを作る。"
+
+msgid "Difensivo"
+msgstr "ディフェンス"
+
+msgid "Dà ampiezza e crea pericoli dalle fasce."
+msgstr "幅を作り、サイドから脅威を生む。"
+
+msgid "Esce dall'area per prendere palla e far partire l'azione."
+msgstr "エリア外に出て受け、攻撃を始める。"
+
+msgid "Esce forte a contrastare e guida il pressing."
+msgstr "強く寄せて奪い、プレスを率いる。"
+
+msgid "Esce sugli avversari larghi e intercetta."
+msgstr "外の相手に出て行き、インターセプト。"
+
+msgid "Esce sui palloni vicino alla sua area."
+msgstr "エリア近くのボールに飛び出す。"
+
+msgid "Esterno di centrocampo"
+msgstr "ワイドミッドフィルダー"
+
+msgid "Falso 9"
+msgstr "ゼロトップ"
+
+msgid "Falso difensore"
+msgstr "フォルスバック"
+
+msgid "Fantasia e libertà di svariare."
+msgstr "創造性と自由な動き。"
+
+msgid "Fantasista largo che taglia verso il centro."
+msgstr "サイドから中へ切れ込む司令塔。"
+
+msgid "Fisico: tiene palla e aspetta i cross."
+msgstr "フィジカルで保持し、クロスを待つ。"
+
+msgid "Gioca coi piedi e si offre per il passaggio; quando difendiamo resta tra i pali."
+msgstr "足でプレーし受け手になる。守備時はゴール前。"
+
+msgid "Gioca largo o si inserisce."
+msgstr "サイドに開くか飛び込む。"
+
+msgid "Gioco largo"
+msgstr "ワイド"
+
+msgid "Il centro del gioco d'attacco."
+msgstr "攻撃の中心。"
+
+msgid "Imposta il gioco dalla difesa."
+msgstr "守備陣から組み立てる。"
+
+msgid "In mezzo o largo, secondo l'azione."
+msgstr "状況に応じて中央かサイド。"
+
+msgid "Incursore"
+msgstr "ボックスクラッシャー"
+
+msgid "Intercetta e chiude gli avversari, anche a centrocampo."
+msgstr "中盤でも相手を封じ、奪う。"
+
+msgid "Intercetta i passaggi ed esce forte sul portatore."
+msgstr "パスを読み、ボール保持者に強く寄せる。"
+
+msgid "Largo a sostenere il possesso, aiuta in difesa."
+msgstr "幅を取りポゼッションを支え、守備も助ける。"
+
+msgid "Laterale"
+msgstr "ワイドバック"
+
+msgid "Le zone di sempre del ruolo; le istruzioni si scelgono una per una."
+msgstr "ロール本来のゾーン。指示は個別に設定。"
+
+msgid "Libero di avanzare, niente difesa."
+msgstr "自由に前進し、守備はしない。"
+
+msgid "Libero di cercare spazio su tutta la larghezza."
+msgstr "幅全体で自由にスペースを探す。"
+
+msgid "Libero di cercare spazio."
+msgstr "自由にスペースを探す。"
+
+msgid "Libero di muoversi negli spazi."
+msgstr "スペースへ自由に動く。"
+
+msgid "Libero di restare su o rientrare."
+msgstr "高い位置に残るか戻るかは自由。"
+
+msgid "Marca e copre i lati del campo."
+msgstr "ピッチの両サイドをマークしカバー。"
+
+msgid "Mezzala"
+msgstr "ハーフウィンガー"
+
+msgid "Non esce mai dai pali."
+msgstr "ゴールから決して離れない。"
+
+msgid "Offensivo"
+msgstr "アタック"
+
+msgid "Ogni tanto esce sui palloni lunghi o vaganti."
+msgstr "時々ロングボールや浮き球に出る。"
+
+msgid "Ogni tanto si spinge sulla fascia."
+msgstr "時々サイドを上がる。"
+
+msgid "Parte largo e taglia dentro per tirare o per l'ultimo passaggio."
+msgstr "外から中へ切れ込み、シュートかラストパス。"
+
+msgid "Parte largo e taglia dentro per tirare."
+msgstr "外から中へ切れ込んでシュート。"
+
+msgid "Pensa ad avanzare e a dare ampiezza."
+msgstr "前進と幅の確保に専念。"
+
+msgid "Pensa solo al gol: resta avanti e scatta alle spalle."
+msgstr "ゴールだけを狙い、裏へ抜け出す。"
+
+msgid "Più avanti, vicino agli attaccanti."
+msgstr "より前方でFWに近い位置。"
+
+msgid "Portiere abile con i piedi"
+msgstr "ビルドアップGK"
+
+msgid "Portiere fuori dai pali"
+msgstr "スイーパーキーパー"
+
+msgid "Pressa forte i difensori."
+msgstr "DFに強くプレスする。"
+
+msgid "Protegge i centrali e con la palla scende tra loro."
+msgstr "CBを守り、ボール保持時は間に下がる。"
+
+msgid "Protegge la difesa e recupera palla."
+msgstr "守備を守り、ボールを奪う。"
+
+msgid "Protegge la porta e tiene la linea."
+msgstr "ゴールを守りラインを保つ。"
+
+msgid "Quando abbiamo palla stringe in mezzo al campo."
+msgstr "ボール保持時は中央へ絞る。"
+
+msgid "Quasi tutta la fascia, avanti e indietro."
+msgstr "サイドのほぼ全域を往復。"
+
+msgid "Rapace"
+msgstr "ポーチャー"
+
+msgid "Recupera palla e copre il centro."
+msgstr "ボールを奪い、中央をカバー。"
+
+msgid "Regista"
+msgstr "プレイメーカー"
+
+msgid "Regista arretrato"
+msgstr "ディープライイングPM"
+
+msgid "Regista difensivo"
+msgstr "ビルドアップDF"
+
+msgid "Regista largo"
+msgstr "ワイドプレイメーカー"
+
+msgid "Resta basso, davanti alla difesa."
+msgstr "低い位置でDFの前に残る。"
+
+msgid "Resta dietro coi centrali."
+msgstr "CBと共に後方に残る。"
+
+msgid "Resta in porta e pensa a parare."
+msgstr "ゴールに留まりセーブに専念。"
+
+msgid "Riconquista palla"
+msgstr "ボールウィニング"
+
+msgid "Rientra fino alla nostra trequarti."
+msgstr "自陣の3/4ラインまで戻る。"
+
+msgid "Rientra solo sui contropiede."
+msgstr "カウンター時のみ戻る。"
+
+msgid "Sale palla al piede e si inserisce in area."
+msgstr "ドリブルで上がりエリアへ侵入。"
+
+msgid "Sale sulla fascia e poi torna al suo posto."
+msgstr "サイドを上がり、その後持ち場に戻る。"
+
+msgid "Sale un po' per far partire la manovra."
+msgstr "少し上がって組み立てを始める。"
+
+msgid "Sceglie da che parte andare."
+msgstr "行く方向を自分で選ぶ。"
+
+msgid "Sceglie quando attaccare e quando difendere."
+msgstr "攻めるか守るかを自分で選ぶ。"
+
+msgid "Sceglie se rientrare o pressare."
+msgstr "戻るかプレスするかを選ぶ。"
+
+msgid "Sempre lungo la fascia, aiuta sulle fasce."
+msgstr "常にサイドにいて、サイドを助ける。"
+
+msgid "Sempre pronto a entrare in area."
+msgstr "常にエリアに入る準備ができている。"
+
+msgid "Sempre sul filo del fuorigioco."
+msgstr "常にオフサイドライン上。"
+
+msgid "Si allarga a coprire il terzino (difese a tre)."
+msgstr "SBをカバーするため外へ開く(3バック)。"
+
+msgid "Si allarga per giocare dalla fascia."
+msgstr "サイドに開いてプレーする。"
+
+msgid "Si alza fino a centrocampo per intercettare."
+msgstr "中盤まで上がってインターセプト。"
+
+msgid "Si alza solo per un passaggio, poi torna a difendere."
+msgstr "パスの時だけ上がり、すぐ守備に戻る。"
+
+msgid "Si alza un po' per costruire ma copre se serve."
+msgstr "組み立てに少し上がるが必要なら守る。"
+
+msgid "Si inserisce alle spalle dei difensori."
+msgstr "DFの背後へ飛び込む。"
+
+msgid "Si inserisce da dietro o da fuori e pressa."
+msgstr "後方や外から飛び出し、プレスもする。"
+
+msgid "Si inserisce in area alle spalle della punta."
+msgstr "FWの背後からエリアへ入る。"
+
+msgid "Si mette più avanti per aiutare la costruzione."
+msgstr "前に出て組み立てを助ける。"
+
+msgid "Si muove su tutta la larghezza del campo."
+msgstr "ピッチの幅全体を動き回る。"
+
+msgid "Si sposta sulle fasce dell'area."
+msgstr "エリアの両サイドへ動く。"
+
+msgid "Si stacca e fa da sponda, difende poco."
+msgstr "下がって落とし役になり、守備は少ない。"
+
+msgid "Solo compiti difensivi: resta basso."
+msgstr "守備専任で低い位置に残る。"
+
+msgid "Solo in alto, inserimenti alle spalle."
+msgstr "高い位置に留まり、裏へ飛び込む。"
+
+msgid "Sostiene la manovra più che attaccare o difendere."
+msgstr "攻守よりも組み立ての支援に徹する。"
+
+msgid "Sta ancora più avanti e difende meno."
+msgstr "さらに前に位置し、守備は少なめ。"
+
+msgid "Standard"
+msgstr "スタンダード"
+
+msgid "Stopper"
+msgstr "ストッパー"
+
+msgid "Stringe in mezzo per difendere a tre o sale un po' largo."
+msgstr "3バックで絞るか、少し開いて上がる。"
+
+msgid "Supporto"
+msgstr "サポート"
+
+msgid "Svaria"
+msgstr "ローミング"
+
+msgid "Taglia al centro e si inserisce in area."
+msgstr "中央へ切れ込みエリアへ侵入。"
+
+msgid "Terzino"
+msgstr "フルバック"
+
+msgid "Tiene la linea e chiude gli attaccanti quando serve."
+msgstr "ラインを保ち、必要ならFWを抑える。"
+
+msgid "Torna a prendere palla e a impostare."
+msgstr "戻ってボールを受け、組み立てる。"
+
+msgid "Tornante"
+msgstr "ウイングバック"
+
+msgid "Tornante offensivo"
+msgstr "攻撃的ウイングバック"
+
+msgid "Versatile"
+msgstr "バーサタイル"
+
+msgid "Vicino alla linea dei difensori, si fa vedere anche in costruzione."
+msgstr "DFラインの近くで、組み立てにも関わる。"
+
+msgid "Viene incontro per un passaggio e aiuta in difesa."
+msgstr "引いてパスを受け、守備も助ける。"

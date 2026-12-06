@@ -4389,3 +4389,441 @@ msgstr "LWB"
 
 msgid "Nazionalità"
 msgstr "국적"
+
+msgid "10 vecchia scuola"
+msgstr "클래식 10"
+
+msgid "Aggressivo"
+msgstr "공격적"
+
+msgid "Aiuta in difesa e imposta."
+msgstr "수비를 돕고 빌드업한다."
+
+msgid "Aiuta poco in difesa, dà linee di passaggio."
+msgstr "수비 가담은 적고 패스 길을 만든다."
+
+msgid "Ala"
+msgstr "윙어"
+
+msgid "Allarga il gioco e attacca dal mezzo spazio."
+msgstr "공간을 넓히고 하프스페이스를 공략한다."
+
+msgid "Alle spalle delle punte."
+msgstr "공격수 뒤에서 뛴다."
+
+msgid "Ama i rischi: esce dall'area per fermare gli attacchi."
+msgstr "위험을 감수하고 박스 밖으로 나와 막는다."
+
+msgid "Anticipa e pressa chi riceve vicino a lui."
+msgstr "예측해서 근처 수신자를 압박한다."
+
+msgid "Arretra davanti alla difesa per dettare i tempi."
+msgstr "수비 앞으로 내려와 템포를 조절한다."
+
+msgid "Arretra e fa il regista."
+msgstr "내려와 플레이메이커 역할을 한다."
+
+msgid "Arretra e poi si inserisce da dietro."
+msgstr "내려왔다가 뒤에서 침투한다."
+
+msgid "Attacca e difende allo stesso modo."
+msgstr "공수 균형 있게 뛴다."
+
+msgid "Attacca e difende, si inserisce da dietro."
+msgstr "공수에 가담하고 뒤에서 침투한다."
+
+msgid "Attacca quando abbiamo palla, difende quando ce l'hanno loro."
+msgstr "공격 시 올라가고 수비 시 내려온다."
+
+msgid "Attaccante avanzato"
+msgstr "어드밴스드 포워드"
+
+msgid "Attaccante interno"
+msgstr "인사이드 포워드"
+
+msgid "Attaccante ombra"
+msgstr "섀도 스트라이커"
+
+msgid "Avanza libera, aiuta poco in difesa."
+msgstr "자유롭게 전진, 수비 가담 적음."
+
+msgid "Avanza lungo la fascia."
+msgstr "측면을 따라 전진한다."
+
+msgid "Avanza per dare un passaggio ai compagni."
+msgstr "전진해서 패스를 받아준다."
+
+msgid "Avanza per ricevere lungo la fascia."
+msgstr "전진해서 측면에서 받는다."
+
+msgid "Bilanciato"
+msgstr "균형"
+
+msgid "Centrale e avanzato, a caccia di occasioni."
+msgstr "중앙 전진, 기회를 노린다."
+
+msgid "Centrocampista d'ampiezza"
+msgstr "와이드 하프"
+
+msgid "Centrocampista di contenimento"
+msgstr "홀딩"
+
+msgid "Centromediano"
+msgstr "센터 하프"
+
+msgid "Chiude le linee di passaggio e resta dietro."
+msgstr "패스 길을 막고 뒤에 남는다."
+
+msgid "Compito"
+msgstr "역할"
+
+msgid "Compito: %s"
+msgstr "역할: %s"
+
+msgid "Con la palla fa il centrocampista centrale."
+msgstr "볼 소유 시 중앙 미드필더가 된다."
+
+msgid "Con la palla fa il mediano davanti ai centrali."
+msgstr "볼 소유 시 센터백 앞 미드필더가 된다."
+
+msgid "Con la palla scende largo come un terzino."
+msgstr "볼 소유 시 풀백처럼 넓게 선다."
+
+msgid "Con la palla va a fare il mediano."
+msgstr "볼 소유 시 중원으로 올라간다."
+
+msgid "Con la palla va largo come un esterno."
+msgstr "볼 소유 시 윙어처럼 넓게 간다."
+
+msgid "Copre il centro del campo in attacco e in difesa."
+msgstr "공수 모두 중앙을 커버한다."
+
+msgid "Copre il lato senza lasciare la linea."
+msgstr "라인을 유지하며 측면을 커버한다."
+
+msgid "Copre tutta la fascia, avanti e indietro."
+msgstr "측면 전체를 오르내린다."
+
+msgid "Copre tutta la larghezza: chiude le linee e pressa."
+msgstr "전체 폭을 커버하며 패스 길 차단, 압박."
+
+msgid "Corre da un'area all'altra sulla corsia centrale."
+msgstr "중앙에서 박스에서 박스로 뛴다."
+
+msgid "Corre sempre lungo la fascia."
+msgstr "항상 측면을 따라 달린다."
+
+msgid "Corre tra le due aree: ultimo a difendere e primo ad attaccare."
+msgstr "박스 사이를 오가며 공수를 모두 책임진다."
+
+msgid "Costruisce il gioco da dietro."
+msgstr "후방에서 빌드업한다."
+
+msgid "Costruzione manovra"
+msgstr "빌드업"
+
+msgid "Detta i tempi del gioco a centrocampo."
+msgstr "중원에서 경기 템포를 조율한다."
+
+msgid "Difende la sua zona e sale un po' con la squadra."
+msgstr "자기 구역을 지키며 팀과 조금 올라간다."
+
+msgid "Difende poco, dà linee di passaggio."
+msgstr "수비는 적고 패스 길을 만든다."
+
+msgid "Difensivo"
+msgstr "수비"
+
+msgid "Dà ampiezza e crea pericoli dalle fasce."
+msgstr "폭을 주고 측면에서 위협을 만든다."
+
+msgid "Esce dall'area per prendere palla e far partire l'azione."
+msgstr "박스 밖에서 공을 받아 공격을 시작한다."
+
+msgid "Esce forte a contrastare e guida il pressing."
+msgstr "강하게 나가 태클하며 압박을 이끈다."
+
+msgid "Esce sugli avversari larghi e intercetta."
+msgstr "외곽 상대에게 나가 인터셉트한다."
+
+msgid "Esce sui palloni vicino alla sua area."
+msgstr "박스 근처 공에 나온다."
+
+msgid "Esterno di centrocampo"
+msgstr "와이드 미드필더"
+
+msgid "Falso 9"
+msgstr "폴스 9"
+
+msgid "Falso difensore"
+msgstr "폴스백"
+
+msgid "Fantasia e libertà di svariare."
+msgstr "창의성과 자유로운 움직임."
+
+msgid "Fantasista largo che taglia verso il centro."
+msgstr "측면에서 중앙으로 파고드는 창조자."
+
+msgid "Fisico: tiene palla e aspetta i cross."
+msgstr "피지컬로 공을 지키며 크로스를 기다린다."
+
+msgid "Gioca coi piedi e si offre per il passaggio; quando difendiamo resta tra i pali."
+msgstr "발로 플레이하며 패스를 받아준다. 수비 땐 골문 앞."
+
+msgid "Gioca largo o si inserisce."
+msgstr "넓게 서거나 침투한다."
+
+msgid "Gioco largo"
+msgstr "와이드"
+
+msgid "Il centro del gioco d'attacco."
+msgstr "공격 플레이의 중심."
+
+msgid "Imposta il gioco dalla difesa."
+msgstr "수비에서 빌드업한다."
+
+msgid "In mezzo o largo, secondo l'azione."
+msgstr "상황에 따라 중앙 또는 측면."
+
+msgid "Incursore"
+msgstr "박스 크래셔"
+
+msgid "Intercetta e chiude gli avversari, anche a centrocampo."
+msgstr "중원에서도 상대를 차단하고 가로챈다."
+
+msgid "Intercetta i passaggi ed esce forte sul portatore."
+msgstr "패스를 끊고 볼 소유자를 압박한다."
+
+msgid "Largo a sostenere il possesso, aiuta in difesa."
+msgstr "넓게 서서 점유를 돕고 수비도 거든다."
+
+msgid "Laterale"
+msgstr "와이드 백"
+
+msgid "Le zone di sempre del ruolo; le istruzioni si scelgono una per una."
+msgstr "역할의 기본 구역. 지시는 하나씩 설정."
+
+msgid "Libero di avanzare, niente difesa."
+msgstr "자유롭게 전진, 수비 안 함."
+
+msgid "Libero di cercare spazio su tutta la larghezza."
+msgstr "전체 폭에서 자유롭게 공간을 찾는다."
+
+msgid "Libero di cercare spazio."
+msgstr "자유롭게 공간을 찾는다."
+
+msgid "Libero di muoversi negli spazi."
+msgstr "공간으로 자유롭게 움직인다."
+
+msgid "Libero di restare su o rientrare."
+msgstr "올라가 있거나 복귀하는 것은 자유."
+
+msgid "Marca e copre i lati del campo."
+msgstr "마킹하며 경기장 양옆을 커버한다."
+
+msgid "Mezzala"
+msgstr "하프 윙어"
+
+msgid "Non esce mai dai pali."
+msgstr "골문을 절대 떠나지 않는다."
+
+msgid "Offensivo"
+msgstr "공격"
+
+msgid "Ogni tanto esce sui palloni lunghi o vaganti."
+msgstr "가끔 긴 공이나 흐른 공에 나온다."
+
+msgid "Ogni tanto si spinge sulla fascia."
+msgstr "가끔 측면으로 올라간다."
+
+msgid "Parte largo e taglia dentro per tirare o per l'ultimo passaggio."
+msgstr "측면에서 안쪽으로 파고들어 슛이나 마지막 패스."
+
+msgid "Parte largo e taglia dentro per tirare."
+msgstr "측면에서 안쪽으로 파고들어 슛한다."
+
+msgid "Pensa ad avanzare e a dare ampiezza."
+msgstr "전진과 폭 확보에 집중한다."
+
+msgid "Pensa solo al gol: resta avanti e scatta alle spalle."
+msgstr "골만 생각하며 높게 서서 뒷공간으로 달린다."
+
+msgid "Più avanti, vicino agli attaccanti."
+msgstr "더 앞에서 공격수 가까이 선다."
+
+msgid "Portiere abile con i piedi"
+msgstr "발기술 골키퍼"
+
+msgid "Portiere fuori dai pali"
+msgstr "스위퍼 키퍼"
+
+msgid "Pressa forte i difensori."
+msgstr "수비수를 강하게 압박한다."
+
+msgid "Protegge i centrali e con la palla scende tra loro."
+msgstr "센터백을 보호하고 볼 소유 시 사이로 내려간다."
+
+msgid "Protegge la difesa e recupera palla."
+msgstr "수비를 보호하고 공을 되찾는다."
+
+msgid "Protegge la porta e tiene la linea."
+msgstr "골문을 지키고 라인을 유지한다."
+
+msgid "Quando abbiamo palla stringe in mezzo al campo."
+msgstr "볼 소유 시 중앙으로 좁혀 들어간다."
+
+msgid "Quasi tutta la fascia, avanti e indietro."
+msgstr "측면 거의 전체를 오르내린다."
+
+msgid "Rapace"
+msgstr "포처"
+
+msgid "Recupera palla e copre il centro."
+msgstr "공을 되찾고 중앙을 커버한다."
+
+msgid "Regista"
+msgstr "플레이메이커"
+
+msgid "Regista arretrato"
+msgstr "딥라잉 플레이메이커"
+
+msgid "Regista difensivo"
+msgstr "빌드업 수비수"
+
+msgid "Regista largo"
+msgstr "와이드 플레이메이커"
+
+msgid "Resta basso, davanti alla difesa."
+msgstr "낮게 머물며 수비 앞을 지킨다."
+
+msgid "Resta dietro coi centrali."
+msgstr "센터백과 함께 뒤에 남는다."
+
+msgid "Resta in porta e pensa a parare."
+msgstr "골문을 지키며 선방에 집중한다."
+
+msgid "Riconquista palla"
+msgstr "볼 위닝"
+
+msgid "Rientra fino alla nostra trequarti."
+msgstr "우리 진영 3/4 지점까지 복귀한다."
+
+msgid "Rientra solo sui contropiede."
+msgstr "역습 때만 복귀한다."
+
+msgid "Sale palla al piede e si inserisce in area."
+msgstr "공을 몰고 올라가 박스로 침투한다."
+
+msgid "Sale sulla fascia e poi torna al suo posto."
+msgstr "측면으로 올라갔다가 제자리로 복귀한다."
+
+msgid "Sale un po' per far partire la manovra."
+msgstr "조금 올라가 빌드업을 시작한다."
+
+msgid "Sceglie da che parte andare."
+msgstr "갈 방향을 스스로 고른다."
+
+msgid "Sceglie quando attaccare e quando difendere."
+msgstr "공격과 수비 시점을 스스로 정한다."
+
+msgid "Sceglie se rientrare o pressare."
+msgstr "복귀할지 압박할지 정한다."
+
+msgid "Sempre lungo la fascia, aiuta sulle fasce."
+msgstr "항상 측면에 머물며 측면을 돕는다."
+
+msgid "Sempre pronto a entrare in area."
+msgstr "항상 박스로 침투할 준비가 되어 있다."
+
+msgid "Sempre sul filo del fuorigioco."
+msgstr "항상 오프사이드 라인에 선다."
+
+msgid "Si allarga a coprire il terzino (difese a tre)."
+msgstr "풀백을 커버하려 넓게 선다(스리백)."
+
+msgid "Si allarga per giocare dalla fascia."
+msgstr "넓게 벌려 측면에서 플레이한다."
+
+msgid "Si alza fino a centrocampo per intercettare."
+msgstr "중원까지 올라가 인터셉트한다."
+
+msgid "Si alza solo per un passaggio, poi torna a difendere."
+msgstr "패스 때만 올라가고 다시 수비로 복귀한다."
+
+msgid "Si alza un po' per costruire ma copre se serve."
+msgstr "빌드업에 조금 올라가지만 필요하면 커버한다."
+
+msgid "Si inserisce alle spalle dei difensori."
+msgstr "수비수 뒤로 침투한다."
+
+msgid "Si inserisce da dietro o da fuori e pressa."
+msgstr "뒤나 바깥에서 침투하고 압박한다."
+
+msgid "Si inserisce in area alle spalle della punta."
+msgstr "공격수 뒤에서 박스로 들어간다."
+
+msgid "Si mette più avanti per aiutare la costruzione."
+msgstr "더 앞으로 나가 빌드업을 돕는다."
+
+msgid "Si muove su tutta la larghezza del campo."
+msgstr "경기장 전체 폭을 움직인다."
+
+msgid "Si sposta sulle fasce dell'area."
+msgstr "박스 양옆으로 이동한다."
+
+msgid "Si stacca e fa da sponda, difende poco."
+msgstr "내려와 연계하며 수비 가담은 적다."
+
+msgid "Solo compiti difensivi: resta basso."
+msgstr "수비만 담당하며 낮게 머문다."
+
+msgid "Solo in alto, inserimenti alle spalle."
+msgstr "높은 위치에서 뒷공간 침투만 한다."
+
+msgid "Sostiene la manovra più che attaccare o difendere."
+msgstr "공격이나 수비보다 연계를 지원한다."
+
+msgid "Sta ancora più avanti e difende meno."
+msgstr "더 앞에 서며 수비는 덜 한다."
+
+msgid "Standard"
+msgstr "기본"
+
+msgid "Stopper"
+msgstr "스토퍼"
+
+msgid "Stringe in mezzo per difendere a tre o sale un po' largo."
+msgstr "스리백으로 좁히거나 넓게 올라간다."
+
+msgid "Supporto"
+msgstr "지원"
+
+msgid "Svaria"
+msgstr "자유 이동"
+
+msgid "Taglia al centro e si inserisce in area."
+msgstr "중앙으로 파고들어 박스로 침투한다."
+
+msgid "Terzino"
+msgstr "풀백"
+
+msgid "Tiene la linea e chiude gli attaccanti quando serve."
+msgstr "라인을 유지하며 필요할 때 공격수를 막는다."
+
+msgid "Torna a prendere palla e a impostare."
+msgstr "내려와 공을 받아 빌드업한다."
+
+msgid "Tornante"
+msgstr "윙백"
+
+msgid "Tornante offensivo"
+msgstr "공격형 윙백"
+
+msgid "Versatile"
+msgstr "다재다능"
+
+msgid "Vicino alla linea dei difensori, si fa vedere anche in costruzione."
+msgstr "수비 라인 근처에 서며 빌드업에도 관여한다."
+
+msgid "Viene incontro per un passaggio e aiuta in difesa."
+msgstr "내려와 패스를 받고 수비도 돕는다."

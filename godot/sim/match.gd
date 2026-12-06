@@ -801,6 +801,7 @@ func kick(p: R.Player, spec: Dictionary) -> void:
 			if m.team == tm and m != p and not m.off and m.y * dir > line + 0.3 and m.y * dir > sy * dir + 0.3 and m.y * dir > 0.0:
 				off.append(m)
 	b.kick = R.Kick.make(tm, p, type, 0.0, off, bool(spec.get("human", false)))
+	b.kick.mira = spec.get("per") as R.Player
 	b.kick.x0 = Lc.sx
 	b.kick.y0 = Lc.sy
 	b.kick.rs = rsType

@@ -4390,3 +4390,441 @@ msgstr "LWB"
 
 msgid "Nazionalità"
 msgstr "国籍"
+
+msgid "10 vecchia scuola"
+msgstr "经典10号"
+
+msgid "Aggressivo"
+msgstr "积极"
+
+msgid "Aiuta in difesa e imposta."
+msgstr "协助防守并组织进攻。"
+
+msgid "Aiuta poco in difesa, dà linee di passaggio."
+msgstr "少防守，提供传球线路。"
+
+msgid "Ala"
+msgstr "边锋"
+
+msgid "Allarga il gioco e attacca dal mezzo spazio."
+msgstr "拉开宽度，攻击肋部空档。"
+
+msgid "Alle spalle delle punte."
+msgstr "位于前锋身后。"
+
+msgid "Ama i rischi: esce dall'area per fermare gli attacchi."
+msgstr "敢于冒险，出禁区破坏进攻。"
+
+msgid "Anticipa e pressa chi riceve vicino a lui."
+msgstr "预判并逼抢身边接球者。"
+
+msgid "Arretra davanti alla difesa per dettare i tempi."
+msgstr "回撤到后卫线前掌控节奏。"
+
+msgid "Arretra e fa il regista."
+msgstr "回撤充当组织者。"
+
+msgid "Arretra e poi si inserisce da dietro."
+msgstr "先回撤，再后插上。"
+
+msgid "Attacca e difende allo stesso modo."
+msgstr "攻守均衡。"
+
+msgid "Attacca e difende, si inserisce da dietro."
+msgstr "攻守兼备，后插上。"
+
+msgid "Attacca quando abbiamo palla, difende quando ce l'hanno loro."
+msgstr "我方控球时进攻，对方控球时防守。"
+
+msgid "Attaccante avanzato"
+msgstr "前插前锋"
+
+msgid "Attaccante interno"
+msgstr "内切前锋"
+
+msgid "Attaccante ombra"
+msgstr "影子前锋"
+
+msgid "Avanza libera, aiuta poco in difesa."
+msgstr "自由前插，很少回防。"
+
+msgid "Avanza lungo la fascia."
+msgstr "沿边路推进。"
+
+msgid "Avanza per dare un passaggio ai compagni."
+msgstr "上前接应队友传球。"
+
+msgid "Avanza per ricevere lungo la fascia."
+msgstr "前压到边路接球。"
+
+msgid "Bilanciato"
+msgstr "均衡"
+
+msgid "Centrale e avanzato, a caccia di occasioni."
+msgstr "居中靠前，寻找机会。"
+
+msgid "Centrocampista d'ampiezza"
+msgstr "边路中前卫"
+
+msgid "Centrocampista di contenimento"
+msgstr "防守型中场"
+
+msgid "Centromediano"
+msgstr "中前卫"
+
+msgid "Chiude le linee di passaggio e resta dietro."
+msgstr "封堵传球线路，留守后方。"
+
+msgid "Compito"
+msgstr "角色"
+
+msgid "Compito: %s"
+msgstr "角色：%s"
+
+msgid "Con la palla fa il centrocampista centrale."
+msgstr "控球时担任中路中场。"
+
+msgid "Con la palla fa il mediano davanti ai centrali."
+msgstr "控球时站位中卫身前。"
+
+msgid "Con la palla scende largo come un terzino."
+msgstr "控球时像边后卫一样拉边。"
+
+msgid "Con la palla va a fare il mediano."
+msgstr "控球时上到中场。"
+
+msgid "Con la palla va largo come un esterno."
+msgstr "控球时像边锋一样拉边。"
+
+msgid "Copre il centro del campo in attacco e in difesa."
+msgstr "攻守两端覆盖中路。"
+
+msgid "Copre il lato senza lasciare la linea."
+msgstr "保持防线并补位边路。"
+
+msgid "Copre tutta la fascia, avanti e indietro."
+msgstr "覆盖整条边路，往返奔跑。"
+
+msgid "Copre tutta la larghezza: chiude le linee e pressa."
+msgstr "覆盖全宽，封堵线路并逼抢。"
+
+msgid "Corre da un'area all'altra sulla corsia centrale."
+msgstr "沿中路往返于两个禁区之间。"
+
+msgid "Corre sempre lungo la fascia."
+msgstr "始终沿边路奔跑。"
+
+msgid "Corre tra le due aree: ultimo a difendere e primo ad attaccare."
+msgstr "往返于两禁区间，最后防守、最先进攻。"
+
+msgid "Costruisce il gioco da dietro."
+msgstr "从后场组织进攻。"
+
+msgid "Costruzione manovra"
+msgstr "组织进攻"
+
+msgid "Detta i tempi del gioco a centrocampo."
+msgstr "掌控中场节奏。"
+
+msgid "Difende la sua zona e sale un po' con la squadra."
+msgstr "守好自己区域，随队小幅上提。"
+
+msgid "Difende poco, dà linee di passaggio."
+msgstr "少防守，提供传球线路。"
+
+msgid "Difensivo"
+msgstr "防守"
+
+msgid "Dà ampiezza e crea pericoli dalle fasce."
+msgstr "拉开宽度，从边路制造威胁。"
+
+msgid "Esce dall'area per prendere palla e far partire l'azione."
+msgstr "出禁区接球发起进攻。"
+
+msgid "Esce forte a contrastare e guida il pressing."
+msgstr "强势出击抢断，带领逼抢。"
+
+msgid "Esce sugli avversari larghi e intercetta."
+msgstr "上前盯防边路对手并拦截。"
+
+msgid "Esce sui palloni vicino alla sua area."
+msgstr "出击处理禁区附近的球。"
+
+msgid "Esterno di centrocampo"
+msgstr "边路中场"
+
+msgid "Falso 9"
+msgstr "伪9号"
+
+msgid "Falso difensore"
+msgstr "伪后卫"
+
+msgid "Fantasia e libertà di svariare."
+msgstr "灵感十足，可自由游弋。"
+
+msgid "Fantasista largo che taglia verso il centro."
+msgstr "边路组织者，内切向中路。"
+
+msgid "Fisico: tiene palla e aspetta i cross."
+msgstr "身体强硬，护球并等待传中。"
+
+msgid "Gioca coi piedi e si offre per il passaggio; quando difendiamo resta tra i pali."
+msgstr "脚下好并接应传球；防守时留在门前。"
+
+msgid "Gioca largo o si inserisce."
+msgstr "拉边或前插。"
+
+msgid "Gioco largo"
+msgstr "边路"
+
+msgid "Il centro del gioco d'attacco."
+msgstr "进攻的核心。"
+
+msgid "Imposta il gioco dalla difesa."
+msgstr "从后防线组织进攻。"
+
+msgid "In mezzo o largo, secondo l'azione."
+msgstr "视情况居中或拉边。"
+
+msgid "Incursore"
+msgstr "禁区突袭者"
+
+msgid "Intercetta e chiude gli avversari, anche a centrocampo."
+msgstr "在中场也能拦截并封堵对手。"
+
+msgid "Intercetta i passaggi ed esce forte sul portatore."
+msgstr "拦截传球，强力逼抢持球人。"
+
+msgid "Largo a sostenere il possesso, aiuta in difesa."
+msgstr "拉边支援控球，同时协防。"
+
+msgid "Laterale"
+msgstr "边路中卫"
+
+msgid "Le zone di sempre del ruolo; le istruzioni si scelgono una per una."
+msgstr "该位置的常规区域；指令逐项设置。"
+
+msgid "Libero di avanzare, niente difesa."
+msgstr "可自由前插，不参与防守。"
+
+msgid "Libero di cercare spazio su tutta la larghezza."
+msgstr "可在全宽范围内自由找空档。"
+
+msgid "Libero di cercare spazio."
+msgstr "可自由寻找空档。"
+
+msgid "Libero di muoversi negli spazi."
+msgstr "可自由穿插空档。"
+
+msgid "Libero di restare su o rientrare."
+msgstr "可自由选择留前或回防。"
+
+msgid "Marca e copre i lati del campo."
+msgstr "盯人并保护场地两侧。"
+
+msgid "Mezzala"
+msgstr "边前卫"
+
+msgid "Non esce mai dai pali."
+msgstr "从不离开门线。"
+
+msgid "Offensivo"
+msgstr "进攻"
+
+msgid "Ogni tanto esce sui palloni lunghi o vaganti."
+msgstr "偶尔出击长传球或无主球。"
+
+msgid "Ogni tanto si spinge sulla fascia."
+msgstr "偶尔上到边路。"
+
+msgid "Parte largo e taglia dentro per tirare o per l'ultimo passaggio."
+msgstr "从边路内切，射门或送出最后一传。"
+
+msgid "Parte largo e taglia dentro per tirare."
+msgstr "从边路内切射门。"
+
+msgid "Pensa ad avanzare e a dare ampiezza."
+msgstr "专注前插并拉开宽度。"
+
+msgid "Pensa solo al gol: resta avanti e scatta alle spalle."
+msgstr "只想进球：留在前场，反越位身后。"
+
+msgid "Più avanti, vicino agli attaccanti."
+msgstr "位置更靠前，贴近前锋。"
+
+msgid "Portiere abile con i piedi"
+msgstr "脚下型门将"
+
+msgid "Portiere fuori dai pali"
+msgstr "清道夫门将"
+
+msgid "Pressa forte i difensori."
+msgstr "强力逼抢后卫。"
+
+msgid "Protegge i centrali e con la palla scende tra loro."
+msgstr "保护中卫，控球时回落到两人之间。"
+
+msgid "Protegge la difesa e recupera palla."
+msgstr "保护防线并抢回球权。"
+
+msgid "Protegge la porta e tiene la linea."
+msgstr "保护球门，保持防线。"
+
+msgid "Quando abbiamo palla stringe in mezzo al campo."
+msgstr "我方控球时向中路收缩。"
+
+msgid "Quasi tutta la fascia, avanti e indietro."
+msgstr "几乎覆盖整条边路，往返跑动。"
+
+msgid "Rapace"
+msgstr "禁区射手"
+
+msgid "Recupera palla e copre il centro."
+msgstr "抢回球权并保护中路。"
+
+msgid "Regista"
+msgstr "组织核心"
+
+msgid "Regista arretrato"
+msgstr "后腰组织者"
+
+msgid "Regista difensivo"
+msgstr "出球后卫"
+
+msgid "Regista largo"
+msgstr "边路组织者"
+
+msgid "Resta basso, davanti alla difesa."
+msgstr "留在低位，守在后防线前。"
+
+msgid "Resta dietro coi centrali."
+msgstr "与中卫一起留守后方。"
+
+msgid "Resta in porta e pensa a parare."
+msgstr "留守球门，专注扑救。"
+
+msgid "Riconquista palla"
+msgstr "抢断"
+
+msgid "Rientra fino alla nostra trequarti."
+msgstr "回防到我方后场三十米区域。"
+
+msgid "Rientra solo sui contropiede."
+msgstr "只在反击时回防。"
+
+msgid "Sale palla al piede e si inserisce in area."
+msgstr "带球推进并插入禁区。"
+
+msgid "Sale sulla fascia e poi torna al suo posto."
+msgstr "上边路助攻后回到原位。"
+
+msgid "Sale un po' per far partire la manovra."
+msgstr "小幅上提发起组织。"
+
+msgid "Sceglie da che parte andare."
+msgstr "自行选择跑动方向。"
+
+msgid "Sceglie quando attaccare e quando difendere."
+msgstr "自行决定何时进攻或防守。"
+
+msgid "Sceglie se rientrare o pressare."
+msgstr "自行选择回防或逼抢。"
+
+msgid "Sempre lungo la fascia, aiuta sulle fasce."
+msgstr "始终在边路，协助两翼。"
+
+msgid "Sempre pronto a entrare in area."
+msgstr "随时准备插入禁区。"
+
+msgid "Sempre sul filo del fuorigioco."
+msgstr "始终卡在越位线上。"
+
+msgid "Si allarga a coprire il terzino (difese a tre)."
+msgstr "拉边补位边后卫(三后卫)。"
+
+msgid "Si allarga per giocare dalla fascia."
+msgstr "拉到边路发挥。"
+
+msgid "Si alza fino a centrocampo per intercettare."
+msgstr "上提到中场拦截。"
+
+msgid "Si alza solo per un passaggio, poi torna a difendere."
+msgstr "仅为传球上提，随后回防。"
+
+msgid "Si alza un po' per costruire ma copre se serve."
+msgstr "适度上提组织，必要时补位。"
+
+msgid "Si inserisce alle spalle dei difensori."
+msgstr "插到后卫身后。"
+
+msgid "Si inserisce da dietro o da fuori e pressa."
+msgstr "从后方或外线插上，并参与逼抢。"
+
+msgid "Si inserisce in area alle spalle della punta."
+msgstr "在前锋身后插入禁区。"
+
+msgid "Si mette più avanti per aiutare la costruzione."
+msgstr "站位更靠前协助组织。"
+
+msgid "Si muove su tutta la larghezza del campo."
+msgstr "在全场宽度内移动。"
+
+msgid "Si sposta sulle fasce dell'area."
+msgstr "移动到禁区两侧。"
+
+msgid "Si stacca e fa da sponda, difende poco."
+msgstr "回撤做球，很少防守。"
+
+msgid "Solo compiti difensivi: resta basso."
+msgstr "只负责防守，留在低位。"
+
+msgid "Solo in alto, inserimenti alle spalle."
+msgstr "只留前场，反越位身后。"
+
+msgid "Sostiene la manovra più che attaccare o difendere."
+msgstr "重在支援组织，而非攻守。"
+
+msgid "Sta ancora più avanti e difende meno."
+msgstr "站位更前，更少防守。"
+
+msgid "Standard"
+msgstr "标准"
+
+msgid "Stopper"
+msgstr "拦截型中卫"
+
+msgid "Stringe in mezzo per difendere a tre o sale un po' largo."
+msgstr "内收组成三后卫，或适度上到边路。"
+
+msgid "Supporto"
+msgstr "支援"
+
+msgid "Svaria"
+msgstr "自由游弋"
+
+msgid "Taglia al centro e si inserisce in area."
+msgstr "内切中路并插入禁区。"
+
+msgid "Terzino"
+msgstr "边后卫"
+
+msgid "Tiene la linea e chiude gli attaccanti quando serve."
+msgstr "保持防线，必要时封堵前锋。"
+
+msgid "Torna a prendere palla e a impostare."
+msgstr "回撤拿球并组织进攻。"
+
+msgid "Tornante"
+msgstr "边翼卫"
+
+msgid "Tornante offensivo"
+msgstr "进攻型边翼卫"
+
+msgid "Versatile"
+msgstr "多面"
+
+msgid "Vicino alla linea dei difensori, si fa vedere anche in costruzione."
+msgstr "贴近防线，也参与组织。"
+
+msgid "Viene incontro per un passaggio e aiuta in difesa."
+msgstr "回撤接应并协助防守。"

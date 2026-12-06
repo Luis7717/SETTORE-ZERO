@@ -112,7 +112,7 @@ func test_compatibili_e_malus() -> bool:
 	check(Ruoli.F_SECONDA > Ruoli.F_FUORI and Ruoli.F_FUORI > Ruoli.F_COMPATIBILE and Ruoli.F_COMPATIBILE > Ruoli.F_SPECCHIO
 		and Ruoli.F_SPECCHIO > Ruoli.F_GRUPPO and Ruoli.F_GRUPPO > Ruoli.F_VICINO and Ruoli.F_VICINO > Ruoli.F_LONTANO,
 		"malus in ordine di distanza (Luis 2026-12-01: seconda scelta 95%, compatibile 80%)")
-	eq(Ruoli.F_SECONDA, 0.98, "seconda scelta 98%")
+	eq(Ruoli.F_SECONDA, 1.0, "seconda scelta al 100% (Luis 2026-12-06)")
 	eq(Ruoli.F_COMPATIBILE, 0.92, "compatibile 92%")
 	for r: String in Ruoli.TUTTI:
 		if r == "P":

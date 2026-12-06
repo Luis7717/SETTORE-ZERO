@@ -946,18 +946,46 @@ func _mostra_menu(quale: String) -> void:
 		var ruolo := _ruolo_istr(g)
 		if pz.size() == 2: # le istruzioni del suo ruolo, ognuna con la scelta attuale
 			titolo_menu = Lingua.t("Istruzioni del posto · %s") % D.pos_name(ruolo) # valgono per chi gioca lì
+			if not Istr.Compiti.del_ruolo(ruolo).is_empty(): # il compito in cima (Luis 2026-12-06, i ruoli di FC)
+				voci.append(_voce_compito(c.istruzioni(g.id), ruolo))
 			for k: String in Istr.del_ruolo(ruolo):
 				var ora := Istr.di(c.istruzioni(g.id), k)
 				voci.append({"id": k, "nome": "%s: %s" % [Lingua.t(Istr.nome(k)), Lingua.t(Istr.nome_scelta(k, ora))], "spiega": Istr.scelte(k)[Istr.verso(c.istruzioni(g.id), k) + 1][2]})
 			sopra = _zone_testa(g, ruolo, c.istruzioni(g.id))
+		elif pz[2] == Istr.Compiti.CHIAVE and pz.size() == 3: # i compiti del ruolo
+			titolo_menu = "Compito"
+			var ora_c: String = String(c.istruzioni(g.id).get(Istr.Compiti.CHIAVE, ""))
+			scelto = ora_c.get_slice("/", 0) if not Istr.Compiti.modo(ruolo, ora_c).is_empty() else "standard"
+			voci.append({"id": "standard", "nome": Istr.Compiti.STANDARD, "spiega": Istr.Compiti.STANDARD_SPIEGA})
+			for cp: Array in Istr.Compiti.del_ruolo(ruolo):
+				voci.append({"id": cp[0], "nome": cp[1], "spiega": cp[2]})
+		elif pz[2] == Istr.Compiti.CHIAVE: # i modi di un compito, con le zone senza e con la palla
+			var cp2 := Istr.Compiti.compito(ruolo, pz[3])
+			titolo_menu = str(cp2[1]) if not cp2.is_empty() else "Compito"
+			scelto = String(c.istruzioni(g.id).get(Istr.Compiti.CHIAVE, "")).get_slice("/", 1) 				if String(c.istruzioni(g.id).get(Istr.Compiti.CHIAVE, "")).get_slice("/", 0) == pz[3] else ""
+			for md: Array in (cp2[3] if not cp2.is_empty() else []):
+				var valore := "%s/%s" % [pz[3], md[0]]
+				var ist_c := Istr.Compiti.istruzioni(ruolo, valore)
+				ist_c[Istr.Compiti.CHIAVE] = valore
+				var voce_m := {"id": md[0], "nome": Istr.Compiti.MODI[md[0]], "spiega": md[1]}
+				var z_d := _zone_di(g, ruolo, ist_c, false)
+				if not z_d.celle.is_empty(): # il portiere non ha caselle
+					voce_m["zone"] = z_d
+					voce_m["zone2"] = _zone_di(g, ruolo, ist_c, true)
+				voci.append(voce_m)
 		else: # le tre scelte di un'istruzione
 			var k2 := pz[2]
 			titolo_menu = Istr.nome(k2)
 			scelto = Istr.di(c.istruzioni(g.id), k2)
 			var di_zona := ZoneS.istr_di_zona(k2)
+			var di_cond := ZoneS.istr_di_conduzione(k2) # "Con la palla": il campo è la conduzione palla
 			for sc: Array in Istr.scelte(k2):
 				var voce := {"id": sc[0], "nome": sc[1], "spiega": sc[2]}
-				if di_zona: # come cambiano le caselle con questa scelta (Luis 2026-12-04, le zone di FC)
+				if di_cond:
+					var ist_c2: Dictionary = c.istruzioni(g.id).duplicate()
+					ist_c2[k2] = sc[0]
+					voce["zone"] = _zone_di(g, ruolo, ist_c2, true, true)
+				elif di_zona: # come cambiano le caselle con questa scelta (Luis 2026-12-04, le zone di FC)
 					var ist: Dictionary = c.istruzioni(g.id).duplicate()
 					ist[k2] = sc[0]
 					var fase := ZoneS.fase_istr(k2, sc[0])
@@ -1036,6 +1064,13 @@ func _scelto(id: String, quale: String) -> void:
 		var pz := quale.split(":")
 		if pz.size() == 2:
 			_apri_menu(quale + ":" + id)
+		elif pz[2] == Istr.Compiti.CHIAVE: # compito: Standard, poi il modo del compito scelto
+			if pz.size() == 3 and id != "standard":
+				_apri_menu(quale + ":" + id)
+				return
+			carriera().setCompito(int(pz[1]), "" if pz.size() == 3 else "%s/%s" % [pz[3], id])
+			_menu = "istr:" + pz[1]
+			_aggiorna()
 		else:
 			carriera().setIstruzione(int(pz[1]), pz[2], id)
 			_menu = "istr:" + pz[1]
@@ -1064,8 +1099,17 @@ func _ruolo_istr(g: Variant) -> String:
 	return str(R[i][0]) if i >= 0 and i < R.size() else D.ruolo_di(g)
 
 
+# riga del compito in cima alle istruzioni del posto: "Compito: Tornante · Supporto" (o Standard) e cosa fa
+func _voce_compito(ist: Dictionary, ruolo: String) -> Dictionary:
+	var valore: Variant = ist.get(Istr.Compiti.CHIAVE)
+	var nc := Istr.Compiti.nomi(ruolo, valore)
+	var nome := Lingua.t(Istr.Compiti.STANDARD) if nc.is_empty() else "%s · %s" % [Lingua.t(nc[0]), Lingua.t(nc[1])]
+	var spiega: String = Istr.Compiti.STANDARD_SPIEGA if nc.is_empty() else String(Istr.Compiti.modo(ruolo, valore)[1])
+	return {"id": Istr.Compiti.CHIAVE, "nome": Lingua.t("Compito: %s") % nome, "spiega": spiega}
+
+
 # zone di movimento del titolare g nel suo posto (sim/zone.gd): {celle, posto} per Scelte.campo_zone
-func _zone_di(g: Dictionary, ruolo: String, ist: Dictionary, con_palla: bool) -> Dictionary:
+func _zone_di(g: Dictionary, ruolo: String, ist: Dictionary, con_palla: bool, conduzione: bool = false) -> Dictionary:
 	var R := C.schema_ruoli(str(stato().formation))
 	var i: int = stato().lineup.find(g.id)
 	var bx: float = float(R[i][1]) if i >= 0 and i < R.size() else 0.0
@@ -1074,23 +1118,25 @@ func _zone_di(g: Dictionary, ruolo: String, ist: Dictionary, con_palla: bool) ->
 	for e: Array in R:
 		if str(e[0]) in ["TD", "TS", "DC"]:
 			dietro += 1
-	var celle := ZoneS.caselle_ruolo(ZoneS.ruolo_menu(ruolo, dietro == 3), bx, ist, con_palla)
+	var r_menu := ZoneS.ruolo_menu(ruolo, dietro == 3)
+	var celle := ZoneS.caselle_conduzione(r_menu, bx, ist) if conduzione else ZoneS.caselle_ruolo(r_menu, bx, ist, con_palla)
 	return {"celle": celle, "posto": Vector2(bx, clampf(by / 0.72, 0.0, 1.0) * 0.62 + 0.06)}
 
 
-# in testa al menu delle istruzioni: le caselle senza palla e con la palla, una accanto all'altra
+# in testa al menu delle istruzioni: le caselle senza palla, con la palla e dove porta il pallone (conduzione palla,
+# Luis 2026-12-06), una accanto all'altra
 func _zone_testa(g: Dictionary, ruolo: String, ist: Dictionary) -> Control:
-	var h := U.hbox(18)
+	var h := U.hbox(10)
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.name = "ZoneGiocatore"
-	for con_palla: bool in [false, true]:
-		var z := _zone_di(g, ruolo, ist, con_palla)
+	for fase: String in ["d", "a", "c"]:
+		var z := _zone_di(g, ruolo, ist, fase == "a", fase == "c")
 		if z.celle.is_empty():
 			h.free()
 			return null
 		var col := U.vbox(4)
-		col.add_child(U.testo("Fase offensiva" if con_palla else "Fase difensiva", 12, T.NOTE, T.PESO_NERO))
-		col.add_child(Scelte.campo_zone(z.celle, z.posto, Scelte.ZONE_GRANDI))
+		col.add_child(U.testo({"d": "Fase difensiva", "a": "Fase offensiva", "c": "Conduzione palla"}[fase], 12, T.NOTE, T.PESO_NERO))
+		col.add_child(Scelte.campo_zone(z.celle, z.posto, Scelte.ZONE_TRE))
 		h.add_child(col)
 	return h
 
