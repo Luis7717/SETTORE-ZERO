@@ -14,9 +14,10 @@ class_name Uscita
 extends RefCounted
 
 # (2026-12-01: 4 e 2 non bastavano sempre sul Mac della build, lento: lo shader restava vivo una volta su due;
-# 2026-12-03: con 12 e 6 è ricapitato una volta, build 0.1.5, quindi ancora più tempo e una sincronizzazione in più)
-const FOTOGRAMMI_SCENA := 30    # fotogrammi dopo aver tolto la scena (queue_free, code dei materiali, suoni fermati)
-const FOTOGRAMMI_CACHE := 15    # fotogrammi dopo aver svuotato le cache static
+# 2026-12-03: con 12 e 6 è ricapitato una volta, build 0.1.5, quindi ancora più tempo e una sincronizzazione in più;
+# 2026-12-08: con 30 e 15 ricapitato alla 0.1.17, raddoppiati)
+const FOTOGRAMMI_SCENA := 60    # fotogrammi dopo aver tolto la scena (queue_free, code dei materiali, suoni fermati)
+const FOTOGRAMMI_CACHE := 30    # fotogrammi dopo aver svuotato le cache static
 
 # script con risorse grafiche in variabili static: ognuno ha `static func libera_condivisi()`
 const CON_CACHE := [
