@@ -4828,3 +4828,51 @@ msgstr "DFラインの近くで、組み立てにも関わる。"
 
 msgid "Viene incontro per un passaggio e aiuta in difesa."
 msgstr "引いてパスを受け、守備も助ける。"
+
+msgid "Prosegui"
+msgstr "次へ"
+
+msgid "Conferma tutto e prosegui"
+msgstr "すべて確定して次へ"
+
+msgid "Premi GIOCA per la tua prima partita di campionato. Dopo la partita ti mostro i menu."
+msgstr "「プレー」を押して最初のリーグ戦へ。試合のあとでメニューを案内します。"
+
+msgid "Tutto pronto! Premi GIOCA quando vuoi giocare la prossima partita."
+msgstr "準備完了！次の試合をするときは「プレー」を押してください。"
+
+msgid "Il pacchetto di benvenuto è gratis: premi «Apri» e scopri i tuoi primi giocatori!"
+msgstr "ウェルカムパックは無料です。「開封」を押して最初の選手を見てみよう！"
+
+msgid "Questa è una carta. In alto a sinistra la valutazione (quanto è forte) e il ruolo; il colore dice la rarità: bronzo, argento, oro o fuoriclasse."
+msgstr "これがカードです。左上は総合値（どれだけ強いか）とポジション。色はレア度を表します：ブロンズ、シルバー、ゴールド、スーパースター。"
+
+msgid "Sotto il nome le sei statistiche: VEL velocità, TIR tiro, PAS passaggi, DRI dribbling, DIF difesa, FIS fisico. Il portiere ha POR al posto del tiro."
+msgstr "名前の下は6つの能力：スピード、シュート、パス、ドリブル、守備、フィジカル。GKはシュートの代わりにGK能力があります。"
+
+msgid "Premi «Statistiche» per vederle tutte nel dettaglio."
+msgstr "「能力値」を押すと全部くわしく見られます。"
+
+msgid "Ogni statistica grande è la media di quelle piccole sotto: verde = forte, giallo = nella media, rosso = debole."
+msgstr "大きい数値は下の小さい数値の平均です：緑＝強い、黄＝平均、赤＝弱い。"
+
+msgid "«Tieni» mette il giocatore nella tua rosa. Se lo trovi doppio, «Potenzia» lo rende più forte."
+msgstr "「キープ」で選手をチームに加えます。ダブったときは「強化」で強くなります。"
+
+msgid "«Scarta» lo cambia in crediti: più è forte, più crediti ti dà."
+msgstr "「放出」でクレジットに交換します。強い選手ほど多くもらえます。"
+
+msgid "Premi «Tieni tutti» per prenderli tutti."
+msgstr "「全員キープ」を押して全員を加えよう。"
+
+msgid "Il tempo si ferma: linea dal giocatore cerchiato <b>dentro la porta</b>."
+msgstr "時間が止まる：円の選手から<b>ゴールの中へ</b>線を引こう。"
+
+msgid "Quando un compagno crossa e il pallone arriva alto a un tuo attaccante vicino alla porta, il tempo <b>si ferma per 4 secondi</b> e compare il cerchio viola <b>Di testa!</b>. <b>Disegna una linea dal giocatore cerchiato dentro la porta</b>: quando arriva il pallone colpisce di testa lì. Una linea verso un compagno è una sponda; se il tempo finisce senza linea il pallone è perso."
+msgstr "味方がクロスを上げ、ゴール近くのFWに高いボールが来ると、時間が<b>4秒止まり</b>、紫の円<b>ヘディング!</b>が出ます。<b>円の選手からゴールの中へ線を引こう</b>：ボールが来たらそこへヘディングします。味方への線は落としのパス。線を引かずに時間切れになるとボールを失います。"
+
+msgid "Riprova: <b>disegna la linea</b> dal giocatore alla porta prima che finisca il tempo."
+msgstr "もう一度：時間切れになる前に選手からゴールへ<b>線を引こう</b>。"
+
+msgid "Riprova: il cross non è arrivato in testa."
+msgstr "もう一度：クロスが頭に届きませんでした。"

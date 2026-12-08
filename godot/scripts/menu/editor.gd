@@ -621,10 +621,11 @@ func _barra() -> Control:
 	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	r.size_flags_stretch_ratio = 1.0
 	h.add_child(r)
-	var ok_t := ("Avanti" if mode == "crest" else "Conferma e allenati") if flow == "new" else "Salva"
-	var ok := U.bottone(ok_t, "BtnGrande", _conferma, 56)
+	var ok_t := testo_prosegui()
+	var ok := U.bottone(ok_t, "BtnGrande", _prosegui, 56)
+	ok.name = "TastoProsegui"
 	ok.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-	ok.add_theme_font_size_override("font_size", 16)
+	ok.add_theme_font_size_override("font_size", 14 if ok_t == "Conferma tutto e prosegui" else 16)
 	ok.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ok.size_flags_stretch_ratio = 1.8
 	h.add_child(ok)
@@ -688,6 +689,31 @@ func _casuale() -> void:
 					l[k] = nuovo[k]
 		d.look = l
 	ridisegna()
+
+
+## nella creazione (Luis 2026-12-08): il tasto giallo va alla scheda dopo ("Prosegui"); nell'ultima del campione
+## (Esultanza) diventa "Conferma tutto e prosegui" e parte l'allenamento guidato. Fuori dalla creazione "Salva".
+func testo_prosegui() -> String:
+	if flow != "new":
+		return "Salva"
+	if mode == "champ" and _ultima_scheda():
+		return "Conferma tutto e prosegui"
+	return "Prosegui"
+
+
+func _ultima_scheda() -> bool:
+	var schede := schede_del_modo()
+	return schede.is_empty() or str(schede[-1][0]) == tab
+
+
+func _prosegui() -> void:
+	if flow == "new" and not _ultima_scheda():
+		var schede := schede_del_modo()
+		for i in schede.size() - 1:
+			if str(schede[i][0]) == tab:
+				_scheda(str(schede[i + 1][0]))
+				return
+	_conferma()
 
 
 func _conferma() -> void:

@@ -88,10 +88,10 @@ static func ruolo_testo(p: Dictionary) -> String:
 	return t if r2 == "" else Lingua.t("%s · 2ª %s") % [t, Lingua.t(r2)]
 
 
-## il giocatore nel posto `posto` è fuori ruolo? (no nel suo ruolo, nella seconda scelta e nei ruoli compatibili)
+## il giocatore nel posto `posto` è fuori ruolo? (no nel suo ruolo e nella seconda scelta)
 static func fuori_ruolo(p: Dictionary, posto: String) -> bool:
 	if Ruoli.valido(p.get("ruolo")):
-		return Ruoli.fattore(p, posto) < Ruoli.F_FUORI
+		return Ruoli.fuori_ruolo(p, posto)
 	return Ruoli.gruppo(posto) != str(p.get("pos", ""))
 
 

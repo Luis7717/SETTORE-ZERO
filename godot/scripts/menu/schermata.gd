@@ -562,12 +562,14 @@ func _guida_casa() -> void:
 			return
 
 
-## schermata: i suoi passi la prima volta, poi ‹ da toccare (vista = finita)
+## schermata: i suoi passi la prima volta, poi ‹ da toccare (vista = finita). Un passo "da toccare" (terzo campo
+## vero) preme davvero il bersaglio; poi si aspetta che la schermata abbia finito (guida_occupata: animazioni).
 func _guida_schermata(nome: String) -> void:
 	var s := stato()
-	for p: Array in GuidaMenu.passi(s, nome):
+	for p: Array in passi_guida(nome):
 		var ultimo := str(p[0]) == str(GuidaMenu.INDIETRO[0])
-		var come: String = await passo_guida(str(p[0]), str(p[1]), ultimo)
+		var tocca := ultimo or (p.size() > 2 and bool(p[2]))
+		var come: String = await passo_guida(str(p[0]), str(p[1]), tocca)
 		if come == "salta":
 			GuidaMenu.salta(s)
 			salva()
@@ -577,6 +579,31 @@ func _guida_schermata(nome: String) -> void:
 			salva()
 			if come == "toccato":
 				torna_indietro()
+			return
+		if come == "toccato":
+			var b := trova_guida(str(p[0]))
+			if b is BaseButton:
+				(b as BaseButton).pressed.emit()
+			while guida_occupata() and is_inside_tree():
+				await get_tree().process_frame
+			await _aspetta(GUIDA_SCORRI)
+		elif come == "avanti":
+			dopo_passo_guida(str(p[0]))
+
+
+## passi della guida di questa schermata (le schermate possono sceglierne altri, es. Pacchetti col benvenuto)
+func passi_guida(nome: String) -> Array:
+	return GuidaMenu.passi(stato(), nome)
+
+
+## vero mentre la schermata è impegnata (animazione dopo un tocco della guida): il passo dopo aspetta
+func guida_occupata() -> bool:
+	return false
+
+
+## dopo un passo letto con "Avanti" (es. chiudere le statistiche aperte da un passo prima)
+func dopo_passo_guida(_k: String) -> void:
+	pass
 
 
 ## un passo: velo col rettangolo giallo sul bersaglio k (fatto scorrere finché si vede) e la scritta.

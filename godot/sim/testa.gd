@@ -60,7 +60,7 @@ func headExpire() -> void:
 	var hw := headWin
 	if hw == null or hw.aimed:
 		return
-	if hw.kind == "att":
+	if hw.kind == "att" or hw.rival == null: # senza salto conteso (cross, rinvio senza avversario): pallone perso
 		hw.lost = true
 		return
 	headWin = null
@@ -188,30 +188,41 @@ var _headSeen: R.Kick = null # ultimo lancio già valutato (un fermatempo solo p
 ## salto conteso sul lancio k per la squadra umana T ("pass" = nostro passaggio alto, "def" = pallone alto avversario):
 ## fermatempo solo con un avversario attaccato e se il nostro vince il salto, deciso qui col seme; perso = headGive
 func _headDuel(k: R.Kick, tm: int, kind: String) -> void:
-	var w := headFindDuel(tm, HEAD_PASS_LO if kind == "pass" else HEAD_LO)
+	# rinvio alto del portiere avversario (Luis 2026-12-08, "quando il portiere avversario rinvia non posso mai
+	# intervenire"): fermatempo in ogni zona del campo per il nostro che arriva sulla traiettoria, anche senza un
+	# avversario attaccato (allora niente salto conteso: il colpo è suo; senza linea il pallone è perso)
+	var rinvio := kind == "def" and headRinvio(k)
+	var w := headFindDuel(tm, HEAD_PASS_LO if kind == "pass" else HEAD_LO, rinvio)
 	if w == null:
 		return
 	# solo nella metà campo che conta: il passaggio nella metà avversaria, la difesa nella nostra (a centrocampo e
 	# dietro, sui nostri lanci, il salto resta automatico come prima: il fermatempo è un momento speciale)
 	var avanti: float = w.y * (-1.0 if tm else 1.0)
-	if (kind == "pass" and avanti < HEAD_PASS_ZONE) or (kind == "def" and avanti > -HEAD_DEF_ZONE):
+	if not rinvio and ((kind == "pass" and avanti < HEAD_PASS_ZONE) or (kind == "def" and avanti > -HEAD_DEF_ZONE)):
 		_headSeen = k
 		return
 	if w.tc < HEAD_WIN_MIN:
 		_headSeen = k
 		return
-	if w.tc > HEAD_WIN_T:
+	# sul rinvio si apre appena il nostro è sulla traiettoria (entro HEAD_LOOK): aspettando, rientrava in difesa e
+	# lo perdeva; col fermatempo aperto corre lui sul punto (headRun)
+	if w.tc > HEAD_WIN_T and not rinvio:
 		return
 	_headSeen = k
 	w.kick = k
 	w.kind = kind
-	if not headDuelRoll(w):
+	if w.rival != null and not headDuelRoll(w):
 		_giveHead(w)
 		return
 	headWin = w
 	ctrl[tm] = w.p
 	move[tm] = null
 	ev("head_win", {"team": tm, "p": w.p, "t": w.tc, "h": w.h, "kind": kind, "o": w.rival})
+
+
+## lancio alto del portiere (rinvio dal fondo o dalle mani)
+func headRinvio(k: R.Kick) -> bool:
+	return k != null and k.kicker != null and k.kicker.pos == "P" and k.type == "loft"
 
 
 ## esito del salto conteso deciso prima di aprire: come aerialDuel (colpi di testa) più l'anticipo sul punto
@@ -228,7 +239,8 @@ func headDuelRoll(w: R.HeadWin) -> bool:
 
 ## primo punto del volo ad altezza di testa dove un nostro giocatore arriva in tempo e un avversario è attaccato
 ## (salto conteso). null se nessuno, se un avversario arriva chiaramente prima o se il pallone è del nostro portiere
-func headFindDuel(tm: int, lo: float) -> R.HeadWin:
+## senza_rivale = vale anche senza avversario attaccato (rinvio del portiere): rival resta null
+func headFindDuel(tm: int, lo: float, senza_rivale := false) -> R.HeadWin:
 	var b := ball
 	var s := b.physCopy()
 	var n: int = int(HEAD_LOOK * 60.0)
@@ -263,7 +275,7 @@ func headFindDuel(tm: int, lo: float) -> R.HeadWin:
 		if g != null and not g.off and inOwnBox(g) and s.h <= C.GK_HAND_HI and C.hyp(g.x - s.x, g.y - s.y) - GK_BOX_REACH <= vmax(g) * maxf(0.0, tk - 0.12):
 			return null # pallone del nostro portiere
 		var o := headRival(tm, best, s, tk, etaP)
-		if o == null:
+		if o == null and not senza_rivale:
 			return null # nessun avversario attaccato: il nostro controlla o colpisce come prima
 		var w := R.HeadWin.new()
 		w.team = tm

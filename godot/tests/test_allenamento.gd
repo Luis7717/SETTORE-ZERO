@@ -114,13 +114,13 @@ func test_le_tre_prove_partono_da_situazioni_diverse() -> bool:
 	for L: Dictionary in Allenamento.LESSONS:
 		var pos: Array = []
 		for k in REPS:
-			var m := nuova_partita()
+			var m := _partita_del_gioco() if L.id == "testa" else nuova_partita()
 			var t := Allenamento.new(m, Registro.new())
 			a_lezione(t, L.title)
 			t.go()
 			t.k = k
 			t.reset()
-			var who: R.Player = m.ball.owner
+			var who: R.Player = m.ball.owner if m.ball.owner != null else t.st.get("mate") # colpo di testa: cross già partito
 			pos.append("%.0f,%.0f" % [who.x, who.y])
 		var unici := {}
 		for p: String in pos:
@@ -435,4 +435,76 @@ func test_rettangolo_della_sfocatura() -> bool:
 	check(piccolo.get_center().distance_to(Vector2(200, 400)) < 0.01, "centrato sul punto")
 	var bordo: Rect2 = FocoAllenamento.contorno(PackedVector2Array([Vector2(5, 5), Vector2(500, 900)]), schermo)
 	check(schermo.encloses(bordo), "dentro lo schermo")
+	return done()
+
+
+# Colpo di testa (Luis 2026-12-08, "aggiungi nei tutorial iniziali il colpo di testa"): c'è solo col colpo di testa
+# controllato del motore (opzione "testa", come nel gioco); cross dalla fascia, fermatempo, linea in porta = Bravo
+func _partita_del_gioco(seed_value: int = 5) -> SimMatchScript:
+	return H.newMatch(seed_value, Allenamento.HALF_LEN, [true, false], H.mkTeam("A", 60.0, 1), H.mkTeam("B", 40.0, 2), "",
+		{"testa": true, "parata": true, "rifiniture": true, "attacco": true, "contatti": true})
+
+
+func test_colpo_di_testa_solo_col_motore_del_gioco_e_tre_prove_superate() -> bool:
+	var senza := Allenamento.new(nuova_partita(), Registro.new())
+	check(senza.lessons.all(func(l: Dictionary) -> bool: return l.id != "testa"), "senza opzione testa niente lezione")
+	var m := _partita_del_gioco()
+	var r := Registro.new()
+	var t := Allenamento.new(m, r)
+	eq(t.lessons.size(), 9, "nel gioco nove lezioni")
+	a_lezione(t, "Colpo di testa")
+	eq(t.lessons[4].id, "testa", "dopo i tiri")
+	t.go()
+	var fermi := 0
+	var guide := 0
+	var guard := 0
+	while guard < 60 * 60 * 2 and t.lesson().id == "testa" and not t.finished:
+		guard += 1
+		if t.card:
+			break
+		if m.headFor(0) and t.done <= 0.0:
+			fermi += 1
+			if not t.guida().is_empty():
+				guide += 1
+			check(t.punti_foco().size() >= 4, "attaccante e porta nitidi")
+			m.userHeader(0, {"goal": true, "tx": -1.5, "th": 1.0})
+		fotogramma(m, t)
+	var bravo := r.texts.filter(func(x: Array) -> bool: return x[0] == "Colpo di testa" and x[1] == Allenamento.BRAVO).size()
+	eq(bravo, REPS, "tre colpi di testa riusciti")
+	eq(r.texts.filter(func(x: Array) -> bool: return x[0] == "Colpo di testa" and x[5]).size(), 0, "nessun Riprova")
+	check(fermi >= REPS, "il fermatempo si apre a ogni prova (%d)" % fermi)
+	eq(guide, fermi, "linea guida dalla testa alla porta nel fermatempo")
+	H.disposeAll()
+	return done()
+
+
+func test_colpo_di_testa_sponda_o_tempo_finito_e_riprova() -> bool:
+	var m := _partita_del_gioco(7)
+	var r := Registro.new()
+	var t := Allenamento.new(m, r)
+	a_lezione(t, "Colpo di testa")
+	t.go()
+	# prima prova: sponda verso il campo invece che in porta
+	var guard := 0
+	while guard < 600 and t.errore <= 0.0 and t.done <= 0.0:
+		guard += 1
+		if m.headFor(0):
+			m.userHeader(0, {"tx": 10.0, "ty": 20.0})
+		fotogramma(m, t)
+	eq(r.texts[-1][1], Allenamento.SBAGLIO_TESTA_SPONDA, "sponda = Riprova")
+	eq(t.k, 0, "stessa prova")
+	# rifatta: fermatempo finito senza linea (lo decide il gioco: headExpire)
+	guard = 0
+	while guard < 600 and t.errore > 0.0:
+		guard += 1
+		fotogramma(m, t)
+	guard = 0
+	while guard < 600 and t.errore <= 0.0 and t.done <= 0.0:
+		guard += 1
+		if m.headFor(0):
+			m.headExpire()
+		fotogramma(m, t)
+	eq(r.texts[-1][1], Allenamento.SBAGLIO_TESTA_TEMPO, "tempo finito = Riprova")
+	eq(t.k, 0, "ancora la stessa prova")
+	H.disposeAll()
 	return done()

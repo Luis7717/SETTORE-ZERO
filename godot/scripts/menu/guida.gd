@@ -1,8 +1,8 @@
 # Guida dei menu (Luis 2026-12-04, "la prima volta che si fanno le cose metti un tutorial... nel menu principale
 # metti ogni voce, falla testare del tipo premi Rosa... uno entra e gli fai il secondo tutorial... per ogni cosa da
 # cliccare cerchiala in giallo e fai apparire la scritta in alto, se le cose cerchiate sono in alto in basso").
-# Dopo il tutorial della partita, nella casa della carriera la guida indica una voce alla volta (HUB): si tocca
-# quella cerchiata e si entra; la prima volta in ogni schermata parte la sua guida (PASSI), che finisce col tasto ‹.
+# Dopo il tutorial della partita, nella casa della carriera la guida indica prima GIOCA (la prima partita), poi al
+# ritorno una voce alla volta (HUB): si tocca quella cerchiata e si entra; la prima volta in ogni schermata parte la sua guida (PASSI), che finisce col tasto ‹.
 # Qui solo i dati e lo stato (nel salvataggio, chiave nuova s.guida); il disegno è velo_guida.gd, l'aggancio alle
 # schermate in schermata.gd (_avvia_guida). I bersagli sono nodi col meta "guida" = chiave (schermata.trova_guida).
 # Non è la guida del tutorial in partita (scripts/partita/guida_allenamento.gd).
@@ -13,7 +13,10 @@ static var abilitata := true
 
 ## voci della casa, in ordine: [chiave del bersaglio, testo, tocca]. tocca = si deve toccare la voce (si entra);
 ## falso = basta "Avanti". Le voci che non ci sono (Mercato al posto di Pacchetti) si saltano.
+## Prima la partita (Luis 2026-12-08, "prima dei menu fai fare la prima partita, poi tutti gli altri alla fine del
+## match"): la prima voce è GIOCA; toccata, si gioca e al ritorno nella casa la guida riprende dalla Rosa.
 const HUB := [
+	["gioca", "Premi GIOCA per la tua prima partita di campionato. Dopo la partita ti mostro i menu.", true],
 	["rosa", "Premi «Rosa»: qui scegli titolari, modulo e tattica della tua squadra.", true],
 	["pacchetti", "Premi «Pacchetti»: coi crediti apri pacchetti con giocatori nuovi. Il primo è gratis!", true],
 	["obiettivi", "Premi «Obiettivi»: sfide di ogni giorno e traguardi che danno crediti.", true],
@@ -25,10 +28,11 @@ const HUB := [
 	["impostazioni", "Premi «Impostazioni»: durata delle partite, difficoltà, lingua e altro.", true],
 	["come_si_gioca", "«Come si gioca» ti rispiega i comandi della partita quando vuoi.", false],
 	["video", "Qui guardi un video breve per avere crediti in più, due volte al giorno.", false],
-	["gioca", "Tutto pronto! Premi GIOCA per la prima partita di campionato.", true],
+	["gioca", "Tutto pronto! Premi GIOCA quando vuoi giocare la prossima partita.", false],
 ]
 
-## passi di ogni schermata: [chiave del bersaglio, testo]. Alla fine sempre il tasto ‹ (INDIETRO), da toccare.
+## passi di ogni schermata: [chiave del bersaglio, testo, (tocca)]. tocca vero = si deve toccare il bersaglio (lo si
+## preme davvero); senza = basta "Avanti". Alla fine sempre il tasto ‹ (INDIETRO), da toccare.
 ## Un passo il cui bersaglio non c'è (es. Formazioni salvate nella Rosa della pausa) si salta.
 const PASSI := {
 	"rosa": [
@@ -78,6 +82,23 @@ const PASSI := {
 		["rivedi", "Qui rivedi questa guida quando vuoi."],
 	],
 }
+## Pacchetti col benvenuto ancora da aprire (Luis 2026-12-08, "quando fai il tutorial delle bustine fai aprire già
+## la busta omaggio, così spieghi anche le carte e le statistiche"): si apre il pacchetto gratis, poi le carte uscite
+## (valutazione, ruolo, rarità, le sei statistiche, le statistiche dettagliate), Tieni, Scarta e "Tieni tutti".
+## Al posto di PASSI.pacchetti (stessa schermata vista: pacchetti.gd passi_guida).
+const PASSI_BENVENUTO := [
+	["pacchetto", "Ogni pacchetto ha giocatori nuovi: più costa, più sono forti. Ogni 10 dello stesso tipo, uno forte è assicurato."],
+	["probabilita", "«Probabilità» mostra quanto è facile trovare ogni tipo di carta."],
+	["crediti", "Qui compri altri crediti (per ora è una prova: non si paga niente)."],
+	["apri", "Il pacchetto di benvenuto è gratis: premi «Apri» e scopri i tuoi primi giocatori!", true],
+	["carta", "Questa è una carta. In alto a sinistra la valutazione (quanto è forte) e il ruolo; il colore dice la rarità: bronzo, argento, oro o fuoriclasse."],
+	["carta", "Sotto il nome le sei statistiche: VEL velocità, TIR tiro, PAS passaggi, DRI dribbling, DIF difesa, FIS fisico. Il portiere ha POR al posto del tiro."],
+	["statistiche", "Premi «Statistiche» per vederle tutte nel dettaglio.", true],
+	["stat_gruppo", "Ogni statistica grande è la media di quelle piccole sotto: verde = forte, giallo = nella media, rosso = debole."],
+	["tieni", "«Tieni» mette il giocatore nella tua rosa. Se lo trovi doppio, «Potenzia» lo rende più forte."],
+	["scarta", "«Scarta» lo cambia in crediti: più è forte, più crediti ti dà."],
+	["tieni_tutti", "Premi «Tieni tutti» per prenderli tutti.", true],
+]
 const INDIETRO := ["indietro", "Fatto! Premi ‹ per tornare indietro."]
 
 
@@ -111,10 +132,11 @@ static func avanza_hub(s: Dictionary) -> void:
 
 
 ## passi della schermata (con ‹ in fondo) se la sua guida non è ancora stata vista, sennò []
-static func passi(s: Dictionary, nome: String) -> Array:
-	if not PASSI.has(nome) or bool(stato(s).viste.get(nome, false)):
+## lista = passi al posto di quelli di PASSI (vuota = quelli di PASSI)
+static func passi(s: Dictionary, nome: String, lista: Array = []) -> Array:
+	if (lista.is_empty() and not PASSI.has(nome)) or bool(stato(s).viste.get(nome, false)):
 		return []
-	var out: Array = (PASSI[nome] as Array).duplicate()
+	var out: Array = (lista if not lista.is_empty() else PASSI[nome] as Array).duplicate()
 	out.append(INDIETRO)
 	return out
 

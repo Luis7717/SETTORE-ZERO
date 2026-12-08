@@ -69,6 +69,9 @@
   dal pallone (o dal portatore); linea che finisce in porta = **tiro**, ogni altra = **passaggio** (a un compagno entro 5 m
   dalla fine o nello spazio). Niente più strada da correre né scatto lungo disegnato: il portatore si muove da solo (IA,
   `ai.gd`); col pallone il tocco e il dito tenuto non lo guidano. Restano i tasti Scatto e Dribbling dei rallenty.
+- **Linea del passaggio gialla** (Luis 2026-12-08, "vorrei le linee di passaggio gialle invece che bianche quando si
+  disegna"): `nastri.gd` `PASS_COLOR` = giallo del tiro; il tiro si riconosce dal mirino in porta; le linee di difesa
+  disegnate restano bianche.
 - **Forma del tratto** (`sim/match.gd`, `spec.tratto`): curvatura = quanto la linea si allontana dalla corda inizio-fine.
   Sotto `max(CURVE_MIN_M 1,2 m, CURVE_MIN_FRAC 15% della lunghezza)` è **dritta** = **rasoterra** (ma il passaggio dritto
   più lungo di `TRATTO_LOFT_M` 25 m o con un avversario sulla linea, `blocked`, va **alto ma dritto**, Luis 2026-11-23; passaggio rasoterra che
@@ -127,11 +130,15 @@
   posto di ogni modulo in un posto solo: `Ruoli.POSTI`** (stesso ordine dei posti di `C.FORMATIONS`; le posizioni
   restano in `core.gd`; il 3-5-2 del gioco, due mediani bassi e trequartista alto, è in `C.FORMATIONS_GODOT`, usato solo
   dalle squadre con `"moduli": true` = `squadraPartita`/`avversarioPartita`; `C.schema(modulo)`, `C.schema_ruoli`).
-  **Malus fuori ruolo** (`Ruoli.fattore`, in `C.effStats(src, gruppo, ruoloPosto)` e nella valutazione): suo ruolo 1;
-  seconda scelta 1 (Luis 2026-12-06: "al posto del 98% al 100%"); compatibili 0,92 (Luis 2026-12-02, "li ho rivalutati"; `COMPATIBILI`: TS⇄ES, TD⇄ED, ES⇄AS, ED⇄AD, ATT⇄COC, DC⇄CDC, CC→COC ma non
-  COC→CC); altra fascia 0,75; stessa linea 0,70; linea accanto 0,65; difesa⇄attacco 0,55; porta 0,6 (e `por` al massimo 25) come prima
+  **Malus fuori ruolo** (`Ruoli.fattore` e `Ruoli.meno`, in `C.effStats(src, gruppo, ruoloPosto)` e nella valutazione): suo ruolo 1;
+  **seconda scelta −2 fisso su ogni statistica e compatibili −5** (Luis 2026-12-08: "rendilo un malus fisso -2 su ogni
+  statistica al posto del 95%", "e -5 sui compatibili"; `MALUS_SECONDA`/`MALUS_COMPATIBILE`, anche velocità e fisico,
+  non `por`; `F_SECONDA`/`F_COMPATIBILE` = 1): la valutazione mostrata lì è quella del suo ruolo meno il malus
+  (`overall_come`: prima si rifaceva coi pesi del ruolo del posto e un TD da 93 in seconda scelta ED mostrava 87);
+  la formazione automatica guarda invece quanto rende coi pesi del posto (`_punti_posto`). `COMPATIBILI`: TS⇄ES, TD⇄ED, ES⇄AS, ED⇄AD, ATT⇄COC, DC⇄CDC, CC→COC ma non
+  COC→CC; altra fascia 0,75; stessa linea 0,70; linea accanto 0,65; difesa⇄attacco 0,55; porta 0,6 (e `por` al massimo 25) come prima
   (Luis 2026-12-01: "abbassalo ad 80 il compatibile, la seconda scelta 95%", e gli altri giù di conseguenza; prima
-  0,98 / 0,97 / 0,94 / 0,90 / 0,86 / 0,72). Badge "fuori ruolo" sotto `F_FUORI` 0,95: tutto tranne ruolo e seconda scelta. Chi non ha `ruolo` usa `POSPEN` come sempre.
+  0,98 / 0,97 / 0,94 / 0,90 / 0,86 / 0,72). Badge "fuori ruolo" (`Ruoli.fuori_ruolo`): tutto tranne ruolo e seconda scelta. Chi non ha `ruolo` usa `POSPEN` come sempre.
   **Valutazione per ruolo** (`Ruoli.PESI`, sulle sotto-statistiche; `Carriera.overall`/`overallAs` la usano per chi ha
   `ruolo`, il portiere e chi non ce l'ha restano con la formula del web): `tara()` fa sì che un giocatore "generico"
   valga in media come prima, quindi valore e prezzi non si spostano. **Giocatori generati** (rosa nuova `_rosa_nuova`,
@@ -514,6 +521,12 @@
   il pallone). Senza avversario attaccato tutto come prima: il lancio sulla fascia si controlla e si corre. I cross in
   attacco (`kind` "att") restano identici. Prove: `--scena=testa_difesa|testa_difesa_linea|testa_passaggio|
   testa_passaggio_linea|testa_fascia`; test `godot/tests/test_testa_contesa.gd`.
+  **Rinvio del portiere avversario** (Luis 2026-12-08, "quando il portiere avversario rinvia non posso mai intervenire,
+  se rinvia alto e il mio giocatore è in traiettoria si avvii il timer per il colpo di testa", `headRinvio` in
+  `sim/testa.gd`): sul lancio alto del portiere della CPU il fermatempo "Respingi!" si apre in ogni zona del campo per
+  il nostro che arriva sulla traiettoria, anche senza avversario attaccato (allora niente sorteggio del salto; senza
+  linea il pallone è perso come nel cross); con un avversario attaccato resta il salto conteso. Test in
+  `tests/test_testa_contesa.gd`.
   **Cross o filtrante** (Luis 2026-11-24, "l'attaccante la riceverebbe, la controllerebbe e andrebbe avanti"): il
   fermatempo "att" (e il colpo di testa automatico verso la porta, `airPlay`) vale solo sui **cross** (`headCross`):
   da angolo o punizione (`kick.rs`), partiti dalla fascia (oltre `HEAD_CROSS_X` 17 m dal centro, `kick.x0`) o che
@@ -801,6 +814,11 @@
   taglio, occhi, barba, corporatura) e lo stile della divisa: `giocatore_sfondo()` in `schermata.gd` passa `look`,
   `fisico` e `style`, `sfondo_menu.gd` `_aspetto_figura`/`_kit_figura` (prima solo pelle e capelli). Test in
   `tests/test_proporzioni.gd` e `tests/test_sfondo_menu.gd`.
+- **Creazione del campione scheda per scheda** (Luis 2026-12-08): nell'editor della carriera nuova il tasto giallo
+  è **Prosegui** e va alla scheda dopo (stemma: Forma, Motivo, Simbolo; campione: Viso, Capelli, Divisa, Nome,
+  Esultanza); nell'ultima (Esultanza) diventa **Conferma tutto e prosegui** e parte l'allenamento guidato
+  (`editor.gd` `testo_prosegui`/`_prosegui`, nodo `TastoProsegui`; `_conferma` resta il passo di modo per i test).
+  Controllo `test_editor_prosegui_scheda_per_scheda`.
 - **Nome del campione con la tastiera del gioco** (Luis 2026-11-27, "se clicco Nome crasha l'app",
   `scripts/menu/tastiera_nome.gd`): nell'editor del campione (scheda Nome) niente LineEdit né tastiera di iOS; il
   nome è un tasto che apre una tastiera fatta di tasti del menu (QWERTY, accentate, ' . -, maiuscola automatica,
@@ -888,6 +906,11 @@
   alla tempia, cuore con le punte che si toccano, braccia conserte vere, mani dietro le orecchie, mano di taglio sulla
   bocca, mano sulla pancia nell'inchino. Prova: `-s res://tests/foto_esultanze.gd -- --busto|--zoom=2 --guarda=1.8
   --solo=saluto`; misure: `-s res://tools/misura_esultanza.gd -- --id=saluto --t=2`; test `tests/test_esultanze.gd`.
+- **Lezione Colpo di testa** (Luis 2026-12-08, "aggiungi nei tutorial iniziali il colpo di testa", `allenamento.gd`
+  id `testa`, dopo i tiri): cross di un compagno dalla fascia verso l'attaccante in area (avversari lontani e fermi),
+  fermatempo "Di testa!" del gioco, linea guida dalla testa al palo lontano; riuscita = colpo di testa guidato in porta;
+  Riprova con la sponda, col tempo finito senza linea, palla persa/fuori o cross che non apre il fermatempo. Solo col
+  motore del gioco (`needsOpt` `headCtl`: opzione "testa"). Test in `tests/test_allenamento.gd`; bot `bot_allenamento.gd`.
 - **Tutorial della partita: chi sbaglia rifà la prova** (Luis 2026-12-04, "se si sbaglia fai ricominciare quel pezzo
   del tutorial; al momento va avanti all'infinito finché non lo si fa o la palla esce"; `scripts/partita/allenamento.gd`
   `_sbaglio`/`_calcio_sbagliato`): calcio del tipo sbagliato (dritto/curvo, passaggio al posto del tiro e viceversa,
@@ -1012,9 +1035,14 @@
   `tests/test_obiettivi.gd`, controllo `test_obiettivi_hub_schermata_e_dopo_partita`.
 - **Guida dei menu** (Luis 2026-12-04, "la prima volta che si fanno le cose metti un tutorial... per ogni cosa da
   cliccare cerchiala in giallo, la scritta in alto, se le cose cerchiate sono in alto in basso"): dopo il tutorial
-  della partita, nella casa la guida indica una voce alla volta (`scripts/menu/guida.gd` `HUB`: Rosa, Pacchetti,
-  Obiettivi, Classifica, Calendario, Amichevole, Allenamento libero, 1 contro 1, Impostazioni da toccare; Come si gioca
-  e video con "Avanti"; GIOCA per ultimo); toccata la voce si entra e la prima volta parte la guida di quella
+  della partita, nella casa la guida indica **prima GIOCA** (Luis 2026-12-08, "prima dei menu fai fare la prima partita,
+  poi tutti gli altri alla fine del match"), poi al ritorno una voce alla volta (`scripts/menu/guida.gd` `HUB`: Rosa, Pacchetti,
+  Obiettivi, Classifica, Calendario, Amichevole, Allenamento libero, 1 contro 1, Impostazioni da toccare; Come si gioca,
+  video e un ultimo GIOCA con "Avanti"). **Pacchetti col benvenuto** (`PASSI_BENVENUTO`, `pacchetti.gd passi_guida`):
+  la guida fa aprire il pacchetto gratis (passo da toccare, terzo campo vero: `_guida_schermata` preme il bersaglio e
+  aspetta `guida_occupata`, l'animazione), poi spiega la carta (valutazione, ruolo, rarità, sei statistiche), apre
+  **Statistiche** (tasto nuovo sotto ogni carta uscita) e le richiude con "Avanti" (`dopo_passo_guida`), Tieni,
+  Scarta e fa toccare **Tieni tutti**; toccata la voce si entra e la prima volta parte la guida di quella
   schermata (`PASSI`, poi il tasto ‹ da toccare). Velo `velo_guida.gd`: intorno al bersaglio tutto leggermente
   sfocato, spento e più scuro (`shaders/velo_guida.gdshader`: mipmap dello schermo, `sfoca`, `grigio`, `luce`),
   rettangolo giallo ad angoli smussati che respira, riquadro della scritta in alto o in basso (`scegli_in_basso`),

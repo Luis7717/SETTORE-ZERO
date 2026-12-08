@@ -317,3 +317,69 @@ func test_cross_o_filtrante_dalla_provenienza() -> bool:
 	k.rs = "corner"
 	check(m.headCross(k, 1.0, porta_y), "da calcio d'angolo: cross")
 	return done()
+
+
+# rinvio alto del portiere avversario (Luis 2026-12-08, "quando il portiere avversario rinvia non posso mai
+# intervenire... se rinvia alto e il mio giocatore è in traiettoria si avvii il timer per il colpo di testa"):
+# fermatempo anche a centrocampo e senza avversario attaccato. marcato = un avversario attaccato al nostro
+func rinvio(sd: int, marcato: bool, testa: bool = true) -> Array:
+	var m := H.scene(sd, [true, false])
+	m.headCtl = testa
+	var g: R.Player = m.gk(1)
+	var mio: R.Player = m.team(0)[6]
+	var av: R.Player = m.team(1)[9]
+	H.wake(g, 0.0, C.HL - 8.0)
+	H.wake(mio, 3.0, 4.0)
+	H.wake(av, 3.9 if marcato else 20.0, 4.9 if marcato else -10.0)
+	for o: R.Player in m.team(1):
+		if o != g and o != av:
+			H.wake(o, o.x, maxf(o.y, 25.0)) # gli altri lontani dal punto
+	for q: R.Player in m.team(0):
+		if q != mio and q.pos != "P":
+			H.wake(q, q.x, minf(q.y, -18.0))
+	H.give(m, g)
+	m.ctrl[0] = mio
+	m.kick(g, {"type": "loft", "tx": mio.x, "ty": mio.y})
+	m.events.clear()
+	return [m, mio, av]
+
+
+func test_rinvio_del_portiere_apre_il_colpo_di_testa_anche_a_centrocampo() -> bool:
+	var aperti := 0
+	for sd in range(1, 7):
+		var a := rinvio(sd, false)
+		var m: SimMatchScript = a[0]
+		var e: Variant = fino_a(m, ["head_win", "head_give"], 4.0)
+		if e == null or e.type != "head_win":
+			continue
+		aperti += 1
+		eq(e.p, a[1], "seme %d: colpisce il nostro sulla traiettoria" % sd)
+		eq(e.kind, "def", "seme %d: respinta" % sd)
+		check(e.o == null, "seme %d: nessun avversario attaccato" % sd)
+		check(m.headFor(0), "seme %d: si aspetta la linea" % sd)
+		check(m.userHeader(0, {"tx": 0.0, "ty": 25.0}), "seme %d: linea = colpo di testa in avanti" % sd)
+		var k: Variant = fino_a(m, ["kick"], 3.0)
+		check(k != null and k.p == a[1] and k.kind == "header", "seme %d: colpo di testa del nostro" % sd)
+	eq(aperti, 6, "fermatempo a ogni rinvio verso di lui")
+	# senza linea: pallone perso (come nel cross), non lo prende l'avversario lontano
+	var b := rinvio(3, false)
+	var mb: SimMatchScript = b[0]
+	fino_a(mb, ["head_win"], 4.0)
+	mb.headExpire()
+	check(mb.headWin == null or mb.headWin.lost, "senza linea il pallone è perso")
+	# col salto conteso resta il sorteggio di prima
+	var aperti_marcato := 0
+	var ceduti := 0
+	for sd in range(1, 9):
+		var c := rinvio(sd, true)
+		var e2: Variant = fino_a(c[0], ["head_win", "head_give"], 4.0)
+		if e2 != null and e2.type == "head_win":
+			aperti_marcato += 1
+			check(e2.o == null or e2.o == c[2], "seme %d: se c'è salto conteso è contro l'avversario attaccato" % sd)
+		elif e2 != null:
+			ceduti += 1
+	check(aperti_marcato + ceduti >= 6 and aperti_marcato > 0, "marcato: fermatempo o salto perso (%d aperti, %d persi)" % [aperti_marcato, ceduti])
+	# senza colpo di testa controllato (confronti col JS) niente
+	var d := rinvio(1, false, false)
+	eq(fino_a(d[0], ["head_win", "head_give"], 4.0), null, "senza opzione testa come prima")
+	return done()

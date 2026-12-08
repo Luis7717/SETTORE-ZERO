@@ -4828,3 +4828,51 @@ msgstr "贴近防线，也参与组织。"
 
 msgid "Viene incontro per un passaggio e aiuta in difesa."
 msgstr "回撤接应并协助防守。"
+
+msgid "Prosegui"
+msgstr "继续"
+
+msgid "Conferma tutto e prosegui"
+msgstr "全部确认并继续"
+
+msgid "Premi GIOCA per la tua prima partita di campionato. Dopo la partita ti mostro i menu."
+msgstr "点击“开始”进行你的第一场联赛。比赛结束后我会带你看菜单。"
+
+msgid "Tutto pronto! Premi GIOCA quando vuoi giocare la prossima partita."
+msgstr "一切就绪！想踢下一场比赛时点击“开始”。"
+
+msgid "Il pacchetto di benvenuto è gratis: premi «Apri» e scopri i tuoi primi giocatori!"
+msgstr "欢迎礼包免费：点击“开启”，看看你的第一批球员！"
+
+msgid "Questa è una carta. In alto a sinistra la valutazione (quanto è forte) e il ruolo; il colore dice la rarità: bronzo, argento, oro o fuoriclasse."
+msgstr "这是一张卡。左上角是评分（有多强）和位置；颜色代表稀有度：铜、银、金或巨星。"
+
+msgid "Sotto il nome le sei statistiche: VEL velocità, TIR tiro, PAS passaggi, DRI dribbling, DIF difesa, FIS fisico. Il portiere ha POR al posto del tiro."
+msgstr "名字下面是六项属性：速度、射门、传球、盘带、防守、身体。门将用门将属性代替射门。"
+
+msgid "Premi «Statistiche» per vederle tutte nel dettaglio."
+msgstr "点击“数据”查看全部详细数据。"
+
+msgid "Ogni statistica grande è la media di quelle piccole sotto: verde = forte, giallo = nella media, rosso = debole."
+msgstr "每项大属性是下面小属性的平均值：绿色＝强，黄色＝一般，红色＝弱。"
+
+msgid "«Tieni» mette il giocatore nella tua rosa. Se lo trovi doppio, «Potenzia» lo rende più forte."
+msgstr "“保留”把球员放进你的阵容。抽到重复的，“强化”能让他变强。"
+
+msgid "«Scarta» lo cambia in crediti: più è forte, più crediti ti dà."
+msgstr "“分解”可换成积分：越强换得越多。"
+
+msgid "Premi «Tieni tutti» per prenderli tutti."
+msgstr "点击“全部保留”把他们都收下。"
+
+msgid "Il tempo si ferma: linea dal giocatore cerchiato <b>dentro la porta</b>."
+msgstr "时间停止：从圈中的球员画线<b>到球门里</b>。"
+
+msgid "Quando un compagno crossa e il pallone arriva alto a un tuo attaccante vicino alla porta, il tempo <b>si ferma per 4 secondi</b> e compare il cerchio viola <b>Di testa!</b>. <b>Disegna una linea dal giocatore cerchiato dentro la porta</b>: quando arriva il pallone colpisce di testa lì. Una linea verso un compagno è una sponda; se il tempo finisce senza linea il pallone è perso."
+msgstr "队友传中、高球飞向你在球门附近的前锋时，时间会<b>停止4秒</b>，并出现紫色圆圈<b>头球！</b>。<b>从圈中的球员画线到球门里</b>：球到时他就往那里顶。画向队友的线是头球摆渡；时间结束还没画线，球就丢了。"
+
+msgid "Riprova: <b>disegna la linea</b> dal giocatore alla porta prima che finisca il tempo."
+msgstr "再试一次：在时间结束前从球员到球门<b>画线</b>。"
+
+msgid "Riprova: il cross non è arrivato in testa."
+msgstr "再试一次：传中没到头球位置。"

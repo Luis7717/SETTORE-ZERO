@@ -4828,3 +4828,51 @@ msgstr "Près de la ligne défensive, participe à la construction."
 
 msgid "Viene incontro per un passaggio e aiuta in difesa."
 msgstr "Vient chercher une passe et aide derrière."
+
+msgid "Prosegui"
+msgstr "Continuer"
+
+msgid "Conferma tutto e prosegui"
+msgstr "Tout confirmer et continuer"
+
+msgid "Premi GIOCA per la tua prima partita di campionato. Dopo la partita ti mostro i menu."
+msgstr "Appuie sur JOUER pour ton premier match de championnat. Après le match, je te montre les menus."
+
+msgid "Tutto pronto! Premi GIOCA quando vuoi giocare la prossima partita."
+msgstr "Tout est prêt ! Appuie sur JOUER quand tu veux jouer le prochain match."
+
+msgid "Il pacchetto di benvenuto è gratis: premi «Apri» e scopri i tuoi primi giocatori!"
+msgstr "Le pack de bienvenue est gratuit : appuie sur « Ouvrir » et découvre tes premiers joueurs !"
+
+msgid "Questa è una carta. In alto a sinistra la valutazione (quanto è forte) e il ruolo; il colore dice la rarità: bronzo, argento, oro o fuoriclasse."
+msgstr "Voici une carte. En haut à gauche, la note (sa force) et le poste ; la couleur indique la rareté : bronze, argent, or ou star."
+
+msgid "Sotto il nome le sei statistiche: VEL velocità, TIR tiro, PAS passaggi, DRI dribbling, DIF difesa, FIS fisico. Il portiere ha POR al posto del tiro."
+msgstr "Sous le nom, les six statistiques : VIT vitesse, TIR tir, PAS passes, DRI dribble, DEF défense, PHY physique. Le gardien a GB à la place du tir."
+
+msgid "Premi «Statistiche» per vederle tutte nel dettaglio."
+msgstr "Appuie sur « Stats » pour toutes les voir en détail."
+
+msgid "Ogni statistica grande è la media di quelle piccole sotto: verde = forte, giallo = nella media, rosso = debole."
+msgstr "Chaque grande statistique est la moyenne des petites en dessous : vert = fort, jaune = moyen, rouge = faible."
+
+msgid "«Tieni» mette il giocatore nella tua rosa. Se lo trovi doppio, «Potenzia» lo rende più forte."
+msgstr "« Garder » met le joueur dans ton effectif. Si tu le trouves en double, « Améliorer » le rend plus fort."
+
+msgid "«Scarta» lo cambia in crediti: più è forte, più crediti ti dà."
+msgstr "« Écarter » le transforme en crédits : plus il est fort, plus tu en reçois."
+
+msgid "Premi «Tieni tutti» per prenderli tutti."
+msgstr "Appuie sur « Tout garder » pour tous les prendre."
+
+msgid "Il tempo si ferma: linea dal giocatore cerchiato <b>dentro la porta</b>."
+msgstr "Le temps s'arrête : trace une ligne du joueur entouré <b>jusque dans le but</b>."
+
+msgid "Quando un compagno crossa e il pallone arriva alto a un tuo attaccante vicino alla porta, il tempo <b>si ferma per 4 secondi</b> e compare il cerchio viola <b>Di testa!</b>. <b>Disegna una linea dal giocatore cerchiato dentro la porta</b>: quando arriva il pallone colpisce di testa lì. Una linea verso un compagno è una sponda; se il tempo finisce senza linea il pallone è perso."
+msgstr "Quand un coéquipier centre et que le ballon arrive haut sur un de tes attaquants près du but, le temps <b>s'arrête 4 secondes</b> et le cercle violet <b>De la tête !</b> apparaît. <b>Trace une ligne du joueur entouré jusque dans le but</b> : quand le ballon arrive, il le reprend de la tête là-bas. Une ligne vers un coéquipier est une remise ; si le temps s'écoule sans ligne, le ballon est perdu."
+
+msgid "Riprova: <b>disegna la linea</b> dal giocatore alla porta prima che finisca il tempo."
+msgstr "Réessaie : <b>trace la ligne</b> du joueur vers le but avant la fin du temps."
+
+msgid "Riprova: il cross non è arrivato in testa."
+msgstr "Réessaie : le centre n'est pas arrivé sur la tête."

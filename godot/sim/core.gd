@@ -191,27 +191,38 @@ static func headingOf(src: Dictionary) -> float:
 ## fuori ruolo viene da Ruoli.fattore (seconda scelta e ruoli compatibili quasi niente); senza, POSPEN come sempre
 static func effStats(src: Dictionary, slotPos: String, ruoloPosto: String = "") -> R.Stats:
 	var f: float = POSPEN.get(String(src.get("pos", "")) + slotPos, 0.6)
+	var m := 0.0 # malus fisso su ogni statistica (seconda scelta -2, compatibili -5: Ruoli.meno, Luis 2026-12-08)
 	if ruoloPosto != "" and src.get("ruolo") is String and Ruoli.GRUPPO.has(src.ruolo):
 		f = Ruoli.fattore(src, ruoloPosto)
+		m = Ruoli.meno(src, ruoloPosto)
 	var s := R.Stats.new()
-	s.vel = float(src.get("vel", 0))
-	s.tir = float(src.get("tir", 0)) * f
-	s.pas = float(src.get("pas", 0)) * f
-	s.dri = float(src.get("dri", 0)) * f
-	s.dif = float(src.get("dif", 0)) * f
-	s.fis = float(src.get("fis", 0))
+	s.vel = maxf(1.0, float(src.get("vel", 0)) - m)
+	s.tir = maxf(1.0, float(src.get("tir", 0)) * f - m)
+	s.pas = maxf(1.0, float(src.get("pas", 0)) * f - m)
+	s.dri = maxf(1.0, float(src.get("dri", 0)) * f - m)
+	s.dif = maxf(1.0, float(src.get("dif", 0)) * f - m)
+	s.fis = maxf(1.0, float(src.get("fis", 0)) - m)
 	s.por = float(src.get("por", 0))
-	s.tes = headingOf(src) * f
+	s.tes = maxf(1.0, headingOf(src) * f - m)
+	if m == 0.0: # senza malus fisso esattamente come prima (confronti col JS)
+		s.vel = float(src.get("vel", 0))
+		s.fis = float(src.get("fis", 0))
+		s.tir = float(src.get("tir", 0)) * f
+		s.pas = float(src.get("pas", 0)) * f
+		s.dri = float(src.get("dri", 0)) * f
+		s.dif = float(src.get("dif", 0)) * f
+		s.tes = headingOf(src) * f
 	if slotPos == "P" and src.get("pos", "") != "P":
 		s.por = minf(float(src.get("por", 0)), 25.0)
 	if src.get("sub") is Dictionary:
-		s.sub = subEff(src.sub, f, slotPos == "P" and src.get("pos", "") != "P")
+		s.sub = subEff(src.sub, f, slotPos == "P" and src.get("pos", "") != "P", m)
 	return s
 
 
 ## sotto-statistiche col malus del ruolo, come le loro grandi in effStats: vel, fis e por senza malus,
 ## le altre ×f; il portiere fuori ruolo al massimo 25 come `por`
-static func subEff(sub: Dictionary, f: float, gkFuori: bool) -> Dictionary:
+## m = malus fisso (seconda scelta, compatibili) su tutte tranne `por`
+static func subEff(sub: Dictionary, f: float, gkFuori: bool, m: float = 0.0) -> Dictionary:
 	var out := {}
 	for k: String in sub:
 		if not R.GRANDE_DI.has(k):
@@ -221,9 +232,9 @@ static func subEff(sub: Dictionary, f: float, gkFuori: bool) -> Dictionary:
 		if g == "por":
 			out[k] = minf(v, 25.0) if gkFuori else v
 		elif g == "vel" or g == "fis":
-			out[k] = v
+			out[k] = v if m == 0.0 else maxf(1.0, v - m)
 		else:
-			out[k] = v * f
+			out[k] = v * f if m == 0.0 else maxf(1.0, v * f - m)
 	return out
 
 

@@ -67,15 +67,19 @@ const LATO := {"TS": -1, "ES": -1, "AS": -1, "TD": 1, "ED": 1, "AD": 1}
 # giù di conseguenza; prima 0,98 / 0,97 / 0,94 / 0,90 / 0,86 / 0,72). Luis 2026-12-02: "secondo ruolo 98% e
 # compatibile 92% (li ho rivalutati)"; gli altri restano. Luis 2026-12-06: "il secondo ruolo deve essere al posto
 # del 98% al 100%"
-const F_SECONDA := 1.0         # nella seconda scelta: come nel suo ruolo
-const F_COMPATIBILE := 0.92    # in un ruolo compatibile
+const F_SECONDA := 1.0         # nella seconda scelta niente percentuale: malus fisso MALUS_SECONDA ...
+## ... seconda scelta e compatibili: malus fisso su ogni statistica (Luis 2026-12-08: "rendilo un malus fisso -2 su
+## ogni statistica al posto del 95%", "e -5 sui compatibili"); gli altri posti restano a percentuale
+const MALUS_SECONDA := 2.0
+const MALUS_COMPATIBILE := 5.0
+const F_COMPATIBILE := 1.0     # in un ruolo compatibile: niente percentuale, malus fisso MALUS_COMPATIBILE
 const F_SPECCHIO := 0.75       # stesso ruolo sull'altra fascia
 const F_GRUPPO := 0.7          # altro ruolo della stessa linea (DC terzino, COC centrocampista, punta ala)
 const F_VICINO := 0.65         # linea accanto (difesa ⇄ centrocampo, centrocampo ⇄ attacco)
 const F_LONTANO := 0.55        # difesa ⇄ attacco (ala in difesa centrale, terzino ala: VIETATI)
 const F_PORTIERE := 0.6        # portiere fuori dalla porta, o un altro in porta (come prima; in porta conta `por` al massimo 25)
 ## sotto questo fattore la Rosa segna "fuori ruolo": tutto tranne il suo ruolo e la seconda scelta
-const F_FUORI := 0.95 # tra compatibile (0,92) e seconda scelta (1)
+const F_FUORI := 0.9 # sotto = fuori ruolo (badge); i compatibili lo sono per il malus fisso (fuori_ruolo)
 
 ## pesi della valutazione complessiva per ruolo: sotto-statistiche (e `tes`), somma 1
 const PESI := {
@@ -240,9 +244,33 @@ static func overall(p: Dictionary) -> int:
 	return int(floor(valuta(p, di(p)) + 0.5))
 
 
-## valutazione mostrata nel posto `posto` (col malus se non è il suo ruolo; portiere fuori porta 0,55 come prima)
+## valutazione mostrata nel posto `posto` (col malus se non è il suo ruolo; portiere fuori porta 0,55 come prima).
+## Seconda scelta e compatibili: valutazione del suo ruolo meno il malus fisso (Luis 2026-12-08: "un TD con secondo
+## ruolo ED che ha 93 diventa 87": i pesi dell'ED premiano cross e dribbling invece di contrasto e intercetti; poi
+## malus fisso -2 / -5 su ogni statistica: 93 → 91 e 88)
 static func overall_come(p: Dictionary, posto: String) -> int:
+	var m := meno(p, posto)
+	if m > 0.0:
+		return int(floor(valuta(p, di(p)) - m + 0.5))
 	return int(floor(valuta(p, posto) * fattore(p, posto, 0.55) + 0.5))
+
+
+## malus fisso su ogni statistica nel posto: MALUS_SECONDA nella seconda scelta, MALUS_COMPATIBILE nei compatibili,
+## 0 altrove (nel suo ruolo, o dove vale la percentuale di fattore)
+static func meno(p: Dictionary, posto: String) -> float:
+	var r := di(p)
+	if r == posto or r == "" or (r == "P") != (posto == "P") or vietato(p, posto):
+		return 0.0
+	if seconda_di(p) == posto:
+		return MALUS_SECONDA
+	if (COMPATIBILI.get(r, []) as Array).has(posto):
+		return MALUS_COMPATIBILE
+	return 0.0
+
+
+## fuori ruolo (badge arancio): tutto tranne il suo ruolo e la seconda scelta
+static func fuori_ruolo(p: Dictionary, posto: String) -> bool:
+	return fattore(p, posto) < F_FUORI or meno(p, posto) >= MALUS_COMPATIBILE
 
 
 ## seconda scelta per un giocatore che ha già il ruolo: tra le SECONDE del ruolo, quella dove vale di più (le prime

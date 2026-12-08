@@ -20,6 +20,7 @@ extends MenuSchermata
 const Pk := preload("res://scripts/carriera/pacchetti.gd")
 const Apertura := preload("res://scripts/menu/apertura_pacchetto.gd")
 const Acq := preload("res://scripts/carriera/acquisti.gd")
+const StatG := preload("res://scripts/menu/statistiche_giocatore.gd")
 
 const CARTA_W := 160.0
 const PACCHETTO_W := 92.0
@@ -31,6 +32,7 @@ var _col: Array = []
 var _prob := {}                   # tipo → true: probabilità aperte sotto quel pacchetto
 var _crediti := false             # confezioni di crediti aperte
 var _compra := ""                 # confezione col pagamento da confermare ("" = nessuna)
+var _stat_velo: Control = null    # statistiche dettagliate di una carta uscita
 
 
 func prepara() -> void:
@@ -55,6 +57,24 @@ var _primo_riquadro := false   # guida dei menu: segni solo sul primo pacchetto
 ## guida dei menu: non con un pacchetto aperto da finire
 func nome_guida() -> String:
 	return "" if stato().is_empty() or not Pk.in_attesa(stato()).is_empty() else super()
+
+
+## col benvenuto ancora da aprire la guida lo fa aprire e spiega le carte uscite (guida.gd PASSI_BENVENUTO)
+func passi_guida(nome: String) -> Array:
+	var s := stato()
+	if not s.is_empty() and Pk.in_vendita(s).has("benvenuto"):
+		return GuidaMenu.passi(s, nome, GuidaMenu.PASSI_BENVENUTO)
+	return super(nome)
+
+
+## durante l'animazione dell'apertura la guida aspetta
+func guida_occupata() -> bool:
+	return apertura != null and is_instance_valid(apertura)
+
+
+func dopo_passo_guida(k: String) -> void:
+	if k == "stat_gruppo":
+		_chiudi_statistiche()
 
 
 func costruisci() -> void:
@@ -255,6 +275,7 @@ func _costruisci_scelta(s: Dictionary) -> void:
 			" · [color=#ff7079]piena: scarta qualcuno[/color]" if piena else ""], 14, T.DIM))
 	var tutti := U.hbox(8)
 	var tt := U.bottone("Tieni tutti", "", _tieni_tutti, 42)
+	tt.set_meta("guida", "tieni_tutti")
 	tt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var nuovi := lista.filter(func(q: Dictionary) -> bool: return Pk.stato_carta(c, q) == "nuovo").size()
 	tt.disabled = nuovi == 0 or (not c.rosaInfinita and s.squad.size() + nuovi > c.SQUAD_MAX)
@@ -279,6 +300,8 @@ func _carta_scelta(p: Dictionary, i: int, piena: bool) -> Control:
 	var v := U.vbox(6)
 	var carta := MenuCartaFut.nuova(p, o, Pk.rarita(o), _col, _k1, CARTA_W)
 	carta.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var primo := i == 0   # guida dei menu: segni solo sulla prima carta
+	carta.set_meta("guida", "carta" if primo else "")
 	v.add_child(carta)
 	v.add_child(U.testo(Lingua.t("%s · %d anni") % [D.ruolo_testo(p), int(p.age)], 11.5, T.DIM, T.PESO_MEDIO, HORIZONTAL_ALIGNMENT_CENTER))
 	if p.get("assicurato", false):
@@ -286,6 +309,7 @@ func _carta_scelta(p: Dictionary, i: int, piena: bool) -> Control:
 	var st := Pk.stato_carta(c, p)
 	if st == "nuovo":
 		var tieni := U.bottone("Tieni", "", _tieni.bind(i), 40)
+		tieni.set_meta("guida", "tieni" if primo else "")
 		tieni.disabled = piena
 		v.add_child(tieni)
 	else:
@@ -299,9 +323,34 @@ func _carta_scelta(p: Dictionary, i: int, piena: bool) -> Control:
 		else:
 			v.add_child(U.testo("Doppione al massimo (+5)", 11.5, T.DIM, T.PESO_MEDIO, HORIZONTAL_ALIGNMENT_CENTER))
 	var cr := Pk.scarto(c, p)
-	v.add_child(U.bottone(Lingua.t("Conferma +%d") % cr if _conferma == i else Lingua.t("Scarta +%d") % cr, "BtnFantasma", _scarta.bind(i), 40))
+	var sc := U.bottone(Lingua.t("Conferma +%d") % cr if _conferma == i else Lingua.t("Scarta +%d") % cr, "BtnFantasma", _scarta.bind(i), 40)
+	sc.set_meta("guida", "scarta" if primo else "")
+	v.add_child(sc)
+	# statistiche dettagliate della carta (Luis 2026-12-08: la guida col benvenuto spiega anche le statistiche)
+	var stb := U.bottone("Statistiche", "BtnFantasma", _apri_statistiche.bind(i), 36)
+	stb.set_meta("guida", "statistiche" if primo else "")
+	v.add_child(stb)
 	v.custom_minimum_size.x = CARTA_W
 	return v
+
+
+func _apri_statistiche(i: int) -> void:
+	_chiudi_statistiche()
+	var lista := Pk.in_attesa(stato())
+	if i < 0 or i >= lista.size():
+		return
+	var p: Dictionary = lista[i]
+	_stat_velo = StatG.vista(p, int(carriera().overall(p)), _col, _k1, sicura, _chiudi_statistiche)
+	var griglie := _stat_velo.find_children("*", "GridContainer", true, false)
+	if not griglie.is_empty() and (griglie[0] as Node).get_child_count() > 0:
+		(griglie[0] as Node).get_child(0).set_meta("guida", "stat_gruppo")
+	add_child(_stat_velo)
+
+
+func _chiudi_statistiche() -> void:
+	if _stat_velo != null and is_instance_valid(_stat_velo):
+		_stat_velo.queue_free()
+	_stat_velo = null
 
 
 func _tieni(i: int) -> void:

@@ -109,11 +109,14 @@ func test_compatibili_e_malus() -> bool:
 	eq(Ruoli.fattore(_gioc("TS"), "TD"), Ruoli.F_SPECCHIO, "altra fascia")
 	eq(Ruoli.fattore(_gioc("AS"), "DC"), Ruoli.F_LONTANO, "ala in difesa centrale: molto penalizzata")
 	eq(Ruoli.fattore(_gioc("ATT"), "P"), Ruoli.F_PORTIERE, "in porta come prima")
-	check(Ruoli.F_SECONDA > Ruoli.F_FUORI and Ruoli.F_FUORI > Ruoli.F_COMPATIBILE and Ruoli.F_COMPATIBILE > Ruoli.F_SPECCHIO
+	check(Ruoli.F_FUORI > Ruoli.F_SPECCHIO
 		and Ruoli.F_SPECCHIO > Ruoli.F_GRUPPO and Ruoli.F_GRUPPO > Ruoli.F_VICINO and Ruoli.F_VICINO > Ruoli.F_LONTANO,
-		"malus in ordine di distanza (Luis 2026-12-01: seconda scelta 95%, compatibile 80%)")
-	eq(Ruoli.F_SECONDA, 1.0, "seconda scelta al 100% (Luis 2026-12-06)")
-	eq(Ruoli.F_COMPATIBILE, 0.92, "compatibile 92%")
+		"malus in ordine di distanza")
+	eq([Ruoli.F_SECONDA, Ruoli.F_COMPATIBILE], [1.0, 1.0], "seconda scelta e compatibili: niente percentuale (Luis 2026-12-08)")
+	eq([Ruoli.meno(_gioc("DC", "TD"), "TD"), Ruoli.meno(_gioc("DC", "TS"), "CDC"), Ruoli.meno(_gioc("DC"), "DC"), Ruoli.meno(_gioc("TS"), "TD")],
+		[2.0, 5.0, 0.0, 0.0], "malus fisso: seconda scelta -2, compatibile -5, nel suo ruolo e altrove niente")
+	check(not Ruoli.fuori_ruolo(_gioc("DC", "TD"), "TD") and Ruoli.fuori_ruolo(_gioc("DC", "TS"), "CDC") and Ruoli.fuori_ruolo(_gioc("TS"), "TD"),
+		"badge fuori ruolo: non in seconda scelta, sì nei compatibili e altrove")
 	for r: String in Ruoli.TUTTI:
 		if r == "P":
 			continue
@@ -127,7 +130,9 @@ func test_compatibili_e_malus() -> bool:
 	# nel motore
 	var ala := _gioc("AS", "ES")
 	eq(C.effStats(ala, "A", "AS").dri, 60.0, "motore: nel suo ruolo statistiche piene")
-	eq(C.effStats(ala, "C", "ES").dri, 60.0 * Ruoli.F_SECONDA, "motore: seconda scelta")
+	eq(C.effStats(ala, "C", "ES").dri, 58.0, "motore: seconda scelta -2")
+	eq(C.effStats(ala, "C", "ES").vel, 58.0, "motore: seconda scelta -2 anche sulla velocità (ogni statistica)")
+	eq(C.effStats(_gioc("ES", "ED"), "A", "AS").dri, 55.0, "motore: compatibile -5")
 	eq(C.effStats(ala, "D", "DC").dif, 60.0 * Ruoli.F_LONTANO, "motore: ala in difesa centrale")
 	eq(C.effStats(ala, "D", "DC").vel, 60.0, "motore: la velocità non ha malus")
 	eq(C.effStats(ala, "P", "P").por, 12.0, "motore: in porta al massimo 25")
@@ -408,4 +413,27 @@ func test_auto_lineup_mette_ognuno_nel_suo_ruolo() -> bool:
 	check(CarrieraScript.overallAs(td, "DC") < CarrieraScript.overallAs(td, "TD") or Ruoli.valuta(td, "DC") > Ruoli.valuta(td, "TD"), "terzino al centro: col malus")
 	check(CarrieraScript.overallAs(td, "ATT") < CarrieraScript.overallAs(td, "TD"), "terzino in attacco: molto peggio")
 	c.reset()
+	return done()
+
+
+# Luis 2026-12-08: "un TD con secondo ruolo ED che ha rating 93 diventa 87". Il malus della seconda scelta era già 1,
+# ma la valutazione si rifaceva coi pesi dell'ED; poi malus fisso -2 (seconda scelta) e -5 (compatibili) sulla
+# valutazione del suo ruolo
+func test_seconda_scelta_e_compatibili_malus_fisso_sul_suo_ruolo() -> bool:
+	var sub := {}
+	for k: String in ["vmax", "acc", "cro", "ctr", "int", "res", "pco", "drb", "ctl", "frz", "ele", "plu", "fin", "pot", "lon", "eff", "pun", "agi", "equ", "agg", "vol", "rig"]:
+		sub[k] = 70
+	for k: String in ["ctr", "int", "res"]:
+		sub[k] = 97
+	var p := {"name": "Prova", "pos": "D", "ruolo": "TD", "ruolo2": "ED", "age": 25,
+		"vel": 80, "tir": 60, "pas": 70, "dri": 70, "dif": 95, "fis": 80, "por": 20, "tes": 70, "sub": sub}
+	var suo := CarrieraScript.overall(p)
+	eq(suo, int(floor(Ruoli.valuta(p, "TD") + 0.5)), "valutazione nel suo ruolo")
+	check(Ruoli.valuta(p, "ED") < Ruoli.valuta(p, "TD") - 2.0, "coi pesi dell'ED varrebbe meno (%.1f contro %.1f)" % [Ruoli.valuta(p, "ED"), Ruoli.valuta(p, "TD")])
+	eq(CarrieraScript.overallAs(p, "ED"), suo - 2, "da ED (seconda scelta) 2 in meno del suo ruolo")
+	var p2 := p.duplicate()
+	p2["ruolo2"] = "DC" # ED resta compatibile (TD⇄ED), non più seconda scelta
+	eq(Ruoli.fattore(p2, "ED"), Ruoli.F_COMPATIBILE, "TD da ED compatibile")
+	eq(CarrieraScript.overallAs(p2, "ED"), suo - 5, "da compatibile 5 in meno")
+	check(CarrieraScript.overallAs(p, "AD") < suo, "in un altro posto il malus resta")
 	return done()

@@ -1079,3 +1079,66 @@ func _su(p: Vector2) -> InputEventMouseButton:
 	e.pressed = false
 	e.position = p
 	return e
+
+
+# guida dei Pacchetti col benvenuto da aprire (Luis 2026-12-08): si apre il pacchetto gratis, poi ogni passo trova
+# la sua carta, Statistiche apre il dettaglio (e "Avanti" lo chiude), Tieni tutti finisce il pacchetto
+func test_guida_pacchetti_apre_il_benvenuto_e_spiega_le_carte() -> bool:
+	var c := _carriera()
+	c.s.erase("pacchetti")
+	_inizia(c)
+	var n := _apri("pacchetti")
+	var passi: Array = n.passi_guida("pacchetti")
+	eq(passi.size(), Guida.PASSI_BENVENUTO.size() + 1, "col benvenuto i passi del benvenuto (più ‹)")
+	var apri := n.trova_guida("apri")
+	check(apri is BaseButton, "tasto Apri del benvenuto")
+	(apri as BaseButton).pressed.emit()
+	check(n.guida_occupata(), "durante l'animazione la guida aspetta")
+	var giri := 0
+	while n.apertura != null and giri < 400:
+		n.apertura.tocco()
+		n.apertura._process(0.5)
+		giri += 1
+		if n.apertura != null and n.apertura._fase == "fine":
+			var ap: Control = n.apertura
+			ap.finita.emit()
+			ap.queue_free()
+	check(not n.guida_occupata(), "animazione finita")
+	for k: String in ["carta", "statistiche", "tieni", "scarta", "tieni_tutti"]:
+		check(n.trova_guida(k) != null, "dopo l'apertura c'è %s" % k)
+	(n.trova_guida("statistiche") as BaseButton).pressed.emit()
+	check(n.trova_guida("stat_gruppo") != null, "statistiche dettagliate aperte, col primo gruppo")
+	n.dopo_passo_guida("stat_gruppo")
+	check(n._stat_velo == null, "Avanti le chiude")
+	(n.trova_guida("tieni_tutti") as BaseButton).pressed.emit()
+	check(Pacchetti.in_attesa(c.s).is_empty(), "Tieni tutti: pacchetto finito")
+	eq(n.passi_guida("pacchetti").size(), Guida.PASSI.pacchetti.size() + 1, "benvenuto preso: i passi di sempre")
+	_finisci(n)
+	return done()
+
+
+# creazione del campione (Luis 2026-12-08): il tasto giallo va alla scheda dopo ("Prosegui"); nell'Esultanza
+# diventa "Conferma tutto e prosegui" e parte l'allenamento guidato
+func test_editor_prosegui_scheda_per_scheda() -> bool:
+	var c := Carriera.new()
+	c.percorso = SALVA
+	_inizia(c)
+	var n := _apri("editor", {"flow": "new", "club": "Prova Prosegui", "kit": 2})
+	var visti: Array = []
+	var giri := 0
+	while giri < 20 and _andate.is_empty():
+		giri += 1
+		var tasti := n.find_children("TastoProsegui", "", true, false)
+		eq(tasti.size(), 1, "un tasto giallo (%s/%s)" % [n.mode, n.tab])
+		if tasti.is_empty():
+			break
+		var b := tasti[0] as Button
+		visti.append("%s/%s:%s" % [n.mode, n.tab, b.text])
+		b.pressed.emit()
+	eq(visti, ["crest/shape:Prosegui", "crest/pattern:Prosegui", "crest/icon:Prosegui", "champ/face:Prosegui",
+		"champ/hair:Prosegui", "champ/kit:Prosegui", "champ/me:Prosegui", "champ/cele:Conferma tutto e prosegui"],
+		"una scheda alla volta, l'ultima conferma tutto")
+	eq(_andate.back()[0] if not _andate.is_empty() else "", "gioca:allenamento", "poi l'allenamento guidato")
+	check(c.s is Dictionary and int((c.s as Dictionary).get("squad", []).size()) > 0, "carriera creata")
+	_finisci(n)
+	return done()

@@ -4828,3 +4828,51 @@ msgstr "Perto da linha defensiva, também ajuda na construção."
 
 msgid "Viene incontro per un passaggio e aiuta in difesa."
 msgstr "Vem buscar o passe e ajuda na defesa."
+
+msgid "Prosegui"
+msgstr "Continuar"
+
+msgid "Conferma tutto e prosegui"
+msgstr "Confirmar tudo e continuar"
+
+msgid "Premi GIOCA per la tua prima partita di campionato. Dopo la partita ti mostro i menu."
+msgstr "Toque em JOGAR para sua primeira partida do campeonato. Depois da partida eu te mostro os menus."
+
+msgid "Tutto pronto! Premi GIOCA quando vuoi giocare la prossima partita."
+msgstr "Tudo pronto! Toque em JOGAR quando quiser jogar a próxima partida."
+
+msgid "Il pacchetto di benvenuto è gratis: premi «Apri» e scopri i tuoi primi giocatori!"
+msgstr "O pacote de boas-vindas é grátis: toque em «Abrir» e descubra seus primeiros jogadores!"
+
+msgid "Questa è una carta. In alto a sinistra la valutazione (quanto è forte) e il ruolo; il colore dice la rarità: bronzo, argento, oro o fuoriclasse."
+msgstr "Esta é uma carta. No alto à esquerda, a avaliação (o quanto ele é forte) e a posição; a cor indica a raridade: bronze, prata, ouro ou craque."
+
+msgid "Sotto il nome le sei statistiche: VEL velocità, TIR tiro, PAS passaggi, DRI dribbling, DIF difesa, FIS fisico. Il portiere ha POR al posto del tiro."
+msgstr "Abaixo do nome, os seis atributos: RIT ritmo, FIN finalização, PAS passe, DRI drible, DEF defesa, FIS físico. O goleiro tem GOL no lugar da finalização."
+
+msgid "Premi «Statistiche» per vederle tutte nel dettaglio."
+msgstr "Toque em «Estatísticas» para ver todas em detalhe."
+
+msgid "Ogni statistica grande è la media di quelle piccole sotto: verde = forte, giallo = nella media, rosso = debole."
+msgstr "Cada atributo grande é a média dos pequenos abaixo: verde = forte, amarelo = na média, vermelho = fraco."
+
+msgid "«Tieni» mette il giocatore nella tua rosa. Se lo trovi doppio, «Potenzia» lo rende più forte."
+msgstr "«Manter» coloca o jogador no seu elenco. Se ele vier repetido, «Melhorar» o deixa mais forte."
+
+msgid "«Scarta» lo cambia in crediti: più è forte, più crediti ti dà."
+msgstr "«Descartar» troca ele por créditos: quanto mais forte, mais créditos você ganha."
+
+msgid "Premi «Tieni tutti» per prenderli tutti."
+msgstr "Toque em «Manter todos» para ficar com todos."
+
+msgid "Il tempo si ferma: linea dal giocatore cerchiato <b>dentro la porta</b>."
+msgstr "O tempo para: linha do jogador destacado <b>até dentro do gol</b>."
+
+msgid "Quando un compagno crossa e il pallone arriva alto a un tuo attaccante vicino alla porta, il tempo <b>si ferma per 4 secondi</b> e compare il cerchio viola <b>Di testa!</b>. <b>Disegna una linea dal giocatore cerchiato dentro la porta</b>: quando arriva il pallone colpisce di testa lì. Una linea verso un compagno è una sponda; se il tempo finisce senza linea il pallone è perso."
+msgstr "Quando um companheiro cruza e a bola chega alta para um dos seus atacantes perto do gol, o tempo <b>para por 4 segundos</b> e aparece o círculo roxo <b>De cabeça!</b>. <b>Desenhe uma linha do jogador destacado até dentro do gol</b>: quando a bola chegar, ele cabeceia para lá. Uma linha para um companheiro é uma escorada; se o tempo acabar sem linha, a bola é perdida."
+
+msgid "Riprova: <b>disegna la linea</b> dal giocatore alla porta prima che finisca il tempo."
+msgstr "Tente de novo: <b>desenhe a linha</b> do jogador até o gol antes que o tempo acabe."
+
+msgid "Riprova: il cross non è arrivato in testa."
+msgstr "Tente de novo: o cruzamento não chegou na cabeça."

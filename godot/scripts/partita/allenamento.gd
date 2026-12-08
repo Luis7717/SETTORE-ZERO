@@ -48,6 +48,9 @@ const SBAGLIO_TOCCA_DRIBBLING := "Riprova: qui tocca <b>Dribbling</b>."
 const SBAGLIO_TOCCA_SCATTO := "Riprova: qui tocca <b>Scatto</b>."
 const SBAGLIO_GOL := "Riprova: gol. <b>Tira la linea</b> dal portiere al bersaglio."
 const SBAGLIO_SENZA_LINEA := "Riprova: <b>tira la linea</b> dal portiere al bersaglio rosso."
+const SBAGLIO_TESTA_TEMPO := "Riprova: <b>disegna la linea</b> dal giocatore alla porta prima che finisca il tempo."
+const SBAGLIO_TESTA_SPONDA := "Riprova: finisci la linea <b>dentro la porta</b>."
+const SBAGLIO_TESTA_CROSS := "Riprova: il cross non è arrivato in testa."
 
 # Ogni lezione: titolo, testi, chi resta fermo (freeze), `needs` = metodo del motore senza il quale si salta.
 # Situazioni (setup), riuscita (check sugli eventi, poll sullo stato) sono i metodi _setup_*, _check_*, _poll_* sotto.
@@ -77,6 +80,15 @@ const LESSONS := [
 		"short": "Linea <b>curva</b> che finisce in porta: tiro a giro.",
 		"text": "<b>Curva la linea</b> che finisce in porta: il pallone gira attorno al portiere e <b>si alza</b>, ed entra all'altezza dove finisce la linea. Più curvi, più gira.",
 		"freeze": "opp-but-gk", "guida": "curva",
+	},
+	# Colpo di testa (Luis 2026-12-08, "aggiungi nei tutorial iniziali il colpo di testa"): cross di un compagno dalla
+	# fascia, fermatempo "Di testa!" (sim/testa.gd, gioco.gd _velocita_testa), linea dal giocatore cerchiato in porta.
+	# Solo col colpo di testa controllato del motore (opzione "testa", headCtl: il gioco sì, i confronti col JS no)
+	{
+		"id": "testa", "title": "Colpo di testa",
+		"short": "Il tempo si ferma: linea dal giocatore cerchiato <b>dentro la porta</b>.",
+		"text": "Quando un compagno crossa e il pallone arriva alto a un tuo attaccante vicino alla porta, il tempo <b>si ferma per 4 secondi</b> e compare il cerchio viola <b>Di testa!</b>. <b>Disegna una linea dal giocatore cerchiato dentro la porta</b>: quando arriva il pallone colpisce di testa lì. Una linea verso un compagno è una sponda; se il tempo finisce senza linea il pallone è perso.",
+		"needsOpt": "headCtl", "freeze": "opp", "guida": "testa",
 	},
 	{
 		"id": "recupera", "title": "Recupera palla",
@@ -126,8 +138,11 @@ func _init(match_, ui_: Object) -> void:
 	m = match_
 	ui = ui_
 	for l: Dictionary in LESSONS:
-		if not l.has("needs") or m.has_method(l.needs):
-			lessons.append(l)
+		if l.has("needs") and not m.has_method(l.needs):
+			continue
+		if l.has("needsOpt") and not bool(m.get(l.needsOpt)):
+			continue
+		lessons.append(l)
 	next_lesson()
 
 
@@ -332,6 +347,8 @@ func after(dt: float) -> void:
 ## tentativo sbagliato in questo fotogramma: il perché (testo da mostrare) o ""
 func _sbaglio(L: Dictionary) -> String:
 	var id := String(L.id)
+	if id == "testa":
+		return _sbaglio_testa()
 	for e: Dictionary in m.events:
 		var mio: bool = e.has("p") and e.p is R.Player and (e.p as R.Player).team == 0
 		if e.type == "kick" and mio and id != "portiere":
@@ -382,6 +399,24 @@ func _calcio_sbagliato(id: String, e: Dictionary) -> String:
 			return SBAGLIO_TOCCA_DRIBBLING
 		"scatto":
 			return SBAGLIO_TOCCA_SCATTO
+	return ""
+
+
+## lezione Colpo di testa: sponda al posto del tiro, tempo del fermatempo finito senza linea, pallone perso o fuori,
+## cross che non apre il fermatempo
+func _sbaglio_testa() -> String:
+	for e: Dictionary in m.events:
+		if e.type == "kick" and e.get("p") == st.get("mate") and (e.kind == "header" or e.kind == "volley") and e.get("sponda", false):
+			return SBAGLIO_TESTA_SPONDA
+	var hw = m.headWin
+	if hw != null and hw.lost:
+		return SBAGLIO_TESTA_TEMPO
+	if m.phase != "play":
+		return SBAGLIO_FUORI
+	if m.ball.owner != null and m.ball.owner.team == 1:
+		return SBAGLIO_PERSA
+	if hw == null and t > DOPO_CALCIO:
+		return SBAGLIO_TESTA_CROSS
 	return ""
 
 
@@ -451,6 +486,15 @@ func guida() -> Array:
 	if finished or card or done > 0.0 or li < 0:
 		return []
 	var tipo: String = lesson().get("guida", "")
+	if tipo == "testa": # nel fermatempo: dritta dalla testa di chi colpisce al palo lontano
+		if not m.headFor(0):
+			return []
+		var hp: R.Player = m.headWin.p
+		var px := -1.8 if hp.x >= 0.0 else 1.8
+		var out: Array = []
+		for i in GUIDA_PUNTI + 1:
+			out.append(Vector3(hp.x, hp.y, 0.0).lerp(Vector3(px, C.HL, 1.2), float(i) / GUIDA_PUNTI))
+		return out
 	var c: R.Player = st.get("c")
 	if tipo == "" or c == null or m.ball.owner != c:
 		return []
@@ -491,7 +535,7 @@ func punti_foco() -> Array:
 		if st.get(k_) is R.Player:
 			chi.append(st[k_])
 	match id:
-		"tiro", "tiro_giro":
+		"tiro", "tiro_giro", "testa":
 			porte.append(C.HL)
 		"recupera":
 			if m.ctrl[0] != null:
@@ -510,6 +554,42 @@ func punti_foco() -> Array:
 			out.append(Vector3(x, y, 0.0))
 			out.append(Vector3(x, y, C.GH))
 	return out
+
+
+## cross dalla fascia (destra, sinistra, destra) verso l'attaccante in area: il cross parte più avanti di lui, così
+## non è fuorigioco con la difesa lontana (come la prova --scena=testa_gol di gioco.gd)
+func _setup_testa(kk: int) -> Dictionary:
+	var lato: float = [1.0, -1.0, 1.0][kk]
+	var att: R.Player = m.players[9]
+	put(att, [1.0, -2.0, 3.0][kk], C.HL - [9.0, 10.0, 8.0][kk])
+	var cr: R.Player = m.players[10]
+	put(cr, lato * 24.0, C.HL - 7.0)
+	cr.fx = -lato
+	cr.fy = 0.0
+	# avversari lontani (portiere al suo posto): nessuno arriva sul pallone prima dell'attaccante
+	var n := 0
+	for p: R.Player in m.team(1):
+		if p.pos == "P":
+			put(p, 0.0, C.HL - 1.0)
+			continue
+		put(p, -26.0 + (n % 5) * 13.0, -10.0 - floorf(n / 5.0) * 3.0)
+		n += 1
+	var b: R.Ball = m.ball
+	b.owner = cr
+	b.last = cr
+	b.x = cr.x
+	b.y = cr.y
+	b.h = 0.0
+	b.shot = null
+	m.ctrl[0] = att
+	m.att = 0
+	m.kick(cr, {"type": "loft", "tx": att.x - lato * 1.5, "ty": att.y + 1.0})
+	return {"mate": att, "cross": cr}
+
+
+## colpo di testa in porta di chi aveva il fermatempo (la sponda è un errore, _sbaglio_testa)
+func _check_testa(e: Dictionary) -> bool:
+	return e.type == "kick" and e.get("p") == st.get("mate") and (e.kind == "header" or e.kind == "volley") 		and e.get("guidato", false) and not e.get("sponda", false)
 
 
 func _setup_recupera(kk: int) -> Dictionary:

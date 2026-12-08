@@ -4828,3 +4828,51 @@ msgstr "Close to the defenders' line, also involved in build-up."
 
 msgid "Viene incontro per un passaggio e aiuta in difesa."
 msgstr "Comes short for a pass and helps in defence."
+
+msgid "Prosegui"
+msgstr "Continue"
+
+msgid "Conferma tutto e prosegui"
+msgstr "Confirm all and continue"
+
+msgid "Premi GIOCA per la tua prima partita di campionato. Dopo la partita ti mostro i menu."
+msgstr "Press PLAY for your first league match. After the match I'll show you the menus."
+
+msgid "Tutto pronto! Premi GIOCA quando vuoi giocare la prossima partita."
+msgstr "All set! Press PLAY whenever you want to play the next match."
+
+msgid "Il pacchetto di benvenuto è gratis: premi «Apri» e scopri i tuoi primi giocatori!"
+msgstr "The welcome pack is free: press «Open» and discover your first players!"
+
+msgid "Questa è una carta. In alto a sinistra la valutazione (quanto è forte) e il ruolo; il colore dice la rarità: bronzo, argento, oro o fuoriclasse."
+msgstr "This is a card. Top left: the rating (how strong he is) and the role; the colour shows the rarity: bronze, silver, gold or superstar."
+
+msgid "Sotto il nome le sei statistiche: VEL velocità, TIR tiro, PAS passaggi, DRI dribbling, DIF difesa, FIS fisico. Il portiere ha POR al posto del tiro."
+msgstr "Under the name, the six stats: PAC pace, SHO shooting, PAS passing, DRI dribbling, DEF defending, PHY physical. Goalkeepers have GK instead of shooting."
+
+msgid "Premi «Statistiche» per vederle tutte nel dettaglio."
+msgstr "Press «Stats» to see all of them in detail."
+
+msgid "Ogni statistica grande è la media di quelle piccole sotto: verde = forte, giallo = nella media, rosso = debole."
+msgstr "Each big stat is the average of the small ones below it: green = strong, yellow = average, red = weak."
+
+msgid "«Tieni» mette il giocatore nella tua rosa. Se lo trovi doppio, «Potenzia» lo rende più forte."
+msgstr "«Keep» puts the player in your squad. If you find a duplicate, «Upgrade» makes him stronger."
+
+msgid "«Scarta» lo cambia in crediti: più è forte, più crediti ti dà."
+msgstr "«Discard» turns him into credits: the stronger he is, the more credits you get."
+
+msgid "Premi «Tieni tutti» per prenderli tutti."
+msgstr "Press «Keep all» to take them all."
+
+msgid "Il tempo si ferma: linea dal giocatore cerchiato <b>dentro la porta</b>."
+msgstr "Time stops: draw a line from the circled player <b>into the goal</b>."
+
+msgid "Quando un compagno crossa e il pallone arriva alto a un tuo attaccante vicino alla porta, il tempo <b>si ferma per 4 secondi</b> e compare il cerchio viola <b>Di testa!</b>. <b>Disegna una linea dal giocatore cerchiato dentro la porta</b>: quando arriva il pallone colpisce di testa lì. Una linea verso un compagno è una sponda; se il tempo finisce senza linea il pallone è perso."
+msgstr "When a teammate crosses and the ball comes high to one of your strikers near the goal, time <b>stops for 4 seconds</b> and the purple <b>Header!</b> circle appears. <b>Draw a line from the circled player into the goal</b>: when the ball arrives he heads it there. A line to a teammate is a knock-down; if time runs out without a line, the ball is lost."
+
+msgid "Riprova: <b>disegna la linea</b> dal giocatore alla porta prima che finisca il tempo."
+msgstr "Try again: <b>draw the line</b> from the player to the goal before time runs out."
+
+msgid "Riprova: il cross non è arrivato in testa."
+msgstr "Try again: the cross didn't reach his head."

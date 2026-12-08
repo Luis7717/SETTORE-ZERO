@@ -4827,3 +4827,51 @@ msgstr "수비 라인 근처에 서며 빌드업에도 관여한다."
 
 msgid "Viene incontro per un passaggio e aiuta in difesa."
 msgstr "내려와 패스를 받고 수비도 돕는다."
+
+msgid "Prosegui"
+msgstr "계속"
+
+msgid "Conferma tutto e prosegui"
+msgstr "모두 확인하고 계속"
+
+msgid "Premi GIOCA per la tua prima partita di campionato. Dopo la partita ti mostro i menu."
+msgstr "'플레이'를 눌러 첫 리그 경기를 시작하세요. 경기가 끝나면 메뉴를 안내할게요."
+
+msgid "Tutto pronto! Premi GIOCA quando vuoi giocare la prossima partita."
+msgstr "준비 완료! 다음 경기를 하고 싶을 때 '플레이'를 누르세요."
+
+msgid "Il pacchetto di benvenuto è gratis: premi «Apri» e scopri i tuoi primi giocatori!"
+msgstr "웰컴 팩은 무료예요. '열기'를 눌러 첫 선수들을 만나 보세요!"
+
+msgid "Questa è una carta. In alto a sinistra la valutazione (quanto è forte) e il ruolo; il colore dice la rarità: bronzo, argento, oro o fuoriclasse."
+msgstr "이것이 카드예요. 왼쪽 위는 능력치(얼마나 강한지)와 포지션이고, 색깔은 희귀도를 나타내요: 브론즈, 실버, 골드, 슈퍼스타."
+
+msgid "Sotto il nome le sei statistiche: VEL velocità, TIR tiro, PAS passaggi, DRI dribbling, DIF difesa, FIS fisico. Il portiere ha POR al posto del tiro."
+msgstr "이름 아래는 여섯 가지 능력치예요: 속도, 슈팅, 패스, 드리블, 수비, 피지컬. 골키퍼는 슈팅 대신 GK 능력치가 있어요."
+
+msgid "Premi «Statistiche» per vederle tutte nel dettaglio."
+msgstr "'능력치'를 눌러 자세히 모두 확인하세요."
+
+msgid "Ogni statistica grande è la media di quelle piccole sotto: verde = forte, giallo = nella media, rosso = debole."
+msgstr "큰 능력치는 아래 작은 능력치들의 평균이에요: 초록 = 강함, 노랑 = 보통, 빨강 = 약함."
+
+msgid "«Tieni» mette il giocatore nella tua rosa. Se lo trovi doppio, «Potenzia» lo rende più forte."
+msgstr "'보유'를 누르면 선수가 스쿼드에 들어와요. 중복이면 '강화'로 더 강해져요."
+
+msgid "«Scarta» lo cambia in crediti: più è forte, più crediti ti dà."
+msgstr "'방출'하면 크레딧으로 바뀌어요. 강할수록 크레딧을 더 많이 받아요."
+
+msgid "Premi «Tieni tutti» per prenderli tutti."
+msgstr "'모두 보유'를 눌러 전부 데려오세요."
+
+msgid "Il tempo si ferma: linea dal giocatore cerchiato <b>dentro la porta</b>."
+msgstr "시간이 멈춰요: 원 안의 선수에서 <b>골대 안으로</b> 선을 그리세요."
+
+msgid "Quando un compagno crossa e il pallone arriva alto a un tuo attaccante vicino alla porta, il tempo <b>si ferma per 4 secondi</b> e compare il cerchio viola <b>Di testa!</b>. <b>Disegna una linea dal giocatore cerchiato dentro la porta</b>: quando arriva il pallone colpisce di testa lì. Una linea verso un compagno è una sponda; se il tempo finisce senza linea il pallone è perso."
+msgstr "동료가 크로스를 올려 골대 근처의 공격수에게 높은 공이 오면, 시간이 <b>4초 동안 멈추고</b> 보라색 원 <b>헤더!</b>이 나타나요. <b>원 안의 선수에서 골대 안으로 선을 그리세요</b>: 공이 오면 그곳으로 헤딩해요. 동료에게 긋는 선은 떨궈 주는 패스이고, 선 없이 시간이 끝나면 공을 잃어요."
+
+msgid "Riprova: <b>disegna la linea</b> dal giocatore alla porta prima che finisca il tempo."
+msgstr "다시 해 보세요: 시간이 끝나기 전에 선수에서 골대로 <b>선을 그리세요</b>."
+
+msgid "Riprova: il cross non è arrivato in testa."
+msgstr "다시 해 보세요: 크로스가 머리까지 오지 않았어요."

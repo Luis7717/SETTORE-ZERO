@@ -3,6 +3,7 @@
 # "Prova (3 volte)" sulla scheda. Usa gli aiuti di bot_dito.gd (linee disegnate nel tempo di più fotogrammi).
 #   Passaggio rasoterra / a effetto: linea dritta / curva dal pallone al compagno
 #   Tiro rasoterra / a giro: linea dritta / curva dal pallone dentro la porta
+#   Colpo di testa: nel fermatempo linea da chi colpisce dentro la porta
 #   Recupera palla: linea dal proprio giocatore al portatore · Dribbling: aspetta il duello (il difensore viene incontro), poi il tasto
 #   Scatto: con l'avversario alle spalle si apre la fuga, poi il tasto
 #   Portiere: linea dal portiere al punto della porta dove arriva il tiro
@@ -50,6 +51,11 @@ func _decidi(g, now: int) -> void:
 					_segui_guida(g, now, a, gd, "tiro", gd[-1] if not gd.is_empty() else null)
 				else:
 					_linea(g, now, a, z, "tiro", porta)
+		"Colpo di testa": # fermatempo aperto: linea dalla testa di chi colpisce dentro la porta
+			if m.headFor(0):
+				var hp: R.Player = m.headWin.p
+				var porta := Vector3(-1.5 if hp.x >= 0.0 else 1.5, C.HL, PORTA_H)
+				_linea(g, now, _sch(g, hp.x, hp.y, 1.0), _sch(g, porta.x, porta.y, porta.z), "tiro", porta)
 		"Recupera palla":
 			if c != null and b.owner != null and b.owner.team == 1 and m.runOf(c) == null:
 				_linea(g, now, _sch(g, c.x, c.y, 0.9), _sch(g, b.x, b.y, 0.0), "difesa")

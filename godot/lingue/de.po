@@ -1044,7 +1044,7 @@ msgid "Colpo di testa"
 msgstr "Kopfball"
 
 msgid "Colpo di testa!"
-msgstr "Kopfball!"
+msgstr "Per Kopf!"
 
 msgid "Come i capelli"
 msgstr "Wie die Haare"
@@ -4828,3 +4828,51 @@ msgstr "Nahe der Abwehrlinie, auch am Aufbau beteiligt."
 
 msgid "Viene incontro per un passaggio e aiuta in difesa."
 msgstr "Kommt entgegen und hilft hinten."
+
+msgid "Prosegui"
+msgstr "Weiter"
+
+msgid "Conferma tutto e prosegui"
+msgstr "Alles bestätigen und weiter"
+
+msgid "Premi GIOCA per la tua prima partita di campionato. Dopo la partita ti mostro i menu."
+msgstr "Drücke SPIELEN für dein erstes Ligaspiel. Nach dem Spiel zeige ich dir die Menüs."
+
+msgid "Tutto pronto! Premi GIOCA quando vuoi giocare la prossima partita."
+msgstr "Alles bereit! Drücke SPIELEN, wenn du das nächste Spiel spielen willst."
+
+msgid "Il pacchetto di benvenuto è gratis: premi «Apri» e scopri i tuoi primi giocatori!"
+msgstr "Das Willkommenspaket ist gratis: Drücke „Öffnen“ und entdecke deine ersten Spieler!"
+
+msgid "Questa è una carta. In alto a sinistra la valutazione (quanto è forte) e il ruolo; il colore dice la rarità: bronzo, argento, oro o fuoriclasse."
+msgstr "Das ist eine Karte. Oben links die Wertung (wie stark er ist) und die Position; die Farbe zeigt die Seltenheit: Bronze, Silber, Gold oder Superstar."
+
+msgid "Sotto il nome le sei statistiche: VEL velocità, TIR tiro, PAS passaggi, DRI dribbling, DIF difesa, FIS fisico. Il portiere ha POR al posto del tiro."
+msgstr "Unter dem Namen die sechs Werte: TEM Tempo, SCH Schuss, PAS Passen, DRI Dribbling, DEF Defensive, PHY Physis. Der Torwart hat TW statt Schuss."
+
+msgid "Premi «Statistiche» per vederle tutte nel dettaglio."
+msgstr "Drücke „Statistiken“, um alle im Detail zu sehen."
+
+msgid "Ogni statistica grande è la media di quelle piccole sotto: verde = forte, giallo = nella media, rosso = debole."
+msgstr "Jeder große Wert ist der Durchschnitt der kleinen darunter: grün = stark, gelb = mittel, rot = schwach."
+
+msgid "«Tieni» mette il giocatore nella tua rosa. Se lo trovi doppio, «Potenzia» lo rende più forte."
+msgstr "„Behalten“ holt den Spieler in deinen Kader. Findest du ihn doppelt, macht „Verbessern“ ihn stärker."
+
+msgid "«Scarta» lo cambia in crediti: più è forte, più crediti ti dà."
+msgstr "„Abgeben“ tauscht ihn gegen Credits: Je stärker er ist, desto mehr Credits bekommst du."
+
+msgid "Premi «Tieni tutti» per prenderli tutti."
+msgstr "Drücke „Alle behalten“, um alle zu nehmen."
+
+msgid "Il tempo si ferma: linea dal giocatore cerchiato <b>dentro la porta</b>."
+msgstr "Die Zeit bleibt stehen: Linie vom eingekreisten Spieler <b>ins Tor</b>."
+
+msgid "Quando un compagno crossa e il pallone arriva alto a un tuo attaccante vicino alla porta, il tempo <b>si ferma per 4 secondi</b> e compare il cerchio viola <b>Di testa!</b>. <b>Disegna una linea dal giocatore cerchiato dentro la porta</b>: quando arriva il pallone colpisce di testa lì. Una linea verso un compagno è una sponda; se il tempo finisce senza linea il pallone è perso."
+msgstr "Wenn ein Mitspieler flankt und der Ball hoch zu einem deiner Stürmer nahe dem Tor kommt, <b>bleibt die Zeit 4 Sekunden stehen</b> und der lila Kreis <b>Per Kopf!</b> erscheint. <b>Zieh eine Linie vom eingekreisten Spieler ins Tor</b>: Wenn der Ball kommt, köpft er dorthin. Eine Linie zu einem Mitspieler ist eine Ablage; läuft die Zeit ohne Linie ab, ist der Ball verloren."
+
+msgid "Riprova: <b>disegna la linea</b> dal giocatore alla porta prima che finisca il tempo."
+msgstr "Nochmal: <b>Zieh die Linie</b> vom Spieler zum Tor, bevor die Zeit abläuft."
+
+msgid "Riprova: il cross non è arrivato in testa."
+msgstr "Nochmal: Die Flanke kam nicht auf den Kopf."

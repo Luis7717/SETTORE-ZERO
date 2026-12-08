@@ -1,5 +1,6 @@
 # Linee a terra della vista (porting di makeRibbon/fillRibbon di src/props.js e di setPath/showRuns/setPreview di
-# src/render.js): la linea che il dito sta disegnando (nastro bianco con la freccia; giallo col mirino nel tiro),
+# src/render.js): la linea che il dito sta disegnando (nastro giallo con la freccia nel passaggio, bianco nelle
+# linee di difesa; giallo col mirino nel tiro),
 # l'anello verde sul compagno che riceve, le linee di difesa/corsa già assegnate (azzurre, resta il tratto da fare;
 # viola provate il 2026-12-03 e tolte il 2026-12-04, Luis: "il viola stona un pochino, rimetterei l'azzurro"),
 # i puntini dell'anteprima del volo con la loro ombra e la linea rossa del fuorigioco.
@@ -14,6 +15,9 @@ const RUN_PTS := 64            # punti al massimo di una linea di difesa
 const RUN_COLOR := Color("#7dd3ff")    # puntini dell'anteprima del volo
 const DIF_COLOR := RUN_COLOR           # linee di difesa (pressing) assegnate: azzurre come prima
 const SHOT_COLOR := Color("#ffe14a")
+## passaggio mentre si disegna (Luis 2026-12-08, "vorrei le linee di passaggio gialle invece che bianche"): stesso
+## giallo del tiro; il tiro si distingue per il mirino in porta e la linea che sale
+const PASS_COLOR := SHOT_COLOR
 ## viola del logo per il colpo di testa (Luis 2026-12-04, "non voglio abbandonare l'idea... pensavo ai colpi di testa"):
 ## la linea disegnata nel fermatempo di testa e il cerchio "Di testa!"/"Respingi!" (cerchio_testa.gd TESTA_COLORE)
 const TESTA_COLOR := Color("#b84dff")
@@ -178,7 +182,7 @@ func mostra_linea(points: PackedVector2Array, kind: String, end_h: float, recv: 
 	_path_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	_nastro(_path_mesh, pts, n, func(i: int, nn: int) -> float: return (0.3 + 0.16 * (float(i) / nn)) * minf(1.0, 0.4 + i * 0.2), 0.0 if shot else 1.5)
 	_path_mesh.surface_end()
-	_path_mat.albedo_color = Color(TESTA_COLOR, 0.95) if testa else (Color(SHOT_COLOR, 0.95) if shot else Color(1, 1, 1, 0.95))
+	_path_mat.albedo_color = Color(TESTA_COLOR, 0.95) if testa else (Color(SHOT_COLOR, 0.95) if shot else (Color(PASS_COLOR, 0.95) if kind == "pass" else Color(1, 1, 1, 0.95)))
 	_path_mi.visible = true
 	_target.visible = shot
 	if shot:

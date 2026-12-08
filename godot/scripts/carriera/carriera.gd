@@ -794,9 +794,13 @@ const PREMIO_SUO_RUOLO := 0.5 # punti in più nel proprio ruolo, solo per spareg
 
 func _punti_posto(p: Dictionary, posto: String) -> float:
 	var o := float(overallAs(p, posto))
+	# la formazione automatica guarda quanto rende davvero nel posto (pesi del ruolo del posto), anche se in seconda
+	# scelta la valutazione mostrata è quella del suo ruolo (Ruoli.overall_come, Luis 2026-12-08)
+	if ruoli and Ruoli.valido(p.get("ruolo")) and posto.length() > 1 and posto != str(p.ruolo):
+		o = Ruoli.valuta(p, posto) * Ruoli.fattore(p, posto, 0.55) - Ruoli.meno(p, posto)
 	if ruoli and Ruoli.vietato(p, posto):
 		o -= PENALE_VIETATO
-	# a pari valutazione prima chi ha quel ruolo (dal 2026-12-06 la seconda scelta vale il 100%)
+	# a pari valutazione prima chi ha quel ruolo
 	if ruoli and str(p.get("ruolo", "")) == posto:
 		o += PREMIO_SUO_RUOLO
 	return o

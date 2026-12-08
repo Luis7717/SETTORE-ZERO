@@ -20,11 +20,14 @@ func test_salvataggio_vecchio_senza_guida_parte_dalla_prima_voce() -> bool:
 	return done()
 
 
-func test_casa_una_voce_alla_volta_e_gioca_per_ultima() -> bool:
+# Luis 2026-12-08: "prima dei menu fai fare la prima partita (tutorial Gioca), poi tutti gli altri alla fine del match"
+func test_casa_prima_gioca_poi_i_menu_una_voce_alla_volta() -> bool:
 	var s := {}
-	eq(Guida.HUB[0][0], "rosa", "si comincia dalla Rosa")
-	eq(Guida.HUB[-1][0], "gioca", "si finisce con GIOCA")
-	check(bool(Guida.HUB[-1][2]), "GIOCA va toccato")
+	eq(Guida.HUB[0][0], "gioca", "si comincia con GIOCA: la prima partita")
+	check(bool(Guida.HUB[0][2]), "GIOCA va toccato")
+	eq(Guida.HUB[1][0], "rosa", "al ritorno dalla partita la Rosa")
+	eq(Guida.HUB[-1][0], "gioca", "si finisce ricordando GIOCA")
+	check(not bool(Guida.HUB[-1][2]), "l'ultima solo da leggere")
 	for i in Guida.HUB.size():
 		eq(Guida.voce_hub(s), i, "voce %d" % i)
 		Guida.avanza_hub(s)
@@ -98,4 +101,19 @@ func test_scritta_in_basso_se_il_bersaglio_sta_in_alto() -> bool:
 	check(not Velo.scegli_in_basso(Rect2(16, 500, 120, 60), sopra, sotto, area), "bersaglio in basso: in alto")
 	check(not Velo.scegli_in_basso(Rect2(16, 700, 120, 60), sopra, sotto, area), "bersaglio sotto la scritta in basso: in alto")
 	check(not Velo.scegli_in_basso(Rect2(0, 0, 390, 844), sopra, sotto, area), "bersaglio grande quanto lo schermo: dove copre uguale, in alto")
+	return done()
+
+
+# Pacchetti col benvenuto: si apre davvero il pacchetto gratis (passo da toccare), poi carte, statistiche, Tieni tutti
+func test_passi_del_benvenuto() -> bool:
+	var chiavi: Array = Guida.PASSI_BENVENUTO.map(func(x: Array) -> String: return x[0])
+	for k: String in ["apri", "carta", "statistiche", "stat_gruppo", "tieni", "scarta", "tieni_tutti"]:
+		check(k in chiavi, "spiega %s" % k)
+	var da_toccare: Array = Guida.PASSI_BENVENUTO.filter(func(x: Array) -> bool: return x.size() > 2 and x[2]).map(func(x: Array) -> String: return x[0])
+	eq(da_toccare, ["apri", "statistiche", "tieni_tutti"], "da toccare: Apri, Statistiche, Tieni tutti")
+	check(chiavi.find("apri") < chiavi.find("carta"), "prima si apre, poi le carte")
+	var s := {}
+	eq(Guida.passi(s, "pacchetti", Guida.PASSI_BENVENUTO).size(), Guida.PASSI_BENVENUTO.size() + 1, "con ‹ in fondo")
+	Guida.segna_vista(s, "pacchetti")
+	eq(Guida.passi(s, "pacchetti", Guida.PASSI_BENVENUTO).size(), 0, "vista: non torna")
 	return done()
