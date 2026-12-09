@@ -6,6 +6,11 @@
 # Cori cantati (2026-11-22, `cori.wav`, sintetizzato da tools/genera_cori.gd): un secondo sottofondo in loop, piano
 # durante il gioco, più forte vicino alle porte, durante i cori, dopo un'occasione (parata, palo) e dopo un gol.
 # Va sul bus principale come gli altri suoni: con l'audio spento nelle impostazioni è muto anche lui.
+# Partite diverse (Luis 2026-12-09, "aumenta i tipi di cori e sfondi sonori alle partite così che siano differenti
+# da una all'altra"): sei cori (CORI_FILE, generati da tools/genera_cori.gd); scegli(seme) prende per la partita un
+# gruppo di CORI_PER_PARTITA (uno in più nel derby), uno stadio più o meno pieno (PIENO), un timbro del pubblico
+# (FOLLA_PITCH) e cori più o meno frequenti (OGNI_K). A ogni coro il canto passa al prossimo del gruppo con una
+# dissolvenza di CORI_CAMBIO secondi (due lettori).
 extends Node
 
 const CARTELLA := "res://assets/audio/"
@@ -31,6 +36,12 @@ const CORI_OCCASIONE_DURA := 3.0 # ... per tanti secondi (scende piano)
 const CORI_GOL := 0.4            # dopo un gol tutto lo stadio canta ...
 const CORI_GOL_DURA := 8.0       # ... per tanti secondi
 const CORI_TAU := 0.8            # s: i cori salgono e scendono piano
+const CORI_FILE := ["cori.wav", "cori_2.wav", "cori_3.wav", "cori_4.wav", "cori_5.wav", "cori_6.wav"]
+const CORI_PER_PARTITA := 3
+const CORI_CAMBIO := 2.5         # s di dissolvenza da un coro al prossimo
+const PIENO := Vector2(0.75, 1.25)       # stadio mezzo vuoto .. pieno: × il livello del pubblico e dei cori
+const FOLLA_PITCH := Vector2(0.9, 1.1)   # timbro del pubblico (più cupo o più chiaro)
+const OGNI_K := Vector2(0.7, 1.35)       # × il tempo tra un coro e l'altro
 const VOCI := 6                  # suoni brevi che possono suonare insieme
 const DB_MAX := 12.0
 
@@ -50,6 +61,14 @@ var _cori_liv := 0.0
 var _eccitazione := 0.0
 var _occasione_t := 0.0          # s che restano dello slancio dopo un'occasione
 var _cori_gol_t := 0.0           # s che restano dei cori dopo un gol
+var _cori_flussi: Array = []     # i cori caricati (AudioStream), nell'ordine di CORI_FILE
+var _gruppo: Array = []          # indici dei cori di questa partita, nell'ordine in cui si cantano
+var _gruppo_i := 0
+var _cori_b: AudioStreamPlayer   # secondo lettore per la dissolvenza
+var _dissolvi := 1.0             # 0 = si sente _cori_b, 1 = _cori (va verso il lettore attivo)
+var _attivo_a := true
+var _pieno := 1.0
+var _ogni_k := 1.0
 
 
 func _ready() -> void:
@@ -61,8 +80,11 @@ func _ready() -> void:
 		var percorso := CARTELLA + id + ".mp3"
 		if ResourceLoader.exists(percorso):
 			_flussi[id] = load(percorso)
-	if ResourceLoader.exists(CARTELLA + "cori.wav"):
-		_flussi["cori"] = load(CARTELLA + "cori.wav")
+	for f: String in CORI_FILE:
+		if ResourceLoader.exists(CARTELLA + f):
+			_cori_flussi.append(_in_loop(load(CARTELLA + f)))
+	if not _cori_flussi.is_empty():
+		_flussi["cori"] = _cori_flussi[0]
 	_flussi["post"] = _tono_palo()
 	for i in VOCI:
 		var v := AudioStreamPlayer.new()
@@ -80,17 +102,75 @@ func _ready() -> void:
 			_folla.play()
 	_cori = AudioStreamPlayer.new()
 	add_child(_cori)
+	_cori_b = AudioStreamPlayer.new()
+	add_child(_cori_b)
+	_gruppo = range(_cori_flussi.size())
 	if _flussi.has("cori"):
-		var c: AudioStream = (_flussi["cori"] as AudioStream).duplicate()
-		if c is AudioStreamWAV:   # si ripete anche se l'importazione perdesse il loop
-			var w := c as AudioStreamWAV
-			w.loop_mode = AudioStreamWAV.LOOP_FORWARD
-			w.loop_begin = 0
-			w.loop_end = int(round(w.get_length() * w.mix_rate)) - 1
-		_cori.stream = c
+		_cori.stream = _flussi["cori"]
 		_cori.volume_db = -80.0
 		if acceso:
 			_cori.play()
+
+
+# copia del coro che si ripete anche se l'importazione perdesse il loop
+static func _in_loop(c: AudioStream) -> AudioStream:
+	var d: AudioStream = c.duplicate()
+	if d is AudioStreamWAV:
+		var w := d as AudioStreamWAV
+		w.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		w.loop_begin = 0
+		w.loop_end = int(round(w.get_length() * w.mix_rate)) - 1
+	return d
+
+
+## la partita: gruppo di cori, stadio più o meno pieno, timbro del pubblico, frequenza dei cori (col seme della
+## partita: stessa partita, stessi suoni). Ritorna la scelta (per le prove)
+func scegli(seme: int) -> Dictionary:
+	var sc := scelta(seme, _cori_flussi.size(), derby)
+	_gruppo = sc.gruppo
+	_gruppo_i = 0
+	_pieno = sc.pieno
+	_ogni_k = sc.ogni_k
+	_rng.seed = seme
+	_prossimo_coro = _rng.randf_range(6.0, 16.0)
+	if _folla != null:
+		_folla.pitch_scale = sc.pitch
+	if not _gruppo.is_empty() and _cori != null:
+		_cori.stream = _cori_flussi[_gruppo[0]]
+		_cori_b.stop()
+		_attivo_a = true
+		_dissolvi = 1.0
+		if acceso:
+			_cori.play()
+	return sc
+
+
+## scelta pura (senza suoni): {gruppo: indici dei cori, pieno, pitch, ogni_k}
+static func scelta(seme: int, n_cori: int, derby_on: bool) -> Dictionary:
+	var r := RandomNumberGenerator.new()
+	r.seed = seme * 7 + 3
+	var tutti: Array = range(n_cori)
+	for i in range(tutti.size() - 1, 0, -1):
+		var j := r.randi_range(0, i)
+		var x: int = tutti[i]
+		tutti[i] = tutti[j]
+		tutti[j] = x
+	var quanti := mini(n_cori, CORI_PER_PARTITA + (1 if derby_on else 0))
+	return {"gruppo": tutti.slice(0, quanti), "pieno": r.randf_range(PIENO.x, PIENO.y) if not derby_on else PIENO.y,
+		"pitch": r.randf_range(FOLLA_PITCH.x, FOLLA_PITCH.y), "ogni_k": r.randf_range(OGNI_K.x, OGNI_K.y)}
+
+
+# coro nuovo: il canto passa al prossimo del gruppo, con la dissolvenza
+func _prossimo_canto() -> void:
+	if _gruppo.size() < 2 or _cori == null:
+		return
+	_gruppo_i = (_gruppo_i + 1) % _gruppo.size()
+	var nuovo: AudioStreamPlayer = _cori_b if _attivo_a else _cori
+	nuovo.stream = _cori_flussi[_gruppo[_gruppo_i]]
+	nuovo.volume_db = -80.0
+	if acceso:
+		nuovo.play()
+	_attivo_a = not _attivo_a
 
 
 func _process(delta: float) -> void:
@@ -101,13 +181,20 @@ func _process(delta: float) -> void:
 	var meta := FOLLA_GOL if _gol_t > 0.0 else _folla_meta + coro
 	_folla_liv += (meta - _folla_liv) * (1.0 - exp(-delta / tau))
 	if _folla.stream != null:
-		_folla.volume_db = _db(_folla_liv * CROWD_SAMPLE_GAIN if acceso else 0.0)
+		_folla.volume_db = _db(_folla_liv * CROWD_SAMPLE_GAIN * _pieno if acceso else 0.0)
 	_occasione_t = maxf(0.0, _occasione_t - delta)
 	_cori_gol_t = maxf(0.0, _cori_gol_t - delta)
 	var cori_meta := livello_cori(_folla_meta, _eccitazione, coro, _occasione_t, _cori_gol_t, derby)
 	_cori_liv += (cori_meta - _cori_liv) * (1.0 - exp(-delta / CORI_TAU))
+	_dissolvi = move_toward(_dissolvi, 1.0 if _attivo_a else 0.0, delta / CORI_CAMBIO)
 	if _cori.stream != null:
-		_cori.volume_db = _db(_cori_liv if acceso else 0.0)
+		_cori.volume_db = _db(_cori_liv * _pieno * sqrt(_dissolvi) if acceso else 0.0)
+	if _cori_b.stream != null:
+		_cori_b.volume_db = _db(_cori_liv * _pieno * sqrt(1.0 - _dissolvi) if acceso else 0.0)
+		if _dissolvi >= 1.0 and _cori_b.playing:
+			_cori_b.stop()
+	if _dissolvi <= 0.0 and _cori.playing:
+		_cori.stop()
 
 
 # a fine scena (o all'uscita) si fermano tutti i suoni: un suono che sta ancora suonando resterebbe in memoria
@@ -122,9 +209,10 @@ func ferma() -> void:
 	if _folla != null:
 		_folla.stop()
 		_folla.stream = null
-	if _cori != null:
-		_cori.stop()
-		_cori.stream = null
+	for c: AudioStreamPlayer in [_cori, _cori_b]:
+		if c != null:
+			c.stop()
+			c.stream = null
 
 
 ## livello del pubblico (0 = zitto); eccitazione 0..1 = pallone vicino a una porta
@@ -141,8 +229,9 @@ func _coro(delta: float) -> float:
 	_prossimo_coro -= delta
 	if _prossimo_coro <= 0.0:
 		var ogni := CORO_OGNI_DERBY if derby else CORO_OGNI
-		_prossimo_coro = _rng.randf_range(ogni.x, ogni.y)
+		_prossimo_coro = _rng.randf_range(ogni.x, ogni.y) * _ogni_k
 		_coro_t = CORO_DURATA
+		_prossimo_canto()
 	if _coro_t <= 0.0:
 		return 0.0
 	_coro_t -= delta

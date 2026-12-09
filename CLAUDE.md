@@ -594,6 +594,14 @@
   sempre il più vicino, spesso uno già saltato che lo rincorreva da dietro. Misura col portatore che va da solo:
   pressatore alle spalle a centrocampo dal 41% al 17% delle volte, nella nostra metà dal 51% al 34%
   (`-s res://tools/misura_pressing.gd -- --partite=4 [--senza-dito]`); test `tests/test_pressing_cpu.gd`.
+- **Tiri da lontano della CPU** (Luis 2026-12-09, "l'avversario tira spesso da lontano al posto di cercare di
+  avvicinarsi, soprattutto dalle zone centrali", con `rifiniture`, `_lontanoK` in `sim/ai.gd`): oltre `LONG_DA` 20 m
+  dalla porta, con campo libero davanti (nessuno entro `LONG_FREE_M` 7 m nel cono verso la porta) la voglia di tirare
+  ×`LONG_FREE_K` 0,15 (avanza); e se provare il tiro da fuori si decide una volta per pallone ricevuto (`lontanoDa` =
+  `presaT`, `LONG_TRY` 12% + `LONG_TRY_LON` per punto di `lon` sopra 60; chi non lo prova ×`LONG_NO_K`): prima la
+  scelta si rifaceva ogni ~0,4 s e da 22-28 m al centro tirava quasi sempre. Misura (12 partite col dito finto,
+  `-s res://tools/misura_tiri_cpu.gd -- --partite=12 [--righe]`): tiri da 22-28 m da ~4,7 a 0,7 a partita, dentro
+  16 m da 9 a 14. Test `tests/test_tiri_lontani_cpu.gd`.
 - **Cervello dei compagni senza palla** (Luis 2026-12-03, "mi corre incontro o taglia dalla parte sbagliata. Manca
   il cervello", `godot/sim/cervello.gd`, tra `ai.gd` e `attacco.gd`, opzione `"cervello": true` del Match messa dal
   gioco tranne lezioni e prove di tiro; spenta = motore identico, confronti col JS intatti): col pallone di un compagno
@@ -942,6 +950,14 @@
   loro (`_crea_foco` in `gioco.gd`), quindi riquadro, linea guida e tasti restano nitidi. Nella lezione Recupera palla il
   difensore parte a 6 m (linea di difesa più corta, sotto).
 - Allenamento libero (tiri/punizioni/rigori a punti, record nel campo `prove` del salvataggio): `scripts/partita/prove_tiro*.gd`, menu `scripts/menu/allenamento_libero.gd`, prova `-- --prove=tiri --bot`.
+- **Cori diversi da partita a partita** (Luis 2026-12-09, "aumenta i tipi di cori e sfondi sonori alle partite così
+  che siano differenti da una all'altra"): sei cori sintetizzati da noi (`tools/cori_sintesi.gd` `TIPI`: classico,
+  olè, battimani con "hey!", tamburi, inno lento, saltello; melodie originali, vocali o/a/e, battimani, tamburo della
+  curva, grida), file `assets/audio/cori.wav` (identico a prima) e `cori_2..6.wav` da `tools/genera_cori.gd`. In
+  partita `AudioPartita.scegli(seme)` (in `gioco.gd`, dopo il derby): gruppo di `CORI_PER_PARTITA` 3 cori (4 nel
+  derby) cantati a turno, a ogni coro il prossimo con dissolvenza `CORI_CAMBIO` 2,5 s (due lettori); stadio più o
+  meno pieno (`PIENO` ×0,75-1,25 su pubblico e cori, pieno nel derby), timbro del pubblico (`FOLLA_PITCH` 0,9-1,1),
+  cori più o meno frequenti (`OGNI_K`). Stessa partita = stessi suoni. Test `tests/test_cori_partita.gd`.
 - Meteo e ora della partita: `scripts/partita/meteo.gd` (prove: `--meteo=sereno|nuvoloso|pioggia|neve`, `--ora=giorno|tramonto|notte`).
 - **Maniche lunghe d'inverno** (Luis 2026-12-03): nelle giornate d'inverno del campionato (`Meteo.inverno`: la fascia
   in mezzo, `PROB_INVERNO`) e con la neve (anche in amichevole) tutti giocano con le maniche lunghe, anche chi ha
@@ -1089,6 +1105,12 @@
   Luis 2026-12-02 ("deve cancellare tutto quello che si è giocato... come fare nuova carriera", "in pratica salto il
   tutorial"): rosa, crediti, pacchetti, obiettivi, storia e record da zero, statistiche del campione da capo, poi
   dritti all'hub senza tutorial (`tutDone` vero). Test `test_ricomincia_da_capo` in `tests/test_champions.gd`.
+- **Livelli delle divisioni** (Luis 2026-12-09, "nella seconda divisione aumenta il livello delle squadre verso una
+  media di 70-75, per la prima 80-85, per la champions 90-95"): forza delle squadre del computer `DIV_LVL_GODOT`
+  Prima 80-85, Seconda 70-75, Terza 50-60 come prima (`Carriera.divLvl`; `livelliGodot` false solo nei confronti col
+  JS = `DIV_LVL` del web 70-82 / 60-70 / 50-60); squadre inedite della Champions `OSPITI_LVL` 90-95 (prima 84-90).
+  Salvataggi vecchi rialzati una volta (`_rialza_livelli` in `novita()`, chiave nuova `s.livelliDiv`: ogni squadra
+  tiene il suo posto nella fascia, anche le inedite della Champions in corso). Test `tests/test_livelli_divisioni.gd`.
 - **20 squadre per divisione** (Luis 2026-12-01): `Carriera.nSquadre` 20 (10 solo nei confronti col JS,
   `test_carriera.gd`), 38 giornate (`giornate()`; `ROUNDS` 18 resta per il web), 3 promosse e 3 retrocesse
   (`promossi(n)`), obiettivi della dirigenza in scala (`Dirigenza.tipo_per/posto_per`), premi in scala. I

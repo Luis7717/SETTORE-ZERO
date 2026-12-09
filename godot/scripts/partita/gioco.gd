@@ -298,6 +298,7 @@ func _parti() -> void:
 	esultanza.finita.connect(_esultanza_finita)
 	audio.folla(FOLLA_BASE)
 	var derby := _segna_derby()
+	audio.scegli(_seme_partita) # cori, stadio pieno o mezzo, timbro del pubblico: diversi da partita a partita
 	if tipo() == "allenamento":
 		_avvia_allenamento()
 	elif tipo() == "prove": # allenamento libero: tiri, punizioni, rigori a punti

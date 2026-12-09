@@ -45,7 +45,10 @@ const Champions := preload("res://scripts/carriera/champions.gd")
 
 const FORMATIONS := C.FORMATIONS
 const DIV_NAMES := ["Prima Divisione", "Seconda Divisione", "Terza Divisione"]
-const DIV_LVL := [[70, 82], [60, 70], [50, 60]]
+const DIV_LVL := [[70, 82], [60, 70], [50, 60]]     # forza delle squadre del computer come il web (confronti col JS)
+## forza nel gioco (Luis 2026-12-09: "nella seconda divisione aumenta il livello delle squadre verso una media di
+## 70-75, per la prima 80-85"); la Terza resta com'era. Scelta con livelliGodot (divLvl)
+const DIV_LVL_GODOT := [[80, 85], [70, 75], [50, 60]]
 const DIV_INCOME := [300, 140, 70]
 ## senza stipendi (Luis 2026-12-05: "togli il costo di stipendio dei giocatori, ribilancia i crediti delle partite"):
 ## incasso di una partita × questo per divisione (Prima, Seconda, Terza), così il netto a stagione resta quello di
@@ -125,6 +128,9 @@ var rosaInfinita := true
 ## stipendi a ogni partita (1,4% del valore della rosa) come il web: true solo nei confronti col JS (test_carriera.gd).
 ## Nel gioco niente stipendi e incassi più bassi (INCASSO_SENZA_STIPENDI)
 var stipendi := false
+## forza delle squadre del computer per divisione: DIV_LVL_GODOT (Luis 2026-12-09); false solo nei confronti col JS
+## (DIV_LVL del web). I salvataggi vecchi si rialzano una volta (s.livelliDiv, _rialza_livelli)
+var livelliGodot := true
 static var nomi_web := false   # true solo nei confronti col JS (test_carriera.gd): nomi delle liste corte del web
 ## ruoli della rosa nuova, nell'ordine in cui create() genera i giocatori di ogni gruppo (i primi due sono i più forti)
 ## punti tolti a un terzino su un'ala (o un'ala da terzino) nella formazione automatica: mai, se c'è un altro
@@ -450,8 +456,8 @@ func create(name: String, kit: int, seme: int = -1) -> void:
 			var id := "t%d" % k
 			var town: String = towns[k]
 			k += 1
-			var lo: int = DIV_LVL[d][0]
-			var hi: int = DIV_LVL[d][1]
+			var lo: int = divLvl(d)[0]
+			var hi: int = divLvl(d)[1]
 			var kk := int(floor(r.call() * KITS.size()))
 			var t := {"id": id}
 			t["name"] = String(pick(r, PRE)) + " " + town
@@ -1034,10 +1040,39 @@ func sostituisciConRiserva(r: Variant, chi: Variant) -> String:
 	return ""
 
 
+## forza [minima, massima] delle squadre del computer della divisione d
+func divLvl(d: int) -> Array:
+	return DIV_LVL_GODOT[d] if livelliGodot else DIV_LVL[d]
+
+
+## salvataggi di prima dei livelli nuovi (Luis 2026-12-09), una volta sola: le squadre di Prima e Seconda passano
+## dalla fascia del web a quella nuova tenendo il loro posto nella fascia (la più forte resta la più forte); anche
+## le squadre inedite della Champions in corso salgono alla forza nuova
+func _rialza_livelli() -> void:
+	if not livelliGodot or s.get("livelliDiv") == true or not s.get("divs") is Array or not s.get("teams") is Dictionary:
+		return
+	s["livelliDiv"] = true
+	for d in mini(2, (s.divs as Array).size()):
+		var v: Array = DIV_LVL[d]
+		var n: Array = DIV_LVL_GODOT[d]
+		for id: Variant in s.divs[d]:
+			if id == "me" or not s.teams.get(id) is Dictionary:
+				continue
+			var t: Dictionary = s.teams[id]
+			var f: float = clamp_((float(t.get("rating", v[0])) - v[0]) / float(v[1] - v[0]), 0.0, 1.0)
+			t["rating"] = maxi(int(t.get("rating", 0)), JS.jround(n[0] + f * (n[1] - n[0])))
+	var ch: Variant = s.get("champions")
+	if ch is Dictionary and ch.get("ospiti") is Dictionary:
+		for id: Variant in ch.ospiti:
+			var t: Dictionary = ch.ospiti[id]
+			var f: float = clamp_((float(t.get("rating", 84)) - 84.0) / 6.0, 0.0, 1.0)
+			t["rating"] = maxi(int(t.get("rating", 0)), JS.jround(90.0 + f * 5.0))
+
+
 # ---------------------------------------------------------------- mercato
 func refreshMarket(n: int) -> void:
 	var d := div()
-	var lvl: float = (DIV_LVL[d][0] + DIV_LVL[d][1]) / 2.0
+	var lvl: float = (divLvl(d)[0] + divLvl(d)[1]) / 2.0
 	var r := func() -> float: return rnd()
 	s.market = s.market.slice(mini(n, s.market.size()))
 	while s.market.size() < MARKET_SIZE:
@@ -1376,7 +1411,7 @@ func _allarga_divisioni() -> void:
 			k += 1
 			var town: String = citta.pop_front() if not citta.is_empty() else "Nuova %d" % k
 			var t := {"id": id, "name": String(pick(r, PRE)) + " " + town, "short": _sigla(town, "[^A-Za-z]", ""),
-				"kit": int(floor(r.call() * KITS.size())), "rating": JS.jround(DIV_LVL[d][0] + r.call() * (DIV_LVL[d][1] - DIV_LVL[d][0])),
+				"kit": int(floor(r.call() * KITS.size())), "rating": JS.jround(divLvl(d)[0] + r.call() * (divLvl(d)[1] - divLvl(d)[0])),
 				"seed": int(floor(r.call() * 1e9))}
 			s.teams[id] = t
 			s.divs[d].append(id)
@@ -1409,8 +1444,8 @@ func endSeason() -> Dictionary:
 				outcome = "up" if to < x else ("down" if to > x else ("champ" if x == 0 and i == 0 else "stay"))
 			else:
 				var tm: Dictionary = s.teams[t.id]
-				var lo: int = DIV_LVL[to][0]
-				var hi: int = DIV_LVL[to][1]
+				var lo: int = divLvl(to)[0]
+				var hi: int = divLvl(to)[1]
 				var spinta := 4 if to < x else (-4 if to > x else 0)
 				tm.rating = JS.jround(clamp_(tm.rating + (rnd() - 0.5) * 6 + spinta, lo - 2, hi + 2))
 	var bonus: int = DIV_INCOME[d] * 3 if outcome == "up" else (2000 if outcome == "champ" else 0)
@@ -1467,6 +1502,7 @@ func novita() -> void:
 		s["coppe"] = []
 	Pacchetti.prepara(s) # pacchetti di giocatori (Luis 2026-12-01): s.pacchetti con i valori predefiniti
 	Obiettivi.prepara(s) # obiettivi giornalieri e traguardi (Luis 2026-12-02): s.obiettivi con i valori predefiniti
+	_rialza_livelli()
 	if tempo1min and s.get("tempo1min") != true and s.get("settings") is Dictionary:
 		s.settings["half"] = TEMPO_UN_MINUTO
 		s["tempo1min"] = true

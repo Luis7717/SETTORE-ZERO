@@ -11,6 +11,14 @@ const BOX_SHOT := 16.0       # sotto questa distanza la posizione di tiro è sem
 const SHOT_BAR := 0.18       # soglia della qualità del tiro (più bassa = tira più spesso)
 const LONG_SHOT := 1.1       # peso della posizione per i tiri da fuori area
 const SHOT_BLOCKED := 0.65   # porta coperta da un difensore: si tira lo stesso, ma meno volentieri
+# Tiri da fuori area della CPU con rifiniture (Luis 2026-12-09: "tira spesso da lontano al posto di cercare di
+# avvicinarsi, soprattutto dalle zone centrali. Un tiro da lontano ogni tanto non è un problema")
+const LONG_DA := 20.0        # da quanti metri dalla porta vale (appena fuori area si tira come sempre)
+const LONG_FREE_M := 7.0     # nessun avversario entro tanto nel cono verso la porta = campo libero: si avanza (m)
+const LONG_FREE_K := 0.15    # ... e la voglia di tirare da fuori scende a tanto
+const LONG_TRY := 0.12       # per ogni pallone ricevuto, probabilità di essere uno che prova il tiro da fuori ...
+const LONG_TRY_LON := 0.01   # ... più tanto per punto di Tiri da lontano sopra 60 (meno sotto)
+const LONG_NO_K := 0.08      # chi non lo prova tira da fuori solo da posizione eccellente
 const THROUGH_BOX := 1.0     # preferenza per il filtrante che porta un compagno dentro l'area
 const PRESS_NEAR := 2.6      # avversario più vicino di così = portatore pressato (m)
 const PRESS_REACT := 3.4     # distanza dell'avversario che fa decidere in fretta il portatore (m)
@@ -243,6 +251,34 @@ func passOptions(p: R.Player, exempt: bool = false) -> Variant:
 	return best
 
 
+## tiro da fuori area della CPU (con rifiniture): campo libero davanti = meglio avanzare; e se provarlo si decide una
+## volta sola per pallone ricevuto (prima ogni 0,4 s un nuovo tentativo: da 22-28 m al centro tirava quasi sempre)
+func _lontanoK(p: R.Player, gy: float) -> float:
+	var k := 1.0
+	var gdx: float = -p.x
+	var gdy: float = gy - p.y
+	var gn: float = C.orf(C.hyp(gdx, gdy), 1.0)
+	var libero := true
+	for o: R.Player in players:
+		if o.team == p.team or o.off or o.pos == "P":
+			continue
+		var dx: float = o.x - p.x
+		var dy: float = o.y - p.y
+		var d: float = C.hyp(dx, dy)
+		if d < LONG_FREE_M and (dx * gdx + dy * gdy) / C.orf(d * gn, 1.0) > 0.5:
+			libero = false
+			break
+	if libero:
+		k *= LONG_FREE_K
+	if p.lontanoDa != p.presaT:
+		p.lontanoDa = p.presaT
+		var lon: float = float(p.st.sv("lon")) if p.st != null else 60.0
+		p.lontanoSi = rnd() < C.clamp_(LONG_TRY + (lon - 60.0) * LONG_TRY_LON, 0.05, 0.7)
+	if not p.lontanoSi:
+		k *= LONG_NO_K
+	return k
+
+
 func carrierAI(p: R.Player) -> void:
 	var b := ball
 	var tm := p.team
@@ -271,6 +307,8 @@ func carrierAI(p: R.Player) -> void:
 			side = shotSide(p)
 			if side == 0.0:
 				q *= SHOT_BLOCKED
+			if rifiniture and dg > LONG_DA:
+				q *= _lontanoK(p, gy)
 			if dg < 10.0:
 				q += 0.5
 			var bar: float = SHOT_BAR + rnd() * 0.3 - (0.12 if press < 2.5 else 0.0)

@@ -149,6 +149,7 @@ func _scenario(idx: int) -> bool:
 	c.tempo1min = false # durata di un tempo 2:30 come il web
 	c.stipendi = true # stipendi e incassi del web
 	c.rosaInfinita = false # rosa di 24 al massimo e panchina = tutti i non titolari, come il web
+	c.livelliGodot = false # forza delle squadre del computer come il web
 	c.percorso = FILE_PROVA
 	c.create(sc.name, int(sc.kit), int(sc.seed))
 	if not same(come_web(c.s), sc.created, "create"):

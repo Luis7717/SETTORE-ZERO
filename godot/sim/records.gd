@@ -128,6 +128,8 @@ class Player:
 	var cvC: Player = null
 	var presaT: float = -99.0 # istante (time della partita) in cui ha preso il pallone (give): tiro da girato, ai.gd (2026-11-25)
 	var girataDa: float = -98.0 # = presaT se col pallone l'IA l'ha già trovato girato rispetto al tiro (ai.gd girataAspetta)
+	var lontanoDa: float = -97.0 # = presaT se col pallone l'IA ha già deciso se provare il tiro da fuori (ai.gd _lontanoK)
+	var lontanoSi := false       # ... e la decisione (Luis 2026-12-09: "tira spesso da lontano")
 	var claim: Kick = null # portiere: cross avversario su cui è già uscito (non torna indietro a metà strada)
 	# scena della ripresa (riprese.gd): il giocatore va camminando al suo posto (rtx, rty) invece di esserci messo
 	var rgo: bool = false

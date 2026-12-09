@@ -62,6 +62,8 @@ di ognuna il 2026-12-03, e delle vecchie ha tenuto solo commercial e lofibeat.
 `audio/cori.wav` (2026-11-22): coro dello stadio **sintetizzato da noi** (`tools/cori_sintesi.gd`, rifatto con
 `tools/genera_cori.gd`): melodia originale, voci a dente di sega col filtro della vocale "o", battimani di rumore,
 riverbero. Nessuna registrazione esterna: è del progetto, CC0 come il resto.
+Dal 2026-12-09 anche `audio/cori_2.wav` .. `audio/cori_6.wav` (olè, battimani, tamburi, inno, saltello), sintetizzati
+allo stesso modo (melodie originali, tamburo e grida generati): del progetto, CC0.
 
 ## Icona
 
