@@ -4876,3 +4876,39 @@ msgstr "Tente de novo: <b>desenhe a linha</b> do jogador até o gol antes que o 
 
 msgid "Riprova: il cross non è arrivato in testa."
 msgstr "Tente de novo: o cruzamento não chegou na cabeça."
+
+msgid "Riserve"
+msgstr "Reservas"
+
+msgid "RISERVE"
+msgstr "RESERVAS"
+
+msgid "Tocca un giocatore e aggiungilo alla rosa."
+msgstr "Toque num jogador e adicione-o ao elenco."
+
+msgid "Nessuna riserva: i giocatori nuovi arrivano qui quando la panchina è piena."
+msgstr "Nenhuma reserva: os jogadores novos chegam aqui quando o banco está cheio."
+
+msgid "%s va tra le riserve"
+msgstr "%s vai para as reservas"
+
+msgid "Dalle riserve si entra in campo con Aggiungi alla rosa"
+msgstr "Das reservas se entra em campo com Adicionar ao elenco"
+
+msgid "Nelle riserve"
+msgstr "Às reservas"
+
+msgid "Aggiungi alla rosa"
+msgstr "Adicionar ao elenco"
+
+msgid "Sostituisci"
+msgstr "Substituir"
+
+msgid "%s entra, %s va tra le riserve"
+msgstr "%s entra, %s vai para as reservas"
+
+msgid "Tocca il giocatore della rosa da sostituire: vedrai il confronto."
+msgstr "Toque no jogador do elenco a substituir: você verá a comparação."
+
+msgid "Questo tasto passa dalla Rosa alle Riserve, dove stanno tutte le altre carte del club. Tocca una riserva e premi Aggiungi alla rosa per scegliere chi sostituire."
+msgstr "Este botão passa do Elenco às Reservas, onde ficam todas as outras cartas do clube. Toque numa reserva e em Adicionar ao elenco para escolher quem substituir."

@@ -156,8 +156,8 @@ func test_rosa_trascinando_si_scambia() -> bool:
 	return done()
 
 
-# Carte infinite (Luis 2026-12-04): tasto in basso a sinistra del campo che passa tra Titolari, Panchina e Tribuna;
-# trascinando o col tasto del pannello si sposta tra panchina e tribuna; in partita solo Titolari e Panchina.
+# Carte infinite (Luis 2026-12-04): tasto in basso a sinistra del campo che passa tra Rosa e Riserve (Luis 2026-12-09:
+# dalle Riserve "Aggiungi alla rosa", Rosa illuminata, confronto e Sostituisci); in partita solo Titolari e Panchina.
 # Bandierina della nazione nel pannello del giocatore e nelle Statistiche.
 func test_rosa_tasto_vista_panchina_e_tribuna() -> bool:
 	var c := _carriera()
@@ -183,45 +183,66 @@ func test_rosa_tasto_vista_panchina_e_tribuna() -> bool:
 	check(tv.position.x < 60.0 and tv.position.y + tv.size.y > 420.0 - 20.0, "in basso a sinistra (%s)" % str(tv.position))
 	eq(n._carte_panchina.size(), Carriera.PANCHINA_MAX, "sotto il campo la panchina: %d convocati" % Carriera.PANCHINA_MAX)
 	tv.pressed.emit()
-	eq(n.vista, "panchina", "un tocco: vista Panchina")
-	eq(n._carte_griglia.size(), c.panchinaIds().size(), "le carte della panchina al posto del campo")
-	eq(n._carte_panchina.size(), c.tribuna().size(), "sotto, la tribuna")
-	n.find_children("TastoVista", "", true, false)[0].pressed.emit()
-	eq(n.vista, "tribuna", "un altro tocco: vista Tribuna")
-	eq(n._carte_griglia.size(), c.tribuna().size(), "tutta la tribuna nella griglia")
-	check(n._griglia != null and n._carte_griglia[0].in_griglia, "la tribuna scorre in su e in giù: si prende tirando di lato")
+	eq(n.vista, "tribuna", "un tocco: Riserve")
+	eq(n._carte_griglia.size(), c.tribuna().size(), "tutte le riserve nella griglia")
+	check(n._griglia != null and n._carte_griglia[0].in_griglia, "le riserve scorrono in su e in giù: si prendono tirando di lato")
 	eq(n._carte_panchina.size(), c.panchinaIds().size(), "sotto, la panchina")
-	# tribuna su uno della panchina: scambiati
+	# riserva su uno della panchina trascinando: scambiati
 	var t0: Variant = n._carte_griglia[0].id
 	var p0: Variant = n._carte_panchina[0].id
-	check(n._scambia_con(t0, p0), "tribuna ⇄ panchina")
-	check(c.inPanchina(t0) and c.inTribuna(p0), "convocato e mandato in tribuna")
-	# una carta della panchina lasciata nel vuoto della tribuna (in alto, sopra la griglia): va in tribuna
-	n._campo.size = Vector2(358, 420)
-	var pid: Variant = n._carte_panchina[1].id
-	var dove: Vector2 = n._campo.get_global_rect().position + Vector2(300, 12)
-	n._prendi(pid, n._carte_panchina[1].get_global_rect().get_center())
-	n._lascia(pid, dove)
-	check(c.inTribuna(pid), "lasciata nella tribuna: non più convocato")
-	# tasto del pannello: In panchina (c'è un posto libero)
+	check(n._scambia_con(t0, p0), "riserva ⇄ panchina")
+	check(c.inPanchina(t0) and c.inTribuna(p0), "convocato e mandato tra le riserve")
+	# Luis 2026-12-09: Riserve → tocco → Aggiungi alla rosa → Rosa illuminata → tocco → confronto → Sostituisci
+	var r: Variant = c.tribuna()[0].id
+	n._tocca_carta(r)
+	var ag: Array = n.find_children("TastoAggiungi", "", true, false)
+	eq(ag.size(), 1, "pannello della riserva: Aggiungi alla rosa")
+	(ag[0] as Button).pressed.emit()
+	eq(n.vista, "titolari", "torna la Rosa")
+	eq(n.da_riserve, r, "si sceglie chi sostituire")
+	eq(n.find_children("SceltaSostituto", "", true, false).size(), 1, "in alto la riserva e la spiegazione")
+	var tit: Variant = c.s.lineup[9] if not c.player(c.s.lineup[9]).get("champ", false) else c.s.lineup[10]
+	check(n._illuminato(c.player(tit)), "i titolari sono illuminati")
+	check(n._illuminato(c.player(c.panchinaIds()[0])), "anche la panchina")
+	check(not n._illuminato(c.campione()), "il campione no: resta in campo")
+	n._tocca_carta(tit)
+	var so: Array = n.find_children("TastoSostituisci", "", true, false)
+	eq(so.size(), 1, "confronto delle statistiche col tasto Sostituisci")
+	var slot: int = c.s.lineup.find(tit)
+	(so[0] as Button).pressed.emit()
+	eq(c.s.lineup[slot], r, "la riserva prende il suo posto in campo")
+	check(c.inTribuna(tit), "chi esce va tra le riserve")
+	eq(n.da_riserve, null, "scelta finita")
+	# una riserva al posto di uno della panchina
+	var r2: Variant = c.tribuna()[0].id
+	var b2: Variant = c.panchinaIds()[2]
+	n._aggiungi_alla_rosa(r2)
+	n._tocca_carta(b2)
+	(n.find_children("TastoSostituisci", "", true, false)[0] as Button).pressed.emit()
+	check(c.inPanchina(r2) and c.inTribuna(b2), "riserva ⇄ panchina col confronto")
+	# Annulla
+	n._aggiungi_alla_rosa(c.tribuna()[0].id)
+	n._chiudi()
+	eq(n.da_riserve, null, "Annulla: niente scelta")
+	# tasto del pannello di uno della panchina: Nelle riserve
+	var pid: Variant = c.panchinaIds()[1]
 	n.sel = pid
 	n._aggiorna()
 	var tr: Array = n.find_children("TastoRiserve", "", true, false)
-	eq(tr.size(), 1, "pannello: tasto per la tribuna/panchina")
-	eq((tr[0] as Button).text, "In panchina", "chi è in tribuna: In panchina")
+	eq(tr.size(), 1, "pannello della panchina: tasto per le riserve")
 	(tr[0] as Button).pressed.emit()
-	check(c.inPanchina(pid), "di nuovo convocato")
+	check(c.inTribuna(pid), "mandato tra le riserve")
 	n.sel = c.s.lineup[1]
 	n._aggiorna()
-	eq(n.find_children("TastoRiserve", "", true, false).size(), 0, "un titolare non ha il tasto")
+	eq(n.find_children("TastoRiserve", "", true, false).size() + n.find_children("TastoAggiungi", "", true, false).size(), 0, "un titolare non ha i tasti")
 	var naz: Array = n.find_children("TestoNazione", "", true, false)
 	check(naz.size() >= 1 and (naz[0] as Label).text == Lingua.t(load("res://scripts/carriera/nazioni.gd").di(c.player(c.s.lineup[1]))), "pannello: nazionalità")
 	check(n.find_children("Bandiera", "", true, false).size() >= 1, "pannello: bandierina")
-	# dalla tribuna non si entra in campo
+	# trascinando una riserva su un titolare non si entra in campo (si passa da Aggiungi alla rosa)
 	var trib: Variant = c.tribuna()[0].id
-	var tit: Variant = c.s.lineup[9] if not c.player(c.s.lineup[9]).get("champ", false) else c.s.lineup[10]
-	check(not n._scambia_con(trib, tit), "tribuna ⇄ titolare: niente")
-	check(c.s.lineup.has(tit), "il titolare resta")
+	var tit2: Variant = c.s.lineup[8] if not c.player(c.s.lineup[8]).get("champ", false) else c.s.lineup[7]
+	check(not n._scambia_con(trib, tit2), "riserva ⇄ titolare trascinando: niente")
+	check(c.s.lineup.has(tit2), "il titolare resta")
 	_finisci(n)
 	# in partita: solo Titolari e Panchina (sotto, i titolari)
 	_inizia(c)

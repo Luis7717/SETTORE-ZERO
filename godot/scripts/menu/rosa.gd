@@ -18,9 +18,11 @@
 # 11 nei posti nuovi. Tutto si salva nella carriera come fuori partita.
 # Carte infinite (Luis 2026-12-04: "rendili infiniti, poi quando si è in rosa in basso a sinistra del campo ci deve
 # essere un pulsante che fa lo switch tra rosa, panchina e inventario"): il tasto in basso a sinistra del campo
-# (TastoVista) cambia la vista: Titolari (il campo), Panchina (i Carriera.PANCHINA_MAX convocati, posti vuoti
-# tratteggiati) e Tribuna (tutte le altre carte del club, una griglia che scorre). Sotto c'è sempre la lista con cui
-# si scambia: la panchina coi titolari e con la tribuna, la tribuna con la panchina. Trascinando una carta su
+# (TastoVista) cambia la vista: Rosa (il campo, sotto la panchina dei Carriera.PANCHINA_MAX convocati) e Riserve
+# (tribuna nel codice: tutte le altre carte del club, una griglia che scorre). Luis 2026-12-09: nelle Riserve si
+# tocca un giocatore → "Aggiungi alla rosa" → torna la Rosa coi giocatori illuminati (da_riserve) → toccandone uno il
+# confronto delle statistiche e "Sostituisci" (Carriera.sostituisciConRiserva: chi esce va tra le riserve). Sotto
+# c'è sempre la lista con cui si scambia: la panchina coi titolari, nelle Riserve la panchina. Trascinando una carta su
 # un'altra si scambiano, trascinandola nel vuoto dell'altra lista si sposta (convocata o mandata in tribuna); nel
 # pannello del giocatore anche i tasti "In panchina" / "In tribuna". In partita solo Titolari e Panchina (sotto, i
 # titolari): dalla tribuna non entra nessuno. Bandierina della nazione sulle carte e nel pannello (nazioni.gd).
@@ -57,8 +59,8 @@ const FANTASMA_K := 1.12          # la copia della carta presa è un po' più gr
 const FANTASMA_SU := 18.0         # ... e sta tanti px sopra il dito, che non la copra
 const PRESA_ALFA := 0.35          # la carta presa resta al suo posto, sbiadita
 ## viste del tasto in basso a sinistra del campo (Luis 2026-12-04), nell'ordine in cui si passano
-const VISTE := ["titolari", "panchina", "tribuna"]
-const VISTE_NOMI := {"titolari": "Titolari", "panchina": "Panchina", "tribuna": "Tribuna"}
+const VISTE := ["titolari", "tribuna"]  # fuori partita: Rosa (campo e panchina sotto) ⇄ Riserve (Luis 2026-12-09)
+const VISTE_NOMI := {"titolari": "Rosa", "panchina": "Panchina", "tribuna": "Riserve"}
 const TASTO_VISTA_H := 36.0
 const TASTO_VISTA_MARGINE := 8.0  # px dal bordo del campo
 const SPAZIO_TASTO := 52.0        # px in fondo al campo lasciati al tasto nelle viste Panchina e Tribuna
@@ -97,6 +99,7 @@ var _scorri_griglia := 0
 var _posti_panchina: Array = []    # Rect2 dei posti della panchina nella vista Panchina (anche quelli vuoti)
 var _tasto_v: Button = null        # tasto della vista, in basso a sinistra del campo
 var _striscia := ""                # cosa c'è nella lista in basso: "panchina", "tribuna" o "titolari"
+var da_riserve: Variant = null     # riserva scelta con "Aggiungi alla rosa": ora si tocca chi sostituire
 
 
 func prepara() -> void:
@@ -108,6 +111,13 @@ func prepara() -> void:
 		_stat_aperte = bool(arg.get("statistiche", false))
 		_menu = str(arg.get("menu", "attacco" if arg.get("stili", false) else ""))
 		vista = str(arg.get("vista", vista)) # prove: {"vista": "panchina" | "tribuna"}
+		da_riserve = arg.get("da_riserve") # prove: riserva già scelta con "Aggiungi alla rosa"
+		if str(da_riserve) == "prima": # la prima delle riserve
+			var trib: Array = carriera().tribuna() if carriera() != null else []
+			da_riserve = trib[0].id if not trib.is_empty() else null
+		if da_riserve != null:
+			da_riserve = int(da_riserve)
+			sel = da_riserve
 		if not MENU.has(_menu.get_slice(":", 0).get_slice("/", 0)): # "piazzati:rig" = già dentro la scelta del rigorista
 			_menu = ""
 		in_partita = bool(arg.get("in_partita", false)) and arg.get("cambi") is Object
@@ -152,7 +162,13 @@ func costruisci() -> void:
 	sopra.custom_minimum_size.y = ALTEZZA_SOPRA
 	sopra.mouse_filter = Control.MOUSE_FILTER_PASS
 	var pannello: Control
-	if tp != null:
+	if da_riserve != null and (c.player(da_riserve) == null or not c.inTribuna(da_riserve) or vista != "titolari"):
+		da_riserve = null
+	if da_riserve != null and tp != null:
+		pannello = _confronto(sp, tp, F, true)
+	elif da_riserve != null:
+		pannello = _scegli_chi_sostituire(c.player(da_riserve))
+	elif tp != null:
 		pannello = _confronto(sp, tp, F)
 	elif sp != null:
 		pannello = _pannello_giocatore(sp, F)
@@ -216,7 +232,7 @@ func costruisci() -> void:
 		conta = str(sotto.size())
 	elif vista == "panchina":
 		_striscia = "tribuna"
-		nome_sotto = "TRIBUNA"
+		nome_sotto = "RISERVE"
 		sotto = Rosa.bench_order(c.tribuna())
 		conta = str(sotto.size())
 	else:
@@ -265,7 +281,7 @@ func costruisci() -> void:
 		box.add_child(carta)
 		riga.add_child(box)
 	if sotto.is_empty() and _striscia == "tribuna":
-		var vuota := U.testo("Nessuno in tribuna: i giocatori nuovi arrivano qui quando la panchina è piena.", 11.5, T.DIM, T.PESO_MEDIO)
+		var vuota := U.testo("Nessuna riserva: i giocatori nuovi arrivano qui quando la panchina è piena.", 11.5, T.DIM, T.PESO_MEDIO)
 		vuota.custom_minimum_size = Vector2(320, Carta.H)
 		vuota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vuota.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -324,6 +340,9 @@ func _carta(p: Dictionary, slot_pos: String, sp: Variant, F: Array) -> MenuCarta
 	carta.imposta(p, slot_pos, MenuFaccia.svg_tondo(D.look_of(p), _colori[0], _colori[1], MenuFaccia.fondo_di(_k1)), _delta(p, sp, F))
 	carta.ritratto = {"look": D.look_of(p), "maglia": _colori[0], "colletto": _colori[1], "fondo": MenuFaccia.fondo_di(_k1)}
 	carta.segna(sel == p.id, tgt == p.id, just is Array and (just as Array).has(p.id))
+	if _illuminato(p): # dalle Riserve: da toccare per scegliere chi sostituire
+		carta.illuminata = true
+		carta.set_process(true)
 	# energia: in partita quella vera del motore, fuori la forma tra le partite (il campione sempre 100)
 	carta.fisico(cambi.energia(p.id) if in_partita else carriera().forma_di(p.id), carriera().infortunio(p.id))
 	carta.in_partita(_stato_partita(p.id))
@@ -358,7 +377,7 @@ func _posto(p: Dictionary, F: Array) -> Dictionary:
 	var i: int = stato().lineup.find(p.id)
 	if i >= 0:
 		return {"role": F[i][0], "o": D.overall_as(p, F[i][0]), "where": D.pos_name(F[i][0])}
-	return {"role": D.ruolo_di(p), "o": D.overall(p), "where": "Tribuna" if carriera().inTribuna(p.id) else "Panchina"}
+	return {"role": D.ruolo_di(p), "o": D.overall(p), "where": "Riserve" if carriera().inTribuna(p.id) else "Panchina"}
 
 
 func _disponi_carte() -> void:
@@ -406,9 +425,11 @@ func _viste() -> Array:
 	return VISTE if carriera() != null and carriera().rosaInfinita else ["titolari"]
 
 
-## tasto in basso a sinistra del campo: la vista di adesso; toccato passa alla dopo
+## tasto in basso a sinistra del campo: la vista dove porta (dalla Rosa "Riserve", dalle Riserve "Rosa"); toccato ci va
 func _tasto_vista() -> Button:
-	var b := U.bottone("⇄  " + Lingua.t(VISTE_NOMI[vista]), "BtnFantasma", _cambia_vista, TASTO_VISTA_H)
+	var v := _viste()
+	var dopo: String = v[(v.find(vista) + 1) % v.size()]
+	var b := U.bottone("⇄  " + Lingua.t(VISTE_NOMI[dopo]), "BtnFantasma", _cambia_vista, TASTO_VISTA_H)
 	b.name = "TastoVista"
 	b.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING # largo quanto il testo (col taglio sarebbe largo 0)
 	b.set_meta("guida", "vista")
@@ -486,7 +507,7 @@ func _disponi_panchina() -> void:
 ## vista Tribuna: tutte le altre carte del club in una griglia che scorre in su e in giù
 func _costruisci_tribuna(c: Object, sp: Variant, F: Array) -> void:
 	var trib: Array = Rosa.bench_order(c.tribuna())
-	_titolo_griglia("TRIBUNA", str(trib.size()), "Non convocati: trascinane uno sulla panchina qui sotto.")
+	_titolo_griglia("RISERVE", str(trib.size()), "Tocca un giocatore e aggiungilo alla rosa.")
 	_griglia = ScrollContainer.new()
 	_griglia.name = "Tribuna"
 	_griglia.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -521,7 +542,7 @@ func _costruisci_tribuna(c: Object, sp: Variant, F: Array) -> void:
 	_griglia.add_child(m)
 	_campo.add_child(_griglia)
 	if trib.is_empty():
-		var vuota := U.paragrafo("Nessuno in tribuna: i giocatori nuovi arrivano qui quando la panchina è piena.", 12.5)
+		var vuota := U.paragrafo("Nessuna riserva: i giocatori nuovi arrivano qui quando la panchina è piena.", 12.5)
 		vuota.set_anchors_preset(Control.PRESET_FULL_RECT)
 		vuota.offset_left = 36
 		vuota.offset_right = -36
@@ -549,7 +570,7 @@ func _in_tribuna(id: Variant) -> void:
 	var c := carriera()
 	if c.mandaInTribuna(id):
 		just = [id]
-		toast(Lingua.t("%s va in tribuna") % str(c.player(id).name))
+		toast(Lingua.t("%s va tra le riserve") % str(c.player(id).name))
 	_aggiorna()
 
 
@@ -596,6 +617,13 @@ func _tocca_carta(id: Variant) -> void:
 	if U.al_tocco.is_valid():
 		U.al_tocco.call()
 	if _vietato_toast(id):
+		return
+	if da_riserve != null: # dalle Riserve: il giocatore toccato è chi sostituire (confronto e Sostituisci)
+		if id != da_riserve:
+			sel = da_riserve
+			tgt = null if tgt == id else id
+			just = null
+			_aggiorna()
 		return
 	sel = null if sel == id else id
 	tgt = null
@@ -653,7 +681,7 @@ func _scambia_con(a: Variant, b: Variant) -> bool:
 		_aggiorna()
 		return false
 	if c.inTribuna(a) or c.inTribuna(b): # dalla tribuna non si entra in campo: prima la panchina
-		toast("Dalla tribuna non si entra in campo: prima portalo in panchina")
+		toast("Dalle riserve si entra in campo con Aggiungi alla rosa")
 		_aggiorna()
 		return false
 	if in_partita:
@@ -807,7 +835,86 @@ func _chiudi() -> void:
 	sel = null
 	tgt = null
 	just = null
+	da_riserve = null
 	_aggiorna()
+
+
+# ---------------------------------------------------------------- dalle riserve alla rosa (Luis 2026-12-09)
+## "Aggiungi alla rosa" nel pannello di una riserva: torna la Rosa, coi giocatori da toccare illuminati
+func _aggiungi_alla_rosa(id: Variant) -> void:
+	da_riserve = id
+	sel = id
+	tgt = null
+	just = null
+	vista = "titolari"
+	_scorri_panchina = 0
+	_aggiorna()
+
+
+## mentre si sceglie chi sostituire: titolari e panchina si illuminano (non il campione, che resta in campo)
+func _illuminato(p: Dictionary) -> bool:
+	if da_riserve == null or p.id == da_riserve:
+		return false
+	var c := carriera()
+	var ch: Variant = c.campione()
+	return (stato().lineup.has(p.id) or c.inPanchina(p.id)) and (ch == null or ch.id != p.id)
+
+
+## tasto Sostituisci del confronto: la riserva prende il posto del giocatore toccato
+func _sostituisci() -> void:
+	var c := carriera()
+	var r: Variant = da_riserve
+	var chi: Variant = tgt
+	if r == null or chi == null:
+		return
+	var err: String = c.sostituisciConRiserva(r, chi)
+	if err != "":
+		toast(err)
+		return
+	toast(Lingua.t("%s entra, %s va tra le riserve") % [str(c.player(r).name), str(c.player(chi).name)])
+	da_riserve = null
+	sel = null
+	tgt = null
+	just = [r, chi]
+	_aggiorna()
+
+
+func _in_panchina_da_riserve(id: Variant) -> void:
+	da_riserve = null
+	sel = null
+	_convoca(id)
+
+
+## pannello in alto mentre si sceglie chi sostituire: la riserva, la scritta e Annulla (o In panchina se c'è posto)
+func _scegli_chi_sostituire(p: Dictionary) -> Control:
+	var c := carriera()
+	var pann := U.pannello("PannelloRosa")
+	pann.name = "SceltaSostituto"
+	var v := U.vbox(6)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	pann.add_child(v)
+	var testa := U.hbox(9)
+	testa.add_child(MenuFaccia.nuovo(D.look_of(p), _colori[0], _colori[1], 40, _k1))
+	var nm := U.vbox(2)
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nm.add_child(U.corto(str(p.name), 16, T.TXT, T.PESO_NERO))
+	nm.add_child(U.testo(D.ruolo_testo(p), 11.5, T.DIM, T.PESO_MEDIO))
+	testa.add_child(nm)
+	testa.add_child(U.valutazione(D.overall(p), D.ovr_cls(D.overall(p))))
+	v.add_child(testa)
+	var spiega := U.paragrafo("Tocca il giocatore della rosa da sostituire: vedrai il confronto.", 12.5, T.GOLD, T.PESO_FORTE)
+	v.add_child(spiega)
+	var bt := U.hbox(8)
+	var ann := U.bottone("Annulla", "BtnFantasma", _chiudi, 44)
+	ann.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bt.add_child(ann)
+	if c.panchinaIds().size() < c.PANCHINA_MAX: # posto libero in panchina: ci va senza togliere nessuno
+		var pan := U.bottone("In panchina", "BtnFantasma", _in_panchina_da_riserve.bind(p.id), 44)
+		pan.name = "TastoInPanchina"
+		pan.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bt.add_child(pan)
+	v.add_child(bt)
+	return pann
 
 
 func _formazione(f: String) -> void:
@@ -1219,7 +1326,7 @@ func _pannello_giocatore(p: Dictionary, F: Array) -> Control:
 		info += Lingua.t(" · INFORTUNATO (%d)") % c.infortunio(p.id)
 	else: # sempre scritta (Luis 2026-11-25: "non capisco se si sono rigenerate")
 		info += Lingua.t(" · energia %d%%") % (cambi.energia(p.id) if in_partita else c.forma_di(p.id))
-	if at.where != D.pos_name(D.ruolo_di(p)) and at.where != "Panchina" and at.where != "Tribuna":
+	if at.where != D.pos_name(D.ruolo_di(p)) and at.where != "Panchina" and at.where != "Riserve":
 		info += Lingua.t(" · in campo %s%s") % [at.where, Lingua.t(" (fuori ruolo)") if D.fuori_ruolo(p, str(at.role)) else ""]
 	info += Lingua.t(" · %d anni") % int(p.age)
 	if p.get("num") != null:
@@ -1296,8 +1403,12 @@ func _pannello_giocatore(p: Dictionary, F: Array) -> Control:
 	var terzo: Control = ti
 	if terzo == null and c.rosaInfinita and not stato().lineup.has(p.id):
 		var in_pan: bool = c.inPanchina(p.id)
-		terzo = U.bottone("In tribuna" if in_pan else "In panchina", "BtnFantasma", (_in_tribuna if in_pan else _convoca).bind(p.id), 44)
-		terzo.name = "TastoRiserve"
+		if in_pan:
+			terzo = U.bottone("Nelle riserve", "BtnFantasma", _in_tribuna.bind(p.id), 44)
+			terzo.name = "TastoRiserve"
+		else: # dalle Riserve (Luis 2026-12-09): si sceglie nella Rosa chi sostituire
+			terzo = U.bottone("Aggiungi alla rosa", "BtnVai", _aggiungi_alla_rosa.bind(p.id), 44)
+			terzo.name = "TastoAggiungi"
 		terzo.custom_minimum_size.x = TASTO_STRETTO # come Istruzioni: col taglio del testo sarebbe largo 0
 	stat.custom_minimum_size.x = TASTO_STAT if terzo == null else TASTO_STRETTO
 	bt.add_child(vendi)
@@ -1311,7 +1422,7 @@ func _pannello_giocatore(p: Dictionary, F: Array) -> Control:
 
 
 # confronto: valori di a (scelto) e b (toccato), verde chi è meglio, rosso chi è peggio
-func _confronto(a: Dictionary, b: Dictionary, F: Array) -> Control:
+func _confronto(a: Dictionary, b: Dictionary, F: Array, riserva := false) -> Control:
 	var s := stato()
 	var pa := _posto(a, F)
 	var pb := _posto(b, F)
@@ -1363,7 +1474,8 @@ func _confronto(a: Dictionary, b: Dictionary, F: Array) -> Control:
 	var ann := U.bottone("Annulla", "BtnFantasma", _chiudi, 44)
 	ann.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	basso.add_child(ann)
-	var sc := U.bottone("Scambia", "BtnVai", _scambia, 44)
+	var sc := U.bottone("Sostituisci" if riserva else "Scambia", "BtnVai", _sostituisci if riserva else _scambia, 44)
+	sc.name = "TastoSostituisci" if riserva else "TastoScambia"
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.size_flags_stretch_ratio = 1.25
 	basso.add_child(sc)

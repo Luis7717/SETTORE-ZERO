@@ -21,6 +21,9 @@ const AIR_REACH := 2.4       # sui lanci vicino alle porte si va sul pallone fin
 const AIR_ZONE := 17.0       # distanza dalla porta avversaria entro cui l'attaccante va a colpire di testa (m)
 # Squadra umana senza palla: la CPU pressa il portatore con un giocatore (due vicino alla nostra porta) e gli altri
 # rientrano nella posizione di squadra. Le linee disegnate e il dito della persona hanno sempre la precedenza.
+const PRESS_DIETRO_M := 1.0  # CPU sul portatore della persona: chi è già alle sue spalle di tanto (dalla parte opposta
+const PRESS_DIETRO_PEN := 9.0#   alla porta della CPU: saltato) conta come più lontano di tanto nella scelta del pressatore (m)
+const PRESS_CORSA_M := 6.0   # ... e il pressatore più lontano di tanto gli va incontro di corsa (m)
 const HUM_PRESS_ZONE := 33.0 # portatore entro questi metri dalla nostra linea di fondo (nostra trequarti): pressano in due
 const HUM_PRESS_KEEP := 4.0  # chi sta già pressando conta come più vicino di così: niente scambi continui tra due quasi alla pari (m)
 const HUM_BEHIND_D := 2.0    # i difensori restano almeno così dietro la palla (m)
@@ -421,9 +424,16 @@ func computeChasers() -> void:
 	for tm in 2:
 		var bp: R.Player = null
 		var bd: float = 1e9
+		var oc := b.owner
+		# CPU contro il portatore della persona (Luis 2026-12-09, "i difensori restano indietro e non pressano il
+		# portatore"): chi è già dietro di lui lo rincorre e basta, quindi conta di più chi sta tra lui e la porta
+		var davanti: bool = rifiniture and oc != null and oc.team != tm and human[oc.team] and not human[tm]
+		var dirT: float = -1.0 if tm else 1.0
 		for p: R.Player in players:
 			if p.team == tm and not p.off and p.pos != "P" and p.state == "play":
 				var d: float = C.hyp(p.x - b.x, p.y - b.y) + zonaPen(p, b.x, b.y)
+				if davanti and (p.y - oc.y) * dirT > PRESS_DIETRO_M:
+					d += PRESS_DIETRO_PEN
 				if d < bd:
 					bd = d
 					bp = p
@@ -1046,7 +1056,7 @@ func defend(p: R.Player) -> void:
 				# niente scivolate (tolte anche all'IA il 2026-11-20): il pressatore ruba palla solo col contatto
 				p.tx = b.x + c.vx * 0.25
 				p.ty = b.y + c.vy * 0.25
-				if rifiniture and (stD[tm].pressing or (human[c.team] and aggrZona(c, tm))):
+				if rifiniture and (stD[tm].pressing or (human[c.team] and (aggrZona(c, tm) or C.hyp(p.x - c.x, p.y - c.y) > PRESS_CORSA_M))):
 					p.sprint = true # pressing, o portatore della persona vicino alla nostra area: si va sul portatore di corsa
 			return
 		if not hum and presser2[tm] == p and c.y * dir > (Stili.PRESS_FROM_R if rifiniture else Stili.PRESS_FROM):

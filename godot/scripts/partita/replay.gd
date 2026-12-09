@@ -49,6 +49,16 @@ const SKILL_ANTICIPO := 0.35   # s di gioco prima del giochetto da cui parte all
 const SKILL_LENTO := 0.5       # velocità del replay durante il giochetto ...
 const SKILL_DOPO := 0.35       # ... fino a tanti s di gioco dopo lo scatto (o dopo la sua durata)
 const DURATA_MAX_SKILL := 7.0  # s veri al massimo se nel replay c'è un giochetto
+# colpo di testa (Luis 2026-12-09, "nei replay il giocatore non colpisce la palla di testa"): nel motore il colpo
+# parte col pallone fino a ~1 m dalla testa e il salto (kickAnim, KICK_T) comincia proprio al contatto, quindi il
+# punto più alto arrivava dopo e il pallone non passava dalla testa. Nel replay il futuro si conosce: il salto parte
+# prima, col punto più alto sul contatto, e il pallone viene portato piano sulla fronte (eventi "testa")
+const KICK_T := 0.35           # durata di kickAnim nel motore (figura.gd KICK_T)
+const TESTA_ANTICIPO := 0.3    # s di gioco: il salto parte tanto prima del contatto (la posa arriva con l'inerzia di figura.gd)
+const TESTA_TIRA := 0.25       # s di gioco prima e dopo il contatto in cui il pallone si avvicina alla testa
+const TESTA_SU := 0.1          # m: centro del pallone sopra l'osso della testa (la fronte) ...
+const TESTA_AVANTI := 0.2      # ... e davanti, verso dove guarda
+const PALLA_R := 0.16          # raggio del pallone a schermo (vista.gd BALL_R): h del motore = sotto il pallone
 const LATO_VICINO := 17.0      # visuale "lato": fino al tiro la telecamera sta a tanti m di lato da chi segna (non
                                # oltre la linea laterale + LATO_FUORI), così non è una figurina a 35 m
 
@@ -137,7 +147,7 @@ func registra(m: Object) -> void:
 
 
 ## evento della grafica da rigiocare: tipo "dribble" (e = evento del motore, es = DribblingRegia.esito(e), r =
-## numero del giochetto scelto dalla vista: tk.r di vista.dribbling) o "dribble_go" (e)
+## numero del giochetto scelto dalla vista: tk.r di vista.dribbling), "dribble_go" (e) o "testa" (e.p = chi colpisce)
 func evento(m: Object, tipo: String, e: Dictionary, es: Dictionary = {}, r: float = -1.0) -> void:
 	if stato == "in_onda" or m == null:
 		return
@@ -264,12 +274,49 @@ func fotogramma(m: Object, vista: Node, dt: float) -> void:
 	var dt_gioco := dt * velocita(_t, _t_tiro, _finestre) * _scala
 	_t = minf(_t1, _t + dt_gioco)
 	buffer.applica(m, _t)
+	_testa_sul_pallone(m, vista)
 	_rigioca_eventi(vista, _t)
 	_muovi_telecamera(m, vista, dt)
 	vista.update_view(dt_gioco, dt) # col replay acceso la vista non muove la telecamera
 	buffer.ripristina(m)
 	if _t >= _t1:
 		_chiudi()
+
+
+# colpi di testa vicini al tempo del replay: salto anticipato e pallone portato sulla fronte (stato già messo dal
+# buffer; buffer.ripristina rimette i valori veri)
+func _testa_sul_pallone(m: Object, vista: Node) -> void:
+	if not vista.has_method("testa_di"):
+		return
+	for ev: Dictionary in buffer.eventi_tra(_t - KICK_T - 0.1, _t + KICK_T):
+		if String(ev.tipo) != "testa":
+			continue
+		var p: Object = (ev.e as Dictionary).get("p")
+		if p == null or not (p in m.players):
+			continue
+		var tc: float = ev.t
+		var s0 := tc - TESTA_ANTICIPO
+		if _t >= s0 and _t < s0 + KICK_T:
+			p.kickAnim = KICK_T - (_t - s0)
+		elif _t >= s0 + KICK_T and _t <= tc + KICK_T:
+			p.kickAnim = 0.0 # il salto vero del motore (dal contatto) non riparte
+		var d := absf(_t - tc)
+		if d >= TESTA_TIRA:
+			continue
+		var h: Vector3 = vista.testa_di(p)
+		if not h.is_finite():
+			continue
+		var f := Vector2(p.fx, p.fy)
+		f = f.normalized() if f.length() > 0.01 else Vector2.ZERO
+		var bc: Vector3 = buffer.pallone_a(tc)
+		var w := 1.0 - smoothstep(0.0, TESTA_TIRA, d)
+		var b: Object = m.ball
+		b.x += w * (h.x + f.x * TESTA_AVANTI - bc.x)
+		b.y += w * (h.y + f.y * TESTA_AVANTI - bc.y)
+		b.h += w * (h.z + TESTA_SU - PALLA_R - bc.z)
+		if _prova and d < 0.02:
+			print("replay: colpo di testa, pallone portato di %.2f m sulla testa" % Vector3(h.x + f.x * TESTA_AVANTI - bc.x,
+				h.y + f.y * TESTA_AVANTI - bc.y, h.z + TESTA_SU - PALLA_R - bc.z).length())
 
 
 # eventi registrati passati dal tempo del replay (fino a t): tornano alla vista come quando sono arrivati (stato della

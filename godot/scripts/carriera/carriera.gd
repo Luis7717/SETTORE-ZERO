@@ -1012,6 +1012,28 @@ func scambiaRiserve(a: Variant, b: Variant) -> bool:
 	return true
 
 
+## Rosa → Riserve → "Aggiungi alla rosa" → Sostituisci (Luis 2026-12-09): la riserva r prende il posto di chi (titolare
+## nel suo posto, o uno della panchina nel suo posto in panchina) e chi esce va tra le riserve. "" se fatto, altrimenti
+## il motivo: il campione resta in campo, un infortunato non entra tra i titolari
+func sostituisciConRiserva(r: Variant, chi: Variant) -> String:
+	if player(r) == null or player(chi) == null or not inTribuna(r):
+		return "Giocatore non trovato"
+	if inPanchina(chi):
+		scambiaRiserve(r, chi)
+		return ""
+	var i: int = s.lineup.find(chi)
+	if i < 0:
+		return "Giocatore non trovato"
+	var ch: Variant = campione()
+	if ch != null and ch.id == chi:
+		return Lingua.t("%s è il tuo campione: resta sempre in campo") % str(ch.name)
+	if infortunio(r) > 0:
+		return Lingua.t("%s è infortunato: non può giocare (ancora %d)") % [str(player(r).name), infortunio(r)]
+	s.lineup[i] = r
+	save()
+	return ""
+
+
 # ---------------------------------------------------------------- mercato
 func refreshMarket(n: int) -> void:
 	var d := div()

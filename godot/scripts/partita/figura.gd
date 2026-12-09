@@ -38,6 +38,7 @@ const SPRINT_ON_FROM := 5.0    # ... col giocatore che scatta davvero (p.sprint)
 const SPRINT_ON_FULL := 6.6
 const KICK_T := 0.35           # durata di kickAnim nel motore
 const HEAD_H := 1.3            # palla sopra questa altezza al momento del colpo = colpo di testa
+const HEAD_NEAR := 4.0         # nel replay basta il pallone più vicino di tanto (m): il salto parte prima del contatto
 const IDLE_FIX_LEGS := 0.12    # rad: nel clip "fermo" si chiudono un po' le gambe...
 const IDLE_FIX_ARMS := 0.02    # ... e le braccia scendono appena verso i fianchi (2026-11-26: prima si aprivano di 0,05; con 0,1
                                # e i gomiti a 0,18 la mano faceva ombra sulla coscia: macchia scura sui calzoncini)
@@ -329,7 +330,9 @@ func posa(p: Object, dt: float, ctx: Dictionary) -> void:
 	var cele: bool = p.cele > 0 and ctx.phase == "goal"
 	var b: Object = ctx.ball
 	var near_ball: bool = b != null and Vector2(b.x - p.x, b.y - p.y).length() < 2.2
-	var header: bool = p.kickAnim > 0.0 and near_ball and b.h > HEAD_H and p.pos != "R"   # R = raccattapalle: lancia
+	# colpo di testa: nel replay il salto parte prima del contatto (replay.gd TESTA_ANTICIPO), col pallone un po' più in là
+	var near_testa: bool = near_ball or (bool(ctx.get("replay", false)) and b != null and Vector2(b.x - p.x, b.y - p.y).length() < HEAD_NEAR)
+	var header: bool = p.kickAnim > 0.0 and near_testa and b.h > HEAD_H and p.pos != "R"   # R = raccattapalle: lancia
 	var trick: Variant = ctx.get("trick")
 	var co: Variant = ctx.get("coreo") if st == "play" else null   # {fr, w}: coreografia del dribbling (mosse/coreo.gd)
 	var m: Object = ctx.get("m")
@@ -645,6 +648,13 @@ func caviglie_mondo() -> Dictionary:
 	for s: String in ["l", "r"]:
 		out[s] = transform * (corpo.transform * pos_corpo("foot_" + s))
 	return out
+
+
+## osso della testa adesso (posa dell'ultimo fotogramma) nel riferimento del genitore della figura (come position):
+## il replay ci porta il pallone nel colpo di testa (replay.gd _testa_sul_pallone)
+func testa_mondo() -> Vector3:
+	_gcache.clear()
+	return transform * (corpo.transform * pos_corpo("Head"))
 
 
 ## pallone tra le mani: Vector4(x, y, z del mondo, peso 0..1), peso 0 = il pallone resta dov'è. Rimessa laterale

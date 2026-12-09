@@ -132,6 +132,16 @@ func _controlli() -> int:
 
 func _carriera_nuova() -> void:
 	carriera = null if _args.has("senza-carriera") else carriera_di_prova()
+	if carriera != null and _args.has("riserve"): # --riserve=N: N giocatori in più tra le riserve (foto della Rosa)
+		for i in int(_args.riserve) + carriera.PANCHINA_MAX:
+			var q: Dictionary = carriera.s.squad[3 + i % 15].duplicate(true)
+			q.id = int(carriera.s.nextId)
+			carriera.s.nextId = int(carriera.s.nextId) + 1
+			q.erase("num")
+			q.erase("champ")
+			carriera.s.squad.append(q)
+			carriera.nuovoInRosa(q.id)
+		carriera.ensureNums()
 	MenuSchermata.carriera_prova = carriera
 	var app := get_node_or_null("/root/App")
 	if app != null and app.get("carriera") != null:

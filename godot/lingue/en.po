@@ -4876,3 +4876,39 @@ msgstr "Try again: <b>draw the line</b> from the player to the goal before time 
 
 msgid "Riprova: il cross non è arrivato in testa."
 msgstr "Try again: the cross didn't reach his head."
+
+msgid "Riserve"
+msgstr "Reserves"
+
+msgid "RISERVE"
+msgstr "RESERVES"
+
+msgid "Tocca un giocatore e aggiungilo alla rosa."
+msgstr "Tap a player and add him to the squad."
+
+msgid "Nessuna riserva: i giocatori nuovi arrivano qui quando la panchina è piena."
+msgstr "No reserves: new players arrive here when the bench is full."
+
+msgid "%s va tra le riserve"
+msgstr "%s goes to the reserves"
+
+msgid "Dalle riserve si entra in campo con Aggiungi alla rosa"
+msgstr "Reserves get on the pitch with Add to squad"
+
+msgid "Nelle riserve"
+msgstr "To reserves"
+
+msgid "Aggiungi alla rosa"
+msgstr "Add to squad"
+
+msgid "Sostituisci"
+msgstr "Replace"
+
+msgid "%s entra, %s va tra le riserve"
+msgstr "%s comes in, %s goes to the reserves"
+
+msgid "Tocca il giocatore della rosa da sostituire: vedrai il confronto."
+msgstr "Tap the squad player to replace: you'll see the comparison."
+
+msgid "Questo tasto passa dalla Rosa alle Riserve, dove stanno tutte le altre carte del club. Tocca una riserva e premi Aggiungi alla rosa per scegliere chi sostituire."
+msgstr "This button switches from the Squad to the Reserves, where all the club's other cards are. Tap a reserve and press Add to squad to choose who to replace."

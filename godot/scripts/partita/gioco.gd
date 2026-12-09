@@ -684,6 +684,8 @@ func _evento(e: Dictionary, adv: bool) -> void:
 		"kick":
 			audio.kick(float(e.get("v", 15.0)))
 			var p: R.Player = e.p
+			if e.kind == "header" and replay != null: # il replay porta il pallone sulla testa (replay.gd)
+				replay.evento(m, "testa", {"p": p})
 			if not e.get("clear", false) and p.team == me and (e.kind == "header" or e.kind == "volley"):
 				if e.get("difesa", false):
 					hud.big("Respinta!", "", 800)

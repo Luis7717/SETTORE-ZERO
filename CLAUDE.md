@@ -415,6 +415,13 @@
   `restart_cam_on`): dito vicino al battitore o al pallone = calcio, lontano = trascinando si gira la visuale (la
   telecamera normale gira intorno al pallone, resta girata finché si batte). Le punizioni della CPU e i rigori come
   prima. Test `test_punizione_nostra_lontano_gira_la_visuale_vicino_calcia` in `tests/test_gesti.gd`.
+- **Colpo di testa nel replay** (Luis 2026-12-09, "nei replay si vede che il giocatore non colpisce la palla di testa",
+  `replay.gd` `_testa_sul_pallone`): nel motore il colpo parte col pallone fino a ~1 m dalla testa e il salto
+  (`kickAnim`) comincia al contatto. `gioco.gd` passa al replay l'evento "testa" (kick `header`); nel replay il salto
+  parte `TESTA_ANTICIPO` 0,3 s prima (punto più alto vicino al contatto, il salto vero non riparte) e il pallone viene
+  portato piano sulla fronte (`vista.testa_di`, osso Head, `TESTA_SU`/`TESTA_AVANTI`) entro `TESTA_TIRA` 0,25 s dal
+  contatto. In `figura.gd` nel replay il salto vale col pallone entro `HEAD_NEAR` 4 m. Solo replay: la partita è
+  quella di prima. Test `tests/test_replay_testa.gd`; prova `--scena=testa_gol --replay=porta` (riga "replay: colpo di testa").
 - **Replay del gol: si vede chi segna** (Luis 2026-12-02, "replay del goal di testa non si vede il giocatore",
   `scripts/partita/replay.gd`): fino al tiro la telecamera del replay inquadra chi ha segnato (`buffer.tiratore_prima`,
   il calciatore dell'ultimo calcio), non il pallone, poi passa al pallone in `SEGUE_DOPO` 0,5 s di gioco
@@ -580,6 +587,13 @@
   `AGGR_LARGO` 22 m dal centro) il giocatore più vicino tra lui e la porta (`blocker`, `_aggrBlocker` in `sim/ai.gd`)
   gli esce addosso di corsa davanti sulla linea verso la porta (`AGGR_GAP`), e il pressatore va di corsa. Misura:
   riga PRESSIONE SUI TIRI di `tools/controllo_gameplay.gd`.
+- **CPU che pressa chi sta davanti** (Luis 2026-12-09, "i difensori restano indietro e non pressano il portatore",
+  con `rifiniture`, `computeChasers` in `sim/ai.gd`): contro il portatore della persona il pressatore della CPU si
+  sceglie prima tra chi sta tra lui e la porta (chi è già alle sue spalle oltre `PRESS_DIETRO_M` 1 m conta
+  `PRESS_DIETRO_PEN` 9 m in più) e, se è più lontano di `PRESS_CORSA_M` 6 m, gli va incontro di corsa. Prima era
+  sempre il più vicino, spesso uno già saltato che lo rincorreva da dietro. Misura col portatore che va da solo:
+  pressatore alle spalle a centrocampo dal 41% al 17% delle volte, nella nostra metà dal 51% al 34%
+  (`-s res://tools/misura_pressing.gd -- --partite=4 [--senza-dito]`); test `tests/test_pressing_cpu.gd`.
 - **Cervello dei compagni senza palla** (Luis 2026-12-03, "mi corre incontro o taglia dalla parte sbagliata. Manca
   il cervello", `godot/sim/cervello.gd`, tra `ai.gd` e `attacco.gd`, opzione `"cervello": true` del Match messa dal
   gioco tranne lezioni e prove di tiro; spenta = motore identico, confronti col JS intatti): col pallone di un compagno
@@ -1015,9 +1029,14 @@
   loro; chi esce dal campo prende il posto in panchina di chi entra (`_panchina_dopo`), i nuovi (pacchetti, mercato,
   `nuovoInRosa`) vanno in panchina se c'è posto, sennò in tribuna; `convoca`, `mandaInTribuna`, `scambiaRiserve`;
   `CambiPartita` fotografa anche la panchina. Nella Rosa il tasto **TastoVista** in basso a sinistra del campo
-  (meta guida "vista") passa tra Titolari / Panchina (posti vuoti col +) / Tribuna (griglia che scorre, carte prese
-  tirandole di lato, `in_griglia`); sotto c'è sempre l'altra lista; trascinando carta su carta si scambiano, nel
-  vuoto dell'altra lista si sposta; tasto "In panchina" / "In tribuna" nel pannello. Nella pausa solo Titolari e
+  (meta guida "vista") passa tra **Rosa** (campo, sotto la panchina) e **Riserve** (Luis 2026-12-09: la tribuna si
+  chiama Riserve a schermo, nel codice resta `tribuna`; griglia che scorre, carte prese tirandole di lato,
+  `in_griglia`, sotto la panchina). Nelle Riserve, toccato un giocatore, il tasto **Aggiungi alla rosa**
+  (`TastoAggiungi`, `_aggiungi_alla_rosa`) riapre la Rosa con titolari e panchina illuminati (`da_riserve`,
+  `_illuminato`, non il campione); in alto la riserva con Annulla (e "In panchina" se c'è posto); toccato uno, il
+  confronto delle statistiche col tasto **Sostituisci** (`_sostituisci` → `Carriera.sostituisciConRiserva`: prende il
+  suo posto in campo o in panchina, chi esce va tra le riserve; campione e infortunati come sempre). Trascinando si
+  scambiano ancora panchina ⇄ riserve; uno della panchina ha il tasto "Nelle riserve". Nella pausa solo Titolari e
   Panchina. Test `tests/test_nazioni.gd`, `tests/test_rosa_infinita.gd`, controllo
   `test_rosa_tasto_vista_panchina_e_tribuna`.
 - **Obiettivi** (Luis 2026-12-02, "obiettivi giornalieri che ti danno crediti", "obiettivi per tutto il gioco, dai

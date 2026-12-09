@@ -49,6 +49,7 @@ var delta: Variant = null        # int o null
 var scelta := false
 var confronto := false
 var appena := false
+var illuminata := false           # da scegliere (Rosa → Riserve → Aggiungi alla rosa): bordo giallo che respira
 var faccia_svg := ""
 var ritratto := {}                # {look, maglia, colletto, fondo}: ritratto 3D (ritratti.gd) al posto della faccina
 var forma := 100                 # 0..100
@@ -123,7 +124,7 @@ func segna(sel: bool, tgt: bool, just: bool) -> void:
 
 func _process(dt: float) -> void:
 	_t += dt
-	if appena and _t >= LAMPO and not confronto:
+	if appena and _t >= LAMPO and not confronto and not illuminata:
 		appena = false
 		set_process(false)
 	queue_redraw()
@@ -174,20 +175,24 @@ func _draw() -> void:
 	if scelta:
 		alone = Color(1, 0.851, 0.239, 0.4)
 		alone_px = 3
-	elif confronto:
+	elif confronto or illuminata:
 		var f := 0.5 + 0.5 * sin(_t / PULSA * TAU)
-		alone = Color(0.812, 0.878, 1.0, lerpf(0.5, 0.25, f))
-		alone_px = int(lerpf(3.0, 5.0, f))
+		if illuminata and not confronto:
+			alone = Color(1, 0.851, 0.239, lerpf(0.75, 0.35, f))
+			alone_px = int(lerpf(4.0, 8.0, f))
+		else:
+			alone = Color(0.812, 0.878, 1.0, lerpf(0.5, 0.25, f))
+			alone_px = int(lerpf(3.0, 5.0, f))
 	if appena and _t < LAMPO:
 		var k := 1.0 - _t / LAMPO
 		alone = alone.lerp(Color(1, 0.851, 0.239, 0.8), k)
 		alone_px = int(lerpf(float(alone_px), 8.0, k))
 	_sb.bg_color = FONDO_SEL_A if scelta else (FONDO_O4_A if cls == "o4" else FONDO_A)
-	_sb.border_color = T.GOLD if scelta else (Color.WHITE if confronto else BORDO[cls])
-	_sb.set_border_width_all(2 if (scelta or confronto) else 1)
+	_sb.border_color = T.GOLD if (scelta or (illuminata and not confronto)) else (Color.WHITE if confronto else BORDO[cls])
+	_sb.set_border_width_all(2 if (scelta or confronto or illuminata) else 1)
 	_sb.shadow_color = alone
 	_sb.shadow_size = alone_px
-	_sb.shadow_offset = Vector2(0, 0 if (scelta or confronto or appena) else 3)
+	_sb.shadow_offset = Vector2(0, 0 if (scelta or confronto or appena or illuminata) else 3)
 	draw_style_box(_sb, r)
 	# sfumatura verso il basso (linear-gradient del web)
 	var b := FONDO_SEL_B if scelta else (FONDO_O4_B if cls == "o4" else FONDO_B)

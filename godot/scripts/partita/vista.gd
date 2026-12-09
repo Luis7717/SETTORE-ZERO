@@ -579,6 +579,15 @@ func figura_di(p: Object) -> Node3D:
 	return _figs[i] if i >= 0 and i < _figs.size() and is_instance_valid(_figs[i]) else null
 
 
+## osso della testa del giocatore p in coordinate del gioco Vector3(x, y, h), o Vector3.INF senza figura
+func testa_di(p: Object) -> Vector3:
+	var f: Node3D = figura_di(p)
+	if f == null or not f.has_method("testa_mondo"):
+		return Vector3.INF
+	var g: Vector3 = f.testa_mondo()
+	return Vector3(flip * g.x, -flip * g.z, g.y)
+
+
 func _figura(p: Object) -> Node3D:
 	var f := Figura.new()
 	f.name = "G%d_%d" % [p.team, p.i]

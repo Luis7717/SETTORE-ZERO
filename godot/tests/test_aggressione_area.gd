@@ -62,5 +62,7 @@ func test_blocker_e_quello_davanti() -> bool:
 	var a := scena(6, 26.0, true)
 	var m: SimMatchScript = a[0]
 	m.step(DT)
-	check(m.blocker[1] == a[2], "il blocker è il difensore tra il portatore e la porta, non quello che insegue")
+	# dal 2026-12-09 (pressing su chi sta davanti) il difensore davanti può essere già il pressatore: esce addosso lo stesso
+	check(m.blocker[1] == a[2] or m.presser[1] == a[2], "esce il difensore tra il portatore e la porta, non quello che insegue")
+	check(m.blocker[1] != m.team(1)[6], "quello che insegue da dietro non fa il blocker")
 	return done()

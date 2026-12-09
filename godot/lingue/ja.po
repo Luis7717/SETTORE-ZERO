@@ -4876,3 +4876,39 @@ msgstr "もう一度：時間切れになる前に選手からゴールへ<b>線
 
 msgid "Riprova: il cross non è arrivato in testa."
 msgstr "もう一度：クロスが頭に届きませんでした。"
+
+msgid "Riserve"
+msgstr "控え"
+
+msgid "RISERVE"
+msgstr "控え"
+
+msgid "Tocca un giocatore e aggiungilo alla rosa."
+msgstr "選手をタップしてスカッドに加えよう。"
+
+msgid "Nessuna riserva: i giocatori nuovi arrivano qui quando la panchina è piena."
+msgstr "控えはいません。ベンチが満員のとき新しい選手はここに入ります。"
+
+msgid "%s va tra le riserve"
+msgstr "%sは控えへ"
+
+msgid "Dalle riserve si entra in campo con Aggiungi alla rosa"
+msgstr "控えは「スカッドに追加」でピッチに入ります"
+
+msgid "Nelle riserve"
+msgstr "控えへ"
+
+msgid "Aggiungi alla rosa"
+msgstr "スカッドに追加"
+
+msgid "Sostituisci"
+msgstr "入れ替え"
+
+msgid "%s entra, %s va tra le riserve"
+msgstr "%sが入り、%sは控えへ"
+
+msgid "Tocca il giocatore della rosa da sostituire: vedrai il confronto."
+msgstr "入れ替えるスカッドの選手をタップすると比較が見られます。"
+
+msgid "Questo tasto passa dalla Rosa alle Riserve, dove stanno tutte le altre carte del club. Tocca una riserva e premi Aggiungi alla rosa per scegliere chi sostituire."
+msgstr "このボタンでスカッドから控えに切り替わります。控えにはクラブのほかのカードが全部あります。控えをタップして「スカッドに追加」を押し、入れ替える選手を選ぼう。"

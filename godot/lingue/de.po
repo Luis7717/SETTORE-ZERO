@@ -4876,3 +4876,39 @@ msgstr "Nochmal: <b>Zieh die Linie</b> vom Spieler zum Tor, bevor die Zeit ablä
 
 msgid "Riprova: il cross non è arrivato in testa."
 msgstr "Nochmal: Die Flanke kam nicht auf den Kopf."
+
+msgid "Riserve"
+msgstr "Reserve"
+
+msgid "RISERVE"
+msgstr "RESERVE"
+
+msgid "Tocca un giocatore e aggiungilo alla rosa."
+msgstr "Tippe auf einen Spieler und füge ihn dem Kader hinzu."
+
+msgid "Nessuna riserva: i giocatori nuovi arrivano qui quando la panchina è piena."
+msgstr "Keine Reservisten: Neue Spieler landen hier, wenn die Bank voll ist."
+
+msgid "%s va tra le riserve"
+msgstr "%s geht zu den Reservisten"
+
+msgid "Dalle riserve si entra in campo con Aggiungi alla rosa"
+msgstr "Reservisten kommen mit Zum Kader hinzufügen aufs Feld"
+
+msgid "Nelle riserve"
+msgstr "Zu Reserve"
+
+msgid "Aggiungi alla rosa"
+msgstr "Zum Kader"
+
+msgid "Sostituisci"
+msgstr "Ersetzen"
+
+msgid "%s entra, %s va tra le riserve"
+msgstr "%s kommt rein, %s geht zu den Reservisten"
+
+msgid "Tocca il giocatore della rosa da sostituire: vedrai il confronto."
+msgstr "Tippe auf den Kaderspieler, den du ersetzen willst: Du siehst den Vergleich."
+
+msgid "Questo tasto passa dalla Rosa alle Riserve, dove stanno tutte le altre carte del club. Tocca una riserva e premi Aggiungi alla rosa per scegliere chi sostituire."
+msgstr "Diese Taste wechselt vom Kader zu den Reservisten, wo alle anderen Karten des Vereins sind. Tippe auf einen Reservisten und drücke Zum Kader, um zu wählen, wen er ersetzt."

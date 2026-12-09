@@ -4876,3 +4876,39 @@ msgstr "再试一次：在时间结束前从球员到球门<b>画线</b>。"
 
 msgid "Riprova: il cross non è arrivato in testa."
 msgstr "再试一次：传中没到头球位置。"
+
+msgid "Riserve"
+msgstr "替补"
+
+msgid "RISERVE"
+msgstr "替补"
+
+msgid "Tocca un giocatore e aggiungilo alla rosa."
+msgstr "点击一名球员，把他加入阵容。"
+
+msgid "Nessuna riserva: i giocatori nuovi arrivano qui quando la panchina è piena."
+msgstr "没有替补：替补席满员时新球员会来到这里。"
+
+msgid "%s va tra le riserve"
+msgstr "%s进入替补"
+
+msgid "Dalle riserve si entra in campo con Aggiungi alla rosa"
+msgstr "替补通过“加入阵容”上场"
+
+msgid "Nelle riserve"
+msgstr "去替补"
+
+msgid "Aggiungi alla rosa"
+msgstr "加入阵容"
+
+msgid "Sostituisci"
+msgstr "替换"
+
+msgid "%s entra, %s va tra le riserve"
+msgstr "%s上场，%s进入替补"
+
+msgid "Tocca il giocatore della rosa da sostituire: vedrai il confronto."
+msgstr "点击要替换的阵容球员，就能看到对比。"
+
+msgid "Questo tasto passa dalla Rosa alle Riserve, dove stanno tutte le altre carte del club. Tocca una riserva e premi Aggiungi alla rosa per scegliere chi sostituire."
+msgstr "这个按钮从阵容切换到替补，俱乐部的其他卡牌都在那里。点击一名替补并点“加入阵容”，选择要替换的人。"
