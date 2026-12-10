@@ -594,6 +594,22 @@
   sempre il più vicino, spesso uno già saltato che lo rincorreva da dietro. Misura col portatore che va da solo:
   pressatore alle spalle a centrocampo dal 41% al 17% delle volte, nella nostra metà dal 51% al 34%
   (`-s res://tools/misura_pressing.gd -- --partite=4 [--senza-dito]`); test `tests/test_pressing_cpu.gd`.
+- **Difesa della CPU che non resta nell'area** (Luis 2026-12-10, "i difensori restano ancora troppo indietro quando
+  attacco. Li vedo fermi come soldatini e poi di colpo quello di fronte parte verso il mio giocatore", con
+  `rifiniture`, `sim/ai.gd`): i difensori seguivano i nostri attaccanti fin dentro l'area piccola col portatore a
+  ~28 m (davanti a lui il primo a 15-20 m), e l'uscita (`blocker`) partiva solo entro `AGGR_R` 15 m e col pressatore
+  non davanti di 0,5 m. Ora col portatore della persona entro `LINEA_ZONA` 40 m i difensori non scendono più di
+  `LINEA_GAP` 10 m davanti a lui (`lineaAlta`, alla fine di `defend`); l'uscita parte da `AGGR_ZONA` 38 m (prima 32),
+  fino a `AGGR_R` 22 m e anche col pressatore accanto (lo toglie solo se è avanti oltre `AGGR_PR_AVANTI` 1,5 m).
+  Misura `-s res://tools/misura_pressing.gd -- --partite=10 [--righe]` (colonne uscita, davanti oltre 8 m, solo davanti
+  al portiere).
+- **Telecamera ferma mentre si disegna** (Luis 2026-12-10, "davanti alla porta il giocatore continuava a zoommare e
+  dezoommare girando la telecamera e stavo tirando quindi ha disegnato una linea a caso"): nella visuale larga
+  (`_wide_step` in `telecamera_partita.gd`) la porta avversaria entrava e usciva dall'inquadratura girando intorno a
+  `CAM_USER_GOAL_YAW` 40° e col duello che si apriva e chiudeva; ora la scelta ha l'isteresi
+  (`CU.keep_goal_isteresi`, `CAM_USER_GOAL_ISTERESI` 8°), vale anche nel duello e non cambia mentre il dito disegna;
+  col dito che disegna e la visuale larga già entrata (`WIDE_FERMA_K`) l'inquadratura resta ferma. Test in
+  `tests/test_camuser.gd`.
 - **Tiri da lontano della CPU** (Luis 2026-12-09, "l'avversario tira spesso da lontano al posto di cercare di
   avvicinarsi, soprattutto dalle zone centrali", con `rifiniture`, `_lontanoK` in `sim/ai.gd`): oltre `LONG_DA` 20 m
   dalla porta, con campo libero davanti (nessuno entro `LONG_FREE_M` 7 m nel cono verso la porta) la voglia di tirare

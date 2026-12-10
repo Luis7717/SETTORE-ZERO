@@ -87,9 +87,17 @@ const AUTO_BOX := 1.5         # premio per i punti dentro l'area avversaria, se 
 # di rigore la CPU lo deve aggredire. Al momento corrono indietro e mi permettono un tiro troppo pulito"), con
 # "rifiniture": il difensore più vicino tra il portatore e la porta gli esce addosso di corsa (blocker) e il pressatore
 # va di corsa; prima restavano tutti nella linea e il pressatore inseguiva da dietro
-const AGGR_ZONA := 32.0       # portatore entro questi metri dalla linea di fondo della CPU
+const AGGR_ZONA := 38.0       # portatore entro questi metri dalla linea di fondo della CPU
 const AGGR_LARGO := 22.0      # ... e non più largo di così dal centro (m)
-const AGGR_R := 15.0          # il blocker è al massimo a questa distanza dal portatore (m)
+const AGGR_R := 22.0          # il blocker è al massimo a questa distanza dal portatore (m; 15 fino al 2026-12-10: i
+#                               difensori nell'area restavano fermi, Luis "fermi come soldatini")
+const AGGR_PR_AVANTI := 1.5   # il pressatore toglie il blocker solo se sta davanti al portatore di tanto (m; prima 0,5:
+#                               quello accanto, appena avanti, lo toglieva e nessuno chiudeva la strada)
+# linea della difesa contro il portatore della persona (Luis 2026-12-10, "i difensori restano ancora troppo indietro
+# quando attacco"): i difensori della CPU non scendono più di LINEA_GAP metri davanti al portatore verso la porta
+# (prima seguivano gli attaccanti fin dentro l'area piccola mentre il portatore era a 28 m)
+const LINEA_GAP := 10.0
+const LINEA_ZONA := 40.0      # ... solo col portatore entro tanti metri dalla linea di fondo della CPU
 const AGGR_GAP := 0.9         # si mette così davanti al portatore, sulla linea portatore-porta (m)
 const AGGR_LEAD := 0.25       # anticipa la corsa del portatore di questo tempo (s)
 const AUTO_MATES := 2         # meno compagni di così davanti al portatore: rallenta per aspettarli
@@ -554,7 +562,7 @@ func aggrZona(c: R.Player, tm: int) -> bool:
 func _aggrBlocker(c: R.Player, tm: int) -> R.Player:
 	var dir: float = -1.0 if tm else 1.0
 	var pr: R.Player = presser[tm]
-	if pr != null and (pr.y - c.y) * dir < -0.5:
+	if pr != null and (pr.y - c.y) * dir < -AGGR_PR_AVANTI:
 		return null
 	var bp: R.Player = null
 	var bd: float = AGGR_R
@@ -1133,8 +1141,24 @@ func defend(p: R.Player) -> void:
 		var sp := _styleDefPos(p, ax, ay, tx, ty)
 		tx = sp[0]
 		ty = sp[1]
+	ty = lineaAlta(p, ty)
 	p.tx = tx
 	p.ty = ty
+
+
+## difensore della CPU contro il portatore della persona: non più indietro di LINEA_GAP davanti a lui (vedi in cima)
+func lineaAlta(p: R.Player, ty: float) -> float:
+	var c := ball.owner
+	if not rifiniture or p.pos != "D" or phase != "play" or c == null or c.team == p.team or not human[c.team] or human[p.team]:
+		return ty
+	var dir: float = -1.0 if p.team else 1.0
+	var cd: float = c.y * dir + HL
+	if cd > LINEA_ZONA:
+		return ty
+	var fondo: float = cd - LINEA_GAP
+	if ty * dir + HL >= fondo:
+		return ty
+	return (fondo - HL) * dir
 
 
 # ------------------------------------------------------------ stili di gioco (stili.gd)

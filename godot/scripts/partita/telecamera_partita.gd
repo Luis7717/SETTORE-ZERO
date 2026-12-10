@@ -13,6 +13,7 @@ const HL := Coord.HL
 const POSE_K := 5.0            # visuali calcolate: quanto in fretta inseguono l'inquadratura giusta (1/s)
 const POSE_K_DRAG := 14.0      # ... mentre il dito gira la visuale
 const WIDE_IN := 4.0           # rallenty largo: velocità di entrata e uscita (1/s)
+const WIDE_FERMA_K := 0.95     # visuale larga già entrata almeno così: mentre si disegna non si muove più
 const CAM_BACK := 16.0         # distanza dietro il pallone (m), schermo verticale
 const CAM_H := 10.5            # altezza (m)
 const NEAR_X0 := 4.0           # vicino alla porta: da |x| > 4 m la telecamera si avvicina meno...
@@ -47,6 +48,7 @@ var _duel_k := 0.0
 var _def_w := 0.0
 var _wide_k := 0.0
 var _wide_p: Variant = null     # {pos, look, fov} inseguita
+var _goal_keep := false         # visuale larga: tiene la porta avversaria a schermo (scelta con isteresi, ferma mentre si disegna)
 var _corn_k := 0.0
 var _corner_p: Variant = null
 var _throw_k := 0.0
@@ -240,7 +242,9 @@ func _posa_sicura(dir: float) -> Dictionary:
 # rallenty in attacco (duello, fuga, area di tiro, disegno col pallone, colpo di testa): visuale larga coi compagni davanti e di fianco
 func _wide_step(m: Object, me: int, mine: bool, duel: bool, rdt: float, pk: float, drawing: bool, user_yaw: float) -> float:
 	var c: Object = m.ball.owner
-	var zone: bool = not duel and m.inZone(me)
+	# area di tiro: anche nel duello (prima "not duel": col difensore che entrava e usciva dai 7 m la porta entrava e
+	# usciva dall'inquadratura e lo zoom andava avanti e indietro, Luis 2026-12-10)
+	var zone: bool = m.inZone(me)
 	var flee: bool = m.fleeFor(me)
 	var on: bool = mine and c != null and m.phase == "play" and (duel or zone or flee or drawing)
 	# colpo di testa controllato: visuale vicina come nel tiro, solo chi colpisce e la porta (Luis 2026-11-23: i
@@ -261,7 +265,13 @@ func _wide_step(m: Object, me: int, mine: bool, duel: bool, rdt: float, pk: floa
 		for p: Object in m.players:
 			if not testa and p.team == me and not p.off and p != c and p.pos != "P":
 				mates.append(Vector2(p.x * dir, p.y * dir))
-		var v := CF.head_view(Vector2(c.x * dir, c.y * dir), user_yaw, base_fov) if testa else CF.wide_view(Vector2(c.x * dir, c.y * dir), user_yaw, mates, CU.keep_goal(zone, user_yaw), _aspect(), base_fov)
+		# mentre il dito disegna l'inquadratura resta ferma: la linea si legge con la telecamera vera e, se questa si
+		# muove sotto il dito, il calcio va dove non si voleva (Luis 2026-12-10, "ha disegnato una linea a caso")
+		if drawing and not testa and _wide_p != null and _wide_k > WIDE_FERMA_K:
+			return _wide_k
+		if not drawing:
+			_goal_keep = CU.keep_goal_isteresi(_goal_keep, zone, user_yaw)
+		var v := CF.head_view(Vector2(c.x * dir, c.y * dir), user_yaw, base_fov) if testa else CF.wide_view(Vector2(c.x * dir, c.y * dir), user_yaw, mates, _goal_keep, _aspect(), base_fov)
 		_wide_p = _smooth(_wide_p, v, pk)
 	return _wide_k if _wide_p != null else 0.0
 

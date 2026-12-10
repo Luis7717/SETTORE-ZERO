@@ -13,10 +13,12 @@ const Dito := preload("res://tools/dito_motore.gd")
 
 const CAMPIONE_S := 0.2
 const LIBERO_M := 6.0
+const DAVANTI_M := 8.0 # nessuno davanti entro tanto: strada libera verso la porta
 const ZONE := [["nostra_meta", 50.0, 200.0], ["centro", 32.0, 50.0], ["trequarti", 0.0, 32.0]]
 
 var tot := {}
 var senza_dito := false
+var righe := false
 
 
 func _init() -> void:
@@ -25,6 +27,7 @@ func _init() -> void:
 		if a.begins_with("--"):
 			var kv := a.substr(2).split("=", true, 1)
 			opz[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	righe = opz.has("righe")
 	senza_dito = opz.has("senza-dito") # il portatore va da solo e non passa mai (come prima di disegnare)
 	var partite := int(opz.get("partite", "6"))
 	var seme0 := int(opz.get("seme", "1"))
@@ -34,9 +37,10 @@ func _init() -> void:
 		var n: float = tot.get(z[0] + ".n", 0.0)
 		if n == 0.0:
 			continue
-		print("%-12s campioni %5d · più vicino %4.1f m · davanti %4.1f m · pressatore dietro %3d%% · nessuno entro %d m %3d%% · linea dif. a %4.1f m" % [
-			z[0], n, tot[z[0] + ".vic"] / n, tot[z[0] + ".dav"] / n, int(100.0 * tot.get(z[0] + ".pdietro", 0.0) / n),
-			int(LIBERO_M), int(100.0 * tot.get(z[0] + ".libero", 0.0) / n), tot[z[0] + ".linea"] / n])
+		print("%-12s campioni %5d · più vicino %4.1f m · davanti %4.1f m · pressatore dietro %3d%% · nessuno entro %d m %3d%% · linea dif. a %4.1f m · uscita %3d%% · davanti oltre %d m %3d%% · solo davanti al portiere %3d%%" % [
+			z[0], n, tot[z[0] + ".vic"] / n, tot.get(z[0] + ".dav", 0.0) / maxf(1.0, tot.get(z[0] + ".ndav", 0.0)), int(100.0 * tot.get(z[0] + ".pdietro", 0.0) / n),
+			int(LIBERO_M), int(100.0 * tot.get(z[0] + ".libero", 0.0) / n), tot[z[0] + ".linea"] / n,
+			int(100.0 * tot.get(z[0] + ".blk", 0.0) / n), int(DAVANTI_M), int(100.0 * tot.get(z[0] + ".davlon", 0.0) / n), int(100.0 * tot.get(z[0] + ".fuga", 0.0) / n)])
 	H.disposeAll()
 	quit(0)
 
@@ -97,10 +101,30 @@ func _campione(m) -> void:
 			nd += 1
 	_add(z + ".n")
 	_add(z + ".vic", vic)
-	_add(z + ".dav", dav)
+	if dav >= 60.0:
+		_add(z + ".fuga") # nessuno tra lui e la porta: la difesa è già saltata
+	else:
+		_add(z + ".dav", dav)
+		_add(z + ".ndav")
 	_add(z + ".linea", linea / maxf(1, nd))
 	if vic > LIBERO_M:
 		_add(z + ".libero")
+	if dav > DAVANTI_M:
+		_add(z + ".davlon")
+	if m.blocker[1] != null:
+		_add(z + ".blk")
+	elif righe and z == "trequarti" and dav > DAVANTI_M:
+		var pr2: R.Player = m.presser[1]
+		var best := ""
+		var bd := 1e9
+		for o: R.Player in m.players:
+			if o.team == 1 and not o.off and o.pos != "P" and o.y > c.y + 0.5 and o != pr2:
+				var dd: float = Vector2(o.x - c.x, o.y - c.y).length()
+				if dd < bd:
+					bd = dd
+					best = "%s%d d=%.1f pen=%.1f st=%s" % [o.pos, o.i, dd, m.zonaPen(o, c.x, c.y), o.state]
+		print("NULLO c=(%.1f,%.1f) zona=%s presser=%s dy=%.1f · primo davanti %s" % [c.x, dg, m.aggrZona(c, 1),
+			("%s%d" % [pr2.pos, pr2.i]) if pr2 else "-", (pr2.y - c.y) if pr2 else 0.0, best])
 	var pr: R.Player = m.presser[1]
 	if pr != null and pr.y < c.y:
 		_add(z + ".pdietro")

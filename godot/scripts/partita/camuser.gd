@@ -10,6 +10,8 @@ const CAM_USER_START := 12.0                   # px in orizzontale prima che il 
 const CAM_USER_RETURN := 2.5                   # finito il rallenty l'angolo torna a 0 con questa velocità (1/s, tempo vero)
 const CAM_USER_GRAB := -1.0                    # −1 = si "afferra" il campo (dito verso destra = la visuale guarda più a sinistra)
 const CAM_USER_GOAL_YAW := deg_to_rad(40.0)    # area di tiro: oltre questo angolo la porta avversaria non si tiene più a schermo
+const CAM_USER_GOAL_ISTERESI := deg_to_rad(8.0) # ... con questo margine prima di cambiare idea (Luis 2026-12-10: girando
+#                                                 la visuale intorno a 40° la porta entrava e usciva e lo zoom andava avanti e indietro)
 const CAM_USER_RETURN_DIF := 1.2               # in difesa, lasciato il dito, l'angolo torna a 0 più piano (1/s, Luis 2026-12-04)
 const CAM_USER_PASS_HOLD := 4.0                # s veri: lasciato il pallone (passaggio a un compagno), la visuale girata resta
                                                # ancora tanto finché il possesso è nostro, poi torna dritta piano
@@ -139,3 +141,11 @@ static func ritorno_yaw(m: Object, tm: int, dif: bool) -> float:
 ## nell'area di tiro la porta avversaria resta a schermo solo con la visuale poco girata
 static func keep_goal(zone: bool, yaw: float) -> bool:
 	return zone and absf(yaw) <= CAM_USER_GOAL_YAW
+
+
+## come keep_goal, ma con la scelta di prima: la porta esce oltre CAM_USER_GOAL_YAW + ISTERESI e rientra sotto
+## CAM_USER_GOAL_YAW − ISTERESI
+static func keep_goal_isteresi(prima: bool, zone: bool, yaw: float) -> bool:
+	if not zone:
+		return false
+	return absf(yaw) <= CAM_USER_GOAL_YAW + (CAM_USER_GOAL_ISTERESI if prima else -CAM_USER_GOAL_ISTERESI)

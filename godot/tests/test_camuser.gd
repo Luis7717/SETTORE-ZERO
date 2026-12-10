@@ -168,6 +168,56 @@ func test_area_di_tiro_porta_a_schermo_solo_con_visuale_poco_girata() -> bool:
 	return done()
 
 
+func test_porta_a_schermo_con_isteresi_intorno_al_limite() -> bool:
+	var lim := CU.CAM_USER_GOAL_YAW
+	var isteresi := CU.CAM_USER_GOAL_ISTERESI
+	eq(CU.keep_goal_isteresi(true, true, lim + isteresi * 0.5), true, "tenuta: appena oltre il limite resta")
+	eq(CU.keep_goal_isteresi(true, true, lim + isteresi * 1.5), false, "tenuta: ben oltre esce")
+	eq(CU.keep_goal_isteresi(false, true, lim - isteresi * 0.5), false, "fuori: appena sotto il limite non rientra")
+	eq(CU.keep_goal_isteresi(false, true, lim - isteresi * 1.5), true, "fuori: ben sotto rientra")
+	eq(CU.keep_goal_isteresi(true, false, 0.0), false, "fuori dall'area di tiro mai")
+	# girando avanti e indietro intorno al limite la scelta non cambia a ogni passo
+	var k := true
+	var cambi := 0
+	for i in 40:
+		var yaw := lim + sin(float(i) * 0.7) * isteresi * 0.8
+		var k2 := CU.keep_goal_isteresi(k, true, yaw)
+		if k2 != k:
+			cambi += 1
+		k = k2
+	eq(cambi, 0, "intorno al limite resta com'era")
+	return done()
+
+
+# area di tiro, visuale larga: mentre il dito disegna l'inquadratura non si muove (la linea si legge con la telecamera vera)
+func test_area_di_tiro_mentre_si_disegna_la_telecamera_resta_ferma() -> bool:
+	var m := H.scene(1, [true, false])
+	var c: R.Player = m.players[9]
+	H.wake(c, 2.0, C.HL - 18.0)
+	H.give(m, c)
+	m.ctrl[0] = c
+	var cam: Camera3D = Telecamera.new()
+	cam.reset(m.ball.x, m.ball.y)
+	for i in 120:
+		cam.aggiorna(m, 0, DT, DT, true, false, 0.0)
+	var t0 := cam.transform
+	var f0 := cam.fov
+	# i compagni si spostano e la visuale gira oltre il limite della porta: col dito sullo schermo niente cambia
+	for q: R.Player in m.players:
+		if q.team == 0 and q != c and q.pos != "P":
+			H.wake(q, q.x + 6.0, q.y + 8.0)
+	for i in 60:
+		cam.aggiorna(m, 0, DT, DT, true, false, 0.0)
+	check(cam.transform.origin.distance_to(t0.origin) < 0.05 and absf(cam.fov - f0) < 0.05, "ferma mentre si disegna")
+	# alzato il dito torna a seguire
+	for i in 60:
+		cam.aggiorna(m, 0, DT, DT, false, false, 0.0)
+	check(cam.transform.origin.distance_to(t0.origin) > 0.05 or absf(cam.fov - f0) > 0.05, "dopo il dito si riadatta")
+	cam.free()
+	m.dispose()
+	return done()
+
+
 func test_visuale_larga_girata_il_portatore_resta_a_schermo() -> bool:
 	for deg: float in [-100.0, -60.0, -30.0, 0.0, 30.0, 60.0, 100.0]:
 		for zone: bool in [false, true]:
