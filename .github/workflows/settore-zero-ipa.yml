@@ -1,20 +1,20 @@
 name: Settore Zero IPA
 
+# In pausa: niente build automatiche a ogni modifica, per non occupare i Mac di GitHub.
+# Per una IPA: GitHub > Actions > "Settore Zero IPA" > "Run workflow".
 on:
-  push:
-    branches: ['**']
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: settore-zero-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [macos-15-intel, macos-15]
-    runs-on: ${{ matrix.runner }}
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
@@ -39,7 +39,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: SettoreZero-ipa-${{ matrix.runner }}
+          name: SettoreZero-ipa
           path: SettoreZero.ipa
 
       - name: Pubblica come release scaricabile
