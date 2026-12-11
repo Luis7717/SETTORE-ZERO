@@ -166,6 +166,7 @@ jobs:
         with:
           name: TiroAGiro3D-apk
           path: ${{ env.APK_NAME }}
+          retention-days: 3
 
       - name: Log in caso di errore
         if: failure()
@@ -174,6 +175,7 @@ jobs:
           name: TiroAGiro3D-apk-log
           path: |
             build-*.log
+          retention-days: 3
           if-no-files-found: ignore
 
       - name: Pubblica come release scaricabile
@@ -182,8 +184,19 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh release delete "$RELEASE_TAG" --yes --cleanup-tag || true
-          gh release create "$RELEASE_TAG" "$APK_NAME" \
-            --title "Tiro a Giro 3D (Godot, APK Android)" \
-            --notes "Versione Godot per Android, build automatica dal commit ${GITHUB_SHA}. Firmata con una chiave di prova: si installa a mano (permetti l'installazione da questa fonte). Telefoni Android a 64 bit (arm64) con Vulkan." \
+          # ogni build ha la sua release (tiro-a-giro-godot-apk-v<versione>-b<numero>); restano solo le ultime 3
+          VERS=$(grep -m1 -E '^version/name=' godot/export_presets.cfg | cut -d'"' -f2)
+          [ -n "$VERS" ] || VERS=0
+          TAG="${RELEASE_TAG}-v${VERS}-b${GITHUB_RUN_NUMBER}"
+          FILE="TiroAGiro3D-${VERS}-b${GITHUB_RUN_NUMBER}.apk"
+          cp "$APK_NAME" "$FILE"
+          gh release create "$TAG" "$FILE" \
+            --title "Tiro a Giro 3D ${VERS} — build ${GITHUB_RUN_NUMBER} (Godot, APK Android)" \
+            --notes "Versione ${VERS}, versione Godot per Android, build automatica dal commit ${GITHUB_SHA}. Firmata con una chiave di prova: si installa a mano (permetti l'installazione da questa fonte). Telefoni Android a 64 bit (arm64) con Vulkan." \
             --target "${GITHUB_SHA}" --prerelease
+          gh api "repos/${GH_REPO}/releases?per_page=100" --paginate \
+            -q ".[] | select(.tag_name | startswith(\"${RELEASE_TAG}\")) | \"\(.created_at) \(.tag_name)\"" \
+            | sort -r | tail -n +4 | while read -r _ vecchia; do
+              echo "Tolgo il vecchio APK: $vecchia"
+              gh release delete "$vecchia" --yes --cleanup-tag
+            done

@@ -1,10 +1,16 @@
 # IPA della versione Godot di Tiro a Giro ("Tiro a Giro 3D", bundle it.tiroagiro.godot): convive sul telefono con
-# l'app web (it.tiroagiro.game, workflow tiro-a-giro-ipa.yml).
+# l'app web (it.tiroagiro.game, workflow tiro-a-giro-ipa.yml). Il più possibile senza Mac (spesso tutti occupati).
 #
-# Passi: Godot 4.7.2 per macOS + template iOS (in cache) → importa il progetto godot/ → prova la scena senza
-# schermo → esporta il progetto Xcode (preset "iOS" di godot/export_presets.cfg, solo progetto) → xcodebuild
-# SENZA firma → firma ad-hoc (codesign --sign -, come l'app web) → TiroAGiroGodot.ipa → release
-# "tiro-a-giro-godot-ipa". L'IPA si installa a mano (TrollStore, Sideloadly, AltStore) come quella web.
+# Idea: dentro l'IPA il programma Godot (il "guscio") è sempre lo stesso; cambia solo il pacchetto del gioco (.pck).
+#  - godot (Linux):      importa il progetto, prova le scene senza schermo, crea TiroAGiroGodot.pck
+#  - mac (macOS):        SOLO se cambiano versione di Godot, preset di export (versione esclusa), icone o le sezioni
+#                        [application]/[display] di project.godot (= cambia il guscio). Compila con Xcode, fa l'IPA e
+#                        salva il guscio nella release "tiro-a-giro-godot-guscio".
+#  - ipa-veloce (Linux): negli altri casi prende il guscio salvato, ci mette il .pck nuovo, scrive la versione del preset
+#                        nell'Info.plist, firma ad-hoc (rcodesign) e crea l'IPA. Niente coda per il Mac.
+#  - pubblica (Linux):   release "tiro-a-giro-godot-ipa-v<versione>-b<numero build>", tiene solo le ultime 3.
+# Per forzare la build completa sul Mac: Actions > Tiro a Giro Godot IPA > Run workflow > spunta "completa".
+# L'IPA si installa a mano (TrollStore, Sideloadly, AltStore) come quella web.
 name: Tiro a Giro Godot IPA
 
 on:
@@ -14,6 +20,11 @@ on:
       - 'godot/**'
       - '.github/workflows/tiro-a-giro-godot-ipa.yml'
   workflow_dispatch:
+    inputs:
+      completa:
+        description: 'Build completa sul Mac (rifà anche il guscio)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -23,22 +34,139 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  GODOT_TAG: 4.7.2-stable            # versione nei link di GitHub
-  GODOT_TPL: 4.7.2.stable            # nome della cartella dei template (= templates/version.txt)
-  APP_NAME: TiroAGiroGodot           # nome del binario e del progetto Xcode (dal percorso di export)
+  GODOT_TAG: 4.7.2-stable
+  GODOT_TPL: 4.7.2.stable
+  APP_NAME: TiroAGiroGodot
   IPA_NAME: TiroAGiroGodot.ipa
   BUNDLE_ID: it.tiroagiro.godot
-  RELEASE_TAG: tiro-a-giro-godot-ipa
+  RELEASE_PREFIX: tiro-a-giro-godot-ipa   # le release delle IPA: tiro-a-giro-godot-ipa-v0.1.19-b42
+  GUSCIO_TAG: tiro-a-giro-godot-guscio   # release con il guscio già compilato (non è da installare)
+  GUSCIO_VER: v1                  # da cambiare a mano se cambia il modo di fare il guscio
+  TIENI: 3                        # quante IPA tenere
 
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        # due macchine con Xcode diversi: se una non riesce a collegare i template di Godot, resta l'altra (job pubblica)
-        runner: [macos-26] # macos-15 (Xcode più vecchio) non compila i template di Godot 4.7.2: tolto il 2026-11-20
-    runs-on: ${{ matrix.runner }}
+  prepara:
+    runs-on: ubuntu-latest
+    outputs:
+      impronta: ${{ steps.impronta.outputs.impronta }}
+      serve_mac: ${{ steps.guscio.outputs.serve_mac }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Impronta del guscio
+        id: impronta
+        run: |
+          set -euo pipefail
+          # le righe con la versione restano fuori: la versione la scrive ipa-veloce nell'Info.plist
+          VER_RE='^(application/(short_version|version|file_version|product_version)|version/(code|name)|config/version)='
+          FP=$( {
+            echo "$GODOT_TAG $GUSCIO_VER"
+            grep -vE "$VER_RE" godot/export_presets.cfg
+            awk '/^\[/{s=($0=="[application]"||$0=="[display]")} s' godot/project.godot | grep -vE "$VER_RE"
+            # file citati dal preset e dall'icona del progetto (icone, immagini della schermata di avvio)
+            { grep -oE 'res://[^"]+' godot/export_presets.cfg; grep -E '^config/icon=' godot/project.godot | grep -oE 'res://[^"]+'; } \
+              | sort -u | while IFS= read -r f; do p="godot/${f#res://}"; [ -f "$p" ] && { echo "$f"; cat "$p"; }; done
+            find godot -name '*.gdextension' -print0 | sort -z | xargs -0 -r cat
+          } | sha256sum | cut -c1-12)
+          echo "impronta=$FP" >> "$GITHUB_OUTPUT"
+          echo "Impronta del guscio: $FP"
+
+      - name: C'è già un guscio con questa impronta?
+        id: guscio
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FP: ${{ steps.impronta.outputs.impronta }}
+          COMPLETA: ${{ github.event.inputs.completa }}
+        run: |
+          set -euo pipefail
+          if [ "${COMPLETA:-false}" = "true" ]; then
+            echo "Build completa chiesta a mano"; echo "serve_mac=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if gh release view "$GUSCIO_TAG" --json assets -q '.assets[].name' 2>/dev/null | grep -qx "${APP_NAME}-guscio-${FP}.zip"; then
+            echo "Guscio trovato: IPA su Linux, niente Mac"; echo "serve_mac=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Guscio da rifare: serve il Mac"; echo "serve_mac=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  godot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Godot per Linux dalla cache
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot-linux
+          key: godot-${{ env.GODOT_TAG }}-linux-v1
+
+      - name: Scarica Godot per Linux (solo se non è in cache)
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/godot-linux && cd ~/godot-linux
+          BASE="https://github.com/godotengine/godot/releases/download/${GODOT_TAG}"
+          f="Godot_v${GODOT_TAG}_linux.x86_64.zip"
+          curl -fsSL --retry 5 --retry-delay 10 -o SHA512-SUMS.txt "$BASE/SHA512-SUMS.txt"
+          curl -fSL --retry 5 --retry-delay 10 -o "$f" "$BASE/$f"
+          grep "  $f\$" SHA512-SUMS.txt | sha512sum -c -
+          unzip -q "$f" && mv "Godot_v${GODOT_TAG}_linux.x86_64" godot && rm -f "$f" SHA512-SUMS.txt
+
+      - name: Importa il progetto
+        run: |
+          set -euo pipefail
+          echo "GODOT=$HOME/godot-linux/godot" >> "$GITHUB_ENV"
+          "$HOME/godot-linux/godot" --headless --path godot --import 2>&1 | tee build-import.log | grep -E "ERROR|WARNING" || true
+          test -d godot/.godot/imported || { echo "::error::importazione non riuscita"; exit 1; }
+
+      - name: Prova la scena senza schermo
+        run: |
+          set -euo pipefail
+          # 3 secondi di scena di prova: un errore di script qui vuol dire un'app rotta sul telefono
+          "$GODOT" --headless --path godot -- --esci-dopo=3 2>&1 | tee build-run.log
+          # anche la partita da sola (la scena principale ora è il menu)
+          "$GODOT" --headless --path godot res://scenes/partita.tscn -- --esci-dopo=3 2>&1 | tee -a build-run.log
+          if grep -E "SCRIPT ERROR|^ERROR:|Parse Error" build-run.log; then
+            # le prime righe d'errore (con la riga dopo, che dice dove) anche come annotazioni, leggibili dal riepilogo
+            grep -E -A2 "SCRIPT ERROR|^ERROR:|Parse Error" build-run.log | head -n 12 | while IFS= read -r riga; do
+              echo "::error::${riga}"
+            done
+            echo "::error::la scena di prova stampa errori (vedi sopra)"; exit 1
+          fi
+          [ "$(grep -c "FPS medi" build-run.log)" -ge 2 ] || { echo "::error::la scena di prova non è arrivata in fondo"; exit 1; }
+
+      - name: Crea il pacchetto del gioco (.pck, preset iOS)
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          "$GODOT" --headless --path godot --export-pack "iOS" "../build/${APP_NAME}.pck" > build-pck.log 2>&1 || true
+          test -s "build/${APP_NAME}.pck" || { echo "::error::Godot non ha creato il .pck"; tail -n 60 build-pck.log; exit 1; }
+          ls -la build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pck
+          path: build/${{ env.APP_NAME }}.pck
+          retention-days: 1
+
+      - name: Log in caso di errore
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-godot
+          path: build-*.log
+          retention-days: 3
+          if-no-files-found: ignore
+
+  mac:
+    needs: prepara
+    if: needs.prepara.outputs.serve_mac == 'true'
+    runs-on: macos-26   # macos-15 (Xcode più vecchio) non compila i template di Godot 4.7.2
     timeout-minutes: 60
+    env:
+      FP: ${{ needs.prepara.outputs.impronta }}
     steps:
       - uses: actions/checkout@v4
 
@@ -58,67 +186,42 @@ jobs:
           BASE="https://github.com/godotengine/godot/releases/download/${GODOT_TAG}"
           curl -fsSL --retry 5 --retry-delay 10 -o SHA512-SUMS.txt "$BASE/SHA512-SUMS.txt"
           for f in "Godot_v${GODOT_TAG}_macos.universal.zip" "Godot_v${GODOT_TAG}_export_templates.tpz"; do
-            echo "::group::scarico $f"
             curl -fSL --retry 5 --retry-delay 10 -o "$f" "$BASE/$f"
             grep "  $f\$" SHA512-SUMS.txt | shasum -a 512 -c -
-            echo "::endgroup::"
           done
           unzip -q "Godot_v${GODOT_TAG}_macos.universal.zip"
           mkdir -p templates
-          # dei 1,2 GB di template serve solo ios.zip (~200 MB): solo quello finisce in cache
           unzip -q -j "Godot_v${GODOT_TAG}_export_templates.tpz" templates/ios.zip templates/version.txt -d templates
           rm -f ./*.zip ./*.tpz
-          ls -la ~/godot-ci ~/godot-ci/templates
 
       - name: Installa Godot e i template
         run: |
           set -euo pipefail
           GODOT="$HOME/godot-ci/Godot.app/Contents/MacOS/Godot"
-          test -x "$GODOT" || { echo "::error::Godot non trovato in ~/godot-ci"; ls -la ~/godot-ci; exit 1; }
-          "$GODOT" --version
+          test -x "$GODOT" || { echo "::error::Godot non trovato"; exit 1; }
           TPL="$HOME/Library/Application Support/Godot/export_templates/${GODOT_TPL}"
           mkdir -p "$TPL"
           cp ~/godot-ci/templates/ios.zip ~/godot-ci/templates/version.txt "$TPL/"
-          test "$(tr -d '[:space:]' < "$TPL/version.txt")" = "${GODOT_TPL}" || { echo "::error::template di un'altra versione"; exit 1; }
           echo "GODOT=$GODOT" >> "$GITHUB_ENV"
           xcodebuild -version
 
       - name: Importa il progetto
         run: |
           set -euo pipefail
-          # la prima apertura importa modelli, texture e suoni (cartella godot/.godot, fuori dal repo)
           "$GODOT" --headless --path godot --import 2>&1 | tee build-import.log | grep -E "ERROR|WARNING" || true
           test -d godot/.godot/imported || { echo "::error::importazione non riuscita"; exit 1; }
 
-      - name: Prova la scena senza schermo
-        run: |
-          set -euo pipefail
-          # 3 secondi di scena di prova: un errore di script qui vuol dire un'app rotta sul telefono
-          "$GODOT" --headless --path godot -- --esci-dopo=3 2>&1 | tee build-run.log
-          # anche la partita da sola (la scena principale ora è il menu)
-          "$GODOT" --headless --path godot res://scenes/partita.tscn -- --esci-dopo=3 2>&1 | tee -a build-run.log
-          if grep -E "SCRIPT ERROR|^ERROR:|Parse Error" build-run.log; then
-            # le prime righe d'errore (con la riga dopo, che dice dove) anche come annotazioni, leggibili dal riepilogo
-            grep -E -A2 "SCRIPT ERROR|^ERROR:|Parse Error" build-run.log | head -n 12 | while IFS= read -r riga; do
-              echo "::error::${riga}"
-            done
-            echo "::error::la scena di prova stampa errori (vedi sopra)"; exit 1
-          fi
-          [ "$(grep -c "FPS medi" build-run.log)" -ge 2 ] || { echo "::error::la scena di prova non è arrivata in fondo"; exit 1; }
-
+      # le prove delle scene girano nel job "godot" su Linux, in parallelo: il Mac fa solo quello che solo il Mac sa fare
       - name: Esporta il progetto Xcode
         run: |
           set -euo pipefail
           mkdir -p build/ios
-          # preset "iOS" con export_project_only=true: Godot scrive il progetto Xcode e il .pck, non compila
           "$GODOT" --headless --path godot --export-release "iOS" "../build/ios/${APP_NAME}.ipa" > build-export.log 2>&1 || true
-          grep -vE "^(READ|ADDING|Creating) " build-export.log | grep -iE "error|warning|export" || true
           if [ ! -d "build/ios/${APP_NAME}.xcodeproj" ] || [ ! -f "build/ios/${APP_NAME}.pck" ]; then
             echo "::error::Godot non ha creato il progetto Xcode"; tail -n 80 build-export.log; exit 1
           fi
-          ls -la build/ios
 
-      - name: Compila con Xcode (senza firma)
+      - name: Compila con Xcode (senza firma, senza file di debug)
         run: |
           set -euo pipefail
           xcodebuild -quiet \
@@ -127,79 +230,169 @@ jobs:
             -derivedDataPath build/dd \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             CODE_SIGN_ENTITLEMENTS="" DEVELOPMENT_TEAM="" PROVISIONING_PROFILE_SPECIFIER="" \
+            DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO ONLY_ACTIVE_ARCH=YES \
             build 2>&1 | tee build-xcode.log
 
-      - name: Crea l'IPA (firma ad-hoc)
+      - name: Crea l'IPA (firma ad-hoc) e il guscio
         run: |
           set -euo pipefail
           APP_SRC="build/dd/Build/Products/Release-iphoneos/${APP_NAME}.app"
-          if [ ! -d "$APP_SRC" ]; then echo "::error::app non trovata"; find build/dd/Build/Products -maxdepth 2 || true; exit 1; fi
-          rm -rf build/Payload
-          mkdir -p build/Payload
+          test -d "$APP_SRC" || { echo "::error::app non trovata"; exit 1; }
+          rm -rf build/Payload && mkdir -p build/Payload
           cp -R "$APP_SRC" build/Payload/
           APP="build/Payload/${APP_NAME}.app"
-          test -x "$APP/${APP_NAME}" || { echo "::error::manca il binario"; exit 1; }
-          test -f "$APP/${APP_NAME}.pck" || { echo "::error::manca il .pck (i dati del gioco)"; exit 1; }
+          test -f "$APP/${APP_NAME}.pck" || { echo "::error::manca il .pck"; exit 1; }
           ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist")
           [ "$ID" = "${BUNDLE_ID}" ] || { echo "::error::bundle id $ID invece di ${BUNDLE_ID}"; exit 1; }
-          echo "nome: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$APP/Info.plist")"
-          echo "iOS minimo: $(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist")"
-          # firma ad-hoc come l'app web: prima framework e librerie dentro l'app, poi l'app
+          # guscio: l'app compilata senza il pacchetto del gioco (lo rimette il job ipa-veloce)
+          rm -rf build/guscio && mkdir -p build/guscio
+          cp -R "$APP_SRC" build/guscio/
+          rm -f "build/guscio/${APP_NAME}.app/${APP_NAME}.pck"
+          (cd build/guscio && zip -qry "../../${APP_NAME}-guscio-${FP}.zip" "${APP_NAME}.app")
           while IFS= read -r -d '' f; do
             codesign --force --sign - --timestamp=none "$f"
           done < <(find "$APP" -depth \( -name "*.framework" -o -name "*.dylib" \) -print0)
           codesign --force --sign - --timestamp=none "$APP"
           codesign --verify --verbose=2 "$APP"
-          du -sh "$APP"
           (cd build && zip -qry "../${IPA_NAME}" Payload)
-          ls -la "${IPA_NAME}"
+          ls -la "${IPA_NAME}" "${APP_NAME}-guscio-${FP}.zip"
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: TiroAGiroGodot-ipa-${{ matrix.runner }}
-          path: ${{ env.IPA_NAME }}
-
-      - name: Log in caso di errore
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: TiroAGiroGodot-log-${{ matrix.runner }}
-          path: |
-            build-*.log
-          if-no-files-found: ignore
-
-  # pubblica una sola volta, dopo le due macchine: l'IPA di macos-26 (Xcode più nuovo), altrimenti quella di macos-15
-  pubblica:
-    needs: build
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: TiroAGiroGodot-ipa-*
-          path: ipa
-
-      - name: Pubblica come release scaricabile
+      - name: Salva il guscio per le build veloci
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          SCELTA=""
-          for r in macos-26 macos-15; do
-            if [ -f "ipa/TiroAGiroGodot-ipa-$r/${IPA_NAME}" ]; then SCELTA="$r"; break; fi
-          done
-          if [ -z "$SCELTA" ]; then echo "::error::nessuna macchina ha prodotto l'IPA"; ls -R ipa || true; exit 1; fi
-          # il file pubblicato porta la versione nel nome (Luis 2026-12-02: l'app GitHub riapriva la copia vecchia con
-          # lo stesso nome): versione letta dall'Info.plist dentro l'IPA, così è sempre quella vera
-          VERS=$(unzip -p "ipa/TiroAGiroGodot-ipa-$SCELTA/${IPA_NAME}" 'Payload/*.app/Info.plist' \
+          if ! gh release view "$GUSCIO_TAG" > /dev/null 2>&1; then
+            gh release create "$GUSCIO_TAG" --prerelease --latest=false --target "${GITHUB_SHA}" \
+              --title "Tiro a Giro 3D — guscio per le build veloci (NON installare)" \
+              --notes "Programma Godot già compilato, senza il gioco. Lo usa il workflow per fare l'IPA su Linux senza aspettare i Mac di GitHub. Non è da installare: le IPA sono nelle release tiro-a-giro-godot-ipa-…"
+          fi
+          gh release upload "$GUSCIO_TAG" "${APP_NAME}-guscio-${FP}.zip" --clobber
+          # tiene solo il guscio attuale
+          gh release view "$GUSCIO_TAG" --json assets -q '.assets[].name' | { grep -vx "${APP_NAME}-guscio-${FP}.zip" || true; } \
+            | while IFS= read -r vecchio; do gh release delete-asset "$GUSCIO_TAG" "$vecchio" --yes; done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: ${{ env.IPA_NAME }}
+          retention-days: 3
+
+      - name: Log in caso di errore
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-mac
+          path: build-*.log
+          retention-days: 3
+          if-no-files-found: ignore
+
+  ipa-veloce:
+    needs: [prepara, godot]
+    if: needs.prepara.outputs.serve_mac == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FP: ${{ needs.prepara.outputs.impronta }}
+    steps:
+      - name: rcodesign dalla cache
+        id: cache-rcodesign
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/rcodesign
+          key: rcodesign-${{ runner.os }}-v1
+
+      - name: Installa rcodesign (firma per Apple che gira su Linux; solo la prima volta)
+        if: steps.cache-rcodesign.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq libpcsclite-dev pkg-config > /dev/null
+          cargo install apple-codesign --locked --bin rcodesign
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: pck
+          path: build
+
+      - name: Prendi il guscio e mettici il gioco nuovo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download "$GUSCIO_TAG" -p "${APP_NAME}-guscio-${FP}.zip" -D build
+          rm -rf build/Payload && mkdir -p build/Payload
+          unzip -q "build/${APP_NAME}-guscio-${FP}.zip" -d build/Payload
+          APP="build/Payload/${APP_NAME}.app"
+          test -d "$APP" || { echo "::error::guscio senza ${APP_NAME}.app"; exit 1; }
+          cp "build/${APP_NAME}.pck" "$APP/${APP_NAME}.pck"
+          # versione dal preset iOS di export_presets.cfg (può essere cambiata dopo che il guscio è stato fatto)
+          python3 - "$APP/Info.plist" godot/export_presets.cfg "${BUNDLE_ID}" <<'PY'
+          import plistlib, re, sys
+          plist, presets, bundle = sys.argv[1:4]
+          sez, dati, ios = None, {}, None
+          for riga in open(presets, encoding="utf-8"):
+              riga = riga.strip()
+              m = re.match(r"^\[(preset\.\d+)(\.options)?\]$", riga)
+              if m:
+                  sez = m.group(1); dati.setdefault(sez, {}); continue
+              if sez and "=" in riga:
+                  k, v = riga.split("=", 1); dati[sez][k] = v.strip('"')
+          ios = next(v for v in dati.values() if v.get("platform") == "iOS")
+          info = plistlib.load(open(plist, "rb"))
+          if info["CFBundleIdentifier"] != bundle:
+              sys.exit(f"::error::bundle id {info['CFBundleIdentifier']} invece di {bundle}")
+          info["CFBundleShortVersionString"] = ios["application/short_version"]
+          info["CFBundleVersion"] = ios["application/version"]
+          plistlib.dump(info, open(plist, "wb"), fmt=plistlib.FMT_BINARY)
+          print("versione", info["CFBundleShortVersionString"], "build", info["CFBundleVersion"])
+          PY
+
+      - name: Firma ad-hoc e crea l'IPA
+        run: |
+          set -euo pipefail
+          APP="build/Payload/${APP_NAME}.app"
+          ~/.cargo/bin/rcodesign sign "$APP"
+          test -f "$APP/_CodeSignature/CodeResources" || { echo "::error::firma non riuscita"; exit 1; }
+          (cd build && zip -qry "../${IPA_NAME}" Payload)
+          ls -la "${IPA_NAME}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: ${{ env.IPA_NAME }}
+          retention-days: 3
+
+  pubblica:
+    needs: [godot, mac, ipa-veloce]
+    if: always() && needs.godot.result == 'success' && (needs.mac.result == 'success' || needs.ipa-veloce.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ipa
+
+      - name: Pubblica come release scaricabile e tieni le ultime ${{ env.TIENI }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VIA: ${{ needs.mac.result == 'success' && 'Mac (build completa)' || 'Linux (build veloce, guscio già pronto)' }}
+        run: |
+          set -euo pipefail
+          VERS=$(unzip -p "${IPA_NAME}" 'Payload/*.app/Info.plist' \
             | python3 -c "import plistlib,sys; print(plistlib.loads(sys.stdin.buffer.read())['CFBundleShortVersionString'])")
-          if ! [[ "$VERS" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::versione non leggibile dall'IPA: '$VERS'"; exit 1; fi
-          FILE="${APP_NAME}-${VERS}.ipa"
-          cp "ipa/TiroAGiroGodot-ipa-$SCELTA/${IPA_NAME}" "$FILE"
-          ls -la "$FILE"
-          gh release delete "$RELEASE_TAG" --yes --cleanup-tag || true
-          gh release create "$RELEASE_TAG" "$FILE" \
-            --title "Tiro a Giro 3D ${VERS} (Godot, IPA)" \
-            --notes "Versione ${VERS}. Versione Godot in costruzione, build automatica dal commit ${GITHUB_SHA} (compilata su ${SCELTA}). IPA non firmata: installala con TrollStore, Sideloadly o AltStore. Convive con l'app web (bundle diverso: ${BUNDLE_ID})." \
+          TAG="${RELEASE_PREFIX}-v${VERS}-b${GITHUB_RUN_NUMBER}"
+          FILE="${APP_NAME}-${VERS}-b${GITHUB_RUN_NUMBER}.ipa"
+          cp "${IPA_NAME}" "$FILE"
+          gh release create "$TAG" "$FILE" \
+            --title "Tiro a Giro 3D ${VERS} — build ${GITHUB_RUN_NUMBER} (Godot, IPA)" \
+            --notes "Versione ${VERS}, build ${GITHUB_RUN_NUMBER} dal commit ${GITHUB_SHA}, fatta su ${VIA}. IPA non firmata: installala con TrollStore, Sideloadly o AltStore. Convive con l'app web (bundle diverso: ${BUNDLE_ID})." \
             --target "${GITHUB_SHA}" --prerelease
+          # pulizia: restano solo le ultime $TIENI IPA (il guscio non si tocca)
+          gh api "repos/${GH_REPO}/releases?per_page=100" --paginate \
+            -q ".[] | select(.tag_name | startswith(\"${RELEASE_PREFIX}\")) | \"\(.created_at) \(.tag_name)\"" \
+            | sort -r | tail -n +$((TIENI + 1)) | while read -r _ vecchia; do
+              echo "Tolgo la vecchia IPA: $vecchia"
+              gh release delete "$vecchia" --yes --cleanup-tag
+            done
