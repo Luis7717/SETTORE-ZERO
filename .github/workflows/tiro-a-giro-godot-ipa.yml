@@ -296,6 +296,11 @@ jobs:
     env:
       FP: ${{ needs.prepara.outputs.impronta }}
     steps:
+      - uses: actions/checkout@v4   # serve solo export_presets.cfg (versione)
+        with:
+          sparse-checkout: godot/export_presets.cfg
+          sparse-checkout-cone-mode: false
+
       - name: rcodesign dalla cache
         id: cache-rcodesign
         uses: actions/cache@v4
